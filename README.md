@@ -1,1 +1,11 @@
-# Masga-Print
+# Pembuatan Wireframe & Penentuan Elemen Desain
+
+## Deskripsi
+
+Tahap ini merupakan proses perancangan tampilan awal (wireframe) dan penentuan elemen desain antarmuka pengguna (UI) untuk aplikasi e-commerce Maskaprinting. Perancangan dilakukan sebagai acuan dalam proses pengembangan antarmuka aplikasi agar memiliki struktur, tata letak, dan pengalaman pengguna yang baik.
+
+## Figma Design
+
+Desain wireframe dan elemen antarmuka aplikasi dapat dilihat melalui tautan Figma berikut:
+
+[*Buka Desain Wireframe & UI Maskaprinting di Figma*](https://www.figma.com/design/y1QgVQIvHCW8YnbwjsdDsM/Untitled?node-id=2-2&t=qK0YceD4tJz5luVU-1)
