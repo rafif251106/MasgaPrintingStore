@@ -9,3 +9,8 @@ Tahap ini merupakan proses perancangan tampilan awal (wireframe) dan penentuan e
 Desain wireframe dan elemen antarmuka aplikasi dapat dilihat melalui tautan Figma berikut:
 
 [*Buka Desain Wireframe & UI Maskaprinting di Figma*](https://www.figma.com/design/y1QgVQIvHCW8YnbwjsdDsM/Untitled?node-id=2-2&t=qK0YceD4tJz5luVU-1)
+
+
+## UI/UX Login & Registrasi Pembeli
+
+https://www.figma.com/design/y1QgVQIvHCW8YnbwjsdDsM/Untitled?node-id=2-2&t=qK0YceD4tJz5luVU-1
