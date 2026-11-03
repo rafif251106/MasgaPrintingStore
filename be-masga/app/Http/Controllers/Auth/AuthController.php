@@ -52,6 +52,29 @@ class AuthController extends Controller
         ]);
     }
 
+    public function adminLogin(Request $request)
+    {
+        $validated = $request->validate([
+            'email' => 'required|string|email',
+            'password' => 'required',
+        ]);
+
+        $user = User::where('email', $validated['email'])->first();
+
+        if (! $user || ! Hash::check($validated['password'], $user->password_hash)) {
+            return response()->json(['error' => 'Invalid credentials'], 401);
+        }
+
+        if ($user->role !== 'penjual') {
+            return response()->json(['error' => 'Akun ini tidak memiliki akses admin'], 403);
+        }
+
+        return response()->json([
+            'user' => $user,
+            'token' => $user->createToken('admin-token', ['admin'])->plainTextToken,
+        ]);
+    }
+
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();

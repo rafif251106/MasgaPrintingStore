@@ -1283,7 +1283,7 @@
                     </p>
                     <a class="side-link" href="#api-reference"
                         ><span>All endpoints</span
-                        ><span class="side-count">4</span></a
+                        ><span class="side-count">5</span></a
                     >
                     <a class="side-link" href="#register"
                         ><span class="side-endpoint"
@@ -1295,6 +1295,12 @@
                         ><span class="side-endpoint"
                             ><span class="side-method method-post">POST</span
                             ><span>Login</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#admin-login"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-post">POST</span
+                            ><span>Login Admin</span></span
                         ></a
                     >
                     <a class="side-link" href="#logout"
@@ -1327,9 +1333,9 @@
                             <p class="hero-copy">
                                 Dokumentasi REST API untuk mengintegrasikan
                                 layanan Masga Printing Store. Pelajari proses
-                                registrasi pembeli, autentikasi, pengelolaan
-                                sesi, dan pengambilan profil pengguna melalui
-                                endpoint yang tersedia.
+                                registrasi pembeli, autentikasi pembeli & admin,
+                                pengelolaan sesi, dan pengambilan profil pengguna
+                                melalui endpoint yang tersedia.
                             </p>
                             
                             <div class="base-url">
@@ -1475,7 +1481,7 @@
                                         Masga Printing Store.
                                     </p>
                                 </div>
-                                <span class="version-pill">4 endpoints</span>
+                                <span class="version-pill">5 endpoints</span>
                             </div>
                             <div class="endpoint-list" id="endpoint-list">
                                 <a
@@ -1500,6 +1506,19 @@
                                     ><span class="auth-label">Public</span
                                     ><span class="endpoint-desc"
                                         >Authenticate buyer and receive
+                                        token</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="login admin penjual seller masuk token autentikasi post api admin login"
+                                    href="#admin-login"
+                                    ><code class="endpoint-path"
+                                        >/api/admin/login</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Public</span
+                                    ><span class="endpoint-desc"
+                                        >Authenticate admin (penjual) and receive
                                         token</span
                                     ><span class="row-arrow">↗</span></a
                                 >
@@ -2001,6 +2020,204 @@ echo $response;</code></pre>
 }</code></pre>
                                         <pre data-code="res-401"><code>{
   <span class="token-key">"error"</span>: <span class="token-string">"Invalid credentials"</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="admin-login"
+                            data-search="login admin penjual seller masuk token autentikasi post api admin login"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Authentication</p>
+                                    <h2>Login Admin</h2>
+                                    <p class="section-desc">
+                                        Melakukan autentikasi khusus akun admin
+                                        (role <code>penjual</code>). Akun pembeli
+                                        tidak diizinkan mengakses endpoint ini.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post"
+                                                >POST</span
+                                            >
+                                            <h3>/api/admin/login</h3>
+                                        </div>
+                                        <p>
+                                            Memverifikasi kredensial admin dan
+                                            menghasilkan token dengan ability
+                                            <code>admin</code>.
+                                        </p>
+                                    </div>
+                                    <span class="auth-public">No Auth</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/admin/login</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Content-Type</span
+                                            ><code>application/json</code>
+                                        </div>
+                                    </div>
+                                    <p class="subheading">
+                                        Request example
+                                        <small>Pilih bahasa pemrograman</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="admin-login"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >REQUEST</span
+                                                    >
+                                                </div>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab active"
+                                                    data-lang="curl"
+                                                >
+                                                    cURL</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="node"
+                                                >
+                                                    Node.js</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="php"
+                                                >
+                                                    PHP
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="curl"
+                                        ><code>curl -X POST "http://localhost:8000/api/admin/login" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "email": "admin@masgaprinting.test",
+    "password": "admin12345"
+  }'</code></pre>
+                                        <pre
+                                            data-code="node"
+                                        ><code>const response = await fetch("http://localhost:8000/api/admin/login", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+    },
+    body: JSON.stringify({
+        email: "admin@masgaprinting.test",
+        password: "admin12345"
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL =&gt; "http://localhost:8000/api/admin/login",
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_POST =&gt; true,
+    CURLOPT_HTTPHEADER =&gt; [
+        "Content-Type: application/json",
+        "Accept: application/json"
+    ],
+    CURLOPT_POSTFIELDS =&gt; json_encode([
+        "email" =&gt; "admin@masgaprinting.test",
+        "password" =&gt; "admin12345"
+    ])
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="admin-login-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Invalid Credentials
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-403"
+                                                >
+                                                    403 Forbidden
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"user"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"name"</span>: <span class="token-string">"Admin Masga Printing"</span>,
+    <span class="token-key">"email"</span>: <span class="token-string">"admin@masgaprinting.test"</span>,
+    <span class="token-key">"google_id"</span>: <span class="token-null">null</span>,
+    <span class="token-key">"auth_provider"</span>: <span class="token-string">"manual"</span>,
+    <span class="token-key">"phone"</span>: <span class="token-null">null</span>,
+    <span class="token-key">"role"</span>: <span class="token-string">"penjual"</span>,
+    <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-03T16:09:55.000000Z"</span>,
+    <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-03T16:09:55.000000Z"</span>
+  },
+  <span class="token-key">"token"</span>: <span class="token-string">"1|zXb6R8dY0pQ2mJc4tWnA7vLk9fHs3gUe5iOa1yTr"</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"error"</span>: <span class="token-string">"Invalid credentials"</span>
+}</code></pre>
+                                        <pre data-code="res-403"><code>{
+  <span class="token-key">"error"</span>: <span class="token-string">"Akun ini tidak memiliki akses admin"</span>
 }</code></pre>
                                     </div>
                                 </div>

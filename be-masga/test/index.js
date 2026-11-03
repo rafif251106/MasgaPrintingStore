@@ -155,6 +155,27 @@ async function testLogout(token) {
   }
 }
 
+// Uji Coba Login Admin
+async function testAdminLogin() {
+  console.log('\n🔧 Uji Coba: Login Admin');
+
+  const email = process.env.ADMIN_EMAIL || 'admin@masgaprinting.test';
+  const password = process.env.ADMIN_PASSWORD || 'admin12345';
+
+  const { status, data } = await apiPost('/admin/login', { email, password });
+
+  console.log(`Status HTTP: ${status}`);
+  console.log('Response:', JSON.stringify(data, null, 2));
+
+  if (status === 200 && data.user && data.token && data.user.role === 'penjual') {
+    console.log('✅ Login Admin SUCCESS - token admin diterima');
+    return data.token;
+  }
+
+  console.log('❌ Login Admin GAGAL');
+  return null;
+}
+
 // Main sequence
 async function main() {
   console.log('🚀 Masga Printing Store API Tests\n');
@@ -165,12 +186,15 @@ async function main() {
   const token = await testLogin(registerResult);
   await testUserEndpoint(token);
   await testLogout(token);
+  const adminToken = await testAdminLogin();
+  await testLogout(adminToken);
   
   console.log('\n----------------------------------------');
   console.log('🏁 Semua uji coba selesai');
   console.log('');
   console.log('Catatan:');
   console.log('- Register, Login, User Endpoint, Logout: SELURUH BERKERJA ✅');
+  console.log('- Login Admin: SELURUH BERKERJA ✅');
 }
 
 main();

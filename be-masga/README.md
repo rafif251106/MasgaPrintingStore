@@ -21,6 +21,7 @@ Saat ini backend telah mengimplementasikan modul autentikasi dasar dan skema dat
 ### 1. Autentikasi Pengguna (API)
 - **Registrasi Pembeli** (`POST /api/register`): Validasi nama, email unik, password terenkripsi, dan nomor telepon opsional.
 - **Login Pembeli** (`POST /api/login`): Verifikasi kredensial email & password serta penerbitan token autentikasi.
+- **Login Admin** (`POST /api/admin/login`): Autentikasi khusus akun admin (role `penjual`) dengan token ber-ability `admin`. Akun pembeli ditolak (403).
 - **Logout Pengguna** (`POST /api/logout`): Invalidation/keluar dari sesi aktif.
 - **Profil Pengguna** (`GET /api/user`): Mengambil data profil pengguna yang terautentikasi via Bearer Token.
 
@@ -73,6 +74,17 @@ Jalankan migrasi untuk membuat tabel:
 ```bash
 php artisan migrate
 ```
+
+Akun admin (role `penjual`) otomatis dibuat saat migrasi berdasarkan nilai env
+`ADMIN_NAME`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD`:
+```env
+ADMIN_NAME="Admin Masga Printing"
+ADMIN_EMAIL=admin@masgaprinting.test
+ADMIN_PASSWORD=admin12345
+```
+Ubah nilai tersebut di `.env` sebelum menjalankan `php artisan migrate` jika ingin
+menggunakan kredensial admin yang berbeda. Jika migrasi sudah pernah dijalankan,
+buat ulang database (`php artisan migrate:fresh`) atau update akun admin secara manual.
 
 ### 4. Menjalankan Server
 ```bash
