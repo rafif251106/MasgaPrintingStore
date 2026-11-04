@@ -1316,7 +1316,7 @@
                     </p>
                     <a class="side-link" href="#api-reference"
                         ><span>All endpoints</span
-                        ><span class="side-count">17</span></a
+                        ><span class="side-count">18</span></a
                     >
                     <a class="side-link" href="#register"
                         ><span class="side-endpoint"
@@ -1583,6 +1583,43 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="section-heading" style="margin-top: 26px">
+                                <div>
+                                    <p class="section-kicker">Panduan request</p>
+                                    <h2>Konvensi dan konfigurasi</h2>
+                                    <p class="section-desc">Gunakan aturan berikut pada semua endpoint agar request dan respons mudah diproses.</p>
+                                </div>
+                            </div>
+                            <div class="info-grid">
+                                <div class="card info-card">
+                                    <h3>Base URL</h3>
+                                    <p>Local default: <code>http://127.0.0.1:8000/api</code>. Ganti host dan port sesuai alamat backend. Jangan menambahkan <code>/api</code> dua kali.</p>
+                                </div>
+                                <div class="card info-card">
+                                    <h3>Header dan format</h3>
+                                    <p>Request JSON memakai <code>Accept: application/json</code> dan <code>Content-Type: application/json</code>. Upload foto memakai <code>multipart/form-data</code>; biarkan client membuat boundary-nya.</p>
+                                </div>
+                                <div class="card info-card">
+                                    <h3>Autentikasi</h3>
+                                    <p>Endpoint bertanda Auth Required perlu header <code>Authorization: Bearer &lt;token&gt;</code>. Token didapat dari register/login dan dicabut saat logout.</p>
+                                </div>
+                                <div class="card info-card">
+                                    <h3>Bentuk respons</h3>
+                                    <p>Endpoint autentikasi mengembalikan <code>user</code> dan <code>token</code>. Endpoint profil/alamat membungkus data dalam <code>{ status, message, data }</code>. Respons validasi berisi <code>message</code> dan <code>errors</code>.</p>
+                                </div>
+                                <div class="card info-card">
+                                    <h3>Status respons</h3>
+                                    <p><code>401</code> token/kredensial tidak valid, <code>403</code> akses ditolak, <code>404</code> data tidak ada, <code>409</code> konflik, <code>422</code> validasi, <code>502</code> upload gagal, dan <code>503</code> layanan/config eksternal belum tersedia.</p>
+                                </div>
+                                <div class="card info-card">
+                                    <h3>Cloudinary</h3>
+                                    <p>Foto profil dikirim sebagai file pada field <code>photo</code>. Atur <code>CLOUDINARY_CLOUD_NAME</code>, <code>CLOUDINARY_API_KEY</code>, dan <code>CLOUDINARY_API_SECRET</code> di <code>be-masga/.env</code>.</p>
+                                </div>
+                                <div class="card info-card">
+                                    <h3>Google Login</h3>
+                                    <p>Atur Client ID Web yang sama sebagai <code>GOOGLE_CLIENT_ID</code> di backend dan <code>NEXT_PUBLIC_GOOGLE_CLIENT_ID</code> di frontend. Tambahkan origin frontend ke Authorized JavaScript origins di Google Cloud Console.</p>
+                                </div>
+                            </div>
                         </section>
 
                         <section class="section" id="api-reference">
@@ -1595,7 +1632,7 @@
                                         Masga Printing Store.
                                     </p>
                                 </div>
-                                <span class="version-pill">6 endpoints</span>
+                                <span class="version-pill">18 endpoints</span>
                             </div>
                             <div class="endpoint-list" id="endpoint-list">
                                 <a
@@ -1607,7 +1644,7 @@
                                     ><span class="method-badge post">POST</span
                                     ><span class="auth-label">Public</span
                                     ><span class="endpoint-desc"
-                                        >Register new buyer account</span
+                                        >Membuat akun pembeli baru</span
                                     ><span class="row-arrow">↗</span></a
                                 >
                                 <a
@@ -1619,8 +1656,7 @@
                                     ><span class="method-badge post">POST</span
                                     ><span class="auth-label">Public</span
                                     ><span class="endpoint-desc"
-                                        >Authenticate buyer and receive
-                                        token</span
+                                        >Login pembeli dan mendapatkan token</span
                                     ><span class="row-arrow">↗</span></a
                                 >
                                 <a
@@ -1630,7 +1666,7 @@
                                     ><code class="endpoint-path">/api/auth/google</code
                                     ><span class="method-badge post">POST</span
                                     ><span class="auth-label">Public</span
-                                    ><span class="endpoint-desc">Verify Google ID token and issue API token</span
+                                    ><span class="endpoint-desc">Verifikasi ID token Google dan menerbitkan token API</span
                                     ><span class="row-arrow">â†—</span></a
                                 >
                                 <a
@@ -1642,8 +1678,7 @@
                                     ><span class="method-badge post">POST</span
                                     ><span class="auth-label">Public</span
                                     ><span class="endpoint-desc"
-                                        >Authenticate admin (penjual) and receive
-                                        token</span
+                                        >Login penjual dan mendapatkan token admin</span
                                     ><span class="row-arrow">↗</span></a
                                 >
                                 <a
@@ -1655,8 +1690,7 @@
                                     ><span class="method-badge post">POST</span
                                     ><span class="auth-label">Required</span
                                     ><span class="endpoint-desc"
-                                        >Invalidate current authentication
-                                        token</span
+                                        >Mencabut token sesi saat ini</span
                                     ><span class="row-arrow">↗</span></a
                                 >
                                 <a
@@ -1667,7 +1701,7 @@
                                     ><span class="method-badge get">GET</span
                                     ><span class="auth-label">Required</span
                                     ><span class="endpoint-desc"
-                                        >Retrieve authenticated buyer profile (Legacy)</span
+                                        >Mengambil data pengguna yang sedang login (legacy)</span
                                     ><span class="row-arrow">↗</span></a
                                 >
                                 <!-- Modul Profil Baru -->
@@ -2288,27 +2322,104 @@ echo $response;</code></pre>
                                 <div>
                                     <p class="section-kicker">Authentication</p>
                                     <h2>Login dengan Google</h2>
-                                    <p class="section-desc">Backend memvalidasi ID token dari Google Identity Services. Jika email Google sudah terdaftar, akun ditautkan; jika belum, akun pembeli dibuat.</p>
+                                    <p class="section-desc">Frontend memperoleh ID token dari Google Identity Services lalu mengirimkannya ke backend. Backend memverifikasi tanda tangan dan audience token. Akun pembeli baru dibuat jika email belum terdaftar; akun dengan email terverifikasi akan ditautkan.</p>
                                 </div>
                             </div>
                             <div class="endpoint-card">
                                 <div class="endpoint-head">
                                     <div>
                                         <div class="endpoint-title-line"><span class="method-badge post">POST</span><h3>/api/auth/google</h3></div>
-                                        <p>Kirim credential ID token Google sebagai JSON.</p>
+                                        <p>Endpoint publik. Tidak memakai Bearer Token aplikasi.</p>
                                     </div>
                                     <span class="auth-public">No Auth</span>
                                 </div>
                                 <div class="endpoint-body">
                                     <div class="request-meta">
-                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/auth/google</code></div>
+                                        <div class="meta-box"><span>Request URL</span><code>http://127.0.0.1:8000/api/auth/google</code></div>
+                                        <div class="meta-box"><span>Method</span><code>POST</code></div>
                                         <div class="meta-box"><span>Content-Type</span><code>application/json</code></div>
+                                        <div class="meta-box"><span>Accept</span><code>application/json</code></div>
                                     </div>
                                     <p class="subheading">Request Body</p>
-                                    <pre><code>{ "credential": "&lt;google-id-token&gt;" }</code></pre>
+                                    <table class="params-table">
+                                        <thead><tr><th>Field</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody><tr><td><code>credential</code></td><td>string</td><td>Wajib</td><td>ID token mentah dari callback Google Identity Services, maksimal 8192 karakter. Jangan mengirim access token Google atau mendekode token di frontend sebagai pengganti verifikasi backend.</td></tr></tbody>
+                                    </table>
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Gunakan ID token hasil callback Google yang valid</small></p>
+                                    <div class="code-shell" data-code-group="google-login-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X POST "http://127.0.0.1:8000/api/auth/google" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"credential":"&lt;google-id-token&gt;"}'</code></pre>
+                                        <pre data-code="node"><code>const apiUrl = "http://127.0.0.1:8000/api/auth/google";
+const googleIdToken = "&lt;google-id-token-from-Google-Identity-Services&gt;";
+
+const response = await fetch(apiUrl, {
+  method: "POST",
+  headers: {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ credential: googleIdToken })
+});
+
+const result = await response.json();
+if (!response.ok) throw new Error(result.error || result.message);
+console.log(result.user, result.token);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init("http://127.0.0.1:8000/api/auth/google");
+$payload = json_encode([
+    "credential" =&gt; "&lt;google-id-token-from-Google-Identity-Services&gt;",
+]);
+
+curl_setopt_array($curl, [
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_POST =&gt; true,
+    CURLOPT_HTTPHEADER =&gt; [
+        "Accept: application/json",
+        "Content-Type: application/json",
+    ],
+    CURLOPT_POSTFIELDS =&gt; $payload,
+]);
+
+$response = curl_exec($curl);
+$status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+curl_close($curl);
+
+echo "HTTP {$status}" . PHP_EOL . $response;</code></pre>
+                                    </div>
                                     <p class="subheading" style="margin-top: 24px">Response 200 OK</p>
-                                    <pre><code>{ "user": { "id": 4, "name": "Budi Santoso", "email": "budi@example.com", "auth_provider": "google", "role": "pembeli" }, "token": "&lt;sanctum-token&gt;" }</code></pre>
-                                    <p class="text-sm text-slate-500">401 jika credential tidak valid atau email Google belum terverifikasi; 503 jika Google OAuth belum dikonfigurasi atau verifikasi Google tidak tersedia.</p>
+                                    <pre><code>{
+  "user": {
+    "id": 4,
+    "name": "Budi Santoso",
+    "email": "budi@example.com",
+    "google_id": "109876543210987654321",
+    "auth_provider": "google",
+    "phone": null,
+    "role": "pembeli"
+  },
+  "token": "&lt;sanctum-token&gt;"
+}</code></pre>
+                                    <p class="subheading" style="margin-top: 24px">Kemungkinan error</p>
+                                    <ul>
+                                        <li><code>401</code> — ID token tidak valid, kedaluwarsa, audience tidak cocok, atau email Google belum terverifikasi.</li>
+                                        <li><code>403</code> — akun penjual tidak dapat login melalui Google.</li>
+                                        <li><code>409</code> — email sudah ditautkan dengan akun Google lain.</li>
+                                        <li><code>422</code> — field <code>credential</code> kosong atau bukan string.</li>
+                                        <li><code>503</code> — Client ID backend belum diatur atau endpoint sertifikat Google tidak dapat dijangkau.</li>
+                                    </ul>
                                 </div>
                             </div>
                         </section>
@@ -3406,8 +3517,8 @@ echo $response;</code></pre>
                             <div class="section-heading">
                                 <div>
                                     <p class="section-kicker">Profil</p>
-                                    <h2>Kirim Email Verifikasi</h2>
-                                    <p class="section-desc">Menghasilkan token verifikasi unik (64 karakter hex) yang disimpan di database pengguna untuk verifikasi email.</p>
+                                    <h2>Buat Token Verifikasi Email</h2>
+                                    <p class="section-desc">Endpoint ini mensimulasikan pengiriman: membuat token verifikasi 64 karakter hex dan mengembalikannya di respons. Backend saat ini belum mengirim email sungguhan.</p>
                                 </div>
                             </div>
                             <div class="endpoint-card">
@@ -3417,7 +3528,7 @@ echo $response;</code></pre>
                                             <span class="method-badge post">POST</span>
                                             <h3>/api/profile/send-verification</h3>
                                         </div>
-                                        <p>Generate token verifikasi akun pembeli.</p>
+                                        <p>Membuat token verifikasi dan menyimpannya pada akun. Token yang dikembalikan pada respons hanya untuk pengembangan.</p>
                                     </div>
                                     <span class="auth-required">● Auth Required</span>
                                 </div>
