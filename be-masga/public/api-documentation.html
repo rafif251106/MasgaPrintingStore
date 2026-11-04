@@ -2894,13 +2894,13 @@ echo $response;</code></pre>
                         <!-- MODUL PROFIL PENGGUNA                     -->
                         <!-- ========================================== -->
 
-                        <!-- GET /api/profile -->
+                        <!-- 1. GET /api/profile -->
                         <section class="endpoint-detail searchable" id="profile-show" data-search="profile get profil lengkap pengguna photo verified alamat count get api profile">
                             <div class="section-heading">
                                 <div>
                                     <p class="section-kicker">Profil</p>
                                     <h2>Profil Lengkap Pengguna</h2>
-                                    <p class="section-desc">Mengambil data profil lengkap pembeli yang sedang login termasuk URL foto, verifikasi email, dan jumlah alamat.</p>
+                                    <p class="section-desc">Mengambil data profil lengkap pembeli yang sedang login termasuk URL foto profil, status verifikasi email, dan jumlah alamat tersimpan.</p>
                                 </div>
                             </div>
                             <div class="endpoint-card">
@@ -2919,6 +2919,7 @@ echo $response;</code></pre>
                                         <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/profile</code></div>
                                         <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
                                     </div>
+
                                     <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
                                     <div class="code-shell" data-code-group="profile-show">
                                         <div class="code-toolbar">
@@ -2934,24 +2935,32 @@ echo $response;</code></pre>
                                         </div>
                                         <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/profile" \
   -H "Accept: application/json" \
-  -H "Authorization: Bearer &lt;token&gt;"</code></pre>
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
                                         <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/profile", {
     method: "GET",
     headers: {
         "Accept": "application/json",
-        "Authorization": "Bearer &lt;token&gt;"
+        "Authorization": "Bearer &lt;your-token-here&gt;"
     }
 });
-const result = await response.json();</code></pre>
-                                        <pre data-code="php"><code>$curl = curl_init("http://localhost:8000/api/profile");
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
 curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile",
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_HTTPHEADER => [
         "Accept: application/json",
-        "Authorization: Bearer <token>"
+        "Authorization: Bearer &lt;your-token-here&gt;"
     ]
 ]);
-$response = curl_exec($curl);</code></pre>
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
                                     </div>
 
                                     <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
@@ -2976,7 +2985,7 @@ $response = curl_exec($curl);</code></pre>
     <span class="token-key">"phone"</span>: <span class="token-string">"081234567890"</span>,
     <span class="token-key">"role"</span>: <span class="token-string">"pembeli"</span>,
     <span class="token-key">"auth_provider"</span>: <span class="token-string">"manual"</span>,
-    <span class="token-key">"profile_photo_url"</span>: <span class="token-string">"/storage/profile-photos/1_uuid.jpg"</span>,
+    <span class="token-key">"profile_photo_url"</span>: <span class="token-string">"/storage/profile-photos/1_9b1deb4d.png"</span>,
     <span class="token-key">"email_verified"</span>: <span class="token-keyword">true</span>,
     <span class="token-key">"addresses_count"</span>: <span class="token-number">2</span>,
     <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-04T00:00:00.000000Z"</span>,
@@ -2991,7 +3000,7 @@ $response = curl_exec($curl);</code></pre>
                             </div>
                         </section>
 
-                        <!-- PUT /api/profile -->
+                        <!-- 2. PUT /api/profile -->
                         <section class="endpoint-detail searchable" id="profile-update" data-search="profile put update edit perbarui nama phone nomor hp put api profile">
                             <div class="section-heading">
                                 <div>
@@ -3022,12 +3031,12 @@ $response = curl_exec($curl);</code></pre>
                                     <table class="params-table">
                                         <thead><tr><th>Field</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
                                         <tbody>
-                                            <tr><td><code>name</code></td><td>string</td><td>Opsional</td><td>Maks. 100 karakter. Huruf, spasi, tanda hubung. Tag HTML otomatis dibersihkan.</td></tr>
+                                            <tr><td><code>name</code></td><td>string</td><td>Opsional</td><td>Maks. 100 karakter. Huruf, spasi, tanda hubung. Tag HTML otomatis dibersihkan (Anti-XSS).</td></tr>
                                             <tr><td><code>phone</code></td><td>string</td><td>Opsional</td><td>Format Indonesia: <code>08xx</code> atau <code>+62xx</code> (9-13 digit angka).</td></tr>
                                         </tbody>
                                     </table>
 
-                                    <p class="subheading" style="margin-top: 24px">Request example</p>
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
                                     <div class="code-shell" data-code-group="profile-update">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3037,12 +3046,13 @@ $response = curl_exec($curl);</code></pre>
                                             <div class="code-tabs">
                                                 <button class="code-tab active" data-lang="curl">cURL</button>
                                                 <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
                                             </div>
                                         </div>
                                         <pre class="active" data-code="curl"><code>curl -X PUT "http://localhost:8000/api/profile" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
-  -H "Authorization: Bearer &lt;token&gt;" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
   -d '{
     "name": "Budi Santoso",
     "phone": "081234567890"
@@ -3052,16 +3062,40 @@ $response = curl_exec($curl);</code></pre>
     headers: {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "Authorization": "Bearer &lt;token&gt;"
+        "Authorization": "Bearer &lt;your-token-here&gt;"
     },
     body: JSON.stringify({
         name: "Budi Santoso",
         phone: "081234567890"
     })
-});</code></pre>
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "PUT",
+    CURLOPT_POSTFIELDS => json_encode([
+        "name" => "Budi Santoso",
+        "phone" => "081234567890"
+    ]),
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
                                     </div>
 
-                                    <p class="subheading" style="margin-top: 24px">Response example</p>
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="profile-update-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3070,6 +3104,7 @@ $response = curl_exec($curl);</code></pre>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
                                             </div>
                                         </div>
@@ -3084,6 +3119,9 @@ $response = curl_exec($curl);</code></pre>
     <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T01:15:00.000000Z"</span>
   }
 }</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
                                         <pre data-code="res-422"><code>{
   <span class="token-key">"message"</span>: <span class="token-string">"Format nomor telepon tidak valid. Gunakan format Indonesia (08xx, +62xx)."</span>,
   <span class="token-key">"errors"</span>: {
@@ -3095,7 +3133,7 @@ $response = curl_exec($curl);</code></pre>
                             </div>
                         </section>
 
-                        <!-- POST /api/profile/photo -->
+                        <!-- 3. POST /api/profile/photo -->
                         <section class="endpoint-detail searchable" id="profile-photo" data-search="profile photo upload unggah foto gambar profile post api profile photo">
                             <div class="section-heading">
                                 <div>
@@ -3130,7 +3168,59 @@ $response = curl_exec($curl);</code></pre>
                                         </tbody>
                                     </table>
 
-                                    <p class="subheading" style="margin-top: 24px">Response example</p>
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-photo-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X POST "http://localhost:8000/api/profile/photo" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
+  -F "photo=@/path/to/avatar.jpg"</code></pre>
+                                        <pre data-code="node"><code>const formData = new FormData();
+formData.append("photo", fileInputElement.files[0]);
+
+const response = await fetch("http://localhost:8000/api/profile/photo", {
+    method: "POST",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    },
+    body: formData
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile/photo",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => [
+        "photo" => new CURLFile("/path/to/avatar.jpg", "image/jpeg", "avatar.jpg")
+    ],
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="profile-photo-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3139,6 +3229,7 @@ $response = curl_exec($curl);</code></pre>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-201">201 Created</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
                                             </div>
                                         </div>
@@ -3148,6 +3239,9 @@ $response = curl_exec($curl);</code></pre>
   <span class="token-key">"data"</span>: {
     <span class="token-key">"profile_photo_url"</span>: <span class="token-string">"/storage/profile-photos/1_9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d.png"</span>
   }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
 }</code></pre>
                                         <pre data-code="res-422"><code>{
   <span class="token-key">"message"</span>: <span class="token-string">"Format foto harus jpeg, png, jpg, atau webp."</span>,
@@ -3160,7 +3254,7 @@ $response = curl_exec($curl);</code></pre>
                             </div>
                         </section>
 
-                        <!-- DELETE /api/profile/photo -->
+                        <!-- 4. DELETE /api/profile/photo -->
                         <section class="endpoint-detail searchable" id="profile-photo-delete" data-search="profile photo delete hapus foto profil delete api profile photo">
                             <div class="section-heading">
                                 <div>
@@ -3186,7 +3280,51 @@ $response = curl_exec($curl);</code></pre>
                                         <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
                                     </div>
 
-                                    <p class="subheading">Response example</p>
+                                    <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-delete-photo-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X DELETE "http://localhost:8000/api/profile/photo" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/profile/photo", {
+    method: "DELETE",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile/photo",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "DELETE",
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="profile-delete-photo-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3195,12 +3333,16 @@ $response = curl_exec($curl);</code></pre>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
                                             </div>
                                         </div>
                                         <pre class="active" data-code="res-200"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
   <span class="token-key">"message"</span>: <span class="token-string">"Foto profil berhasil dihapus."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
 }</code></pre>
                                         <pre data-code="res-404"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
@@ -3211,7 +3353,7 @@ $response = curl_exec($curl);</code></pre>
                             </div>
                         </section>
 
-                        <!-- POST /api/profile/send-verification -->
+                        <!-- 5. POST /api/profile/send-verification -->
                         <section class="endpoint-detail searchable" id="profile-send-verification" data-search="profile verification send token email kirim verifikasi post api profile send verification">
                             <div class="section-heading">
                                 <div>
@@ -3237,7 +3379,51 @@ $response = curl_exec($curl);</code></pre>
                                         <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
                                     </div>
 
-                                    <p class="subheading">Response example</p>
+                                    <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-send-verif-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X POST "http://localhost:8000/api/profile/send-verification" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/profile/send-verification", {
+    method: "POST",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile/send-verification",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="profile-send-verif-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3246,6 +3432,7 @@ $response = curl_exec($curl);</code></pre>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-409">409 Conflict</button>
                                             </div>
                                         </div>
@@ -3256,6 +3443,9 @@ $response = curl_exec($curl);</code></pre>
     <span class="token-key">"verification_token"</span>: <span class="token-string">"4f9b2d8c1e7a6350f28e1d4b6c9a708235e12f689c470123ab45cde678f90123"</span>
   }
 }</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
                                         <pre data-code="res-409"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
   <span class="token-key">"message"</span>: <span class="token-string">"Email sudah terverifikasi."</span>
@@ -3265,7 +3455,7 @@ $response = curl_exec($curl);</code></pre>
                             </div>
                         </section>
 
-                        <!-- POST /api/profile/verify-email -->
+                        <!-- 6. POST /api/profile/verify-email -->
                         <section class="endpoint-detail searchable" id="profile-verify-email" data-search="profile verify email token konfirmasi verifikasi akun post api profile verify email">
                             <div class="section-heading">
                                 <div>
@@ -3296,11 +3486,67 @@ $response = curl_exec($curl);</code></pre>
                                     <table class="params-table">
                                         <thead><tr><th>Field</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
                                         <tbody>
-                                            <tr><td><code>token</code></td><td>string</td><td>Wajib</td><td>Token verifikasi 64 karakter hex yang didapat dari request sebelumnya.</td></tr>
+                                            <tr><td><code>token</code></td><td>string</td><td>Wajib</td><td>Token verifikasi 64 karakter hex yang didapat dari request kirim verifikasi.</td></tr>
                                         </tbody>
                                     </table>
 
-                                    <p class="subheading" style="margin-top: 24px">Response example</p>
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-verify-email-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X POST "http://localhost:8000/api/profile/verify-email" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
+  -d '{
+    "token": "4f9b2d8c1e7a6350f28e1d4b6c9a708235e12f689c470123ab45cde678f90123"
+  }'</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/profile/verify-email", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    },
+    body: JSON.stringify({
+        token: "4f9b2d8c1e7a6350f28e1d4b6c9a708235e12f689c470123ab45cde678f90123"
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile/verify-email",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => json_encode([
+        "token" => "4f9b2d8c1e7a6350f28e1d4b6c9a708235e12f689c470123ab45cde678f90123"
+    ]),
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="profile-verify-email-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3309,12 +3555,21 @@ $response = curl_exec($curl);</code></pre>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-409">409 Conflict</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Invalid Token</button>
                                             </div>
                                         </div>
                                         <pre class="active" data-code="res-200"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
   <span class="token-key">"message"</span>: <span class="token-string">"Email berhasil diverifikasi."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-409"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Email sudah terverifikasi sebelumnya."</span>
 }</code></pre>
                                         <pre data-code="res-422"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
@@ -3329,7 +3584,7 @@ $response = curl_exec($curl);</code></pre>
                         <!-- MODUL ALAMAT PENGIRIMAN                   -->
                         <!-- ========================================== -->
 
-                        <!-- GET /api/addresses -->
+                        <!-- 7. GET /api/addresses -->
                         <section class="endpoint-detail searchable" id="address-index" data-search="addresses list daftar alamat pengiriman get api addresses">
                             <div class="section-heading">
                                 <div>
@@ -3355,7 +3610,50 @@ $response = curl_exec($curl);</code></pre>
                                         <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
                                     </div>
 
-                                    <p class="subheading">Response example</p>
+                                    <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-index-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/addresses" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses", {
+    method: "GET",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="address-index-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3399,7 +3697,7 @@ $response = curl_exec($curl);</code></pre>
                             </div>
                         </section>
 
-                        <!-- POST /api/addresses -->
+                        <!-- 8. POST /api/addresses -->
                         <section class="endpoint-detail searchable" id="address-store" data-search="addresses create tambah buat alamat baru default post api addresses">
                             <div class="section-heading">
                                 <div>
@@ -3432,20 +3730,20 @@ $response = curl_exec($curl);</code></pre>
                                         <tbody>
                                             <tr><td><code>label</code></td><td>string</td><td>Wajib</td><td>Maks. 50 char. Contoh: <code>Rumah</code>, <code>Kantor</code>.</td></tr>
                                             <tr><td><code>recipient_name</code></td><td>string</td><td>Wajib</td><td>Nama penerima paket (maks. 100 char).</td></tr>
-                                            <tr><td><code>phone</code></td><td>string</td><td>Wajib</td><td>Format nomor telepon Indonesia (<code>08xx</code>).</td></tr>
+                                            <tr><td><code>phone</code></td><td>string</td><td>Wajib</td><td>Format nomor telepon Indonesia (<code>08xx</code>, <code>+62xx</code>).</td></tr>
                                             <tr><td><code>province</code></td><td>string</td><td>Wajib</td><td>Nama provinsi (maks. 80 char).</td></tr>
                                             <tr><td><code>city</code></td><td>string</td><td>Wajib</td><td>Nama kota/kabupaten (maks. 80 char).</td></tr>
                                             <tr><td><code>district</code></td><td>string</td><td>Wajib</td><td>Nama kecamatan (maks. 80 char).</td></tr>
                                             <tr><td><code>sub_district</code></td><td>string</td><td>Opsional</td><td>Nama kelurahan/desa (maks. 80 char).</td></tr>
                                             <tr><td><code>postal_code</code></td><td>string</td><td>Wajib</td><td>5 digit angka kode pos Indonesia.</td></tr>
                                             <tr><td><code>full_address</code></td><td>string</td><td>Wajib</td><td>Alamat lengkap detail &amp; patokan jalan (maks. 500 char).</td></tr>
-                                            <tr><td><code>latitude</code></td><td>numeric</td><td>Opsional</td><td>Rentang -90 s/d 90.</td></tr>
-                                            <tr><td><code>longitude</code></td><td>numeric</td><td>Opsional</td><td>Rentang -180 s/d 180.</td></tr>
+                                            <tr><td><code>latitude</code></td><td>numeric</td><td>Opsional</td><td>Rentang koordinat -90 s/d 90.</td></tr>
+                                            <tr><td><code>longitude</code></td><td>numeric</td><td>Opsional</td><td>Rentang koordinat -180 s/d 180.</td></tr>
                                             <tr><td><code>is_default</code></td><td>boolean</td><td>Opsional</td><td><code>true</code> jika ingin langsung dijadikan alamat utama.</td></tr>
                                         </tbody>
                                     </table>
 
-                                    <p class="subheading" style="margin-top: 24px">Request example</p>
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
                                     <div class="code-shell" data-code-group="address-store">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3455,12 +3753,13 @@ $response = curl_exec($curl);</code></pre>
                                             <div class="code-tabs">
                                                 <button class="code-tab active" data-lang="curl">cURL</button>
                                                 <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
                                             </div>
                                         </div>
                                         <pre class="active" data-code="curl"><code>curl -X POST "http://localhost:8000/api/addresses" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
-  -H "Authorization: Bearer &lt;token&gt;" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
   -d '{
     "label": "Kantor",
     "recipient_name": "Budi Santoso",
@@ -3478,7 +3777,7 @@ $response = curl_exec($curl);</code></pre>
     headers: {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "Authorization": "Bearer &lt;token&gt;"
+        "Authorization": "Bearer &lt;your-token-here&gt;"
     },
     body: JSON.stringify({
         label: "Kantor",
@@ -3492,10 +3791,42 @@ $response = curl_exec($curl);</code></pre>
         full_address: "Gedung Bursa Efek Tower 2 Lt. 15",
         is_default: true
     })
-});</code></pre>
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => json_encode([
+        "label" => "Kantor",
+        "recipient_name" => "Budi Santoso",
+        "phone" => "081234567890",
+        "province" => "DKI Jakarta",
+        "city" => "Jakarta Selatan",
+        "district" => "Kebayoran Baru",
+        "sub_district" => "Senayan",
+        "postal_code" => "12190",
+        "full_address" => "Gedung Bursa Efek Tower 2 Lt. 15",
+        "is_default" => true
+    ]),
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
                                     </div>
 
-                                    <p class="subheading" style="margin-top: 24px">Response example</p>
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="address-store-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3504,6 +3835,7 @@ $response = curl_exec($curl);</code></pre>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-201">201 Created</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
                                             </div>
                                         </div>
@@ -3527,6 +3859,9 @@ $response = curl_exec($curl);</code></pre>
     <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T02:30:00.000000Z"</span>
   }
 }</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
                                         <pre data-code="res-422"><code>{
   <span class="token-key">"message"</span>: <span class="token-string">"Kode pos harus terdiri dari 5 digit angka."</span>,
   <span class="token-key">"errors"</span>: {
@@ -3538,7 +3873,7 @@ $response = curl_exec($curl);</code></pre>
                             </div>
                         </section>
 
-                        <!-- GET /api/addresses/{id} -->
+                        <!-- 9. GET /api/addresses/{id} -->
                         <section class="endpoint-detail searchable" id="address-show" data-search="addresses get show detail satu alamat get api addresses id">
                             <div class="section-heading">
                                 <div>
@@ -3564,15 +3899,67 @@ $response = curl_exec($curl);</code></pre>
                                         <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
                                     </div>
 
-                                    <p class="subheading">Response example</p>
+                                    <p class="subheading">Parameter URL</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code></td><td>integer</td><td>Wajib</td><td>ID alamat pengiriman yang ingin dilihat.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-show-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/addresses/1" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses/1", {
+    method: "GET",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses/1",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="address-show-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
                                                 <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
-                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
                                             </div>
                                         </div>
@@ -3581,6 +3968,7 @@ $response = curl_exec($curl);</code></pre>
   <span class="token-key">"message"</span>: <span class="token-string">"Detail alamat berhasil diambil."</span>,
   <span class="token-key">"data"</span>: {
     <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"user_id"</span>: <span class="token-number">1</span>,
     <span class="token-key">"label"</span>: <span class="token-string">"Rumah"</span>,
     <span class="token-key">"recipient_name"</span>: <span class="token-string">"Budi Santoso"</span>,
     <span class="token-key">"phone"</span>: <span class="token-string">"081234567890"</span>,
@@ -3590,8 +3978,13 @@ $response = curl_exec($curl);</code></pre>
     <span class="token-key">"sub_district"</span>: <span class="token-string">"Dago"</span>,
     <span class="token-key">"postal_code"</span>: <span class="token-string">"40135"</span>,
     <span class="token-key">"full_address"</span>: <span class="token-string">"Jl. Ir. H. Juanda No. 123"</span>,
+    <span class="token-key">"latitude"</span>: <span class="token-number">-6.8856</span>,
+    <span class="token-key">"longitude"</span>: <span class="token-number">107.6138</span>,
     <span class="token-key">"is_default"</span>: <span class="token-keyword">true</span>
   }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
 }</code></pre>
                                         <pre data-code="res-404"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
@@ -3602,7 +3995,7 @@ $response = curl_exec($curl);</code></pre>
                             </div>
                         </section>
 
-                        <!-- PUT /api/addresses/{id} -->
+                        <!-- 10. PUT /api/addresses/{id} -->
                         <section class="endpoint-detail searchable" id="address-update" data-search="addresses put update perbarui ubah alamat put api addresses id">
                             <div class="section-heading">
                                 <div>
@@ -3629,16 +4022,98 @@ $response = curl_exec($curl);</code></pre>
                                         <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
                                     </div>
 
-                                    <p class="subheading">Response example</p>
+                                    <p class="subheading">Parameter URL &amp; Body JSON</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Field</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code> (URL)</td><td>integer</td><td>Wajib</td><td>ID alamat yang ingin diperbarui.</td></tr>
+                                            <tr><td><code>label</code></td><td>string</td><td>Opsional</td><td>Label alamat (maks. 50 char).</td></tr>
+                                            <tr><td><code>recipient_name</code></td><td>string</td><td>Opsional</td><td>Nama penerima (maks. 100 char).</td></tr>
+                                            <tr><td><code>phone</code></td><td>string</td><td>Opsional</td><td>Format Indonesia: <code>08xx</code>, <code>+62xx</code>.</td></tr>
+                                            <tr><td><code>province</code></td><td>string</td><td>Opsional</td><td>Nama provinsi (maks. 80 char).</td></tr>
+                                            <tr><td><code>city</code></td><td>string</td><td>Opsional</td><td>Nama kota/kabupaten (maks. 80 char).</td></tr>
+                                            <tr><td><code>district</code></td><td>string</td><td>Opsional</td><td>Nama kecamatan (maks. 80 char).</td></tr>
+                                            <tr><td><code>sub_district</code></td><td>string</td><td>Opsional</td><td>Nama kelurahan/desa (maks. 80 char).</td></tr>
+                                            <tr><td><code>postal_code</code></td><td>string</td><td>Opsional</td><td>5 digit angka kode pos.</td></tr>
+                                            <tr><td><code>full_address</code></td><td>string</td><td>Opsional</td><td>Alamat lengkap detail (maks. 500 char).</td></tr>
+                                            <tr><td><code>is_default</code></td><td>boolean</td><td>Opsional</td><td>Set <code>true</code> jika ingin dijadikan default.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-update-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X PUT "http://localhost:8000/api/addresses/1" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
+  -d '{
+    "label": "Rumah Baru",
+    "recipient_name": "Budi Santoso",
+    "phone": "081234567890"
+  }'</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses/1", {
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    },
+    body: JSON.stringify({
+        label: "Rumah Baru",
+        recipient_name: "Budi Santoso",
+        phone: "081234567890"
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses/1",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "PUT",
+    CURLOPT_POSTFIELDS => json_encode([
+        "label" => "Rumah Baru",
+        "recipient_name" => "Budi Santoso",
+        "phone" => "081234567890"
+    ]),
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="address-update-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
                                                 <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
-                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
                                             </div>
                                         </div>
                                         <pre class="active" data-code="res-200"><code>{
@@ -3652,16 +4127,25 @@ $response = curl_exec($curl);</code></pre>
     <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T02:45:00.000000Z"</span>
   }
 }</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
                                         <pre data-code="res-404"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
   <span class="token-key">"message"</span>: <span class="token-string">"Alamat tidak ditemukan."</span>
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Format nomor telepon tidak valid. Gunakan format Indonesia (08xx, +62xx)."</span>,
+  <span class="token-key">"errors"</span>: {
+    <span class="token-key">"phone"</span>: [<span class="token-string">"Format nomor telepon tidak valid. Gunakan format Indonesia (08xx, +62xx)."</span>]
+  }
 }</code></pre>
                                     </div>
                                 </div>
                             </div>
                         </section>
 
-                        <!-- DELETE /api/addresses/{id} -->
+                        <!-- 11. DELETE /api/addresses/{id} -->
                         <section class="endpoint-detail searchable" id="address-destroy" data-search="addresses delete hapus alamat pengiriman delete api addresses id">
                             <div class="section-heading">
                                 <div>
@@ -3687,7 +4171,59 @@ $response = curl_exec($curl);</code></pre>
                                         <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
                                     </div>
 
-                                    <p class="subheading">Response example</p>
+                                    <p class="subheading">Parameter URL</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code></td><td>integer</td><td>Wajib</td><td>ID alamat pengiriman yang ingin dihapus.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-destroy-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X DELETE "http://localhost:8000/api/addresses/1" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses/1", {
+    method: "DELETE",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses/1",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "DELETE",
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="address-destroy-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3696,12 +4232,16 @@ $response = curl_exec($curl);</code></pre>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
                                             </div>
                                         </div>
                                         <pre class="active" data-code="res-200"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
   <span class="token-key">"message"</span>: <span class="token-string">"Alamat berhasil dihapus."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
 }</code></pre>
                                         <pre data-code="res-404"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
@@ -3712,7 +4252,7 @@ $response = curl_exec($curl);</code></pre>
                             </div>
                         </section>
 
-                        <!-- PATCH /api/addresses/{id}/set-default -->
+                        <!-- 12. PATCH /api/addresses/{id}/set-default -->
                         <section class="endpoint-detail searchable" id="address-set-default" data-search="addresses patch set default alamat utama patch api addresses id set default">
                             <div class="section-heading">
                                 <div>
@@ -3738,7 +4278,59 @@ $response = curl_exec($curl);</code></pre>
                                         <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
                                     </div>
 
-                                    <p class="subheading">Response example</p>
+                                    <p class="subheading">Parameter URL</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code></td><td>integer</td><td>Wajib</td><td>ID alamat yang ingin dijadikan alamat utama.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-default-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X PATCH "http://localhost:8000/api/addresses/2/set-default" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses/2/set-default", {
+    method: "PATCH",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses/2/set-default",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "PATCH",
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
                                     <div class="code-shell" data-code-group="address-default-response">
                                         <div class="code-toolbar">
                                             <div class="code-toolbar-main">
@@ -3747,6 +4339,7 @@ $response = curl_exec($curl);</code></pre>
                                             </div>
                                             <div class="code-tabs">
                                                 <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
                                                 <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
                                             </div>
                                         </div>
@@ -3758,6 +4351,9 @@ $response = curl_exec($curl);</code></pre>
     <span class="token-key">"is_default"</span>: <span class="token-keyword">true</span>,
     <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T02:50:00.000000Z"</span>
   }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
 }</code></pre>
                                         <pre data-code="res-404"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
