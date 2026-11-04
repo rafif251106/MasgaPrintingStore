@@ -6,12 +6,13 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password_hash', 'google_id', 'auth_provider', 'phone', 'role'])]
-#[Hidden(['password_hash'])]
+#[Fillable(['name', 'email', 'password_hash', 'google_id', 'auth_provider', 'phone', 'role', 'profile_photo_path', 'email_verified_at', 'email_verification_token'])]
+#[Hidden(['password_hash', 'email_verification_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -25,7 +26,8 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'password_hash' => 'hashed',
+            'password_hash'      => 'hashed',
+            'email_verified_at'  => 'datetime',
         ];
     }
 
@@ -45,5 +47,29 @@ class User extends Authenticatable
     public function getAuthToken()
     {
         return $this->token;
+    }
+
+    /**
+     * Relationship: User has many addresses.
+     */
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(Address::class);
+    }
+
+    /**
+     * Get the user's default address.
+     */
+    public function defaultAddress()
+    {
+        return $this->addresses()->where('is_default', true)->first();
+    }
+
+    /**
+     * Check if email is verified.
+     */
+    public function isEmailVerified(): bool
+    {
+        return $this->email_verified_at !== null;
     }
 }

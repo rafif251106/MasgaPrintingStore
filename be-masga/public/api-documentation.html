@@ -710,6 +710,39 @@
                 background: #103328;
                 color: #6ee7b7;
             }
+            .method-badge.put {
+                background: #fef3c7;
+                color: #b45309;
+            }
+            .method-badge.delete {
+                background: #fee2e2;
+                color: #b91c1c;
+            }
+            .method-badge.patch {
+                background: #f3e8ff;
+                color: #7e22ce;
+            }
+            [data-theme="dark"] .method-badge.put {
+                background: #3b2806;
+                color: #fcd34d;
+            }
+            [data-theme="dark"] .method-badge.delete {
+                background: #3c1212;
+                color: #fca5a5;
+            }
+            [data-theme="dark"] .method-badge.patch {
+                background: #2e1065;
+                color: #d8b4fe;
+            }
+            .method-put {
+                color: #b45309;
+            }
+            .method-delete {
+                color: #b91c1c;
+            }
+            .method-patch {
+                color: #7e22ce;
+            }
             .auth-label {
                 font-size: 10px;
                 color: var(--text-soft);
@@ -1283,7 +1316,7 @@
                     </p>
                     <a class="side-link" href="#api-reference"
                         ><span>All endpoints</span
-                        ><span class="side-count">5</span></a
+                        ><span class="side-count">17</span></a
                     >
                     <a class="side-link" href="#register"
                         ><span class="side-endpoint"
@@ -1312,7 +1345,82 @@
                     <a class="side-link" href="#user-profile"
                         ><span class="side-endpoint"
                             ><span class="side-method method-get">GET</span
-                            ><span>User Profile</span></span
+                            ><span>Legacy User</span></span
+                        ></a
+                    >
+                    <p class="side-label" style="margin-top: 14px; font-size: 10px; opacity: 0.85;">Profil Pengguna</p>
+                    <a class="side-link" href="#profile-show"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-get">GET</span
+                            ><span>Profil Lengkap</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#profile-update"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-put">PUT</span
+                            ><span>Perbarui Profil</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#profile-photo"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-post">POST</span
+                            ><span>Upload Foto</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#profile-photo-delete"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-delete">DEL</span
+                            ><span>Hapus Foto</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#profile-send-verification"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-post">POST</span
+                            ><span>Kirim Verifikasi</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#profile-verify-email"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-post">POST</span
+                            ><span>Verifikasi Email</span></span
+                        ></a
+                    >
+
+                    <p class="side-label" style="margin-top: 14px; font-size: 10px; opacity: 0.85;">Alamat Pengiriman</p>
+                    <a class="side-link" href="#address-index"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-get">GET</span
+                            ><span>Daftar Alamat</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#address-store"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-post">POST</span
+                            ><span>Tambah Alamat</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#address-show"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-get">GET</span
+                            ><span>Detail Alamat</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#address-update"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-put">PUT</span
+                            ><span>Perbarui Alamat</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#address-destroy"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-delete">DEL</span
+                            ><span>Hapus Alamat</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#address-set-default"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-patch">PAT</span
+                            ><span>Set Utama (Default)</span></span
                         ></a
                     >
                 </div>
@@ -1543,8 +1651,141 @@
                                     ><span class="method-badge get">GET</span
                                     ><span class="auth-label">Required</span
                                     ><span class="endpoint-desc"
-                                        >Retrieve authenticated buyer
-                                        profile</span
+                                        >Retrieve authenticated buyer profile (Legacy)</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <!-- Modul Profil Baru -->
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="profile get profil lengkap pengguna photo verified alamat count get api profile"
+                                    href="#profile-show"
+                                    ><code class="endpoint-path">/api/profile</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Ambil profil lengkap pembeli, foto &amp; status verifikasi</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="profile put update edit perbarui nama phone nomor hp put api profile"
+                                    href="#profile-update"
+                                    ><code class="endpoint-path">/api/profile</code
+                                    ><span class="method-badge put">PUT</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Perbarui data diri nama &amp; nomor telepon (Anti-XSS)</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="profile photo upload unggah foto gambar profile post api profile photo"
+                                    href="#profile-photo"
+                                    ><code class="endpoint-path">/api/profile/photo</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Unggah atau ganti file foto profil (Maks 2MB)</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="profile photo delete hapus foto profil delete api profile photo"
+                                    href="#profile-photo-delete"
+                                    ><code class="endpoint-path">/api/profile/photo</code
+                                    ><span class="method-badge delete">DELETE</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Hapus file foto profil dari storage dan database</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="profile verification send token email kirim verifikasi post api profile send verification"
+                                    href="#profile-send-verification"
+                                    ><code class="endpoint-path">/api/profile/send-verification</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Generate token verifikasi email (64-char hex)</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="profile verify email token konfirmasi verifikasi akun post api profile verify email"
+                                    href="#profile-verify-email"
+                                    ><code class="endpoint-path">/api/profile/verify-email</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Validasi token dan verifikasi email pembeli</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <!-- Modul Alamat Baru -->
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="addresses list daftar alamat pengiriman get api addresses"
+                                    href="#address-index"
+                                    ><code class="endpoint-path">/api/addresses</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Daftar semua alamat pengiriman pembeli (Default teratas)</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="addresses create tambah buat alamat baru default post api addresses"
+                                    href="#address-store"
+                                    ><code class="endpoint-path">/api/addresses</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Tambah alamat pengiriman baru (Otomatis default awal)</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="addresses get show detail satu alamat get api addresses id"
+                                    href="#address-show"
+                                    ><code class="endpoint-path">/api/addresses/{id}</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Lihat detail spesifik satu alamat berdasarkan ID</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="addresses put update perbarui ubah alamat put api addresses id"
+                                    href="#address-update"
+                                    ><code class="endpoint-path">/api/addresses/{id}</code
+                                    ><span class="method-badge put">PUT</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Perbarui data alamat pengiriman milik pembeli</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="addresses delete hapus alamat pengiriman delete api addresses id"
+                                    href="#address-destroy"
+                                    ><code class="endpoint-path">/api/addresses/{id}</code
+                                    ><span class="method-badge delete">DELETE</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Hapus alamat (Auto-promosi default berikutnya)</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="addresses patch set default alamat utama patch api addresses id set default"
+                                    href="#address-set-default"
+                                    ><code class="endpoint-path">/api/addresses/{id}/set-default</code
+                                    ><span class="method-badge patch">PATCH</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Tetapkan alamat tertentu sebagai alamat pengiriman utama</span
                                     ><span class="row-arrow">↗</span></a
                                 >
                                 <div class="no-results" id="no-results">
@@ -2648,6 +2889,1481 @@ echo $response;</code></pre>
                             </div>
                         </section>
 
+                        
+                        <!-- ========================================== -->
+                        <!-- MODUL PROFIL PENGGUNA                     -->
+                        <!-- ========================================== -->
+
+                        <!-- 1. GET /api/profile -->
+                        <section class="endpoint-detail searchable" id="profile-show" data-search="profile get profil lengkap pengguna photo verified alamat count get api profile">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Profil</p>
+                                    <h2>Profil Lengkap Pengguna</h2>
+                                    <p class="section-desc">Mengambil data profil lengkap pembeli yang sedang login termasuk URL foto profil, status verifikasi email, dan jumlah alamat tersimpan.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get">GET</span>
+                                            <h3>/api/profile</h3>
+                                        </div>
+                                        <p>Mendapatkan informasi profil lengkap pengguna dari token Sanctum.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/profile</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-show">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/profile" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/profile", {
+    method: "GET",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="profile-show-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Data profil berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"name"</span>: <span class="token-string">"Budi Santoso"</span>,
+    <span class="token-key">"email"</span>: <span class="token-string">"budi@example.com"</span>,
+    <span class="token-key">"phone"</span>: <span class="token-string">"081234567890"</span>,
+    <span class="token-key">"role"</span>: <span class="token-string">"pembeli"</span>,
+    <span class="token-key">"auth_provider"</span>: <span class="token-string">"manual"</span>,
+    <span class="token-key">"profile_photo_url"</span>: <span class="token-string">"/storage/profile-photos/1_9b1deb4d.png"</span>,
+    <span class="token-key">"email_verified"</span>: <span class="token-keyword">true</span>,
+    <span class="token-key">"addresses_count"</span>: <span class="token-number">2</span>,
+    <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-04T00:00:00.000000Z"</span>,
+    <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T01:00:00.000000Z"</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 2. PUT /api/profile -->
+                        <section class="endpoint-detail searchable" id="profile-update" data-search="profile put update edit perbarui nama phone nomor hp put api profile">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Profil</p>
+                                    <h2>Perbarui Data Profil</h2>
+                                    <p class="section-desc">Memperbarui nama dan nomor telepon pengguna. Dilengkapi sanitasi otomatis terhadap tag HTML untuk mencegah XSS.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge put">PUT</span>
+                                            <h3>/api/profile</h3>
+                                        </div>
+                                        <p>Perbarui field <code>name</code> dan <code>phone</code> pengguna.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/profile</code></div>
+                                        <div class="meta-box"><span>Content-Type</span><code>application/json</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter Body JSON</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Field</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>name</code></td><td>string</td><td>Opsional</td><td>Maks. 100 karakter. Huruf, spasi, tanda hubung. Tag HTML otomatis dibersihkan (Anti-XSS).</td></tr>
+                                            <tr><td><code>phone</code></td><td>string</td><td>Opsional</td><td>Format Indonesia: <code>08xx</code> atau <code>+62xx</code> (9-13 digit angka).</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-update">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X PUT "http://localhost:8000/api/profile" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
+  -d '{
+    "name": "Budi Santoso",
+    "phone": "081234567890"
+  }'</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/profile", {
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    },
+    body: JSON.stringify({
+        name: "Budi Santoso",
+        phone: "081234567890"
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "PUT",
+    CURLOPT_POSTFIELDS => json_encode([
+        "name" => "Budi Santoso",
+        "phone" => "081234567890"
+    ]),
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="profile-update-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Profil berhasil diperbarui."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"name"</span>: <span class="token-string">"Budi Santoso"</span>,
+    <span class="token-key">"email"</span>: <span class="token-string">"budi@example.com"</span>,
+    <span class="token-key">"phone"</span>: <span class="token-string">"081234567890"</span>,
+    <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T01:15:00.000000Z"</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Format nomor telepon tidak valid. Gunakan format Indonesia (08xx, +62xx)."</span>,
+  <span class="token-key">"errors"</span>: {
+    <span class="token-key">"phone"</span>: [<span class="token-string">"Format nomor telepon tidak valid. Gunakan format Indonesia (08xx, +62xx)."</span>]
+  }
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 3. POST /api/profile/photo -->
+                        <section class="endpoint-detail searchable" id="profile-photo" data-search="profile photo upload unggah foto gambar profile post api profile photo">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Profil</p>
+                                    <h2>Unggah Foto Profil</h2>
+                                    <p class="section-desc">Mengunggah file foto profil baru. Otomatis menghapus file foto profil lama dari disk storage agar tidak menumpuk.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post">POST</span>
+                                            <h3>/api/profile/photo</h3>
+                                        </div>
+                                        <p>Kirimkan file gambar via format <code>multipart/form-data</code>.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/profile/photo</code></div>
+                                        <div class="meta-box"><span>Content-Type</span><code>multipart/form-data</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Form Data Body</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Field</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>photo</code></td><td>file (binary)</td><td>Wajib</td><td>Format: <code>jpeg, png, jpg, webp</code>. Ukuran maks: 2MB (2048 KB). Dimensi min: 50x50px, maks: 2000x2000px.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-photo-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X POST "http://localhost:8000/api/profile/photo" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
+  -F "photo=@/path/to/avatar.jpg"</code></pre>
+                                        <pre data-code="node"><code>const formData = new FormData();
+formData.append("photo", fileInputElement.files[0]);
+
+const response = await fetch("http://localhost:8000/api/profile/photo", {
+    method: "POST",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    },
+    body: formData
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile/photo",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => [
+        "photo" => new CURLFile("/path/to/avatar.jpg", "image/jpeg", "avatar.jpg")
+    ],
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="profile-photo-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-201">201 Created</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-201"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Foto profil berhasil diunggah."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"profile_photo_url"</span>: <span class="token-string">"/storage/profile-photos/1_9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d.png"</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Format foto harus jpeg, png, jpg, atau webp."</span>,
+  <span class="token-key">"errors"</span>: {
+    <span class="token-key">"photo"</span>: [<span class="token-string">"Format foto harus jpeg, png, jpg, atau webp."</span>]
+  }
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 4. DELETE /api/profile/photo -->
+                        <section class="endpoint-detail searchable" id="profile-photo-delete" data-search="profile photo delete hapus foto profil delete api profile photo">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Profil</p>
+                                    <h2>Hapus Foto Profil</h2>
+                                    <p class="section-desc">Menghapus foto profil dari disk storage dan mengosongkan path foto di database.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge delete">DELETE</span>
+                                            <h3>/api/profile/photo</h3>
+                                        </div>
+                                        <p>Menghapus foto profil aktif pengguna.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/profile/photo</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-delete-photo-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X DELETE "http://localhost:8000/api/profile/photo" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/profile/photo", {
+    method: "DELETE",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile/photo",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "DELETE",
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="profile-delete-photo-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Foto profil berhasil dihapus."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Tidak ada foto profil yang tersimpan."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 5. POST /api/profile/send-verification -->
+                        <section class="endpoint-detail searchable" id="profile-send-verification" data-search="profile verification send token email kirim verifikasi post api profile send verification">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Profil</p>
+                                    <h2>Kirim Email Verifikasi</h2>
+                                    <p class="section-desc">Menghasilkan token verifikasi unik (64 karakter hex) yang disimpan di database pengguna untuk verifikasi email.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post">POST</span>
+                                            <h3>/api/profile/send-verification</h3>
+                                        </div>
+                                        <p>Generate token verifikasi akun pembeli.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/profile/send-verification</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-send-verif-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X POST "http://localhost:8000/api/profile/send-verification" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/profile/send-verification", {
+    method: "POST",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile/send-verification",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="profile-send-verif-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-409">409 Conflict</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Email verifikasi telah dikirimkan ke budi@example.com"</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"verification_token"</span>: <span class="token-string">"4f9b2d8c1e7a6350f28e1d4b6c9a708235e12f689c470123ab45cde678f90123"</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-409"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Email sudah terverifikasi."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 6. POST /api/profile/verify-email -->
+                        <section class="endpoint-detail searchable" id="profile-verify-email" data-search="profile verify email token konfirmasi verifikasi akun post api profile verify email">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Profil</p>
+                                    <h2>Verifikasi Email</h2>
+                                    <p class="section-desc">Memvalidasi token verifikasi dan mencatat timestamp <code>email_verified_at</code> pada akun pengguna.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post">POST</span>
+                                            <h3>/api/profile/verify-email</h3>
+                                        </div>
+                                        <p>Kirimkan token 64 karakter hex untuk verifikasi.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/profile/verify-email</code></div>
+                                        <div class="meta-box"><span>Content-Type</span><code>application/json</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter Body JSON</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Field</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>token</code></td><td>string</td><td>Wajib</td><td>Token verifikasi 64 karakter hex yang didapat dari request kirim verifikasi.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="profile-verify-email-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X POST "http://localhost:8000/api/profile/verify-email" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
+  -d '{
+    "token": "4f9b2d8c1e7a6350f28e1d4b6c9a708235e12f689c470123ab45cde678f90123"
+  }'</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/profile/verify-email", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    },
+    body: JSON.stringify({
+        token: "4f9b2d8c1e7a6350f28e1d4b6c9a708235e12f689c470123ab45cde678f90123"
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/profile/verify-email",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => json_encode([
+        "token" => "4f9b2d8c1e7a6350f28e1d4b6c9a708235e12f689c470123ab45cde678f90123"
+    ]),
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="profile-verify-email-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-409">409 Conflict</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Invalid Token</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Email berhasil diverifikasi."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-409"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Email sudah terverifikasi sebelumnya."</span>
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Token verifikasi tidak valid atau sudah kadaluarsa."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ========================================== -->
+                        <!-- MODUL ALAMAT PENGIRIMAN                   -->
+                        <!-- ========================================== -->
+
+                        <!-- 7. GET /api/addresses -->
+                        <section class="endpoint-detail searchable" id="address-index" data-search="addresses list daftar alamat pengiriman get api addresses">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Alamat Pengiriman</p>
+                                    <h2>Daftar Alamat Pengguna</h2>
+                                    <p class="section-desc">Mengambil seluruh alamat tersimpan milik pembeli yang sedang login. Alamat default diurutkan paling awal.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get">GET</span>
+                                            <h3>/api/addresses</h3>
+                                        </div>
+                                        <p>Menampilkan array objek alamat terdaftar milik akun.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/addresses</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-index-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/addresses" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses", {
+    method: "GET",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="address-index-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Daftar alamat berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: [
+    {
+      <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+      <span class="token-key">"user_id"</span>: <span class="token-number">1</span>,
+      <span class="token-key">"label"</span>: <span class="token-string">"Rumah"</span>,
+      <span class="token-key">"recipient_name"</span>: <span class="token-string">"Budi Santoso"</span>,
+      <span class="token-key">"phone"</span>: <span class="token-string">"081234567890"</span>,
+      <span class="token-key">"province"</span>: <span class="token-string">"Jawa Barat"</span>,
+      <span class="token-key">"city"</span>: <span class="token-string">"Bandung"</span>,
+      <span class="token-key">"district"</span>: <span class="token-string">"Coblong"</span>,
+      <span class="token-key">"sub_district"</span>: <span class="token-string">"Dago"</span>,
+      <span class="token-key">"postal_code"</span>: <span class="token-string">"40135"</span>,
+      <span class="token-key">"full_address"</span>: <span class="token-string">"Jl. Ir. H. Juanda No. 123"</span>,
+      <span class="token-key">"latitude"</span>: <span class="token-number">-6.8856</span>,
+      <span class="token-key">"longitude"</span>: <span class="token-number">107.6138</span>,
+      <span class="token-key">"is_default"</span>: <span class="token-keyword">true</span>,
+      <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-04T02:00:00.000000Z"</span>,
+      <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T02:00:00.000000Z"</span>
+    }
+  ]
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 8. POST /api/addresses -->
+                        <section class="endpoint-detail searchable" id="address-store" data-search="addresses create tambah buat alamat baru default post api addresses">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Alamat Pengiriman</p>
+                                    <h2>Tambah Alamat Baru</h2>
+                                    <p class="section-desc">Menambahkan alamat baru. Jika merupakan alamat pertama, otomatis diset default. Jika diset default, status default lama otomatis direset.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post">POST</span>
+                                            <h3>/api/addresses</h3>
+                                        </div>
+                                        <p>Menyimpan data alamat ke database pengguna.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/addresses</code></div>
+                                        <div class="meta-box"><span>Content-Type</span><code>application/json</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter Body JSON</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Field</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>label</code></td><td>string</td><td>Wajib</td><td>Maks. 50 char. Contoh: <code>Rumah</code>, <code>Kantor</code>.</td></tr>
+                                            <tr><td><code>recipient_name</code></td><td>string</td><td>Wajib</td><td>Nama penerima paket (maks. 100 char).</td></tr>
+                                            <tr><td><code>phone</code></td><td>string</td><td>Wajib</td><td>Format nomor telepon Indonesia (<code>08xx</code>, <code>+62xx</code>).</td></tr>
+                                            <tr><td><code>province</code></td><td>string</td><td>Wajib</td><td>Nama provinsi (maks. 80 char).</td></tr>
+                                            <tr><td><code>city</code></td><td>string</td><td>Wajib</td><td>Nama kota/kabupaten (maks. 80 char).</td></tr>
+                                            <tr><td><code>district</code></td><td>string</td><td>Wajib</td><td>Nama kecamatan (maks. 80 char).</td></tr>
+                                            <tr><td><code>sub_district</code></td><td>string</td><td>Opsional</td><td>Nama kelurahan/desa (maks. 80 char).</td></tr>
+                                            <tr><td><code>postal_code</code></td><td>string</td><td>Wajib</td><td>5 digit angka kode pos Indonesia.</td></tr>
+                                            <tr><td><code>full_address</code></td><td>string</td><td>Wajib</td><td>Alamat lengkap detail &amp; patokan jalan (maks. 500 char).</td></tr>
+                                            <tr><td><code>latitude</code></td><td>numeric</td><td>Opsional</td><td>Rentang koordinat -90 s/d 90.</td></tr>
+                                            <tr><td><code>longitude</code></td><td>numeric</td><td>Opsional</td><td>Rentang koordinat -180 s/d 180.</td></tr>
+                                            <tr><td><code>is_default</code></td><td>boolean</td><td>Opsional</td><td><code>true</code> jika ingin langsung dijadikan alamat utama.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-store">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X POST "http://localhost:8000/api/addresses" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
+  -d '{
+    "label": "Kantor",
+    "recipient_name": "Budi Santoso",
+    "phone": "081234567890",
+    "province": "DKI Jakarta",
+    "city": "Jakarta Selatan",
+    "district": "Kebayoran Baru",
+    "sub_district": "Senayan",
+    "postal_code": "12190",
+    "full_address": "Gedung Bursa Efek Tower 2 Lt. 15",
+    "is_default": true
+  }'</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    },
+    body: JSON.stringify({
+        label: "Kantor",
+        recipient_name: "Budi Santoso",
+        phone: "081234567890",
+        province: "DKI Jakarta",
+        city: "Jakarta Selatan",
+        district: "Kebayoran Baru",
+        sub_district: "Senayan",
+        postal_code: "12190",
+        full_address: "Gedung Bursa Efek Tower 2 Lt. 15",
+        is_default: true
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => json_encode([
+        "label" => "Kantor",
+        "recipient_name" => "Budi Santoso",
+        "phone" => "081234567890",
+        "province" => "DKI Jakarta",
+        "city" => "Jakarta Selatan",
+        "district" => "Kebayoran Baru",
+        "sub_district" => "Senayan",
+        "postal_code" => "12190",
+        "full_address" => "Gedung Bursa Efek Tower 2 Lt. 15",
+        "is_default" => true
+    ]),
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="address-store-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-201">201 Created</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-201"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Alamat baru berhasil ditambahkan."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">2</span>,
+    <span class="token-key">"user_id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"label"</span>: <span class="token-string">"Kantor"</span>,
+    <span class="token-key">"recipient_name"</span>: <span class="token-string">"Budi Santoso"</span>,
+    <span class="token-key">"phone"</span>: <span class="token-string">"081234567890"</span>,
+    <span class="token-key">"province"</span>: <span class="token-string">"DKI Jakarta"</span>,
+    <span class="token-key">"city"</span>: <span class="token-string">"Jakarta Selatan"</span>,
+    <span class="token-key">"district"</span>: <span class="token-string">"Kebayoran Baru"</span>,
+    <span class="token-key">"sub_district"</span>: <span class="token-string">"Senayan"</span>,
+    <span class="token-key">"postal_code"</span>: <span class="token-string">"12190"</span>,
+    <span class="token-key">"full_address"</span>: <span class="token-string">"Gedung Bursa Efek Tower 2 Lt. 15"</span>,
+    <span class="token-key">"is_default"</span>: <span class="token-keyword">true</span>,
+    <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-04T02:30:00.000000Z"</span>,
+    <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T02:30:00.000000Z"</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Kode pos harus terdiri dari 5 digit angka."</span>,
+  <span class="token-key">"errors"</span>: {
+    <span class="token-key">"postal_code"</span>: [<span class="token-string">"Kode pos harus terdiri dari 5 digit angka."</span>]
+  }
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 9. GET /api/addresses/{id} -->
+                        <section class="endpoint-detail searchable" id="address-show" data-search="addresses get show detail satu alamat get api addresses id">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Alamat Pengiriman</p>
+                                    <h2>Detail Satu Alamat</h2>
+                                    <p class="section-desc">Mengambil detail satu alamat berdasarkan ID. Dilindungi pembatasan multi-user (404 jika bukan milik user).</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get">GET</span>
+                                            <h3>/api/addresses/{id}</h3>
+                                        </div>
+                                        <p>Melihat spesifikasi lengkap satu alamat.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/addresses/{id}</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter URL</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code></td><td>integer</td><td>Wajib</td><td>ID alamat pengiriman yang ingin dilihat.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-show-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/addresses/1" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses/1", {
+    method: "GET",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses/1",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="address-show-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Detail alamat berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"user_id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"label"</span>: <span class="token-string">"Rumah"</span>,
+    <span class="token-key">"recipient_name"</span>: <span class="token-string">"Budi Santoso"</span>,
+    <span class="token-key">"phone"</span>: <span class="token-string">"081234567890"</span>,
+    <span class="token-key">"province"</span>: <span class="token-string">"Jawa Barat"</span>,
+    <span class="token-key">"city"</span>: <span class="token-string">"Bandung"</span>,
+    <span class="token-key">"district"</span>: <span class="token-string">"Coblong"</span>,
+    <span class="token-key">"sub_district"</span>: <span class="token-string">"Dago"</span>,
+    <span class="token-key">"postal_code"</span>: <span class="token-string">"40135"</span>,
+    <span class="token-key">"full_address"</span>: <span class="token-string">"Jl. Ir. H. Juanda No. 123"</span>,
+    <span class="token-key">"latitude"</span>: <span class="token-number">-6.8856</span>,
+    <span class="token-key">"longitude"</span>: <span class="token-number">107.6138</span>,
+    <span class="token-key">"is_default"</span>: <span class="token-keyword">true</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Alamat tidak ditemukan."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 10. PUT /api/addresses/{id} -->
+                        <section class="endpoint-detail searchable" id="address-update" data-search="addresses put update perbarui ubah alamat put api addresses id">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Alamat Pengiriman</p>
+                                    <h2>Perbarui Data Alamat</h2>
+                                    <p class="section-desc">Memperbarui data alamat pengiriman. Seluruh field bersifat opsional (hanya field yang dikirim yang diperbarui).</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge put">PUT</span>
+                                            <h3>/api/addresses/{id}</h3>
+                                        </div>
+                                        <p>Update alamat pengiriman milik pengguna.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/addresses/{id}</code></div>
+                                        <div class="meta-box"><span>Content-Type</span><code>application/json</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter URL &amp; Body JSON</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Field</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code> (URL)</td><td>integer</td><td>Wajib</td><td>ID alamat yang ingin diperbarui.</td></tr>
+                                            <tr><td><code>label</code></td><td>string</td><td>Opsional</td><td>Label alamat (maks. 50 char).</td></tr>
+                                            <tr><td><code>recipient_name</code></td><td>string</td><td>Opsional</td><td>Nama penerima (maks. 100 char).</td></tr>
+                                            <tr><td><code>phone</code></td><td>string</td><td>Opsional</td><td>Format Indonesia: <code>08xx</code>, <code>+62xx</code>.</td></tr>
+                                            <tr><td><code>province</code></td><td>string</td><td>Opsional</td><td>Nama provinsi (maks. 80 char).</td></tr>
+                                            <tr><td><code>city</code></td><td>string</td><td>Opsional</td><td>Nama kota/kabupaten (maks. 80 char).</td></tr>
+                                            <tr><td><code>district</code></td><td>string</td><td>Opsional</td><td>Nama kecamatan (maks. 80 char).</td></tr>
+                                            <tr><td><code>sub_district</code></td><td>string</td><td>Opsional</td><td>Nama kelurahan/desa (maks. 80 char).</td></tr>
+                                            <tr><td><code>postal_code</code></td><td>string</td><td>Opsional</td><td>5 digit angka kode pos.</td></tr>
+                                            <tr><td><code>full_address</code></td><td>string</td><td>Opsional</td><td>Alamat lengkap detail (maks. 500 char).</td></tr>
+                                            <tr><td><code>is_default</code></td><td>boolean</td><td>Opsional</td><td>Set <code>true</code> jika ingin dijadikan default.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-update-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X PUT "http://localhost:8000/api/addresses/1" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;" \
+  -d '{
+    "label": "Rumah Baru",
+    "recipient_name": "Budi Santoso",
+    "phone": "081234567890"
+  }'</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses/1", {
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    },
+    body: JSON.stringify({
+        label: "Rumah Baru",
+        recipient_name: "Budi Santoso",
+        phone: "081234567890"
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses/1",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "PUT",
+    CURLOPT_POSTFIELDS => json_encode([
+        "label" => "Rumah Baru",
+        "recipient_name" => "Budi Santoso",
+        "phone" => "081234567890"
+    ]),
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="address-update-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Alamat berhasil diperbarui."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"label"</span>: <span class="token-string">"Rumah Baru"</span>,
+    <span class="token-key">"recipient_name"</span>: <span class="token-string">"Budi Santoso"</span>,
+    <span class="token-key">"phone"</span>: <span class="token-string">"081234567890"</span>,
+    <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T02:45:00.000000Z"</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Alamat tidak ditemukan."</span>
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Format nomor telepon tidak valid. Gunakan format Indonesia (08xx, +62xx)."</span>,
+  <span class="token-key">"errors"</span>: {
+    <span class="token-key">"phone"</span>: [<span class="token-string">"Format nomor telepon tidak valid. Gunakan format Indonesia (08xx, +62xx)."</span>]
+  }
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 11. DELETE /api/addresses/{id} -->
+                        <section class="endpoint-detail searchable" id="address-destroy" data-search="addresses delete hapus alamat pengiriman delete api addresses id">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Alamat Pengiriman</p>
+                                    <h2>Hapus Alamat</h2>
+                                    <p class="section-desc">Menghapus alamat pengiriman. Jika alamat yang dihapus berstatus default, sistem secara otomatis mempromosikan alamat berikutnya sebagai default baru.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge delete">DELETE</span>
+                                            <h3>/api/addresses/{id}</h3>
+                                        </div>
+                                        <p>Menghapus data alamat pengiriman tertentu.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/addresses/{id}</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter URL</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code></td><td>integer</td><td>Wajib</td><td>ID alamat pengiriman yang ingin dihapus.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-destroy-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X DELETE "http://localhost:8000/api/addresses/1" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses/1", {
+    method: "DELETE",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses/1",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "DELETE",
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="address-destroy-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Alamat berhasil dihapus."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Alamat tidak ditemukan."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 12. PATCH /api/addresses/{id}/set-default -->
+                        <section class="endpoint-detail searchable" id="address-set-default" data-search="addresses patch set default alamat utama patch api addresses id set default">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Alamat Pengiriman</p>
+                                    <h2>Set Alamat Utama (Default)</h2>
+                                    <p class="section-desc">Menetapkan alamat tertentu sebagai alamat pengiriman default secara atomik menggunakan Database Transaction.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge patch">PATCH</span>
+                                            <h3>/api/addresses/{id}/set-default</h3>
+                                        </div>
+                                        <p>Menjadikan alamat terpilih sebagai default.</p>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/addresses/{id}/set-default</code></div>
+                                        <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter URL</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code></td><td>integer</td><td>Wajib</td><td>ID alamat yang ingin dijadikan alamat utama.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="address-default-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X PATCH "http://localhost:8000/api/addresses/2/set-default" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer &lt;your-token-here&gt;"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/addresses/2/set-default", {
+    method: "PATCH",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer &lt;your-token-here&gt;"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/addresses/2/set-default",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "PATCH",
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer &lt;your-token-here&gt;"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="address-default-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Alamat \"Kantor\" berhasil dijadikan alamat utama."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">2</span>,
+    <span class="token-key">"is_default"</span>: <span class="token-keyword">true</span>,
+    <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-04T02:50:00.000000Z"</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Alamat tidak ditemukan."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
                         <section class="section" id="response-info">
                             <div class="section-heading">
                                 <div>
@@ -2902,7 +4618,7 @@ echo $response;</code></pre>
             // Mark the current sidebar link while scrolling.
             const sections = [
                 ...document.querySelectorAll(
-                    "#overview, #getting-started, #authentication, #api-reference, #register, #login, #logout, #user-profile, #response-info",
+                    "#overview, #getting-started, #authentication, #api-reference, #register, #login, #admin-login, #logout, #user-profile, #profile-show, #profile-update, #profile-photo, #profile-photo-delete, #profile-send-verification, #profile-verify-email, #address-index, #address-store, #address-show, #address-update, #address-destroy, #address-set-default, #response-info",
                 ),
             ];
             const sideLinks = [
