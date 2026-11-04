@@ -139,6 +139,15 @@ export default function Navbar() {
                       <p className="text-[11px] text-[#64748B] truncate">{user.email}</p>
                     </div>
 
+                    <Link
+                      href="/profil"
+                      onClick={() => setUserDropdownOpen(false)}
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-[#0F172A] hover:bg-[#F8FAFC]"
+                    >
+                      <User className="w-3.5 h-3.5 text-[#64748B]" />
+                      <span>Profil Saya</span>
+                    </Link>
+
                     {isAdmin && (
                       <Link
                         href="/admin"

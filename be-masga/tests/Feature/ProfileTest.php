@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -104,6 +105,16 @@ class ProfileTest extends TestCase
     public function test_user_can_upload_profile_photo(): void
     {
         Storage::fake('public');
+        config([
+            'services.cloudinary.cloud_name' => 'test-cloud',
+            'services.cloudinary.api_key' => 'test-key',
+            'services.cloudinary.api_secret' => 'test-secret',
+        ]);
+        Http::fake([
+            'api.cloudinary.com/*' => Http::response([
+                'secure_url' => 'https://res.cloudinary.com/test-cloud/image/upload/v1/profile-photos/photo.jpg',
+            ], 200),
+        ]);
 
         $photo = UploadedFile::fake()->image('photo.jpg', 200, 200);
 
@@ -112,7 +123,12 @@ class ProfileTest extends TestCase
 
         $response->assertStatus(201)
             ->assertJson(['status' => 'success'])
-            ->assertJsonStructure(['data' => ['profile_photo_url']]);
+            ->assertJsonPath('data.profile_photo_url', 'https://res.cloudinary.com/test-cloud/image/upload/v1/profile-photos/photo.jpg');
+
+        $this->assertDatabaseHas('users', [
+            'id' => $this->user->id,
+            'profile_photo_path' => 'https://res.cloudinary.com/test-cloud/image/upload/v1/profile-photos/photo.jpg',
+        ]);
     }
 
     public function test_upload_photo_rejects_non_image(): void

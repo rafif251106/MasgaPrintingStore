@@ -14,6 +14,7 @@ use App\Http\Controllers\AddressController;
 Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
 Route::post('admin/login', [AuthController::class, 'adminLogin']);
+Route::post('auth/google', [AuthController::class, 'googleLogin']);
 
 /*
 |--------------------------------------------------------------------------

@@ -1330,6 +1330,12 @@
                             ><span>Login</span></span
                         ></a
                     >
+                    <a class="side-link" href="#google-login"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-post">POST</span
+                            ><span>Google Login</span></span
+                        ></a
+                    >
                     <a class="side-link" href="#admin-login"
                         ><span class="side-endpoint"
                             ><span class="side-method method-post">POST</span
@@ -1589,7 +1595,7 @@
                                         Masga Printing Store.
                                     </p>
                                 </div>
-                                <span class="version-pill">5 endpoints</span>
+                                <span class="version-pill">6 endpoints</span>
                             </div>
                             <div class="endpoint-list" id="endpoint-list">
                                 <a
@@ -1616,6 +1622,16 @@
                                         >Authenticate buyer and receive
                                         token</span
                                     ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="google login oauth id token credential masuk daftar post api auth google"
+                                    href="#google-login"
+                                    ><code class="endpoint-path">/api/auth/google</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Public</span
+                                    ><span class="endpoint-desc">Verify Google ID token and issue API token</span
+                                    ><span class="row-arrow">â†—</span></a
                                 >
                                 <a
                                     class="endpoint-row searchable"
@@ -2263,6 +2279,36 @@ echo $response;</code></pre>
   <span class="token-key">"error"</span>: <span class="token-string">"Invalid credentials"</span>
 }</code></pre>
                                     </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="endpoint-detail searchable" id="google-login" data-search="google login oauth credential id token sign-in post api auth google">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Authentication</p>
+                                    <h2>Login dengan Google</h2>
+                                    <p class="section-desc">Backend memvalidasi ID token dari Google Identity Services. Jika email Google sudah terdaftar, akun ditautkan; jika belum, akun pembeli dibuat.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line"><span class="method-badge post">POST</span><h3>/api/auth/google</h3></div>
+                                        <p>Kirim credential ID token Google sebagai JSON.</p>
+                                    </div>
+                                    <span class="auth-public">No Auth</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/auth/google</code></div>
+                                        <div class="meta-box"><span>Content-Type</span><code>application/json</code></div>
+                                    </div>
+                                    <p class="subheading">Request Body</p>
+                                    <pre><code>{ "credential": "&lt;google-id-token&gt;" }</code></pre>
+                                    <p class="subheading" style="margin-top: 24px">Response 200 OK</p>
+                                    <pre><code>{ "user": { "id": 4, "name": "Budi Santoso", "email": "budi@example.com", "auth_provider": "google", "role": "pembeli" }, "token": "&lt;sanctum-token&gt;" }</code></pre>
+                                    <p class="text-sm text-slate-500">401 jika credential tidak valid atau email Google belum terverifikasi; 503 jika Google OAuth belum dikonfigurasi atau verifikasi Google tidak tersedia.</p>
                                 </div>
                             </div>
                         </section>
@@ -2985,7 +3031,7 @@ echo $response;</code></pre>
     <span class="token-key">"phone"</span>: <span class="token-string">"081234567890"</span>,
     <span class="token-key">"role"</span>: <span class="token-string">"pembeli"</span>,
     <span class="token-key">"auth_provider"</span>: <span class="token-string">"manual"</span>,
-    <span class="token-key">"profile_photo_url"</span>: <span class="token-string">"/storage/profile-photos/1_9b1deb4d.png"</span>,
+                                    <span class="token-key">"profile_photo_url"</span>: <span class="token-string">"https://res.cloudinary.com/&lt;cloud-name&gt;/image/upload/v1730000000/profile-photos/avatar.jpg"</span>,
     <span class="token-key">"email_verified"</span>: <span class="token-keyword">true</span>,
     <span class="token-key">"addresses_count"</span>: <span class="token-number">2</span>,
     <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-04T00:00:00.000000Z"</span>,
@@ -3139,7 +3185,7 @@ echo $response;</code></pre>
                                 <div>
                                     <p class="section-kicker">Profil</p>
                                     <h2>Unggah Foto Profil</h2>
-                                    <p class="section-desc">Mengunggah file foto profil baru. Otomatis menghapus file foto profil lama dari disk storage agar tidak menumpuk.</p>
+                                    <p class="section-desc">Mengunggah foto profil ke Cloudinary dan menyimpan URL HTTPS-nya pada profil. Saat foto diganti, aset foto lama di Cloudinary ikut dihapus.</p>
                                 </div>
                             </div>
                             <div class="endpoint-card">
@@ -3159,6 +3205,8 @@ echo $response;</code></pre>
                                         <div class="meta-box"><span>Content-Type</span><code>multipart/form-data</code></div>
                                         <div class="meta-box"><span>Authorization</span><code>Bearer &lt;your-token&gt;</code></div>
                                     </div>
+
+                                    <p class="section-desc">Pastikan backend sudah dikonfigurasi dengan <code>CLOUDINARY_CLOUD_NAME</code>, <code>CLOUDINARY_API_KEY</code>, dan <code>CLOUDINARY_API_SECRET</code> di file <code>.env</code>. Kredensial digunakan oleh backend dan tidak perlu dikirim dari frontend.</p>
 
                                     <p class="subheading">Form Data Body</p>
                                     <table class="params-table">
@@ -3237,7 +3285,7 @@ echo $response;</code></pre>
   <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
   <span class="token-key">"message"</span>: <span class="token-string">"Foto profil berhasil diunggah."</span>,
   <span class="token-key">"data"</span>: {
-    <span class="token-key">"profile_photo_url"</span>: <span class="token-string">"/storage/profile-photos/1_9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d.png"</span>
+    <span class="token-key">"profile_photo_url"</span>: <span class="token-string">"https://res.cloudinary.com/&lt;cloud-name&gt;/image/upload/v1730000000/profile-photos/avatar.jpg"</span>
   }
 }</code></pre>
                                         <pre data-code="res-401"><code>{
@@ -3260,7 +3308,7 @@ echo $response;</code></pre>
                                 <div>
                                     <p class="section-kicker">Profil</p>
                                     <h2>Hapus Foto Profil</h2>
-                                    <p class="section-desc">Menghapus foto profil dari disk storage dan mengosongkan path foto di database.</p>
+                                    <p class="section-desc">Menghapus foto profil pengguna dari Cloudinary dan mengosongkan URL foto pada profil.</p>
                                 </div>
                             </div>
                             <div class="endpoint-card">
@@ -4618,7 +4666,7 @@ echo $response;</code></pre>
             // Mark the current sidebar link while scrolling.
             const sections = [
                 ...document.querySelectorAll(
-                    "#overview, #getting-started, #authentication, #api-reference, #register, #login, #admin-login, #logout, #user-profile, #profile-show, #profile-update, #profile-photo, #profile-photo-delete, #profile-send-verification, #profile-verify-email, #address-index, #address-store, #address-show, #address-update, #address-destroy, #address-set-default, #response-info",
+                    "#overview, #getting-started, #authentication, #api-reference, #register, #login, #google-login, #admin-login, #logout, #user-profile, #profile-show, #profile-update, #profile-photo, #profile-photo-delete, #profile-send-verification, #profile-verify-email, #address-index, #address-store, #address-show, #address-update, #address-destroy, #address-set-default, #response-info",
                 ),
             ];
             const sideLinks = [

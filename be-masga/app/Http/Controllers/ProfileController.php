@@ -7,7 +7,7 @@ use App\Http\Requests\UploadPhotoRequest;
 use App\Http\Requests\VerifyEmailRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 class ProfileController extends Controller
@@ -30,9 +30,7 @@ class ProfileController extends Controller
                 'phone'             => $user->phone,
                 'role'              => $user->role,
                 'auth_provider'     => $user->auth_provider,
-                'profile_photo_url' => $user->profile_photo_path
-                    ? Storage::url($user->profile_photo_path)
-                    : null,
+                'profile_photo_url' => $user->profile_photo_path,
                 'email_verified'    => $user->isEmailVerified(),
                 'addresses_count'   => $user->addresses_count,
                 'created_at'        => $user->created_at,
@@ -78,22 +76,56 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
-        // Hapus foto lama jika ada
-        if ($user->profile_photo_path && Storage::disk('public')->exists($user->profile_photo_path)) {
-            Storage::disk('public')->delete($user->profile_photo_path);
+        $photo = $request->file('photo');
+        $cloudName = config('services.cloudinary.cloud_name');
+        $apiKey = config('services.cloudinary.api_key');
+        $apiSecret = config('services.cloudinary.api_secret');
+
+        if (! $cloudName || ! $apiKey || ! $apiSecret) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Konfigurasi Cloudinary belum lengkap.',
+            ], 503);
         }
 
-        $photo = $request->file('photo');
-        $filename = 'profile-photos/' . $user->id . '_' . Str::uuid() . '.' . $photo->getClientOriginalExtension();
-        $path = $photo->storeAs('', $filename, 'public');
+        $timestamp = time();
+        $publicId = $user->id . '_' . Str::uuid();
+        $signature = sha1("folder=profile-photos&public_id={$publicId}&timestamp={$timestamp}" . $apiSecret);
 
-        $user->update(['profile_photo_path' => $path]);
+        $upload = Http::withOptions([
+                'verify' => config('services.cloudinary.ca_bundle') ?: true,
+            ])
+            ->asMultipart()
+            ->attach('file', file_get_contents($photo->getRealPath()), $photo->getClientOriginalName())
+            ->post("https://api.cloudinary.com/v1_1/{$cloudName}/image/upload", [
+                ['name' => 'api_key', 'contents' => $apiKey],
+                ['name' => 'folder', 'contents' => 'profile-photos'],
+                ['name' => 'public_id', 'contents' => $publicId],
+                ['name' => 'timestamp', 'contents' => (string) $timestamp],
+                ['name' => 'signature', 'contents' => $signature],
+            ]);
+
+        if (! $upload->successful() || ! $upload->json('secure_url')) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Foto gagal diunggah ke Cloudinary.',
+            ], 502);
+        }
+
+        $photoUrl = $upload->json('secure_url');
+        $oldPhotoUrl = $user->profile_photo_path;
+
+        $user->update(['profile_photo_path' => $photoUrl]);
+
+        if ($oldPhotoUrl) {
+            $this->deleteCloudinaryPhoto($oldPhotoUrl);
+        }
 
         return response()->json([
             'status'  => 'success',
             'message' => 'Foto profil berhasil diunggah.',
             'data'    => [
-                'profile_photo_url' => Storage::url($path),
+                'profile_photo_url' => $photoUrl,
             ],
         ], 201);
     }
@@ -113,15 +145,44 @@ class ProfileController extends Controller
             ], 404);
         }
 
-        if (Storage::disk('public')->exists($user->profile_photo_path)) {
-            Storage::disk('public')->delete($user->profile_photo_path);
-        }
+        $this->deleteCloudinaryPhoto($user->profile_photo_path);
 
         $user->update(['profile_photo_path' => null]);
 
         return response()->json([
             'status'  => 'success',
             'message' => 'Foto profil berhasil dihapus.',
+        ]);
+    }
+
+    private function deleteCloudinaryPhoto(string $photoUrl): void
+    {
+        $cloudName = config('services.cloudinary.cloud_name');
+        $apiKey = config('services.cloudinary.api_key');
+        $apiSecret = config('services.cloudinary.api_secret');
+
+        if (! $cloudName || ! $apiKey || ! $apiSecret) {
+            return;
+        }
+
+        $path = parse_url($photoUrl, PHP_URL_PATH);
+        if (! is_string($path) || ! str_contains($path, '/image/upload/')) {
+            return;
+        }
+
+        $assetPath = substr($path, strpos($path, '/image/upload/') + strlen('/image/upload/'));
+        $assetPath = preg_replace('/^v\d+\//', '', $assetPath);
+        $publicId = preg_replace('/\.[^.]+$/', '', $assetPath);
+        $timestamp = time();
+        $signature = sha1("public_id={$publicId}&timestamp={$timestamp}" . $apiSecret);
+
+        Http::withOptions([
+            'verify' => config('services.cloudinary.ca_bundle') ?: true,
+        ])->asForm()->post("https://api.cloudinary.com/v1_1/{$cloudName}/image/destroy", [
+            'public_id' => $publicId,
+            'api_key' => $apiKey,
+            'timestamp' => $timestamp,
+            'signature' => $signature,
         ]);
     }
 
