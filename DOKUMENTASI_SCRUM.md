@@ -1,0 +1,378 @@
+# Dokumentasi Scrum — Masga Print Store
+
+Dokumentasi proses Scrum untuk proyek **Aplikasi E-Commerce Masga Printing (Masga Print Store)**, platform pemesanan stiker custom untuk UMKM Masga Printing. Dokumen ini disusun dari file `Final_Project_PPL_Masga_Printing.xlsx` dan mencakup stakeholder, user story, product backlog, sprint planning, sprint backlog, serta jadwal (Gantt).
+
+## Ringkasan Proyek
+
+| Item | Keterangan |
+|---|---|
+| Nama Proyek | Masga Print Store (Aplikasi E-Commerce Masga Printing) |
+| Periode | 26 Okt 2026 – 30 Nov 2026 |
+| Jumlah Sprint | 5 (Sprint 0 – Sprint 4) |
+| Jumlah Modul | 7 |
+| Jumlah Backlog Item | 20 |
+| Jumlah User Story | 27 |
+| Total Story Point | 103 SP |
+| Jumlah Task Sprint Backlog | 113 |
+
+## Daftar Isi
+
+- [Tim & Peran](#tim--peran)
+- [Stakeholder](#stakeholder)
+- [Product Backlog](#product-backlog)
+- [User Story](#user-story)
+- [Sprint Planning](#sprint-planning)
+- [Sprint Backlog](#sprint-backlog)
+- [Jadwal (Gantt)](#jadwal-gantt)
+- [Beban Kerja per Anggota Tim](#beban-kerja-per-anggota-tim)
+
+## Tim & Peran
+
+| Peran Scrum | Nama |
+|---|---|
+| Product Owner (Penjual / Pemilik UMKM) | Aga Renaldi |
+| Development Team | Mohammad Jefri Yusuf, Moh. Rafif Zaki, Saiful Rijal, Moh. Ainur Ilyas Akbar, Moh Nashrun Yasir, M. Andhika Erdy Rabbani |
+
+> Pembagian tugas pengembangan (UI/UX, backend, database, frontend, pengujian) ditetapkan per task pada [Sprint Backlog](#sprint-backlog).
+
+## Stakeholder
+
+### Aga Renaldi — Penjual (Pemilik UMKM / Product Owner)
+
+- **Tujuan:** Memiliki platform e-commerce sendiri untuk mengelola pesanan stiker secara lebih terorganisir, tidak bergantung sepenuhnya pada Shopee, dan mengurangi beban administrasi manual yang selama ini dikerjakan berdua bersama istrinya.
+- **Kepentingan:** Pengelolaan produk, pesanan, dan stok yang efisien; verifikasi pembayaran otomatis; perhitungan ongkos kirim otomatis; minimnya keterlibatan manual dalam operasional sehari-hari; data penjualan dan pelanggan yang mudah dipantau.
+
+### Aisyah — Pembeli
+
+- **Tujuan:** Dapat memesan produk stiker custom sesuai kebutuhan dengan mudah dan cepat, tanpa proses yang rumit atau harus berkomunikasi manual lewat chat untuk hal-hal teknis seperti kirim file desain.
+- **Kepentingan:** Kemudahan menjelajah dan memilih varian produk; transparansi harga dan ongkos kirim sebelum membayar; proses checkout dan pembayaran yang praktis; kemampuan memantau status pesanan dan melacak pengiriman secara mandiri.
+
+## Product Backlog
+
+Product backlog dikelompokkan dalam **7 modul** dengan **20 backlog item**, mencakup seluruh 27 user story.
+
+### Modul 1 - Autentikasi & Akun
+
+| Kode | Backlog Item | Deskripsi |
+|---|---|---|
+| PPL-01 | Screen Login & Registrasi Pembeli | Halaman masuk/daftar pembeli, termasuk opsi login via akun Google. |
+| PPL-02 | Screen Profil & Alamat Pembeli | Halaman untuk melihat dan mengubah data pribadi serta alamat pengiriman pembeli. |
+| PPL-03 | Screen Login Admin | Halaman login khusus untuk penjual (admin), terpisah dari login pembeli. |
+
+### Modul 2 - Katalog & Produk
+
+| Kode | Backlog Item | Deskripsi |
+|---|---|---|
+| PPL-04 | Screen Beranda & Katalog Produk | Halaman utama yang menampilkan daftar produk, dapat diakses tanpa login. |
+| PPL-05 | Screen Detail Produk, Pilihan Varian & Unggah Desain Custom | Halaman detail produk berisi harga per varian ukuran, pilihan jenis desain (template/custom), serta kolom unggah file desain saat memilih opsi custom. |
+| PPL-06 | Screen Kelola Produk (Admin) | Halaman admin untuk menambah, mengubah, dan menghapus produk beserta harga, varian, dan stok. |
+
+### Modul 3 - Keranjang, Checkout & Pembayaran
+
+| Kode | Backlog Item | Deskripsi |
+|---|---|---|
+| PPL-07 | Screen Keranjang Belanja | Halaman untuk mengelola produk yang akan dibeli (ubah jumlah, hapus item). |
+| PPL-08 | Screen Checkout, Catatan Pesanan & Ongkos Kirim | Halaman ringkasan pesanan dengan kolom catatan dan perhitungan ongkir otomatis berdasarkan jarak, berat, dan ukuran. |
+| PPL-09 | Screen Pembayaran | Halaman pembayaran QRIS/VA (sandbox) beserta pembaruan status otomatis menjadi "Dikemas" setelah pembayaran terverifikasi. |
+
+### Modul 4 - Manajemen Pesanan (Pembeli)
+
+| Kode | Backlog Item | Deskripsi |
+|---|---|---|
+| PPL-10 | Screen Riwayat Pesanan | Halaman daftar pesanan pembeli beserta status ringkas (Belum Bayar, Dikemas, Dikirim, Selesai, Dibatalkan). |
+| PPL-11 | Screen Detail Pesanan Pembeli | Halaman detail satu pesanan berisi aksi batalkan pesanan (saat belum bayar), lihat nomor resi & lacak pengiriman, serta konfirmasi pesanan selesai. |
+| PPL-12 | Sistem Notifikasi Email Pesanan | Pengiriman email otomatis ke pembeli setiap status pesanan berubah. |
+
+### Modul 5 - Manajemen Pesanan (Penjual)
+
+| Kode | Backlog Item | Deskripsi |
+|---|---|---|
+| PPL-13 | Screen Daftar Pesanan (Tab Status) | Halaman admin menampilkan pesanan per tab status beserta file desain, catatan pembeli, dan aksi tandai "Telah Diproses" / ubah status menjadi "Dikirim". |
+| PPL-14 | Fitur Toko Libur | Pengaturan status toko agar tidak menerima pesanan baru sementara waktu. |
+| PPL-15 | Sistem Notifikasi Pesanan Masuk | Notifikasi otomatis ke penjual setiap ada pesanan baru berstatus "Dikemas". |
+| PPL-16 | Sistem Auto-Cancel Pesanan | Pembatalan otomatis pesanan yang belum dibayar lebih dari 24 jam. |
+
+### Modul 6 - Rule-Based System (Stok & Diskon)
+
+| Kode | Backlog Item | Deskripsi |
+|---|---|---|
+| PPL-17 | Sistem Peringatan Stok Menipis | Peringatan otomatis ke penjual saat stok produk berada di bawah ambang batas. |
+| PPL-18 | Sistem Diskon Otomatis | Fitur bagi penjual mengatur rule diskon otomatis per produk. |
+
+### Modul 7 - Dashboard & Pelanggan
+
+| Kode | Backlog Item | Deskripsi |
+|---|---|---|
+| PPL-19 | Screen Dashboard Penjualan | Halaman ringkasan penjualan harian, produk terlaris/paling untung, dan grafik pendapatan. |
+| PPL-20 | Screen Riwayat & Data Pelanggan | Halaman daftar pelanggan beserta riwayat transaksinya. |
+
+## User Story
+
+Prioritas: **Tinggi**, **Sedang**, **Rendah**. SP = Story Point.
+
+Ringkasan: 27 user story · 103 SP · Tinggi 19, Sedang 7, Rendah 1.
+
+### User Story Pembeli
+
+| Kode | User Story | Kriteria Penerimaan | Prioritas | SP |
+|---|---|---|---|---|
+| PPL-01A | Sebagai pembeli, saya ingin login menggunakan akun Google sebagai salah satu opsi, agar proses masuk ke aplikasi praktis dan cepat. | Tombol "Login dengan Google" tersedia di samping login manual; akun otomatis terbuat saat pertama login; tidak minta data tambahan. | Tinggi | 3 |
+| PPL-02A | Sebagai pembeli, saya ingin memiliki halaman profil untuk mengatur data pribadi termasuk alamat, agar data pengiriman saya selalu akurat dan mudah digunakan saat checkout. | Pembeli dapat melihat & mengubah data profil (nama, no. HP, alamat); alamat tersimpan otomatis terpilih saat checkout. | Tinggi | 3 |
+| PPL-04A | Sebagai pembeli, saya ingin melihat katalog produk stiker sejak pertama kali membuka website, agar saya bisa menjelajahi dan memilih produk tanpa perlu login terlebih dahulu. | Halaman utama menampilkan katalog produk (foto/nama/harga) langsung tanpa login/register; bisa dicari/difilter sebagai tamu; login hanya diminta saat menambah ke keranjang/checkout. | Tinggi | 3 |
+| PPL-05A | Sebagai pembeli, saya ingin melihat detail produk (varian ukuran yang tersedia beserta harganya), agar saya tahu pilihan yang tersedia sebelum memesan. | Semua varian ukuran dan jenis desain (template/custom) tampil; harga mengikuti varian ukuran yang dipilih, tidak berubah berdasarkan jenis desain. | Tinggi | 3 |
+| PPL-05B | Sebagai pembeli, saya ingin memilih varian ukuran dan jenis desain (template atau custom) pada produk, agar pesanan saya sesuai kebutuhan. | Pembeli dapat memilih kombinasi varian ukuran dan jenis desain yang tersedia pada produk; saat memilih "template", sistem menampilkan contoh gambar untuk tiap pilihan desain; saat memilih "custom", kolom unggah file langsung ditampilkan pada halaman yang sama. | Tinggi | 3 |
+| PPL-05C | Sebagai pembeli, saya ingin mengunggah file desain custom saya sendiri (drag & drop/tombol unggah), agar penjual langsung menerima file tanpa saya kirim via chat/email terpisah. | File tersimpan & tertaut ke pesanan; format jpg/png/pdf; ada batas ukuran file. | Tinggi | 5 |
+| PPL-07A | Sebagai pembeli, saya ingin menambahkan produk ke keranjang belanja, agar saya bisa memesan beberapa produk sekaligus. | Produk+varian masuk keranjang; jumlah/subtotal bisa diubah/dihapus. | Tinggi | 3 |
+| PPL-08A | Sebagai pembeli, saya ingin menuliskan catatan pesanan, agar penjual memahami detail pesanan saya. | Kolom catatan tersedia saat checkout; tampil di detail pesanan penjual. | Sedang | 2 |
+| PPL-08B | Sebagai pembeli, saya ingin melihat ongkos kirim yang dihitung otomatis berdasarkan jarak, berat, dan ukuran paket saat checkout, agar saya tahu total biaya sebelum membayar. | Sistem menghitung ongkir otomatis berdasarkan alamat tujuan & berat/ukuran paket; hasil tampil di ringkasan checkout; perhitungan konsisten untuk kombinasi jarak & berat yang sama. | Tinggi | 5 |
+| PPL-09A | Sebagai pembeli, saya ingin checkout dan membayar menggunakan QRIS atau virtual account bank, agar transaksi saya aman dan praktis. | Ringkasan pesanan+ongkir tampil; pembayaran via API sandbox (QRIS & VA) berhasil diproses. | Tinggi | 8 |
+| PPL-10A | Sebagai pembeli, saya ingin melihat status pesanan saya, agar saya tahu progres pesanan. | Status mengikuti 5 tahap: Belum Bayar, Dikemas, Dikirim, Selesai, Dibatalkan; seluruhnya terlihat di halaman riwayat pesanan pembeli. | Tinggi | 3 |
+| PPL-11A | Sebagai pembeli, saya ingin dapat membatalkan pesanan selama belum dibayar, agar saya tidak terikat pada pesanan yang tidak jadi saya lanjutkan. | Tombol batal hanya muncul saat status "Belum Bayar"; status berubah jadi "Dibatalkan"; pesanan yang sudah dibayar tidak bisa dibatalkan sendiri oleh pembeli. | Tinggi | 3 |
+| PPL-11B | Sebagai pembeli, saya ingin melacak status pengiriman menggunakan nomor resi, agar saya tahu posisi paket saya setelah dikirim ekspedisi. | Admin dapat menginput nomor resi saat pesanan berstatus "Dikirim"; pembeli dapat melihat nomor resi dan tautan pelacakan ekspedisi pada detail pesanannya. | Sedang | 3 |
+| PPL-11C | Sebagai pembeli, saya ingin mengonfirmasi pesanan selesai setelah barang diterima, agar status pesanan saya diperbarui menjadi selesai. | Tombol konfirmasi aktif hanya setelah status "Dikirim"; status berubah jadi "Selesai". | Tinggi | 2 |
+| PPL-12A | Sebagai pembeli, saya ingin menerima notifikasi email setiap status pesanan saya berubah, agar saya tidak perlu terus-menerus membuka aplikasi untuk memantau progres pesanan. | Email notifikasi terkirim otomatis setiap status berubah (Dikemas, Dikirim, Selesai, Dibatalkan); email berisi nomor pesanan, status terbaru, dan tautan ke halaman detail pesanan. | Sedang | 3 |
+
+### User Story Penjual
+
+| Kode | User Story | Kriteria Penerimaan | Prioritas | SP |
+|---|---|---|---|---|
+| PPL-03A | Sebagai penjual (admin), saya ingin login ke panel admin yang terpisah dari login pembeli, agar pengelolaan toko tidak tercampur dengan akun pembeli dan lebih aman. | Ada halaman login khusus admin, berbeda dari login pembeli; hanya akun berhak admin yang bisa masuk; fitur kelola produk/pesanan/dashboard hanya diakses dari panel admin. | Tinggi | 5 |
+| PPL-06A | Sebagai penjual, saya ingin menambah, mengubah, dan menghapus produk beserta harga, varian, dan stok, agar katalog toko saya selalu sesuai dengan produk yang tersedia. | CRUD produk berfungsi penuh; perubahan harga/stok langsung terlihat di katalog. | Tinggi | 5 |
+| PPL-09B | Sebagai penjual, saya ingin status pesanan otomatis berubah dari "Belum Bayar" menjadi "Dikemas" setelah pembayaran terverifikasi, agar saya tidak perlu mengecek status pembayaran secara manual. | Perubahan status terjadi otomatis begitu pembayaran terverifikasi lewat API pembayaran; tanpa aksi manual penjual. | Tinggi | 5 |
+| PPL-13A | Sebagai penjual, saya ingin melihat daftar pesanan berdasarkan tab status (Belum Bayar, Perlu Dikirim, Dikirim, Selesai, Pembatalan) beserta file desain pembeli, agar saya dapat langsung mengerjakan layout, cetak, dan cutting tanpa membuka email/chat terpisah. | Tab "Perlu Dikirim" menampilkan sub-filter Perlu Diproses dan Telah Diproses sebagai penanda internal (bukan status pesanan tersendiri - status inti tetap "Dikemas" sampai benar-benar berubah menjadi "Dikirim"); setiap pesanan menampilkan file desain, catatan, dan varian. | Tinggi | 5 |
+| PPL-13B | Sebagai penjual, saya ingin menandai pesanan sebagai "Telah Diproses" lalu mengubah statusnya menjadi "Dikirim", agar pembeli dapat memantau progres pesanannya. | Penandaan "Telah Diproses" hanya mengubah tampilan filter di sisi penjual (tidak mengubah status inti pesanan); status pesanan berubah menjadi "Dikirim" saat penjual menekan aksi "Kirim Pesanan"; perubahan langsung terlihat di sisi pembeli. | Tinggi | 3 |
+| PPL-14A | Sebagai penjual, saya ingin mengatur status toko menjadi libur, agar saya tidak menerima pesanan baru saat semua mitra cetak sedang tidak bisa menerima order. | Saat mode libur aktif, pembeli tidak bisa checkout & melihat notifikasi toko libur. | Sedang | 2 |
+| PPL-15A | Sebagai penjual, saya ingin menerima notifikasi pesanan masuk, agar saya segera mengetahui dan memproses pesanan baru. | Notifikasi terkirim otomatis setiap pesanan berpindah ke status "Dikemas" (pembayaran terverifikasi). | Sedang | 3 |
+| PPL-16A | Sebagai penjual, saya ingin sistem otomatis membatalkan pesanan yang belum dibayar lebih dari 24 jam, agar stok dan slot pesanan tidak tertahan oleh pesanan yang tidak dilanjutkan pembeli. | Sistem memeriksa pesanan "Belum Bayar" secara berkala; otomatis berubah ke "Dibatalkan" jika melewati 24 jam tanpa pembayaran; masuk ke tab "Pembatalan" penjual. | Tinggi | 5 |
+| PPL-17A | Sebagai penjual, saya ingin sistem otomatis memunculkan peringatan "segera restok" ketika stok suatu produk di bawah ambang batas yang saya tentukan, agar saya bisa segera menghubungi mitra digital printing sebelum stok habis. | Penjual bisa atur ambang batas stok per produk; sistem cek stok tiap ada pesanan masuk; peringatan otomatis muncul di dashboard/notifikasi saat stok ≤ ambang batas. | Tinggi | 5 |
+| PPL-18A | Sebagai penjual, saya ingin mengatur aturan diskon otomatis untuk tiap produk, agar sistem dapat memberi diskon secara otomatis tanpa saya ubah manual. | Penjual atur rule diskon per produk (kondisi + nominal/persen); sistem terapkan diskon otomatis saat kondisi rule terpenuhi; harga coret tampil otomatis. | Sedang | 5 |
+| PPL-19A | Sebagai penjual, saya ingin melihat dashboard penjualan hari ini, produk terlaris, produk paling untung, dan grafik pendapatan, agar saya dapat mengetahui produk mana yang perlu difokuskan. | Dashboard menampilkan total penjualan harian, ranking produk terlaris & paling untung, grafik pendapatan mingguan. | Sedang | 5 |
+| PPL-20A | Sebagai penjual, saya ingin melihat riwayat dan data pelanggan yang pernah berbelanja, agar saya dapat mengenali pelanggan tetap dan melayani mereka dengan lebih baik. | Admin dapat melihat daftar pelanggan beserta jumlah transaksi dan riwayat pesanannya; data kontak dasar pelanggan terlihat tanpa mengubah data milik pelanggan. | Rendah | 3 |
+
+## Sprint Planning
+
+### Ringkasan Sprint
+
+| Sprint | Fokus | Periode | Modul | User Story | SP | Task | Total Durasi (hari-orang) |
+|---|---|---|---|---|---|---|---|
+| Sprint 0 | Persiapan Proyek | 26 Okt 2026 – 1 Nov 2026 | – | – | – | 7 | 7 |
+| Sprint 1 | Fondasi: Autentikasi & Katalog Produk | 2 Nov 2026 – 8 Nov 2026 | M1, M2 | 8 | 30 | 33 | 38 |
+| Sprint 2 | Transaksi & Rule-Based System | 9 Nov 2026 – 15 Nov 2026 | M3, M6 | 7 | 33 | 26 | 35 |
+| Sprint 3 | Manajemen Pesanan: Pembeli & Penjual | 16 Nov 2026 – 22 Nov 2026 | M4, M5 | 10 | 32 | 30 | 38 |
+| Sprint 4 | Dashboard, Penyempurnaan & Luaran Proyek | 23 Nov 2026 – 30 Nov 2026 | M7 | 2 | 8 | 17 | 32 |
+
+### Cakupan per Sprint
+
+**Sprint 1 — Fondasi: Autentikasi & Katalog Produk**
+
+- Modul 1 - Autentikasi & Akun: PPL-01 Screen Login & Registrasi Pembeli, PPL-02 Screen Profil & Alamat Pembeli, PPL-03 Screen Login Admin
+- Modul 2 - Katalog & Produk: PPL-04 Screen Beranda & Katalog Produk, PPL-05 Screen Detail Produk, Pilihan Varian & Unggah Desain Custom, PPL-06 Screen Kelola Produk (Admin)
+
+**Sprint 2 — Transaksi & Rule-Based System**
+
+- Modul 3 - Keranjang, Checkout & Pembayaran: PPL-07 Screen Keranjang Belanja, PPL-08 Screen Checkout, Catatan Pesanan & Ongkos Kirim, PPL-09 Screen Pembayaran
+- Modul 6 - Rule-Based System (Stok & Diskon): PPL-17 Sistem Peringatan Stok Menipis, PPL-18 Sistem Diskon Otomatis
+
+**Sprint 3 — Manajemen Pesanan: Pembeli & Penjual**
+
+- Modul 4 - Manajemen Pesanan (Pembeli): PPL-10 Screen Riwayat Pesanan, PPL-11 Screen Detail Pesanan Pembeli, PPL-12 Sistem Notifikasi Email Pesanan
+- Modul 5 - Manajemen Pesanan (Penjual): PPL-13 Screen Daftar Pesanan (Tab Status), PPL-14 Fitur Toko Libur, PPL-15 Sistem Notifikasi Pesanan Masuk, PPL-16 Sistem Auto-Cancel Pesanan
+
+**Sprint 4 — Dashboard, Penyempurnaan & Luaran Proyek**
+
+- Modul 7 - Dashboard & Pelanggan: PPL-19 Screen Dashboard Penjualan, PPL-20 Screen Riwayat & Data Pelanggan
+
+**Pola pemecahan task:** setiap backlog item bertipe *Screen* dipecah menjadi 5 task — (1) Mendesain UI/UX, (2) Mengembangkan Backend & API, (3) Mengintegrasikan Database, (4) Mengembangkan Frontend, dan (5) Menguji. Backlog item bertipe *Sistem* (notifikasi, auto-cancel) dipecah menjadi Backend & API, Integrasi Database, dan Pengujian. Setiap sprint ditutup dengan task *Code Review, Integrasi & Sprint Review*.
+
+## Sprint Backlog
+
+### Sprint 0 - Persiapan Proyek
+
+- **Periode:** 26 Okt 2026 – 1 Nov 2026
+- **Jumlah task:** 7
+
+| No | WBS | Kode | Pekerjaan | Prioritas | Durasi (hari) | Mulai | Selesai | PIC |
+|---|---|---|---|---|---|---|---|---|
+| 1 | – | PPL-00-01 | Mencari dan menghubungi mitra UMKM | – | 1 | 26 Okt 2026 | 26 Okt 2026 | Mohammad Jefri Yusuf |
+| 2 | – | PPL-00-02 | Wawancara stakeholder | – | 1 | 27 Okt 2026 | 27 Okt 2026 | Mohammad Jefri Yusuf, Moh. Rafif Zaki, Saiful Rijal, Moh. Ainur Ilyas Akbar |
+| 3 | – | PPL-00-03 | Analisis kebutuhan sistem | – | 1 | 28 Okt 2026 | 28 Okt 2026 | Mohammad Jefri Yusuf |
+| 4 | – | PPL-00-04 | Penyusunan product backlog | – | 1 | 29 Okt 2026 | 29 Okt 2026 | Mohammad Jefri Yusuf |
+| 5 | – | PPL-00-05 | Perencanaan dan pembagian tugas | – | 1 | 30 Okt 2026 | 30 Okt 2026 | Seluruh Tim |
+| 6 | – | PPL-00-06 | Persiapan project tools | – | 1 | 31 Okt 2026 | 31 Okt 2026 | Moh. Rafif Zaki |
+| 7 | – | PPL-00-07 | Integrasi project tools | – | 1 | 1 Nov 2026 | 1 Nov 2026 | Moh. Rafif Zaki |
+
+### Sprint 1 - Fondasi: Autentikasi & Katalog Produk
+
+- **Periode:** 2 Nov 2026 – 8 Nov 2026
+- **Komitmen:** 8 user story (30 SP)
+- **Jumlah task:** 33
+
+| No | WBS | Kode | Pekerjaan | Prioritas | Durasi (hari) | Mulai | Selesai | PIC |
+|---|---|---|---|---|---|---|---|---|
+| 8 | – | PPL-00-08 | Pembuatan ERD & Skema Database | Tinggi | 1 | 2 Nov 2026 | 2 Nov 2026 | Saiful Rijal, Moh. Rafif Zaki |
+| 9 | – | PPL-00-09 | Pembuatan Wireframe & Penentuan Elemen Desain | Tinggi | 1 | 2 Nov 2026 | 2 Nov 2026 | Moh Nashrun Yasir |
+| 10 | 1.1.1.1 | PPL-01-01 | Mendesain UI/UX Login & Registrasi Pembeli | Tinggi | 1 | 3 Nov 2026 | 3 Nov 2026 | Moh Nashrun Yasir |
+| 11 | 1.1.1.2 | PPL-01-02 | Mengembangkan Backend & API Login & Registrasi Pembeli | Tinggi | 1 | 3 Nov 2026 | 3 Nov 2026 | Saiful Rijal |
+| 12 | 1.1.1.3 | PPL-01-03 | Mengintegrasikan Database Login & Registrasi Pembeli | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Saiful Rijal |
+| 13 | 1.1.1.4 | PPL-01-04 | Mengembangkan Frontend Login & Registrasi Pembeli | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Mohammad Jefri Yusuf |
+| 14 | 1.1.1.5 | PPL-01-05 | Menguji Login & Registrasi Pembeli | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | M. Andhika Erdy Rabbani |
+| 15 | 1.1.2.1 | PPL-02-01 | Mendesain UI/UX Profil & Alamat Pembeli | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Moh Nashrun Yasir |
+| 16 | 1.1.2.2 | PPL-02-02 | Mengembangkan Backend & API Profil & Alamat Pembeli | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Moh. Rafif Zaki |
+| 17 | 1.1.2.3 | PPL-02-03 | Mengintegrasikan Database Profil & Alamat Pembeli | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Moh. Rafif Zaki |
+| 18 | 1.1.2.4 | PPL-02-04 | Mengembangkan Frontend Profil & Alamat Pembeli | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | Moh Nashrun Yasir |
+| 19 | 1.1.2.5 | PPL-02-05 | Menguji Profil & Alamat Pembeli | Tinggi | 1 | 7 Nov 2026 | 7 Nov 2026 | M. Andhika Erdy Rabbani |
+| 20 | 1.1.3.1 | PPL-03-01 | Mendesain UI/UX Login Admin | Tinggi | 1 | 3 Nov 2026 | 3 Nov 2026 | Moh Nashrun Yasir |
+| 21 | 1.1.3.2 | PPL-03-02 | Mengembangkan Backend & API Login Admin | Tinggi | 1 | 3 Nov 2026 | 3 Nov 2026 | Saiful Rijal |
+| 22 | 1.1.3.3 | PPL-03-03 | Mengintegrasikan Database Login Admin | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Saiful Rijal |
+| 23 | 1.1.3.4 | PPL-03-04 | Mengembangkan Frontend Login Admin | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Mohammad Jefri Yusuf |
+| 24 | 1.1.3.5 | PPL-03-05 | Menguji Login Admin | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | M. Andhika Erdy Rabbani |
+| 25 | 1.2.1.1 | PPL-04-01 | Mendesain UI/UX Beranda & Katalog Produk | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 26 | 1.2.1.2 | PPL-04-02 | Mengembangkan Backend & API Beranda & Katalog Produk | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Saiful Rijal |
+| 27 | 1.2.1.3 | PPL-04-03 | Mengintegrasikan Database Beranda & Katalog Produk | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | Saiful Rijal |
+| 28 | 1.2.1.4 | PPL-04-04 | Mengembangkan Frontend Beranda & Katalog Produk | Tinggi | 2 | 6 Nov 2026 | 7 Nov 2026 | Mohammad Jefri Yusuf |
+| 29 | 1.2.1.5 | PPL-04-05 | Menguji Beranda & Katalog Produk | Tinggi | 1 | 8 Nov 2026 | 8 Nov 2026 | Moh. Rafif Zaki |
+| 30 | 1.2.2.1 | PPL-05-01 | Mendesain UI/UX Detail Produk, Varian & Unggah Desain | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 31 | 1.2.2.2 | PPL-05-02 | Mengembangkan Backend & API Detail Produk, Varian & Unggah Desain | Tinggi | 2 | 5 Nov 2026 | 6 Nov 2026 | Saiful Rijal |
+| 32 | 1.2.2.3 | PPL-05-03 | Mengintegrasikan Database Detail Produk, Varian & Unggah Desain | Tinggi | 2 | 6 Nov 2026 | 7 Nov 2026 | Saiful Rijal |
+| 33 | 1.2.2.4 | PPL-05-04 | Mengembangkan Frontend Detail Produk, Varian & Unggah Desain | Tinggi | 2 | 6 Nov 2026 | 7 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 34 | 1.2.2.5 | PPL-05-05 | Menguji Detail Produk, Varian & Unggah Desain | Tinggi | 1 | 8 Nov 2026 | 8 Nov 2026 | Moh. Rafif Zaki |
+| 35 | 1.2.3.1 | PPL-06-01 | Mendesain UI/UX Kelola Produk (Admin) | Tinggi | 2 | 3 Nov 2026 | 4 Nov 2026 | Moh Nashrun Yasir |
+| 36 | 1.2.3.2 | PPL-06-02 | Mengembangkan Backend & API Kelola Produk (Admin) | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Saiful Rijal |
+| 37 | 1.2.3.3 | PPL-06-03 | Mengintegrasikan Database Kelola Produk (Admin) | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | Saiful Rijal |
+| 38 | 1.2.3.4 | PPL-06-04 | Mengembangkan Frontend Kelola Produk (Admin) | Tinggi | 1 | 7 Nov 2026 | 7 Nov 2026 | Mohammad Jefri Yusuf |
+| 39 | 1.2.3.5 | PPL-06-05 | Menguji Kelola Produk (Admin) | Tinggi | 1 | 8 Nov 2026 | 8 Nov 2026 | Moh. Rafif Zaki |
+| 40 | – | PPL-00-10 | Code Review, Integrasi & Sprint Review Sprint 1 | – | 1 | 8 Nov 2026 | 8 Nov 2026 | Seluruh Tim |
+
+### Sprint 2 - Transaksi & Rule-Based System
+
+- **Periode:** 9 Nov 2026 – 15 Nov 2026
+- **Komitmen:** 7 user story (33 SP)
+- **Jumlah task:** 26
+
+| No | WBS | Kode | Pekerjaan | Prioritas | Durasi (hari) | Mulai | Selesai | PIC |
+|---|---|---|---|---|---|---|---|---|
+| 41 | 1.3.1.1 | PPL-07-01 | Mendesain UI/UX Keranjang Belanja | Tinggi | 1 | 9 Nov 2026 | 9 Nov 2026 | Moh Nashrun Yasir |
+| 42 | 1.3.1.2 | PPL-07-02 | Mengembangkan Backend & API Keranjang Belanja | Tinggi | 1 | 9 Nov 2026 | 9 Nov 2026 | Saiful Rijal |
+| 43 | 1.3.1.3 | PPL-07-03 | Mengintegrasikan Database Keranjang Belanja | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
+| 44 | 1.3.1.4 | PPL-07-04 | Mengembangkan Frontend Keranjang Belanja | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Mohammad Jefri Yusuf |
+| 45 | 1.3.1.5 | PPL-07-05 | Menguji Keranjang Belanja | Tinggi | 1 | 11 Nov 2026 | 11 Nov 2026 | M. Andhika Erdy Rabbani |
+| 46 | 1.3.2.1 | PPL-08-01 | Mendesain UI/UX Checkout, Catatan & Ongkos Kirim | Tinggi | 2 | 9 Nov 2026 | 10 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 47 | 1.3.2.2 | PPL-08-02 | Mengembangkan Backend & API Checkout, Catatan & Ongkos Kirim | Tinggi | 2 | 9 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
+| 48 | 1.3.2.3 | PPL-08-03 | Mengintegrasikan Database Checkout, Catatan & Ongkos Kirim | Tinggi | 1 | 11 Nov 2026 | 11 Nov 2026 | Saiful Rijal |
+| 49 | 1.3.2.4 | PPL-08-04 | Mengembangkan Frontend Checkout, Catatan & Ongkos Kirim | Tinggi | 2 | 11 Nov 2026 | 12 Nov 2026 | Mohammad Jefri Yusuf |
+| 50 | 1.3.2.5 | PPL-08-05 | Menguji Checkout, Catatan & Ongkos Kirim | Tinggi | 1 | 13 Nov 2026 | 13 Nov 2026 | Moh. Rafif Zaki |
+| 51 | 1.3.3.1 | PPL-09-01 | Mendesain UI/UX Pembayaran | Tinggi | 2 | 10 Nov 2026 | 11 Nov 2026 | Moh Nashrun Yasir |
+| 52 | 1.3.3.2 | PPL-09-02 | Mengembangkan Backend & API Pembayaran | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
+| 53 | 1.3.3.3 | PPL-09-03 | Mengintegrasikan Database Pembayaran | Tinggi | 1 | 12 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
+| 54 | 1.3.3.4 | PPL-09-04 | Mengembangkan Frontend Pembayaran | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Moh Nashrun Yasir |
+| 55 | 1.3.3.5 | PPL-09-05 | Menguji Pembayaran | Tinggi | 1 | 14 Nov 2026 | 14 Nov 2026 | Moh. Rafif Zaki |
+| 56 | 1.6.1.1 | PPL-17-01 | Mendesain UI/UX Peringatan Stok Menipis | Tinggi | 1 | 11 Nov 2026 | 11 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 57 | 1.6.1.2 | PPL-17-02 | Mengembangkan Backend & API Peringatan Stok Menipis | Tinggi | 2 | 11 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
+| 58 | 1.6.1.3 | PPL-17-03 | Mengintegrasikan Database Peringatan Stok Menipis | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Saiful Rijal |
+| 59 | 1.6.1.4 | PPL-17-04 | Mengembangkan Frontend Peringatan Stok Menipis | Tinggi | 1 | 14 Nov 2026 | 14 Nov 2026 | Mohammad Jefri Yusuf |
+| 60 | 1.6.1.5 | PPL-17-05 | Menguji Peringatan Stok Menipis | Tinggi | 1 | 15 Nov 2026 | 15 Nov 2026 | Moh. Rafif Zaki |
+| 61 | 1.6.2.1 | PPL-18-01 | Mendesain UI/UX Diskon Otomatis | Sedang | 1 | 11 Nov 2026 | 11 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 62 | 1.6.2.2 | PPL-18-02 | Mengembangkan Backend & API Diskon Otomatis | Sedang | 1 | 12 Nov 2026 | 12 Nov 2026 | Moh. Rafif Zaki |
+| 63 | 1.6.2.3 | PPL-18-03 | Mengintegrasikan Database Diskon Otomatis | Sedang | 2 | 13 Nov 2026 | 14 Nov 2026 | Moh. Rafif Zaki |
+| 64 | 1.6.2.4 | PPL-18-04 | Mengembangkan Frontend Diskon Otomatis | Sedang | 2 | 13 Nov 2026 | 14 Nov 2026 | Moh Nashrun Yasir |
+| 65 | 1.6.2.5 | PPL-18-05 | Menguji Diskon Otomatis | Sedang | 1 | 15 Nov 2026 | 15 Nov 2026 | M. Andhika Erdy Rabbani |
+| 66 | – | PPL-00-11 | Code Review, Integrasi & Sprint Review Sprint 2 | – | 1 | 15 Nov 2026 | 15 Nov 2026 | Seluruh Tim |
+
+### Sprint 3 - Manajemen Pesanan: Pembeli & Penjual
+
+- **Periode:** 16 Nov 2026 – 22 Nov 2026
+- **Komitmen:** 10 user story (32 SP)
+- **Jumlah task:** 30
+
+| No | WBS | Kode | Pekerjaan | Prioritas | Durasi (hari) | Mulai | Selesai | PIC |
+|---|---|---|---|---|---|---|---|---|
+| 67 | 1.4.1.1 | PPL-10-01 | Mendesain UI/UX Riwayat Pesanan | Tinggi | 1 | 16 Nov 2026 | 16 Nov 2026 | Moh Nashrun Yasir |
+| 68 | 1.4.1.2 | PPL-10-02 | Mengembangkan Backend & API Riwayat Pesanan | Tinggi | 1 | 16 Nov 2026 | 16 Nov 2026 | Saiful Rijal |
+| 69 | 1.4.1.3 | PPL-10-03 | Mengintegrasikan Database Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Saiful Rijal |
+| 70 | 1.4.1.4 | PPL-10-04 | Mengembangkan Frontend Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Mohammad Jefri Yusuf |
+| 71 | 1.4.1.5 | PPL-10-05 | Menguji Riwayat Pesanan | Tinggi | 1 | 18 Nov 2026 | 18 Nov 2026 | M. Andhika Erdy Rabbani |
+| 72 | 1.4.2.1 | PPL-11-01 | Mendesain UI/UX Detail Pesanan Pembeli | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Moh Nashrun Yasir |
+| 73 | 1.4.2.2 | PPL-11-02 | Mengembangkan Backend & API Detail Pesanan Pembeli | Tinggi | 2 | 19 Nov 2026 | 20 Nov 2026 | Saiful Rijal |
+| 74 | 1.4.2.3 | PPL-11-03 | Mengintegrasikan Database Detail Pesanan Pembeli | Tinggi | 1 | 21 Nov 2026 | 21 Nov 2026 | Saiful Rijal |
+| 75 | 1.4.2.4 | PPL-11-04 | Mengembangkan Frontend Detail Pesanan Pembeli | Tinggi | 2 | 20 Nov 2026 | 21 Nov 2026 | Mohammad Jefri Yusuf |
+| 76 | 1.4.2.5 | PPL-11-05 | Menguji Detail Pesanan Pembeli | Tinggi | 1 | 22 Nov 2026 | 22 Nov 2026 | Moh. Rafif Zaki |
+| 77 | 1.4.3.1 | PPL-12-01 | Mengembangkan Backend & API Notifikasi Email Pesanan | Sedang | 2 | 16 Nov 2026 | 17 Nov 2026 | Moh. Rafif Zaki |
+| 78 | 1.4.3.2 | PPL-12-02 | Mengintegrasikan Database Notifikasi Email Pesanan | Sedang | 1 | 18 Nov 2026 | 18 Nov 2026 | Moh. Rafif Zaki |
+| 79 | 1.4.3.3 | PPL-12-03 | Menguji Notifikasi Email Pesanan | Sedang | 1 | 19 Nov 2026 | 19 Nov 2026 | M. Andhika Erdy Rabbani |
+| 80 | 1.5.1.1 | PPL-13-01 | Mendesain UI/UX Daftar Pesanan (Tab Status) | Tinggi | 2 | 16 Nov 2026 | 17 Nov 2026 | Moh Nashrun Yasir |
+| 81 | 1.5.1.2 | PPL-13-02 | Mengembangkan Backend & API Daftar Pesanan (Tab Status) | Tinggi | 2 | 17 Nov 2026 | 18 Nov 2026 | Saiful Rijal |
+| 82 | 1.5.1.3 | PPL-13-03 | Mengintegrasikan Database Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Saiful Rijal |
+| 83 | 1.5.1.4 | PPL-13-04 | Mengembangkan Frontend Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Mohammad Jefri Yusuf |
+| 84 | 1.5.1.5 | PPL-13-05 | Menguji Daftar Pesanan (Tab Status) | Tinggi | 1 | 20 Nov 2026 | 20 Nov 2026 | M. Andhika Erdy Rabbani |
+| 85 | 1.5.2.1 | PPL-14-01 | Mendesain UI/UX Fitur Toko Libur | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 86 | 1.5.2.2 | PPL-14-02 | Mengembangkan Backend & API Fitur Toko Libur | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Moh. Rafif Zaki |
+| 87 | 1.5.2.3 | PPL-14-03 | Mengintegrasikan Database Fitur Toko Libur | Sedang | 1 | 21 Nov 2026 | 21 Nov 2026 | Moh. Rafif Zaki |
+| 88 | 1.5.2.4 | PPL-14-04 | Mengembangkan Frontend Fitur Toko Libur | Sedang | 1 | 21 Nov 2026 | 21 Nov 2026 | Moh Nashrun Yasir |
+| 89 | 1.5.2.5 | PPL-14-05 | Menguji Fitur Toko Libur | Sedang | 1 | 22 Nov 2026 | 22 Nov 2026 | M. Andhika Erdy Rabbani |
+| 90 | 1.5.3.1 | PPL-15-01 | Mengembangkan Backend & API Notifikasi Pesanan Masuk | Sedang | 1 | 19 Nov 2026 | 19 Nov 2026 | Saiful Rijal |
+| 91 | 1.5.3.2 | PPL-15-02 | Mengintegrasikan Database Notifikasi Pesanan Masuk | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Saiful Rijal |
+| 92 | 1.5.3.3 | PPL-15-03 | Menguji Notifikasi Pesanan Masuk | Sedang | 1 | 21 Nov 2026 | 21 Nov 2026 | M. Andhika Erdy Rabbani |
+| 93 | 1.5.4.1 | PPL-16-01 | Mengembangkan Backend & API Auto-Cancel Pesanan | Tinggi | 1 | 16 Nov 2026 | 16 Nov 2026 | Moh. Rafif Zaki |
+| 94 | 1.5.4.2 | PPL-16-02 | Mengintegrasikan Database Auto-Cancel Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Moh. Rafif Zaki |
+| 95 | 1.5.4.3 | PPL-16-03 | Menguji Auto-Cancel Pesanan | Tinggi | 1 | 18 Nov 2026 | 18 Nov 2026 | M. Andhika Erdy Rabbani |
+| 96 | – | PPL-00-12 | Code Review, Integrasi & Sprint Review Sprint 3 | – | 1 | 22 Nov 2026 | 22 Nov 2026 | Seluruh Tim |
+
+### Sprint 4 - Dashboard, Penyempurnaan & Luaran Proyek
+
+- **Periode:** 23 Nov 2026 – 30 Nov 2026
+- **Komitmen:** 2 user story (8 SP)
+- **Jumlah task:** 17
+
+| No | WBS | Kode | Pekerjaan | Prioritas | Durasi (hari) | Mulai | Selesai | PIC |
+|---|---|---|---|---|---|---|---|---|
+| 97 | 1.7.1.1 | PPL-19-01 | Mendesain UI/UX Dashboard Penjualan | Sedang | 2 | 23 Nov 2026 | 24 Nov 2026 | Moh Nashrun Yasir |
+| 98 | 1.7.1.2 | PPL-19-02 | Mengembangkan Backend & API Dashboard Penjualan | Sedang | 2 | 23 Nov 2026 | 24 Nov 2026 | Saiful Rijal |
+| 99 | 1.7.1.3 | PPL-19-03 | Mengintegrasikan Database Dashboard Penjualan | Sedang | 1 | 25 Nov 2026 | 25 Nov 2026 | Saiful Rijal |
+| 100 | 1.7.1.4 | PPL-19-04 | Mengembangkan Frontend Dashboard Penjualan | Sedang | 2 | 25 Nov 2026 | 26 Nov 2026 | Mohammad Jefri Yusuf |
+| 101 | 1.7.1.5 | PPL-19-05 | Menguji Dashboard Penjualan | Sedang | 1 | 27 Nov 2026 | 27 Nov 2026 | Moh. Rafif Zaki |
+| 102 | 1.7.2.1 | PPL-20-01 | Mendesain UI/UX Riwayat & Data Pelanggan | Rendah | 1 | 25 Nov 2026 | 25 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 103 | 1.7.2.2 | PPL-20-02 | Mengembangkan Backend & API Riwayat & Data Pelanggan | Rendah | 1 | 26 Nov 2026 | 26 Nov 2026 | Saiful Rijal |
+| 104 | 1.7.2.3 | PPL-20-03 | Mengintegrasikan Database Riwayat & Data Pelanggan | Rendah | 1 | 27 Nov 2026 | 27 Nov 2026 | Saiful Rijal |
+| 105 | 1.7.2.4 | PPL-20-04 | Mengembangkan Frontend Riwayat & Data Pelanggan | Rendah | 1 | 27 Nov 2026 | 27 Nov 2026 | Mohammad Jefri Yusuf |
+| 106 | 1.7.2.5 | PPL-20-05 | Menguji Riwayat & Data Pelanggan | Rendah | 1 | 28 Nov 2026 | 28 Nov 2026 | M. Andhika Erdy Rabbani |
+| 107 | – | PPL-00-13 | Code Review, Integrasi & Sprint Review Sprint 4 | – | 1 | 28 Nov 2026 | 28 Nov 2026 | Mohammad Jefri Yusuf |
+| 108 | – | PPL-00-14 | Pengujian Modul Sprint 1–3 | – | 4 | 23 Nov 2026 | 26 Nov 2026 | Moh. Rafif Zaki |
+| 109 | – | PPL-00-15 | Penyusunan Laporan Requirement Standar IEEE (SRS) | – | 6 | 23 Nov 2026 | 28 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 110 | – | PPL-00-16 | Praproduksi Video (Skrip & Storyboard) | – | 1 | 23 Nov 2026 | 23 Nov 2026 | M. Andhika Erdy Rabbani |
+| 111 | – | PPL-00-17 | Produksi & Editing Video Iklan/Branding | – | 4 | 24 Nov 2026 | 27 Nov 2026 | M. Andhika Erdy Rabbani |
+| 112 | – | PPL-00-18 | Testing Menyeluruh & Bug Fixing Seluruh Aplikasi | – | 1 | 28 Nov 2026 | 28 Nov 2026 | Mohammad Jefri Yusuf, Moh. Rafif Zaki, Moh Nashrun Yasir, Saiful Rijal |
+| 113 | – | PPL-00-19 | Persiapan Demo Integrasi & Presentasi UAS | – | 2 | 29 Nov 2026 | 30 Nov 2026 | Seluruh Tim |
+
+## Jadwal (Gantt)
+
+```mermaid
+gantt
+    title Jadwal Sprint — Masga Print Store
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    section Sprint 0
+    Persiapan Proyek :2026-10-26, 2026-11-01
+    section Sprint 1
+    Fondasi: Autentikasi & Katalog Produk :2026-11-02, 2026-11-08
+    section Sprint 2
+    Transaksi & Rule-Based System :2026-11-09, 2026-11-15
+    section Sprint 3
+    Manajemen Pesanan: Pembeli & Penjual :2026-11-16, 2026-11-22
+    section Sprint 4
+    Dashboard, Penyempurnaan & Luaran Proyek :2026-11-23, 2026-11-30
+```
+
+Gantt per task tersedia pada sheet `Gantt Chart` di file Excel sumber.
+
+## Beban Kerja per Anggota Tim
+
+Tidak termasuk task yang dikerjakan **Seluruh Tim** (perencanaan, code review, demo).
+
+| Anggota | Jumlah Task | Total Durasi (hari) |
+|---|---|---|
+| Saiful Rijal | 33 | 42 |
+| Moh. Rafif Zaki | 24 | 29 |
+| Mohammad Jefri Yusuf | 18 | 23 |
+| Moh Nashrun Yasir | 16 | 23 |
+| Moh. Ainur Ilyas Akbar | 10 | 17 |
+| M. Andhika Erdy Rabbani | 14 | 17 |

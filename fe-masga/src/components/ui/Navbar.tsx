@@ -1,0 +1,242 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useAuth } from '@/context/AuthContext';
+import { useCart } from '@/context/CartContext';
+import Logo from './Logo';
+import { Search, ShoppingCart, User, LogOut, Package, Shield, Menu, X } from 'lucide-react';
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { totalCount } = useCart();
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+
+  // Jangan render navbar default di halaman auth terisolasi
+  if (pathname === '/login' || pathname === '/daftar' || pathname === '/register' || pathname === '/admin/login') {
+    return null;
+  }
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/?q=${encodeURIComponent(searchQuery.trim())}#katalog`);
+    }
+  };
+
+  const isHomeActive = pathname === '/';
+  const isKatalogActive = pathname.startsWith('/katalog');
+
+  return (
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-2xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20 gap-4">
+          
+          {/* 1. Left: Logo Brand */}
+          <div className="shrink-0 flex items-center">
+            <Logo size="md" />
+          </div>
+
+          {/* 2. Navigation Menu Links (Desktop) */}
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#64748B]">
+            <Link
+              href="/"
+              className={`relative py-2 transition-colors hover:text-[#1677FF] ${
+                isHomeActive ? 'text-[#1677FF] font-semibold' : ''
+              }`}
+            >
+              Beranda
+              {isHomeActive && (
+                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1677FF] rounded-full" />
+              )}
+            </Link>
+
+            <Link
+              href="/#katalog"
+              className={`relative py-2 transition-colors hover:text-[#1677FF] ${
+                isKatalogActive ? 'text-[#1677FF] font-semibold' : ''
+              }`}
+            >
+              Katalog
+            </Link>
+
+            <a
+              href="#cara-pesan"
+              className="py-2 transition-colors hover:text-[#1677FF]"
+            >
+              Cara Pesan
+            </a>
+          </nav>
+
+          {/* 3. Search Bar (Center / Right) */}
+          <form
+            onSubmit={handleSearchSubmit}
+            className="hidden sm:flex items-center flex-1 max-w-xs relative"
+          >
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari produk..."
+              className="w-full pl-4 pr-10 py-2.5 bg-[#F8FAFC] hover:bg-[#F1F5F9] focus:bg-white text-xs sm:text-sm text-[#0F172A] rounded-full border border-[#E2E8F0] focus:border-[#1677FF] focus:outline-hidden focus:ring-2 focus:ring-[#1677FF]/20 transition-all placeholder:text-[#94A3B8]"
+            />
+            <button
+              type="submit"
+              className="absolute right-3 text-[#94A3B8] hover:text-[#1677FF] transition-colors cursor-pointer"
+              aria-label="Cari produk stiker"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+          </form>
+
+          {/* 4. Right: Cart Icon & Auth Action */}
+          <div className="flex items-center gap-4">
+            {/* Cart Icon with Red Badge (2 items by default) */}
+            <button
+              type="button"
+              onClick={() => {
+                if (!isAuthenticated) {
+                  router.push('/login?redirect=/');
+                } else {
+                  alert(`Keranjang Belanja: Ada ${totalCount} stiker di keranjang Anda.`);
+                }
+              }}
+              className="relative p-2.5 text-[#0F172A] hover:text-[#1677FF] transition-colors rounded-full hover:bg-[#EAF4FF] cursor-pointer"
+              aria-label="Keranjang belanja stiker"
+            >
+              <ShoppingCart className="w-5 h-5" />
+              {totalCount > 0 && (
+                <span className="absolute top-1 right-1 w-5 h-5 bg-[#EF4444] text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-xs">
+                  {totalCount}
+                </span>
+              )}
+            </button>
+
+            {/* Auth Button (Masuk or User Dropdown) */}
+            {isAuthenticated && user ? (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EAF4FF] hover:bg-[#C5E8FF]/60 border border-[#9ED9FF] text-[#1677FF] font-semibold text-xs transition-colors cursor-pointer"
+                >
+                  <div className="w-6 h-6 rounded-full bg-[#1677FF] text-white flex items-center justify-center text-xs font-bold">
+                    {user.name.charAt(0).toUpperCase()}
+                  </div>
+                  <span className="max-w-[100px] truncate">{user.name}</span>
+                </button>
+
+                {userDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-[#E2E8F0] py-2 z-50">
+                    <div className="px-4 py-2 border-b border-[#E2E8F0]">
+                      <p className="text-xs font-semibold text-[#0F172A] truncate">{user.name}</p>
+                      <p className="text-[11px] text-[#64748B] truncate">{user.email}</p>
+                    </div>
+
+                    {isAdmin && (
+                      <Link
+                        href="/admin"
+                        onClick={() => setUserDropdownOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2 text-xs text-[#1677FF] hover:bg-[#EAF4FF] font-medium"
+                      >
+                        <Shield className="w-3.5 h-3.5" />
+                        <span>Panel Admin</span>
+                      </Link>
+                    )}
+
+                    <Link
+                      href="/#riwayat"
+                      onClick={() => setUserDropdownOpen(false)}
+                      className="flex items-center gap-2 px-4 py-2 text-xs text-[#0F172A] hover:bg-[#F8FAFC]"
+                    >
+                      <Package className="w-3.5 h-3.5 text-[#64748B]" />
+                      <span>Riwayat Pesanan</span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUserDropdownOpen(false);
+                        logout();
+                      }}
+                      className="w-full flex items-center gap-2 px-4 py-2 text-xs text-red-600 hover:bg-red-50 text-left cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Keluar</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="px-6 py-2.5 bg-[#1677FF] hover:bg-[#0F6AF0] text-white font-semibold text-sm rounded-full shadow-[0_4px_14px_rgba(22,119,255,0.3)] hover:shadow-[0_6px_20px_rgba(22,119,255,0.4)] transition-all"
+              >
+                Masuk
+              </Link>
+            )}
+
+            {/* Mobile Hamburger Toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-[#64748B] hover:text-[#0F172A]"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+
+        </div>
+
+        {/* Mobile Dropdown Nav */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-[#E2E8F0] py-4 space-y-3">
+            <form onSubmit={handleSearchSubmit} className="relative">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari produk..."
+                className="w-full pl-4 pr-10 py-2 text-xs rounded-full bg-[#F8FAFC] border border-[#E2E8F0]"
+              />
+              <button type="submit" className="absolute right-3 top-2.5 text-[#94A3B8]">
+                <Search className="w-4 h-4" />
+              </button>
+            </form>
+
+            <nav className="flex flex-col gap-2 text-sm font-medium text-[#64748B]">
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 text-[#1677FF] font-semibold"
+              >
+                Beranda
+              </Link>
+              <Link
+                href="/#katalog"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-[#1677FF]"
+              >
+                Katalog
+              </Link>
+              <a
+                href="#cara-pesan"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-[#1677FF]"
+              >
+                Cara Pesan
+              </a>
+            </nav>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
