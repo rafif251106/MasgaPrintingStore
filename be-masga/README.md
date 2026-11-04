@@ -8,6 +8,7 @@ Backend REST API untuk platform e-commerce UMKM **Masga Printing** yang melayani
 
 Dokumentasi interaktif REST API yang telah diimplementasikan dapat diakses melalui:
 - **URL:** `http://127.0.0.1:8000/api-documentation.html`
+- **Web Tester UI:** `http://127.0.0.1:8000/test-ui.html` (Testing interaktif via browser)
 - **File:** `public/api-documentation.html`
 
 Memuat spesifikasi endpoint, parameter input, format payload JSON, serta contoh response sukses dan error.
@@ -32,6 +33,22 @@ Seluruh skema database (18 tabel sesuai ERD + personal access tokens) telah dibu
 - `carts`, `cart_items`, `orders`, `order_items`, `order_status_logs`
 - `shipments`, `payments`
 - `discount_rules`, `stock_alerts`, `notifications`, `store_settings`
+
+### 3. Profil Pengguna & Verifikasi Email (API)
+- **Lihat Profil** (`GET /api/profile`): Mengambil profil lengkap user (nama, email, no. telepon, role, auth provider, status verifikasi email, url foto profil, dan jumlah alamat tersimpan).
+- **Perbarui Profil** (`PUT /api/profile`): Memperbarui nama dan nomor telepon pengguna dengan pembersihan sanitasi anti-XSS.
+- **Unggah Foto Profil** (`POST /api/profile/photo`): Mengunggah foto profil (JPG/JPEG/PNG/WEBP, maks 2MB, resolusi 50x50 s/d 2000x2000 px) serta otomatis menghapus foto profil lama dari storage.
+- **Hapus Foto Profil** (`DELETE /api/profile/photo`): Menghapus file foto profil dari disk penyimpanan dan mengosongkan path pada database.
+- **Kirim Email Verifikasi** (`POST /api/profile/send-verification`): Menghasilkan token verifikasi email (64 karakter hex) untuk verifikasi akun pengguna.
+- **Verifikasi Email** (`POST /api/profile/verify-email`): Memvalidasi token verifikasi menggunakan `hash_equals` dan memperbarui `email_verified_at`.
+
+### 4. Manajemen Alamat Pengiriman Pembeli (API)
+- **Daftar Alamat** (`GET /api/addresses`): Mengambil semua alamat tersimpan milik user (alamat default diposisikan teratas).
+- **Tambah Alamat** (`POST /api/addresses`): Menambahkan alamat baru. Alamat pertama otomatis menjadi default; bila diset default, otomatis melepaskan default pada alamat lama via database transaction.
+- **Detail Alamat** (`GET /api/addresses/{id}`): Mengambil detail data alamat tertentu dengan validasi hak akses kepemilikan (404 jika bukan milik user).
+- **Perbarui Alamat** (`PUT /api/addresses/{id}`): Memperbarui data alamat dengan sanitasi input anti-XSS.
+- **Hapus Alamat** (`DELETE /api/addresses/{id}`): Menghapus alamat. Jika alamat default dihapus, alamat berikutnya otomatis dipromosikan sebagai default.
+- **Set Alamat Default** (`PATCH /api/addresses/{id}/set-default`): Menetapkan alamat tertentu sebagai alamat pengiriman utama.
 
 ---
 
