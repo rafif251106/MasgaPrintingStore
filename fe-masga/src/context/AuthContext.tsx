@@ -14,7 +14,7 @@ interface AuthContextType {
   login: (payload: LoginPayload) => Promise<ApiResponse<AuthSuccessData>>;
   adminLogin: (payload: LoginPayload) => Promise<ApiResponse<AuthSuccessData>>;
   register: (payload: RegisterPayload) => Promise<ApiResponse<AuthSuccessData>>;
-  loginWithGoogle: () => Promise<ApiResponse<AuthSuccessData>>;
+  loginWithGoogle: (credential: string) => Promise<ApiResponse<AuthSuccessData>>;
   logout: () => Promise<void>;
 }
 
@@ -29,18 +29,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const storedToken = localStorage.getItem(TOKEN_KEY);
-      const storedUser = localStorage.getItem(USER_KEY);
-      if (storedToken && storedUser) {
-        setToken(storedToken);
-        setUser(JSON.parse(storedUser));
+    let active = true;
+
+    async function restoreSession() {
+      try {
+        const storedToken = localStorage.getItem(TOKEN_KEY);
+        const storedUser = localStorage.getItem(USER_KEY);
+        if (storedToken && storedUser) {
+          const cachedUser = JSON.parse(storedUser) as User;
+          if (active) {
+            setToken(storedToken);
+            setUser(cachedUser);
+          }
+
+          const response = await authService.getCurrentUser(storedToken);
+          if (response.success && response.data && active) {
+            setUser(response.data);
+            localStorage.setItem(USER_KEY, JSON.stringify(response.data));
+          } else if (response.status === 401 && active) {
+            localStorage.removeItem(TOKEN_KEY);
+            localStorage.removeItem(USER_KEY);
+            setToken(null);
+            setUser(null);
+          }
+        }
+      } catch (e) {
+        console.warn('Gagal memuat sesi autentikasi dari localStorage', e);
+      } finally {
+        if (active) setIsLoading(false);
       }
-    } catch (e) {
-      console.warn('Gagal memuat sesi autentikasi dari localStorage', e);
-    } finally {
-      setIsLoading(false);
     }
+
+    void restoreSession();
+    return () => { active = false; };
   }, []);
 
   const saveSession = (newToken: string, newUser: User) => {
@@ -104,9 +125,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return res;
   };
 
-  const loginWithGoogle = async (): Promise<ApiResponse<AuthSuccessData>> => {
+  const loginWithGoogle = async (credential: string): Promise<ApiResponse<AuthSuccessData>> => {
     setIsLoading(true);
-    const res = await authService.loginWithGoogle();
+    const res = await authService.loginWithGoogle(credential);
     if (res.success && res.data) {
       saveSession(res.data.token, res.data.user);
     }

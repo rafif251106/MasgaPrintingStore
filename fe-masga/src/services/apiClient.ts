@@ -1,9 +1,9 @@
 /**
  * API Client untuk komunikasi dengan backend Laravel be-masga
- * Base URL: http://localhost:8000/api (dapat dikonfigurasi via NEXT_PUBLIC_API_URL)
+ * Base URL dapat dikonfigurasi via NEXT_PUBLIC_API_URL.
  */
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api';
 
 export interface ApiResponse<T = unknown> {
   success: boolean;
@@ -21,10 +21,14 @@ export async function request<T>(
   const url = `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
 
   const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
     'Accept': 'application/json',
     ...(options.headers as Record<string, string>),
   };
+
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
+  if (!isFormData && options.body !== undefined && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
 
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
@@ -64,7 +68,7 @@ export async function request<T>(
     console.warn(`[API Client] Koneksi ke backend gagal di ${url}:`, err);
     return {
       success: false,
-      error: 'Tidak dapat terhubung ke server backend Laravel (http://localhost:8000). Mode fallback frontend diaktifkan.',
+      error: `Tidak dapat terhubung ke server backend (${API_BASE_URL}). Pastikan Laravel berjalan dan URL API dapat diakses dari browser.`,
       status: 0,
     };
   }

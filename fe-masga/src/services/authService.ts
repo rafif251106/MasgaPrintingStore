@@ -73,28 +73,12 @@ export const authService = {
     }, token);
   },
 
-  /**
-   * PPL-01A: Login dengan Akun Google
-   * // TODO: menunggu endpoint backend OAuth Google di be-masga
-   * Saat ini menggunakan fallback simulasi terverifikasi di frontend
-   * Akun otomatis dibuat saat pertama login tanpa meminta data tambahan sesuai kriteria penerimaan.
-   */
-  async loginWithGoogle(): Promise<ApiResponse<AuthSuccessData>> {
-    await new Promise((r) => setTimeout(r, 800));
-    const googleUser: User = {
-      id: 88,
-      name: 'Pembeli Google Masga',
-      email: 'pembeli.google@gmail.com',
-      phone: '081298765432',
-      role: 'pembeli',
-      auth_provider: 'google',
-      created_at: new Date().toISOString(),
-    };
-    const token = 'google_oauth_fallback_' + Math.random().toString(36).substring(2);
-    return {
-      success: true,
-      data: { user: googleUser, token },
-    };
+  /** Login Google menggunakan credential ID token dari Google Identity Services. */
+  async loginWithGoogle(credential: string): Promise<ApiResponse<AuthSuccessData>> {
+    return request<AuthSuccessData>('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ credential }),
+    });
   },
 };
 

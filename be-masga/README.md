@@ -22,9 +22,12 @@ Saat ini backend telah mengimplementasikan modul autentikasi dasar dan skema dat
 ### 1. Autentikasi Pengguna (API)
 - **Registrasi Pembeli** (`POST /api/register`): Validasi nama, email unik, password terenkripsi, dan nomor telepon opsional.
 - **Login Pembeli** (`POST /api/login`): Verifikasi kredensial email & password serta penerbitan token autentikasi.
+- **Login/Daftar Google** (`POST /api/auth/google`): Memverifikasi ID token Google di backend, menghubungkan akun dengan email terverifikasi, lalu membuat akun pembeli bila belum ada.
 - **Login Admin** (`POST /api/admin/login`): Autentikasi khusus akun admin (role `penjual`) dengan token ber-ability `admin`. Akun pembeli ditolak (403).
 - **Logout Pengguna** (`POST /api/logout`): Invalidation/keluar dari sesi aktif.
 - **Profil Pengguna** (`GET /api/user`): Mengambil data profil pengguna yang terautentikasi via Bearer Token.
+
+Untuk Google Login, gunakan OAuth Client ID tipe Web yang sama pada `GOOGLE_CLIENT_ID` di `.env` backend dan `NEXT_PUBLIC_GOOGLE_CLIENT_ID` di `fe-masga/.env.local`. Tambahkan origin frontend (contoh `http://localhost:3000`) pada Authorized JavaScript origins di Google Cloud Console. Backend memverifikasi tanda tangan, audience, expiry, dan issuer ID token sebelum menerbitkan Sanctum token.
 
 ### 2. Skema Database & Migrasi
 Seluruh skema database (18 tabel sesuai ERD + personal access tokens) telah dibuat file migrasinya di `database/migrations`:
@@ -37,8 +40,10 @@ Seluruh skema database (18 tabel sesuai ERD + personal access tokens) telah dibu
 ### 3. Profil Pengguna & Verifikasi Email (API)
 - **Lihat Profil** (`GET /api/profile`): Mengambil profil lengkap user (nama, email, no. telepon, role, auth provider, status verifikasi email, url foto profil, dan jumlah alamat tersimpan).
 - **Perbarui Profil** (`PUT /api/profile`): Memperbarui nama dan nomor telepon pengguna dengan pembersihan sanitasi anti-XSS.
-- **Unggah Foto Profil** (`POST /api/profile/photo`): Mengunggah foto profil (JPG/JPEG/PNG/WEBP, maks 2MB, resolusi 50x50 s/d 2000x2000 px) serta otomatis menghapus foto profil lama dari storage.
-- **Hapus Foto Profil** (`DELETE /api/profile/photo`): Menghapus file foto profil dari disk penyimpanan dan mengosongkan path pada database.
+- **Unggah Foto Profil** (`POST /api/profile/photo`): Mengunggah foto profil (JPG/JPEG/PNG/WEBP, maks 2MB, resolusi 50x50 s/d 2000x2000 px) ke Cloudinary dan menyimpan URL foto.
+- **Hapus Foto Profil** (`DELETE /api/profile/photo`): Menghapus foto profil dari Cloudinary dan mengosongkan URL pada database.
+
+Tambahkan kredensial Cloudinary ke `.env` backend (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, dan `CLOUDINARY_API_SECRET`). Endpoint foto tetap menerima multipart form-data dengan field `photo`; respons dan `GET /api/profile` mengembalikan URL HTTPS Cloudinary pada `profile_photo_url`.
 - **Kirim Email Verifikasi** (`POST /api/profile/send-verification`): Menghasilkan token verifikasi email (64 karakter hex) untuk verifikasi akun pengguna.
 - **Verifikasi Email** (`POST /api/profile/verify-email`): Memvalidasi token verifikasi menggunakan `hash_equals` dan memperbarui `email_verified_at`.
 
@@ -158,8 +163,8 @@ Modul backend API untuk pengelolaan profil pengguna, foto profil, simulasi verif
 - **`app/Http/Controllers/ProfileController.php`**:
   - `GET /api/profile` - Menampilkan profil user terotentikasi.
   - `PUT /api/profile` - Memperbarui nama dan nomor HP dengan sanitasi anti-XSS.
-  - `POST /api/profile/photo` - Mengunggah / mengganti foto profil ke storage disk `public`.
-  - `DELETE /api/profile/photo` - Menghapus foto profil dari storage dan database.
+  - `POST /api/profile/photo` - Mengunggah / mengganti foto profil ke Cloudinary.
+  - `DELETE /api/profile/photo` - Menghapus foto profil dari Cloudinary dan database.
   - `POST /api/profile/send-verification` - Mengirim (generate) token verifikasi email (64-char hex).
   - `POST /api/profile/verify-email` - Memverifikasi email menggunakan token (`hash_equals`).
 - **`app/Http/Controllers/AddressController.php`**:
