@@ -1311,12 +1311,39 @@
                     >
                 </div>
                 <div class="side-group">
+                    <p class="side-label">Katalog Produk</p>
+                    <a class="side-link" href="#home"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-get">GET</span
+                            ><span>Beranda</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#categories"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-get">GET</span
+                            ><span>Kategori</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#products"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-get">GET</span
+                            ><span>Katalog Produk</span></span
+                        ></a
+                    >
+                    <a class="side-link" href="#product-detail"
+                        ><span class="side-endpoint"
+                            ><span class="side-method method-get">GET</span
+                            ><span>Detail Produk</span></span
+                        ></a
+                    >
+                </div>
+                <div class="side-group">
                     <p class="side-label">
                         API Reference
                     </p>
                     <a class="side-link" href="#api-reference"
                         ><span>All endpoints</span
-                        ><span class="side-count">18</span></a
+                        ><span class="side-count">22</span></a
                     >
                     <a class="side-link" href="#register"
                         ><span class="side-endpoint"
@@ -1632,9 +1659,54 @@
                                         Masga Printing Store.
                                     </p>
                                 </div>
-                                <span class="version-pill">18 endpoints</span>
+                                <span class="version-pill">22 endpoints</span>
                             </div>
                             <div class="endpoint-list" id="endpoint-list">
+                                <!-- Modul Katalog Publik -->
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="home beranda katalog publik store toko libur kategori produk terbaru promo get api home"
+                                    href="#home"
+                                    ><code class="endpoint-path">/api/home</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Public</span
+                                    ><span class="endpoint-desc"
+                                        >Data beranda: status toko, kategori, produk terbaru &amp; promo</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="categories kategori daftar kategori produk get api categories"
+                                    href="#categories"
+                                    ><code class="endpoint-path">/api/categories</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Public</span
+                                    ><span class="endpoint-desc"
+                                        >Daftar kategori beserta jumlah produk aktif</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="products katalog produk daftar cari filter sort harga kategori pencarian get api products"
+                                    href="#products"
+                                    ><code class="endpoint-path">/api/products</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Public</span
+                                    ><span class="endpoint-desc"
+                                        >Katalog produk dengan pencarian, filter, sort &amp; pagination</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="product detail produk varian ukuran template desain get api products id"
+                                    href="#product-detail"
+                                    ><code class="endpoint-path">/api/products/{id}</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Public</span
+                                    ><span class="endpoint-desc"
+                                        >Detail produk, varian ukuran &amp; template desain aktif</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
                                 <a
                                     class="endpoint-row searchable"
                                     data-search="register registrasi buyer pembeli post api register"
@@ -4523,6 +4595,539 @@ echo $response;</code></pre>
                             </div>
                         </section>
 
+                        <!-- Katalog Publik: GET /api/home -->
+                        <section class="endpoint-detail searchable" id="home" data-search="home beranda katalog publik store toko libur kategori produk terbaru promo get api home">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Katalog Produk</p>
+                                    <h2>Data Beranda</h2>
+                                    <p class="section-desc">Mengambil data beranda publik: status toko (termasuk mode libur), statistik katalog, daftar kategori, produk terbaru, dan produk yang sedang promo. Tidak memerlukan login.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get">GET</span>
+                                            <h3>/api/home</h3>
+                                        </div>
+                                        <p>Data awal untuk halaman beranda pembeli.</p>
+                                    </div>
+                                    <span class="auth-public">No Auth</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/home</code></div>
+                                        <div class="meta-box"><span>Authentication</span><code>Tidak diperlukan</code></div>
+                                    </div>
+
+                                    <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="home-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/home" \
+  -H "Accept: application/json"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/home", {
+    method: "GET",
+    headers: {
+        "Accept": "application/json"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL =&gt; "http://localhost:8000/api/home",
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_HTTPHEADER =&gt; [
+        "Accept: application/json"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="home-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Data beranda berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"store"</span>: {
+      <span class="token-key">"is_holiday"</span>: <span class="token-keyword">false</span>,
+      <span class="token-key">"is_open"</span>: <span class="token-keyword">true</span>,
+      <span class="token-key">"holiday_message"</span>: <span class="token-null">null</span>,
+      <span class="token-key">"auto_cancel_hours"</span>: <span class="token-number">24</span>,
+      <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-05T02:00:00.000000Z"</span>
+    },
+    <span class="token-key">"stats"</span>: {
+      <span class="token-key">"total_products"</span>: <span class="token-number">12</span>,
+      <span class="token-key">"total_categories"</span>: <span class="token-number">3</span>
+    },
+    <span class="token-key">"categories"</span>: [
+      {
+        <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+        <span class="token-key">"name"</span>: <span class="token-string">"Stiker"</span>,
+        <span class="token-key">"slug"</span>: <span class="token-string">"stiker"</span>,
+        <span class="token-key">"products_count"</span>: <span class="token-number">8</span>
+      }
+    ],
+    <span class="token-key">"new_products"</span>: [
+      {
+        <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+        <span class="token-key">"name"</span>: <span class="token-string">"Stiker Vinyl"</span>,
+        <span class="token-key">"image_url"</span>: <span class="token-string">"https://example.com/products/stiker.jpg"</span>,
+        <span class="token-key">"category"</span>: { <span class="token-key">"id"</span>: <span class="token-number">1</span>, <span class="token-key">"name"</span>: <span class="token-string">"Stiker"</span>, <span class="token-key">"slug"</span>: <span class="token-string">"stiker"</span> },
+        <span class="token-key">"price_min"</span>: <span class="token-number">20000</span>,
+        <span class="token-key">"price_max"</span>: <span class="token-number">35000</span>,
+        <span class="token-key">"total_stock"</span>: <span class="token-number">25</span>,
+        <span class="token-key">"is_in_stock"</span>: <span class="token-keyword">true</span>,
+        <span class="token-key">"variants_count"</span>: <span class="token-number">2</span>,
+        <span class="token-key">"variants"</span>: [
+          {
+            <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+            <span class="token-key">"size_label"</span>: <span class="token-string">"10x10 cm"</span>,
+            <span class="token-key">"width_mm"</span>: <span class="token-number">100</span>,
+            <span class="token-key">"height_mm"</span>: <span class="token-number">100</span>,
+            <span class="token-key">"weight_gram"</span>: <span class="token-number">50</span>,
+            <span class="token-key">"price"</span>: <span class="token-number">20000</span>,
+            <span class="token-key">"stock"</span>: <span class="token-number">10</span>,
+            <span class="token-key">"is_active"</span>: <span class="token-keyword">true</span>
+          }
+        ],
+        <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-05T01:00:00.000000Z"</span>,
+        <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-05T01:00:00.000000Z"</span>
+      }
+    ],
+    <span class="token-key">"promo_products"</span>: []
+  }
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Katalog Publik: GET /api/categories -->
+                        <section class="endpoint-detail searchable" id="categories" data-search="categories kategori daftar kategori produk get api categories">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Katalog Produk</p>
+                                    <h2>Daftar Kategori</h2>
+                                    <p class="section-desc">Menampilkan seluruh kategori beserta jumlah produk aktif di dalamnya. Digunakan untuk filter katalog.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get">GET</span>
+                                            <h3>/api/categories</h3>
+                                        </div>
+                                        <p>Daftar kategori publik untuk navigasi katalog.</p>
+                                    </div>
+                                    <span class="auth-public">No Auth</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/categories</code></div>
+                                        <div class="meta-box"><span>Authentication</span><code>Tidak diperlukan</code></div>
+                                    </div>
+
+                                    <p class="subheading">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="categories-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/categories" \
+  -H "Accept: application/json"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/categories", {
+    method: "GET",
+    headers: {
+        "Accept": "application/json"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL =&gt; "http://localhost:8000/api/categories",
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_HTTPHEADER =&gt; [
+        "Accept: application/json"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="categories-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Daftar kategori berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: [
+    {
+      <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+      <span class="token-key">"name"</span>: <span class="token-string">"Stiker"</span>,
+      <span class="token-key">"slug"</span>: <span class="token-string">"stiker"</span>,
+      <span class="token-key">"products_count"</span>: <span class="token-number">8</span>
+    },
+    {
+      <span class="token-key">"id"</span>: <span class="token-number">2</span>,
+      <span class="token-key">"name"</span>: <span class="token-string">"Banner"</span>,
+      <span class="token-key">"slug"</span>: <span class="token-string">"banner"</span>,
+      <span class="token-key">"products_count"</span>: <span class="token-number">4</span>
+    }
+  ]
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Katalog Publik: GET /api/products -->
+                        <section class="endpoint-detail searchable" id="products" data-search="products katalog produk daftar cari filter sort harga kategori pencarian get api products">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Katalog Produk</p>
+                                    <h2>Katalog Produk</h2>
+                                    <p class="section-desc">Menampilkan produk aktif dengan pencarian, filter kategori, filter harga, filter stok, pengurutan, dan pagination. Hanya varian aktif yang disertakan dan <code>cost_price</code> tidak pernah diekspos ke publik.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get">GET</span>
+                                            <h3>/api/products</h3>
+                                        </div>
+                                        <p>Katalog produk publik yang dapat diakses tamu.</p>
+                                    </div>
+                                    <span class="auth-public">No Auth</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/products</code></div>
+                                        <div class="meta-box"><span>Authentication</span><code>Tidak diperlukan</code></div>
+                                    </div>
+
+                                    <p class="subheading">Query Parameters</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>q</code></td><td>string</td><td>Opsional</td><td>Pencarian pada nama produk, deskripsi, dan nama kategori.</td></tr>
+                                            <tr><td><code>category</code></td><td>string</td><td>Opsional</td><td>Filter berdasarkan slug kategori, contoh <code>stiker</code>.</td></tr>
+                                            <tr><td><code>category_id</code></td><td>integer</td><td>Opsional</td><td>Filter berdasarkan ID kategori.</td></tr>
+                                            <tr><td><code>min_price</code></td><td>numeric</td><td>Opsional</td><td>Harga minimum varian aktif.</td></tr>
+                                            <tr><td><code>max_price</code></td><td>numeric</td><td>Opsional</td><td>Harga maksimum varian aktif. Harus &ge; <code>min_price</code>.</td></tr>
+                                            <tr><td><code>in_stock</code></td><td>boolean</td><td>Opsional</td><td><code>true</code>/<code>1</code> untuk hanya menampilkan produk yang memiliki stok.</td></tr>
+                                            <tr><td><code>sort</code></td><td>string</td><td>Opsional</td><td><code>latest</code>, <code>price_asc</code>, <code>price_desc</code>, atau <code>name</code>. Alias: <code>terbaru</code>, <code>harga_terendah</code>, <code>harga_tertinggi</code>, <code>nama</code>.</td></tr>
+                                            <tr><td><code>per_page</code></td><td>integer</td><td>Opsional</td><td>Jumlah item per halaman. Default <code>12</code>, maksimal <code>50</code>.</td></tr>
+                                            <tr><td><code>page</code></td><td>integer</td><td>Opsional</td><td>Nomor halaman. Default <code>1</code>.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="products-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/products?q=stiker&amp;category=stiker&amp;sort=price_asc&amp;per_page=12" \
+  -H "Accept: application/json"</code></pre>
+                                        <pre data-code="node"><code>const params = new URLSearchParams({
+    q: "stiker",
+    category: "stiker",
+    sort: "price_asc",
+    per_page: "12"
+});
+
+const response = await fetch(`http://localhost:8000/api/products?${params}`, {
+    method: "GET",
+    headers: {
+        "Accept": "application/json"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL =&gt; "http://localhost:8000/api/products?q=stiker&amp;category=stiker&amp;sort=price_asc&amp;per_page=12",
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_HTTPHEADER =&gt; [
+        "Accept: application/json"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="products-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Daftar produk berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: [
+    {
+      <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+      <span class="token-key">"name"</span>: <span class="token-string">"Stiker Vinyl"</span>,
+      <span class="token-key">"description"</span>: <span class="token-string">"Stiker custom tahan air."</span>,
+      <span class="token-key">"image_url"</span>: <span class="token-string">"https://example.com/products/stiker.jpg"</span>,
+      <span class="token-key">"category"</span>: { <span class="token-key">"id"</span>: <span class="token-number">1</span>, <span class="token-key">"name"</span>: <span class="token-string">"Stiker"</span>, <span class="token-key">"slug"</span>: <span class="token-string">"stiker"</span> },
+      <span class="token-key">"price_min"</span>: <span class="token-number">20000</span>,
+      <span class="token-key">"price_max"</span>: <span class="token-number">35000</span>,
+      <span class="token-key">"total_stock"</span>: <span class="token-number">25</span>,
+      <span class="token-key">"is_in_stock"</span>: <span class="token-keyword">true</span>,
+      <span class="token-key">"variants_count"</span>: <span class="token-number">2</span>,
+      <span class="token-key">"variants"</span>: [
+        {
+          <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+          <span class="token-key">"size_label"</span>: <span class="token-string">"10x10 cm"</span>,
+          <span class="token-key">"width_mm"</span>: <span class="token-number">100</span>,
+          <span class="token-key">"height_mm"</span>: <span class="token-number">100</span>,
+          <span class="token-key">"weight_gram"</span>: <span class="token-number">50</span>,
+          <span class="token-key">"price"</span>: <span class="token-number">20000</span>,
+          <span class="token-key">"stock"</span>: <span class="token-number">10</span>,
+          <span class="token-key">"is_active"</span>: <span class="token-keyword">true</span>
+        }
+      ],
+      <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-05T01:00:00.000000Z"</span>,
+      <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-05T01:00:00.000000Z"</span>
+    }
+  ],
+  <span class="token-key">"meta"</span>: {
+    <span class="token-key">"current_page"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"per_page"</span>: <span class="token-number">12</span>,
+    <span class="token-key">"total"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"last_page"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"from"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"to"</span>: <span class="token-number">1</span>
+  },
+  <span class="token-key">"links"</span>: {
+    <span class="token-key">"first"</span>: <span class="token-string">"http://localhost:8000/api/products?page=1"</span>,
+    <span class="token-key">"last"</span>: <span class="token-string">"http://localhost:8000/api/products?page=1"</span>,
+    <span class="token-key">"prev"</span>: <span class="token-null">null</span>,
+    <span class="token-key">"next"</span>: <span class="token-null">null</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Harga maksimum harus lebih besar atau sama dengan harga minimum."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Katalog Publik: GET /api/products/{id} -->
+                        <section class="endpoint-detail searchable" id="product-detail" data-search="product detail produk varian ukuran template desain get api products id">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Katalog Produk</p>
+                                    <h2>Detail Produk</h2>
+                                    <p class="section-desc">Menampilkan detail satu produk aktif beserta seluruh varian ukuran aktif, template desain aktif, jenis desain yang tersedia, dan produk terkait dari kategori yang sama.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get">GET</span>
+                                            <h3>/api/products/{id}</h3>
+                                        </div>
+                                        <p>Detail produk publik untuk halaman pemilihan varian.</p>
+                                    </div>
+                                    <span class="auth-public">No Auth</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/products/{id}</code></div>
+                                        <div class="meta-box"><span>Authentication</span><code>Tidak diperlukan</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter URL</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code></td><td>integer</td><td>Wajib</td><td>ID produk aktif yang ingin dilihat.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="product-detail-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/products/1" \
+  -H "Accept: application/json"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/products/1", {
+    method: "GET",
+    headers: {
+        "Accept": "application/json"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL =&gt; "http://localhost:8000/api/products/1",
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_HTTPHEADER =&gt; [
+        "Accept: application/json"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="product-detail-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Detail produk berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"name"</span>: <span class="token-string">"Stiker Vinyl"</span>,
+    <span class="token-key">"description"</span>: <span class="token-string">"Stiker custom tahan air."</span>,
+    <span class="token-key">"image_url"</span>: <span class="token-string">"https://example.com/products/stiker.jpg"</span>,
+    <span class="token-key">"category"</span>: { <span class="token-key">"id"</span>: <span class="token-number">1</span>, <span class="token-key">"name"</span>: <span class="token-string">"Stiker"</span>, <span class="token-key">"slug"</span>: <span class="token-string">"stiker"</span> },
+    <span class="token-key">"price_min"</span>: <span class="token-number">20000</span>,
+    <span class="token-key">"price_max"</span>: <span class="token-number">35000</span>,
+    <span class="token-key">"total_stock"</span>: <span class="token-number">25</span>,
+    <span class="token-key">"is_in_stock"</span>: <span class="token-keyword">true</span>,
+    <span class="token-key">"variants_count"</span>: <span class="token-number">2</span>,
+    <span class="token-key">"variants"</span>: [
+      {
+        <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+        <span class="token-key">"size_label"</span>: <span class="token-string">"10x10 cm"</span>,
+        <span class="token-key">"width_mm"</span>: <span class="token-number">100</span>,
+        <span class="token-key">"height_mm"</span>: <span class="token-number">100</span>,
+        <span class="token-key">"weight_gram"</span>: <span class="token-number">50</span>,
+        <span class="token-key">"price"</span>: <span class="token-number">20000</span>,
+        <span class="token-key">"stock"</span>: <span class="token-number">10</span>,
+        <span class="token-key">"is_active"</span>: <span class="token-keyword">true</span>
+      }
+    ],
+    <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-05T01:00:00.000000Z"</span>,
+    <span class="token-key">"updated_at"</span>: <span class="token-string">"2026-11-05T01:00:00.000000Z"</span>,
+    <span class="token-key">"design_types"</span>: [<span class="token-string">"template"</span>, <span class="token-string">"custom"</span>],
+    <span class="token-key">"design_templates"</span>: [
+      {
+        <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+        <span class="token-key">"name"</span>: <span class="token-string">"Template A"</span>,
+        <span class="token-key">"image_url"</span>: <span class="token-string">"https://example.com/templates/a.jpg"</span>
+      }
+    ],
+    <span class="token-key">"related_products"</span>: [
+      {
+        <span class="token-key">"id"</span>: <span class="token-number">2</span>,
+        <span class="token-key">"name"</span>: <span class="token-string">"Stiker Hologram"</span>,
+        <span class="token-key">"price_min"</span>: <span class="token-number">30000</span>,
+        <span class="token-key">"price_max"</span>: <span class="token-number">45000</span>,
+        <span class="token-key">"is_in_stock"</span>: <span class="token-keyword">true</span>
+      }
+    ]
+  }
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Produk tidak ditemukan."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
                         <section class="section" id="response-info">
                             <div class="section-heading">
                                 <div>
@@ -4594,6 +5199,10 @@ echo $response;</code></pre>
                         <a href="#overview">Overview</a>
                         <a href="#getting-started">Getting Started</a>
                         <a href="#authentication">Authentication</a>
+                        <a href="#home">Beranda</a>
+                        <a href="#categories">Kategori</a>
+                        <a href="#products">Katalog Produk</a>
+                        <a href="#product-detail">Detail Produk</a>
                         <a href="#api-reference">API Reference</a>
                         <a href="#register">Register</a>
                         <a href="#login">Login</a>
@@ -4777,7 +5386,7 @@ echo $response;</code></pre>
             // Mark the current sidebar link while scrolling.
             const sections = [
                 ...document.querySelectorAll(
-                    "#overview, #getting-started, #authentication, #api-reference, #register, #login, #google-login, #admin-login, #logout, #user-profile, #profile-show, #profile-update, #profile-photo, #profile-photo-delete, #profile-send-verification, #profile-verify-email, #address-index, #address-store, #address-show, #address-update, #address-destroy, #address-set-default, #response-info",
+                    "#overview, #getting-started, #authentication, #home, #categories, #products, #product-detail, #api-reference, #register, #login, #google-login, #admin-login, #logout, #user-profile, #profile-show, #profile-update, #profile-photo, #profile-photo-delete, #profile-send-verification, #profile-verify-email, #address-index, #address-store, #address-show, #address-update, #address-destroy, #address-set-default, #response-info",
                 ),
             ];
             const sideLinks = [
