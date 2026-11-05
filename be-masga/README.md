@@ -179,3 +179,60 @@ Modul backend API untuk pengelolaan profil pengguna, foto profil, simulasi verif
 - **`tests/Feature/ProfileTest.php`**: 12 skenario pengujian endpoint profil, sanitasi XSS, validasi file, dan token verifikasi.
 - **`tests/Feature/AddressTest.php`**: 16 skenario pengujian CRUD alamat, isolasi antar-pengguna, validasi koordinat GPS, dan logika default address.
 - **Hasil Pengujian**: 37 tests, 124 assertions, **0 errors, 0 failures (100% Passed)**.
+
+---
+
+## PPL-06-02: Mengembangkan Backend & API Kelola Produk (Admin)
+
+Modul backend API untuk pengelolaan produk, varian ukuran, template desain, dan kategori oleh admin (role `penjual`).
+
+### Ringkasan Perubahan
+
+#### 1. Middleware & Otorisasi
+- **`app/Http/Middleware/EnsureUserIsAdmin.php`**: Memastikan pengguna terautentikasi memiliki role `penjual`. Pengguna lain mendapat `403`.
+- **`bootstrap/app.php`**: Alias middleware `admin` didaftarkan dan digunakan bersama `auth:sanctum`.
+
+#### 2. Form Requests
+- **Produk**: `StoreProductRequest`, `UpdateProductRequest`.
+- **Varian**: `StoreProductVariantRequest`, `UpdateProductVariantRequest`, `UpdateVariantStockRequest`.
+- **Template desain**: `StoreDesignTemplateRequest`, `UpdateDesignTemplateRequest`.
+- **Kategori**: `StoreCategoryRequest`, `UpdateCategoryRequest`.
+- **Gambar produk**: `UploadProductImageRequest` (JPEG/PNG/JPG/WEBP, maks 3MB, dimensi 50x50 s.d. 4000x4000 px).
+
+#### 3. Controller & Endpoint API Baru (`routes/api.php`)
+Semua endpoint di bawah ini memerlukan Bearer token admin dan role `penjual`.
+
+- **`app/Http/Controllers/Admin/ProductController.php`**:
+  - `GET /api/admin/products` - Daftar seluruh produk (termasuk nonaktif) dengan pencarian, filter, sort, dan pagination.
+  - `GET /api/admin/products/stats` - Statistik produk untuk dashboard.
+  - `POST /api/admin/products` - Membuat produk beserta varian dan template desain.
+  - `GET /api/admin/products/{id}` - Detail lengkap produk untuk admin.
+  - `PUT/PATCH /api/admin/products/{id}` - Memperbarui produk dan menyinkronkan varian/template.
+  - `DELETE /api/admin/products/{id}` - Menghapus produk yang belum dipakai transaksi.
+  - `PATCH /api/admin/products/{id}/toggle-active` - Mengaktifkan/menonaktifkan produk.
+  - `POST /api/admin/products/{id}/image` - Unggah/ganti gambar utama produk.
+  - `DELETE /api/admin/products/{id}/image` - Hapus gambar utama produk.
+  - `POST /api/admin/products/{id}/variants` - Tambah varian.
+  - `PUT/PATCH /api/admin/products/{id}/variants/{variantId}` - Perbarui varian.
+  - `DELETE /api/admin/products/{id}/variants/{variantId}` - Hapus varian yang belum dipakai.
+  - `PATCH /api/admin/products/{id}/variants/{variantId}/stock` - Perbarui stok varian.
+  - `POST /api/admin/products/{id}/design-templates` - Tambah template desain.
+  - `PUT/PATCH /api/admin/products/{id}/design-templates/{templateId}` - Perbarui template desain.
+  - `DELETE /api/admin/products/{id}/design-templates/{templateId}` - Hapus atau nonaktifkan template desain.
+- **`app/Http/Controllers/Admin/CategoryController.php`**:
+  - `GET /api/admin/categories` - Daftar kategori beserta jumlah produk.
+  - `POST /api/admin/categories` - Tambah kategori dengan slug otomatis.
+  - `PUT/PATCH /api/admin/categories/{id}` - Perbarui kategori.
+  - `DELETE /api/admin/categories/{id}` - Hapus kategori kosong.
+
+#### 4. Presenter & Layanan Pendukung
+- **`app/Support/AdminProductPresenter.php`**: Menyajikan data produk admin lengkap dengan `cost_price`, margin, seluruh varian, template, aturan diskon, `price_min`, `price_max`, `total_stock`, `variants_count`, dan `has_low_stock`.
+- **`app/Services/ImageStorageService.php`**: Unggah/hapus gambar ke Cloudinary dengan fallback ke disk publik lokal.
+
+#### 5. Dokumentasi API
+- **`public/api-documentation.html`**: Menambahkan 20 endpoint admin (total 42 endpoint) beserta parameter, contoh request, dan contoh response.
+
+#### 6. Pengujian Otomatis (Testing)
+- **`tests/Feature/AdminProductManagementTest.php`**: 13 skenario pengujian produk, varian, template, statistik, filter, sort, serta proteksi penghapusan data yang sudah dipakai transaksi.
+- **`tests/Feature/AdminCategoryManagementTest.php`**: 6 skenario pengujian kategori, slug otomatis, validasi unik, dan proteksi penghapusan.
+- **Hasil Pengujian**: 69 tests, 323 assertions, **0 errors, 0 failures (100% Passed)**.

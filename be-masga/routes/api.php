@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
@@ -66,4 +68,59 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/{id}', [AddressController::class, 'destroy']);
         Route::patch('/{id}/set-default', [AddressController::class, 'setDefault']);
     });
+});
+
+/*
+|--------------------------------------------------------------------------
+| Admin Routes (Requires Sanctum Authentication + penjual role)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
+
+    /*
+    |------------------------------------------------------------------
+    | Product Management Routes
+    |------------------------------------------------------------------
+    */
+    Route::get('products/stats', [AdminProductController::class, 'stats']);
+    Route::get('products', [AdminProductController::class, 'index']);
+    Route::post('products', [AdminProductController::class, 'store']);
+
+    Route::get('products/{id}', [AdminProductController::class, 'show'])->whereNumber('id');
+    Route::put('products/{id}', [AdminProductController::class, 'update'])->whereNumber('id');
+    Route::patch('products/{id}', [AdminProductController::class, 'update'])->whereNumber('id');
+    Route::delete('products/{id}', [AdminProductController::class, 'destroy'])->whereNumber('id');
+    Route::patch('products/{id}/toggle-active', [AdminProductController::class, 'toggleActive'])->whereNumber('id');
+
+    Route::post('products/{id}/image', [AdminProductController::class, 'uploadImage'])->whereNumber('id');
+    Route::delete('products/{id}/image', [AdminProductController::class, 'deleteImage'])->whereNumber('id');
+
+    Route::post('products/{id}/variants', [AdminProductController::class, 'storeVariant'])->whereNumber('id');
+    Route::put('products/{id}/variants/{variantId}', [AdminProductController::class, 'updateVariant'])
+        ->whereNumber(['id', 'variantId']);
+    Route::patch('products/{id}/variants/{variantId}', [AdminProductController::class, 'updateVariant'])
+        ->whereNumber(['id', 'variantId']);
+    Route::delete('products/{id}/variants/{variantId}', [AdminProductController::class, 'destroyVariant'])
+        ->whereNumber(['id', 'variantId']);
+    Route::patch('products/{id}/variants/{variantId}/stock', [AdminProductController::class, 'updateVariantStock'])
+        ->whereNumber(['id', 'variantId']);
+
+    Route::post('products/{id}/design-templates', [AdminProductController::class, 'storeTemplate'])->whereNumber('id');
+    Route::put('products/{id}/design-templates/{templateId}', [AdminProductController::class, 'updateTemplate'])
+        ->whereNumber(['id', 'templateId']);
+    Route::patch('products/{id}/design-templates/{templateId}', [AdminProductController::class, 'updateTemplate'])
+        ->whereNumber(['id', 'templateId']);
+    Route::delete('products/{id}/design-templates/{templateId}', [AdminProductController::class, 'destroyTemplate'])
+        ->whereNumber(['id', 'templateId']);
+
+    /*
+    |------------------------------------------------------------------
+    | Category Management Routes
+    |------------------------------------------------------------------
+    */
+    Route::get('categories', [AdminCategoryController::class, 'index']);
+    Route::post('categories', [AdminCategoryController::class, 'store']);
+    Route::put('categories/{id}', [AdminCategoryController::class, 'update'])->whereNumber('id');
+    Route::patch('categories/{id}', [AdminCategoryController::class, 'update'])->whereNumber('id');
+    Route::delete('categories/{id}', [AdminCategoryController::class, 'destroy'])->whereNumber('id');
 });
