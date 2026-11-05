@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\StoreSetting;
+use App\Support\ProductPresenter;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
+
+class HomeController extends Controller
+{
+    /**
+     * GET /api/home
+     * Data beranda publik: status toko, kategori, produk terbaru, dan promo.
+     */
+    public function index(): JsonResponse
+    {
+        $store = StoreSetting::query()->orderByDesc('updated_at')->first();
+
+        $categories = Category::query()
+            ->withCount([
+                'products' => fn (Builder $products) => $products->where('is_active', true),
+            ])
+            ->orderBy('name')
+            ->get()
+            ->map(fn (Category $category) => [
+                'id' => $category->id,
+                'name' => $category->name,
+                'slug' => $category->slug,
+                'products_count' => (int) $category->products_count,
+            ])
+            ->values();
+
+        $baseQuery = Product::query()
+            ->active()
+            ->with([
+                'category:id,name,slug',
+                'variants' => fn ($variants) => $variants
+                    ->where('is_active', true)
+                    ->orderBy('price'),
+            ]);
+
+        $newProducts = (clone $baseQuery)
+            ->latest('created_at')
+            ->limit(8)
+            ->get();
+
+        $promoProducts = (clone $baseQuery)
+            ->whereHas('discountRules', fn (Builder $rules) => $rules->where('is_active', true))
+            ->latest('created_at')
+            ->limit(4)
+            ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data beranda berhasil diambil.',
+            'data' => [
+                'store' => [
+                    'is_holiday' => (bool) ($store?->is_holiday ?? false),
+                    'is_open' => ! (bool) ($store?->is_holiday ?? false),
+                    'holiday_message' => $store?->holiday_message,
+                    'auto_cancel_hours' => (int) ($store?->auto_cancel_hours ?? 24),
+                    'updated_at' => $store?->updated_at,
+                ],
+                'stats' => [
+                    'total_products' => Product::query()->active()->count(),
+                    'total_categories' => Category::query()->count(),
+                ],
+                'categories' => $categories,
+                'new_products' => $newProducts
+                    ->map(fn (Product $product) => ProductPresenter::summary($product))
+                    ->values(),
+                'promo_products' => $promoProducts
+                    ->map(fn (Product $product) => ProductPresenter::summary($product))
+                    ->values(),
+            ],
+        ]);
+    }
+}

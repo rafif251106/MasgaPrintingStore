@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\Category;
+use App\Models\DesignTemplate;
+use App\Models\Product;
+use App\Models\ProductVariant;
+
+class ProductPresenter
+{
+    public static function category(?Category $category): ?array
+    {
+        if (! $category) {
+            return null;
+        }
+
+        return [
+            'id' => $category->id,
+            'name' => $category->name,
+            'slug' => $category->slug,
+        ];
+    }
+
+    public static function variant(ProductVariant $variant): array
+    {
+        return [
+            'id' => $variant->id,
+            'size_label' => $variant->size_label,
+            'width_mm' => $variant->width_mm,
+            'height_mm' => $variant->height_mm,
+            'weight_gram' => $variant->weight_gram,
+            'price' => (float) $variant->price,
+            'stock' => (int) $variant->stock,
+            'is_active' => $variant->is_active,
+        ];
+    }
+
+    public static function template(DesignTemplate $template): array
+    {
+        return [
+            'id' => $template->id,
+            'name' => $template->name,
+            'image_url' => $template->image_url,
+        ];
+    }
+
+    public static function summary(Product $product): array
+    {
+        $variants = $product->relationLoaded('variants') ? $product->variants : collect();
+        $prices = $variants->map(fn (ProductVariant $variant) => (float) $variant->price);
+        $totalStock = (int) $variants->sum('stock');
+
+        return [
+            'id' => $product->id,
+            'name' => $product->name,
+            'description' => $product->description,
+            'image_url' => $product->image_url,
+            'category' => self::category(
+                $product->relationLoaded('category') ? $product->category : null
+            ),
+            'price_min' => $prices->isEmpty() ? null : $prices->min(),
+            'price_max' => $prices->isEmpty() ? null : $prices->max(),
+            'total_stock' => $totalStock,
+            'is_in_stock' => $totalStock > 0,
+            'variants_count' => $variants->count(),
+            'variants' => $variants
+                ->map(fn (ProductVariant $variant) => self::variant($variant))
+                ->values()
+                ->all(),
+            'created_at' => $product->created_at,
+            'updated_at' => $product->updated_at,
+        ];
+    }
+
+    public static function detail(Product $product): array
+    {
+        $data = self::summary($product);
+
+        $templates = $product->relationLoaded('designTemplates')
+            ? $product->designTemplates
+            : collect();
+
+        $data['design_types'] = $templates->isEmpty()
+            ? ['custom']
+            : ['template', 'custom'];
+
+        $data['design_templates'] = $templates
+            ->map(fn (DesignTemplate $template) => self::template($template))
+            ->values()
+            ->all();
+
+        return $data;
+    }
+}
