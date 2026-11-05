@@ -283,6 +283,25 @@ class CatalogTest extends TestCase
             ->assertJsonCount(0, 'data.design_templates');
     }
 
+    public function test_product_detail_exposes_variant_prices_and_custom_upload_rules(): void
+    {
+        $category = $this->createCategory();
+        $product = $this->createProduct($category);
+        $this->createVariant($product, ['size_label' => '5x5 cm', 'price' => 15000]);
+        $this->createVariant($product, ['size_label' => '10x10 cm', 'price' => 25000]);
+
+        $this->getJson('/api/products/'.$product->id)
+            ->assertOk()
+            ->assertJsonCount(2, 'data.variants')
+            ->assertJsonPath('data.variants.0.price', 15000)
+            ->assertJsonPath('data.variants.1.price', 25000)
+            ->assertJsonPath('data.price_min', 15000)
+            ->assertJsonPath('data.price_max', 25000)
+            ->assertJsonPath('data.design_upload.allowed_file_types', ['jpg', 'jpeg', 'png', 'pdf'])
+            ->assertJsonPath('data.design_upload.max_file_size_kb', 10240)
+            ->assertJsonPath('data.design_upload.max_file_size_label', '10 MB');
+    }
+
     public function test_product_detail_returns_404_for_missing_or_inactive_product(): void
     {
         $category = $this->createCategory();

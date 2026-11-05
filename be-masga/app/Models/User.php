@@ -16,7 +16,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, HasApiTokens;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * Get the attributes that should be cast.
@@ -26,8 +26,8 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'password_hash'      => 'hashed',
-            'email_verified_at'  => 'datetime',
+            'password_hash' => 'hashed',
+            'email_verified_at' => 'datetime',
         ];
     }
 
@@ -55,6 +55,14 @@ class User extends Authenticatable
     public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
+    }
+
+    /**
+     * Relationship: User has many uploaded design files.
+     */
+    public function designFiles(): HasMany
+    {
+        return $this->hasMany(DesignFile::class);
     }
 
     /**

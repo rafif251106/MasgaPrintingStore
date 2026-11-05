@@ -90,6 +90,12 @@ class ProductPresenter
             ->values()
             ->all();
 
+        $data['design_upload'] = [
+            'allowed_file_types' => ['jpg', 'jpeg', 'png', 'pdf'],
+            'max_file_size_kb' => 10240,
+            'max_file_size_label' => '10 MB',
+        ];
+
         return $data;
     }
 }
