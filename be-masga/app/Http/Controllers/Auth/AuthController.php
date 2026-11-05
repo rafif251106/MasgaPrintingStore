@@ -67,7 +67,7 @@ class AuthController extends Controller
 
         $user = User::where('email', $validated['email'])->first();
 
-        if (! $user || ! Hash::check($validated['password'], $user->password_hash)) {
+        if (! $user || ! $user->password_hash || ! Hash::check($validated['password'], $user->password_hash)) {
             return response()->json(['error' => 'Invalid credentials'], 401);
         }
 

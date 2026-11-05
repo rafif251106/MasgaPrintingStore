@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import TextInput from '@/components/ui/TextInput';
@@ -10,7 +10,7 @@ import { Shield, Mail, AlertCircle, CheckCircle2, Lock } from 'lucide-react';
 
 export default function AdminLoginForm() {
   const router = useRouter();
-  const { adminLogin, isLoading } = useAuth();
+  const { adminLogin, isLoading, isAuthenticated, isAdmin } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,6 +21,12 @@ export default function AdminLoginForm() {
 
   const [serverError, setServerError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isLoading && isAuthenticated && isAdmin && !successMsg) {
+      router.replace('/officemsga');
+    }
+  }, [isAdmin, isAuthenticated, isLoading, router, successMsg]);
 
   const fillDefaultAdmin = () => {
     setEmail('admin@masgaprinting.test');

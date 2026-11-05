@@ -9,7 +9,7 @@ Dokumentasi lengkap pengembangan, design system, kesenjangan API backend, dan pa
 
 ## Task Sprint 1 yang Diimplementasikan
 - **PPL-01-04**: Mengembangkan Frontend Login & Registrasi Pembeli (`/login`, `/daftar`)
-- **PPL-03-04**: Mengembangkan Frontend Login Admin (`/admin/login`, `/admin`)
+- **PPL-03-04**: Mengembangkan Frontend Login Admin (`/officemsga/login`, `/officemsga`)
 - **PPL-04-04**: Mengembangkan Frontend Beranda & Katalog Produk (`/`)
 - **PPL-02-04**: Mengembangkan pengaturan profil dan foto serta manajemen alamat pembeli (`/profil`), termasuk validasi, alamat utama, notifikasi, dan mode demo.
 
@@ -88,5 +88,5 @@ Untuk membuat build produksi, jalankan `npm run build` dari folder `fe-masga`.
 Buka [http://localhost:3000](http://localhost:3000) di browser Anda.
 
 ## Kredensial Uji Coba
-- **Login Admin (`/admin/login`):** `admin@masgaprinting.test` / `admin12345`
+- **Login Admin (`/officemsga/login`):** `admin@masgaprinting.test` / `admin12345`
 - **Login Pembeli (`/login`):** Buat akun baru di `/daftar` atau klik *"Lanjutkan dengan Google"*.
