@@ -12,7 +12,7 @@ Dokumentasi teknis implementasi antarmuka pengguna (Frontend) untuk platform e-c
 5. [Spesifikasi Halaman & Kriteria Penerimaan](#5-spesifikasi-halaman--kriteria-penerimaan)
    - [PPL-04-04: Beranda & Katalog Produk (`/`)](#a-ppl-04-04--beranda--katalog-produk-route-)
    - [PPL-01-04: Login & Registrasi Pembeli (`/login`, `/daftar`)](#b-ppl-01-04--login--registrasi-pembeli-route-login-dan-daftar)
-   - [PPL-03-04: Login Admin & Route Guard (`/admin/login`, `/admin`)](#c-ppl-03-04--login-admin--route-guard-route-adminlogin-dan-admin)
+   - [PPL-03-04: Login Admin & Route Guard (`/officemsga/login`, `/officemsga`)](#c-ppl-03-04--login-admin--route-guard-route-officemsgalogin-dan-officemsga)
    - [Placeholder Detail Produk (`/produk/:id`)](#d-placeholder-detail-produk-route-produkid)
 6. [Kesenjangan Kontrak API Backend (be-masga) vs Frontend](#6-kesenjangan-kontrak-api-backend-be-masga-vs-frontend)
 7. [Panduan Menjalankan & Pengujian Proyek](#7-panduan-menjalankan--pengujian-proyek)
@@ -84,9 +84,9 @@ fe-masga/
 │   │   ├── login/page.tsx                 # [PPL-01-04] Login Pembeli (Route '/login')
 │   │   ├── daftar/page.tsx                # [PPL-01-04] Registrasi Pembeli (Route '/daftar')
 │   │   ├── register/page.tsx              # Alias Registrasi Pembeli (Route '/register')
-│   │   ├── admin/
-│   │   │   ├── login/page.tsx             # [PPL-03-04] Login Admin Penjual (Route '/admin/login')
-│   │   │   └── page.tsx                   # [PPL-03-04] Dashboard Admin Placeholder + Route Guard
+│   │   ├── officemsga/
+│   │   │   ├── login/page.tsx             # [PPL-03-04] Login Admin Penjual (Route '/officemsga/login')
+│   │   │   └── page.tsx                   # [PPL-03-04] Dashboard Admin Placeholder + Route Guard (Route '/officemsga')
 │   │   └── produk/[id]/
 │   │       ├── page.tsx                   # SSR dynamic route handler + static params
 │   │       └── ProductDetailClient.tsx    # Client view detail produk
@@ -188,7 +188,9 @@ fe-masga/
   - Mengirimkan payload ke `POST /api/register` sesuai kontrak backend `be-masga` (`name`, `email`, `phone`, `password`, `password_confirmation`).
   - Setelah sukses, sesi token Sanctum dan data pengguna disimpan di `localStorage` (`masga_auth_token`), lalu diarahkan kembali ke URL tujuan atau beranda.
 
-### C. PPL-03-04 — Login Admin & Route Guard (Route `/admin/login` dan `/admin`)
+### C. PPL-03-04 — Login Admin & Route Guard (Route `/officemsga/login` dan `/officemsga`)
+- **Routing Khusus Admin (`/officemsga`):**
+  - Seluruh rute administratif menggunakan URL khusus `/officemsga/login` dan `/officemsga` untuk keamanan dan identitas pengelola UMKM.
 - **Pembeda Visual Khusus:**
   - Menampilkan ikon perisai biru dengan gembok putih di bagian atas kartu.
   - Judul: *"Masuk ke Panel Admin"*, subjudul: *"Kelola toko dan pesanan Masga Print Store"*.
@@ -198,11 +200,12 @@ fe-masga/
 - **Integrasi Endpoint & Validasi Role:**
   - Mengirimkan request ke `POST /api/admin/login`.
   - Jika akun yang dimasukkan bukan role `penjual` (misalnya akun pembeli biasa), backend mengembalikan HTTP 403 (*Akun ini tidak memiliki akses admin*) dan frontend menampilkan alert kesalahan yang jelas.
-- **Route Guard Admin (`src/app/admin/page.tsx`):**
-  - Setiap rute di dalam `/admin/*` (selain `/admin/login`) diproteksi oleh guard. Jika pengguna belum login atau bukan admin, sistem langsung mengarahkannya ke `/admin/login`.
+- **Route Guard Admin (`src/app/officemsga/page.tsx`):**
+  - Setiap rute di dalam `/officemsga/*` (selain `/officemsga/login`) diproteksi oleh guard. Jika pengguna belum login atau bukan admin, sistem langsung mengarahkannya ke `/officemsga/login`.
 
 ### D. Placeholder Detail Produk (Route `/produk/:id`)
 - Menyediakan rute dinamis `/produk/[id]` yang menampilkan nama produk, foto, kategori, rating, harga, dan tombol *Tambah ke Keranjang*.
+- Tombol navigasi **"Kembali ke Katalog Produk"** dirancang menggunakan tombol berbentuk *pill* membulat khas tema Masga Print Store (tanpa tanda panah mentah), memberikan pengalaman antarmuka yang bersih dan konsisten.
 - Menyiapkan fondasi untuk pengerjaan task varian ukuran dan unggah desain custom (**PPL-05-04**).
 
 ---
@@ -267,11 +270,11 @@ Route (app)
 1. **Pengujian Login Pembeli (`/login`):**
    - Gunakan email dan password hasil registrasi di `/daftar`.
    - Atau klik tombol **"Lanjutkan dengan Google"** untuk pengujian instan.
-2. **Pengujian Login Admin (`/admin/login`):**
+2. **Pengujian Login Admin (`/officemsga/login`):**
    - Email: `admin@masgaprinting.test`
    - Password: `admin12345`
    - Klik tombol bantuan *"Isi Default Admin"* di formulir untuk mengisi otomatis.
-   - Setelah login, sistem akan membuka halaman dashboard terproteksi di `/admin`.
+   - Setelah login, sistem akan membuka halaman dashboard terproteksi di `/officemsga`.
 
 ---
 
