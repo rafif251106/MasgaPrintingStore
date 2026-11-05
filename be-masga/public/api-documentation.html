@@ -1336,6 +1336,9 @@
                             ><span>Detail Produk</span></span
                         ></a
                     >
+                    <a class="side-link" href="#design-files-store"><span class="side-endpoint"><span class="side-method method-post">POST</span><span>Unggah Desain</span></span></a>
+                    <a class="side-link" href="#design-file-show"><span class="side-endpoint"><span class="side-method method-get">GET</span><span>Detail File Desain</span></span></a>
+                    <a class="side-link" href="#design-file-destroy"><span class="side-endpoint"><span class="side-method method-delete">DELETE</span><span>Hapus File Desain</span></span></a>
                 </div>
                 <div class="side-group">
                     <p class="side-label">
@@ -1343,7 +1346,7 @@
                     </p>
                     <a class="side-link" href="#api-reference"
                         ><span>All endpoints</span
-                        ><span class="side-count">42</span></a
+                        ><span class="side-count">45</span></a
                     >
                     <a class="side-link" href="#register"
                         ><span class="side-endpoint"
@@ -1683,7 +1686,7 @@
                                         Masga Printing Store.
                                     </p>
                                 </div>
-                                <span class="version-pill">42 endpoints</span>
+                                <span class="version-pill">45 endpoints</span>
                             </div>
                             <div class="endpoint-list" id="endpoint-list">
                                 <!-- Modul Katalog Publik -->
@@ -1722,13 +1725,46 @@
                                 >
                                 <a
                                     class="endpoint-row searchable"
-                                    data-search="product detail produk varian ukuran template desain get api products id"
+                                    data-search="product detail produk varian ukuran template desain unggah upload get api products id"
                                     href="#product-detail"
                                     ><code class="endpoint-path">/api/products/{id}</code
                                     ><span class="method-badge get">GET</span
                                     ><span class="auth-label">Public</span
                                     ><span class="endpoint-desc"
-                                        >Detail produk, varian ukuran &amp; template desain aktif</span
+                                        >Detail produk, varian ukuran, template &amp; aturan unggah desain</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="unggah upload file desain custom pdf jpg png multipart post api design files design-files"
+                                    href="#design-files-store"
+                                    ><code class="endpoint-path">/api/design-files</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Unggah file desain custom JPG, PNG, atau PDF</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="detail file desain custom metadata get api design files id design-file"
+                                    href="#design-file-show"
+                                    ><code class="endpoint-path">/api/design-files/{id}</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Detail metadata file desain milik pengguna</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="hapus delete file desain custom api design files id design-file"
+                                    href="#design-file-destroy"
+                                    ><code class="endpoint-path">/api/design-files/{id}</code
+                                    ><span class="method-badge delete">DELETE</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Hapus file desain yang belum dipakai transaksi</span
                                     ><span class="row-arrow">↗</span></a
                                 >
                                 <a
@@ -5213,12 +5249,12 @@ echo $response;</code></pre>
                         </section>
 
                         <!-- Katalog Publik: GET /api/products/{id} -->
-                        <section class="endpoint-detail searchable" id="product-detail" data-search="product detail produk varian ukuran template desain get api products id">
+                        <section class="endpoint-detail searchable" id="product-detail" data-search="product detail produk varian ukuran template desain unggah upload get api products id">
                             <div class="section-heading">
                                 <div>
                                     <p class="section-kicker">Katalog Produk</p>
                                     <h2>Detail Produk</h2>
-                                    <p class="section-desc">Menampilkan detail satu produk aktif beserta seluruh varian ukuran aktif, template desain aktif, jenis desain yang tersedia, dan produk terkait dari kategori yang sama.</p>
+                                    <p class="section-desc">Menampilkan detail satu produk aktif beserta seluruh varian ukuran aktif, template desain aktif, jenis desain yang tersedia, aturan unggah desain custom, dan produk terkait dari kategori yang sama.</p>
                                 </div>
                             </div>
                             <div class="endpoint-card">
@@ -5334,6 +5370,11 @@ echo $response;</code></pre>
         <span class="token-key">"image_url"</span>: <span class="token-string">"https://example.com/templates/a.jpg"</span>
       }
     ],
+    <span class="token-key">"design_upload"</span>: {
+      <span class="token-key">"allowed_file_types"</span>: [<span class="token-string">"jpg"</span>, <span class="token-string">"jpeg"</span>, <span class="token-string">"png"</span>, <span class="token-string">"pdf"</span>],
+      <span class="token-key">"max_file_size_kb"</span>: <span class="token-number">10240</span>,
+      <span class="token-key">"max_file_size_label"</span>: <span class="token-string">"10 MB"</span>
+    },
     <span class="token-key">"related_products"</span>: [
       {
         <span class="token-key">"id"</span>: <span class="token-number">2</span>,
@@ -5348,6 +5389,362 @@ echo $response;</code></pre>
                                         <pre data-code="res-404"><code>{
   <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
   <span class="token-key">"message"</span>: <span class="token-string">"Produk tidak ditemukan."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+
+                        <!-- Desain Custom: POST /api/design-files -->
+                        <section class="endpoint-detail searchable" id="design-files-store" data-search="unggah upload file desain custom pdf jpg png multipart post api design files design-files">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Desain Custom</p>
+                                    <h2>Unggah File Desain</h2>
+                                    <p class="section-desc">Mengunggah file desain custom milik pembeli. File disimpan ke Cloudinary bila dikonfigurasi, atau ke storage publik lokal. Metadata file dapat digunakan saat menambahkan item keranjang atau pesanan.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post">POST</span>
+                                            <h3>/api/design-files</h3>
+                                        </div>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/design-files</code></div>
+                                        <div class="meta-box"><span>Authentication</span><code>Bearer token pembeli</code></div>
+                                    </div>
+
+                                    <p class="subheading">Body Parameters (multipart/form-data)</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>file</code></td><td>file</td><td>Wajib</td><td>File desain format JPG, JPEG, PNG, atau PDF dengan ukuran maksimal 10 MB.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="design-files-store-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X POST "http://localhost:8000/api/design-files" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer {token}" \
+  -F "file=@desain-custom.pdf"</code></pre>
+                                        <pre data-code="node"><code>const form = new FormData();
+form.append("file", fileInput.files[0]);
+
+const response = await fetch("http://localhost:8000/api/design-files", {
+    method: "POST",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer {token}"
+    },
+    body: form
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL =&gt; "http://localhost:8000/api/design-files",
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_CUSTOMREQUEST =&gt; "POST",
+    CURLOPT_HTTPHEADER =&gt; [
+        "Accept: application/json",
+        "Authorization: Bearer {token}"
+    ],
+    CURLOPT_POSTFIELDS =&gt; ["file" =&gt; new CURLFile("desain-custom.pdf")]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="design-files-store-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-201">201 Created</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-422">422 Validation Error</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-502">502 Storage Error</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-201"><code>{
+  "status": "success",
+  "message": "File desain berhasil diunggah.",
+  "data": {
+    "id": 1,
+    "original_name": "desain-custom.pdf",
+    "file_url": "https://res.cloudinary.com/demo/raw/upload/v1762308000/design-files/9b2f0c1e.pdf",
+    "file_type": "pdf",
+    "file_size_kb": 248,
+    "uploaded_at": "2026-11-05T02:00:00.000000Z"
+  }
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  "message": "Format file desain harus JPG, JPEG, PNG, atau PDF.",
+  "errors": {
+    "file": [
+      "Format file desain harus JPG, JPEG, PNG, atau PDF."
+    ]
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  "message": "Unauthenticated."
+}</code></pre>
+                                        <pre data-code="res-502"><code>{
+  "status": "error",
+  "message": "File desain gagal diunggah. Silakan coba kembali."
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Desain Custom: GET /api/design-files/{id} -->
+                        <section class="endpoint-detail searchable" id="design-file-show" data-search="detail file desain custom metadata get api design files id design-file">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Desain Custom</p>
+                                    <h2>Detail File Desain</h2>
+                                    <p class="section-desc">Menampilkan metadata satu file desain milik pengguna yang sedang login. Pengguna tidak dapat mengakses file milik pengguna lain.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get">GET</span>
+                                            <h3>/api/design-files/{id}</h3>
+                                        </div>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/design-files/{id}</code></div>
+                                        <div class="meta-box"><span>Authentication</span><code>Bearer token pembeli</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter URL</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code></td><td>integer</td><td>Wajib</td><td>ID file desain milik pengguna yang sedang login.</td></tr>
+                                        </tbody>
+                                    </table>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="design-file-show-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X GET "http://localhost:8000/api/design-files/1" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer {token}"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/design-files/1", {
+    method: "GET",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer {token}"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL =&gt; "http://localhost:8000/api/design-files/1",
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_CUSTOMREQUEST =&gt; "GET",
+    CURLOPT_HTTPHEADER =&gt; [
+        "Accept: application/json",
+        "Authorization: Bearer {token}"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="design-file-show-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  "status": "success",
+  "message": "File desain berhasil diunggah.",
+  "data": {
+    "id": 1,
+    "original_name": "desain-custom.pdf",
+    "file_url": "https://res.cloudinary.com/demo/raw/upload/v1762308000/design-files/9b2f0c1e.pdf",
+    "file_type": "pdf",
+    "file_size_kb": 248,
+    "uploaded_at": "2026-11-05T02:00:00.000000Z"
+  }
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  "status": "error",
+  "message": "File desain tidak ditemukan."
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  "message": "Unauthenticated."
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Desain Custom: DELETE /api/design-files/{id} -->
+                        <section class="endpoint-detail searchable" id="design-file-destroy" data-search="hapus delete file desain custom api design files id design-file">
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Desain Custom</p>
+                                    <h2>Hapus File Desain</h2>
+                                    <p class="section-desc">Menghapus file desain milik pengguna yang belum dipakai pada keranjang atau pesanan. File yang sudah terhubung ke transaksi dilindungi dari penghapusan.</p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge delete">DELETE</span>
+                                            <h3>/api/design-files/{id}</h3>
+                                        </div>
+                                    </div>
+                                    <span class="auth-required">● Auth Required</span>
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box"><span>Request URL</span><code>http://localhost:8000/api/design-files/{id}</code></div>
+                                        <div class="meta-box"><span>Authentication</span><code>Bearer token pembeli</code></div>
+                                    </div>
+
+                                    <p class="subheading">Parameter URL</p>
+                                    <table class="params-table">
+                                        <thead><tr><th>Parameter</th><th>Tipe</th><th>Wajib?</th><th>Keterangan</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><code>id</code></td><td>integer</td><td>Wajib</td><td>ID file desain milik pengguna yang sedang login.</td></tr>
+                                        </tbody>
+                                    </table>
+                                    <p class="section-desc" style="margin-top: 18px">File yang sudah digunakan pada keranjang atau pesanan tidak dapat dihapus dan akan menghasilkan <code>409 Conflict</code>.</p>
+
+                                    <p class="subheading" style="margin-top: 24px">Request example <small>Pilih bahasa pemrograman</small></p>
+                                    <div class="code-shell" data-code-group="design-file-destroy-request">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">REQUEST</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy code</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab active" data-lang="curl">cURL</button>
+                                                <button class="code-tab" data-lang="node">Node.js</button>
+                                                <button class="code-tab" data-lang="php">PHP</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="curl"><code>curl -X DELETE "http://localhost:8000/api/design-files/1" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer {token}"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/design-files/1", {
+    method: "DELETE",
+    headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer {token}"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL =&gt; "http://localhost:8000/api/design-files/1",
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_CUSTOMREQUEST =&gt; "DELETE",
+    CURLOPT_HTTPHEADER =&gt; [
+        "Accept: application/json",
+        "Authorization: Bearer {token}"
+    ]
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+
+                                    <p class="subheading" style="margin-top: 24px">Response example <small>Contoh output JSON server</small></p>
+                                    <div class="code-shell" data-code-group="design-file-destroy-response">
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots"><i></i><i></i><i></i><span class="code-language">RESPONSE</span></div>
+                                                <button class="copy-code" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy JSON</button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button class="code-tab status-tab status-2xx active" data-lang="res-200">200 OK</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-409">409 Conflict</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-404">404 Not Found</button>
+                                                <button class="code-tab status-tab status-4xx" data-lang="res-401">401 Unauthenticated</button>
+                                            </div>
+                                        </div>
+                                        <pre class="active" data-code="res-200"><code>{
+  "status": "success",
+  "message": "File desain berhasil dihapus."
+}</code></pre>
+                                        <pre data-code="res-409"><code>{
+  "status": "error",
+  "message": "File desain tidak dapat dihapus karena sudah dipakai pada keranjang atau pesanan."
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  "status": "error",
+  "message": "File desain tidak ditemukan."
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  "message": "Unauthenticated."
 }</code></pre>
                                     </div>
                                 </div>
@@ -8824,7 +9221,7 @@ echo $response;</code></pre>
             // Mark the current sidebar link while scrolling.
             const sections = [
                 ...document.querySelectorAll(
-                    "#overview, #getting-started, #authentication, #home, #categories, #products, #product-detail, #api-reference, #register, #login, #google-login, #admin-login, #logout, #user-profile, #profile-show, #profile-update, #profile-photo, #profile-photo-delete, #profile-send-verification, #profile-verify-email, #address-index, #address-store, #address-show, #address-update, #address-destroy, #address-set-default, #response-info",
+                    "#overview, #getting-started, #authentication, #home, #categories, #products, #product-detail, #design-files-store, #design-file-show, #design-file-destroy, #api-reference, #register, #login, #google-login, #admin-login, #logout, #user-profile, #profile-show, #profile-update, #profile-photo, #profile-photo-delete, #profile-send-verification, #profile-verify-email, #address-index, #address-store, #address-show, #address-update, #address-destroy, #address-set-default, #response-info",
                 ),
             ];
             const sideLinks = [

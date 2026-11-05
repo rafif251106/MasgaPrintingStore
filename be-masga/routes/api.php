@@ -4,6 +4,7 @@ use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\DesignFileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -67,6 +68,17 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/{id}', [AddressController::class, 'update']);
         Route::delete('/{id}', [AddressController::class, 'destroy']);
         Route::patch('/{id}/set-default', [AddressController::class, 'setDefault']);
+    });
+
+    /*
+    |------------------------------------------------------------------
+    | Custom Design File Routes
+    |------------------------------------------------------------------
+    */
+    Route::prefix('design-files')->group(function () {
+        Route::post('/', [DesignFileController::class, 'store']);
+        Route::get('/{id}', [DesignFileController::class, 'show'])->whereNumber('id');
+        Route::delete('/{id}', [DesignFileController::class, 'destroy'])->whereNumber('id');
     });
 });
 

@@ -55,6 +55,12 @@ Tambahkan kredensial Cloudinary ke `.env` backend (`CLOUDINARY_CLOUD_NAME`, `CLO
 - **Hapus Alamat** (`DELETE /api/addresses/{id}`): Menghapus alamat. Jika alamat default dihapus, alamat berikutnya otomatis dipromosikan sebagai default.
 - **Set Alamat Default** (`PATCH /api/addresses/{id}/set-default`): Menetapkan alamat tertentu sebagai alamat pengiriman utama.
 
+### 5. Katalog Produk & Unggah Desain Custom (API)
+- **Detail Produk** (`GET /api/products/{id}`): Menampilkan produk aktif, varian ukuran beserta harga, template desain aktif, jenis desain yang tersedia, aturan unggah desain custom, dan produk terkait.
+- **Unggah File Desain** (`POST /api/design-files`): Mengunggah file desain custom JPG, JPEG, PNG, atau PDF maksimal 10 MB ke Cloudinary atau storage publik lokal.
+- **Detail File Desain** (`GET /api/design-files/{id}`): Mengambil metadata file desain milik pengguna yang sedang login.
+- **Hapus File Desain** (`DELETE /api/design-files/{id}`): Menghapus file desain yang belum dipakai keranjang atau pesanan.
+
 ---
 
 ## Teknologi
@@ -236,3 +242,38 @@ Semua endpoint di bawah ini memerlukan Bearer token admin dan role `penjual`.
 - **`tests/Feature/AdminProductManagementTest.php`**: 13 skenario pengujian produk, varian, template, statistik, filter, sort, serta proteksi penghapusan data yang sudah dipakai transaksi.
 - **`tests/Feature/AdminCategoryManagementTest.php`**: 6 skenario pengujian kategori, slug otomatis, validasi unik, dan proteksi penghapusan.
 - **Hasil Pengujian**: 69 tests, 323 assertions, **0 errors, 0 failures (100% Passed)**.
+
+---
+
+## PPL-05-02: Mengembangkan Backend & API Detail Produk, Varian & Unggah Desain
+
+Modul backend API untuk menampilkan detail produk beserta varian dan aturan desain, serta mengelola unggahan file desain custom milik pembeli.
+
+### Ringkasan Perubahan
+
+#### 1. Detail Produk & Aturan Desain
+- **`app/Support/ProductPresenter.php`**: Respons `GET /api/products/{id}` kini menyertakan `design_upload` berisi `allowed_file_types` (`jpg`, `jpeg`, `png`, `pdf`), `max_file_size_kb` (`10240`), dan `max_file_size_label` (`10 MB`).
+- `design_types`, daftar `design_templates`, varian aktif beserta harga, serta `related_products` tetap tersedia pada respons detail produk.
+
+#### 2. Model & Form Request
+- **`app/Models/DesignFile.php`**: Model metadata file desain dengan relasi `user()`.
+- **`app/Models/User.php`**: Relasi `designFiles()`.
+- **`app/Http/Requests/UploadDesignFileRequest.php`**: Validasi file wajib, format JPG/JPEG/PNG/PDF, dan ukuran maksimal 10 MB dengan pesan berbahasa Indonesia.
+- Tidak diperlukan migrasi baru karena tabel `design_files` sudah tersedia.
+
+#### 3. Controller, Service & Endpoint API Baru (`routes/api.php`)
+Semua endpoint memerlukan Bearer token pembeli melalui middleware `auth:sanctum`.
+- **`app/Http/Controllers/DesignFileController.php`**:
+  - `POST /api/design-files` - Unggah file desain custom dan simpan metadata.
+  - `GET /api/design-files/{id}` - Detail metadata file desain milik pengguna.
+  - `DELETE /api/design-files/{id}` - Hapus file desain yang belum dipakai; file yang sudah dipakai keranjang atau pesanan dilindungi dengan `409 Conflict`.
+- **`app/Services/DesignFileStorageService.php`**: Unggah/hapus file ke Cloudinary (PDF menggunakan resource type `raw`, gambar menggunakan `image`) dengan fallback ke disk publik lokal.
+- File milik pengguna lain tidak dapat dilihat atau dihapus dan direspons `404`.
+
+#### 4. Dokumentasi API
+- **`public/api-documentation.html`**: Menambahkan 3 endpoint unggah desain (total 45 endpoint), memperbarui sidebar, daftar endpoint, pencarian, dan contoh respons detail produk dengan `design_upload`.
+
+#### 5. Pengujian Otomatis (Testing)
+- **`tests/Feature/DesignFileTest.php`**: 9 skenario pengujian unggah PNG/PDF, validasi format dan ukuran, kepemilikan file, penghapusan, serta proteksi file yang dipakai keranjang.
+- **`tests/Feature/CatalogTest.php`**: Menambahkan pengujian harga varian dan aturan unggah desain custom pada detail produk.
+- **Hasil Pengujian**: 79 tests, 374 assertions, **0 errors, 0 failures (100% Passed)**.
