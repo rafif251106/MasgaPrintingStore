@@ -61,4 +61,53 @@ class AuthAdminLoginTest extends TestCase
         $response->assertStatus(401)
             ->assertJson(['error' => 'Invalid credentials']);
     }
+
+    public function test_admin_without_password_cannot_login()
+    {
+        User::factory()->create([
+            'email' => 'google-admin@example.com',
+            'password_hash' => null,
+            'auth_provider' => 'google',
+            'role' => 'penjual',
+        ]);
+
+        $this->postJson('/api/admin/login', [
+            'email' => 'google-admin@example.com',
+            'password' => 'password123',
+        ])->assertStatus(401)
+            ->assertJson(['error' => 'Invalid credentials']);
+    }
+
+    public function test_admin_login_allows_frontend_origin()
+    {
+        User::factory()->create([
+            'email' => 'admin@example.com',
+            'password_hash' => bcrypt('password123'),
+            'role' => 'penjual',
+        ]);
+
+        $response = $this
+            ->withHeaders(['Origin' => 'http://localhost:3000'])
+            ->postJson('/api/admin/login', [
+                'email' => 'admin@example.com',
+                'password' => 'password123',
+            ]);
+
+        $response->assertOk()
+            ->assertHeader('Access-Control-Allow-Origin', 'http://localhost:3000');
+    }
+
+    public function test_admin_login_preflight_allows_frontend_origin()
+    {
+        $response = $this
+            ->withHeaders([
+                'Origin' => 'http://localhost:3000',
+                'Access-Control-Request-Method' => 'POST',
+                'Access-Control-Request-Headers' => 'content-type,authorization',
+            ])
+            ->optionsJson('/api/admin/login');
+
+        $response->assertNoContent()
+            ->assertHeader('Access-Control-Allow-Origin', 'http://localhost:3000');
+    }
 }
