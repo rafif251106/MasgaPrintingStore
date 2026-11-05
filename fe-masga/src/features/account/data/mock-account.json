@@ -1,0 +1,53 @@
+{
+  "profile": {
+    "id": 1001,
+    "name": "Nadia Putri",
+    "email": "nadia.putri@example.com",
+    "phone": "081234567890",
+    "role": "pembeli",
+    "auth_provider": "manual",
+    "profile_photo_url": null,
+    "email_verified": true,
+    "addresses_count": 2,
+    "created_at": "2026-01-15T08:30:00.000Z",
+    "updated_at": "2026-01-15T08:30:00.000Z"
+  },
+  "addresses": [
+    {
+      "id": 2001,
+      "user_id": 1001,
+      "label": "Rumah",
+      "recipient_name": "Nadia Putri",
+      "phone": "081234567890",
+      "province": "Jawa Barat",
+      "city": "Bandung",
+      "district": "Coblong",
+      "sub_district": "Dago",
+      "postal_code": "40135",
+      "full_address": "Jl. Ir. H. Juanda No. 120, dekat taman",
+      "latitude": null,
+      "longitude": null,
+      "is_default": true,
+      "created_at": "2026-01-15T08:30:00.000Z",
+      "updated_at": "2026-01-15T08:30:00.000Z"
+    },
+    {
+      "id": 2002,
+      "user_id": 1001,
+      "label": "Kantor",
+      "recipient_name": "Nadia Putri",
+      "phone": "081234567890",
+      "province": "DKI Jakarta",
+      "city": "Jakarta Selatan",
+      "district": "Kebayoran Baru",
+      "sub_district": "Senayan",
+      "postal_code": "12190",
+      "full_address": "Jl. Jenderal Sudirman Kav. 52-53",
+      "latitude": null,
+      "longitude": null,
+      "is_default": false,
+      "created_at": "2026-02-01T10:00:00.000Z",
+      "updated_at": "2026-02-01T10:00:00.000Z"
+    }
+  ]
+}
