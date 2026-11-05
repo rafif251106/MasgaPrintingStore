@@ -21,11 +21,11 @@ export default function AdminDashboardPage() {
   const router = useRouter();
   const { user, isAuthenticated, isAdmin, isLoading, logout } = useAuth();
 
-  // Route Guard: Proteksi akses admin
+  // Route Guard: Proteksi akses admin — redirect ke /officemsga/login jika belum autentikasi
   useEffect(() => {
     if (!isLoading) {
       if (!isAuthenticated || !isAdmin) {
-        router.push('/admin/login');
+        router.push('/officemsga/login');
       }
     }
   }, [isLoading, isAuthenticated, isAdmin, router]);
@@ -64,7 +64,7 @@ export default function AdminDashboardPage() {
                 type="button"
                 onClick={() => {
                   logout();
-                  router.push('/admin/login');
+                  router.push('/officemsga/login');
                 }}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 transition-colors cursor-pointer"
               >
@@ -127,7 +127,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
             <p className="text-2xl font-black text-[#0F172A]">6</p>
-            <p className="text-[11px] text-amber-600 font-medium">Siap cetak & potong</p>
+            <p className="text-[11px] text-amber-600 font-medium">Siap cetak &amp; potong</p>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-2">
@@ -165,7 +165,7 @@ export default function AdminDashboardPage() {
           <p className="text-xs text-[#64748B] leading-relaxed max-w-2xl">
             Sistem autentikasi Admin (PPL-03-04) telah aktif dengan route guard terverifikasi.
             Modul pengelolaan produk (PPL-06) dan antrean pesanan per tab status (PPL-13)
-            terhubung dengan kontrak API backend Laravel `be-masga`.
+            terhubung dengan kontrak API backend Laravel <code>be-masga</code>.
           </p>
         </div>
 

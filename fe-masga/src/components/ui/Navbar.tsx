@@ -19,7 +19,7 @@ export default function Navbar() {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
   // Jangan render navbar default di halaman auth terisolasi
-  if (pathname === '/login' || pathname === '/daftar' || pathname === '/register' || pathname === '/admin/login') {
+  if (pathname === '/login' || pathname === '/daftar' || pathname === '/register' || pathname === '/officemsga/login') {
     return null;
   }
 
@@ -150,7 +150,7 @@ export default function Navbar() {
 
                     {isAdmin && (
                       <Link
-                        href="/admin"
+                        href="/officemsga"
                         onClick={() => setUserDropdownOpen(false)}
                         className="flex items-center gap-2 px-4 py-2 text-xs text-[#1677FF] hover:bg-[#EAF4FF] font-medium"
                       >

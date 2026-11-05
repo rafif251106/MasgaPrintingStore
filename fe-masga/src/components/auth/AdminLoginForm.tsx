@@ -65,7 +65,7 @@ export default function AdminLoginForm() {
     if (res.success && res.data) {
       setSuccessMsg(`Login admin berhasil! Mengarahkan ke dashboard...`);
       setTimeout(() => {
-        router.push('/admin');
+        router.push('/officemsga');
       }, 900);
     } else {
       setServerError(

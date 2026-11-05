@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { productService } from '@/services/productService';
 import { Product } from '@/types/product';
 import { useCart } from '@/context/CartContext';
-import { ArrowLeft, ShoppingCart, Loader2, Star } from 'lucide-react';
+import { ShoppingCart, Loader2, Star } from 'lucide-react';
 
 interface ClientProps {
   id: string;
@@ -51,10 +51,9 @@ export default function ProductDetailClient({ id }: ClientProps) {
         </p>
         <Link
           href="/#katalog"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1677FF] text-white text-xs font-semibold"
+          className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#1677FF] hover:bg-[#0F6AF0] text-white text-xs font-semibold shadow-xs transition-all"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Kembali ke Katalog</span>
+          Kembali ke Katalog Produk
         </Link>
       </div>
     );
@@ -66,10 +65,9 @@ export default function ProductDetailClient({ id }: ClientProps) {
       <div className="mb-6">
         <Link
           href="/#katalog"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B] hover:text-[#1677FF] transition-colors"
+          className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:text-[#1677FF] hover:border-[#9ED9FF] hover:bg-[#EAF4FF] shadow-xs transition-all"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Kembali ke Katalog Produk</span>
+          Kembali ke Katalog Produk
         </Link>
       </div>
 
