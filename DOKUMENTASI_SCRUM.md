@@ -218,8 +218,8 @@ Ringkasan: 27 user story · 103 SP · Tinggi 19, Sedang 7, Rendah 1.
 | 14 | 1.1.1.5 | PPL-01-05 | Menguji Login & Registrasi Pembeli | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | M. Andhika Erdy Rabbani |
 | 15 | 1.1.2.1 | PPL-02-01 | Mendesain UI/UX Profil & Alamat Pembeli | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Moh Nashrun Yasir |
 | 16 | 1.1.2.2 | PPL-02-02 | Mengembangkan Backend & API Profil & Alamat Pembeli | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Moh. Rafif Zaki |
-| 17 | 1.1.2.3 | PPL-02-03 | Mengintegrasikan Database Profil & Alamat Pembeli | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Moh. Rafif Zaki |
-| 18 | 1.1.2.4 | PPL-02-04 | Mengembangkan Frontend Profil & Alamat Pembeli | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | Moh Nashrun Yasir |
+| 17 | 1.1.2.3 | PPL-02-03 | Mengintegrasikan Database Profil & Alamat Pembeli | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | Moh. Rafif Zaki |
+| 18 | 1.1.2.4 | PPL-02-04 | Mengembangkan Frontend Profil & Alamat Pembeli | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Moh Nashrun Yasir |
 | 19 | 1.1.2.5 | PPL-02-05 | Menguji Profil & Alamat Pembeli | Tinggi | 1 | 7 Nov 2026 | 7 Nov 2026 | M. Andhika Erdy Rabbani |
 | 20 | 1.1.3.1 | PPL-03-01 | Mendesain UI/UX Login Admin | Tinggi | 1 | 3 Nov 2026 | 3 Nov 2026 | Moh Nashrun Yasir |
 | 21 | 1.1.3.2 | PPL-03-02 | Mengembangkan Backend & API Login Admin | Tinggi | 1 | 3 Nov 2026 | 3 Nov 2026 | Saiful Rijal |
@@ -228,18 +228,18 @@ Ringkasan: 27 user story · 103 SP · Tinggi 19, Sedang 7, Rendah 1.
 | 24 | 1.1.3.5 | PPL-03-05 | Menguji Login Admin | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | M. Andhika Erdy Rabbani |
 | 25 | 1.2.1.1 | PPL-04-01 | Mendesain UI/UX Beranda & Katalog Produk | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 26 | 1.2.1.2 | PPL-04-02 | Mengembangkan Backend & API Beranda & Katalog Produk | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Saiful Rijal |
-| 27 | 1.2.1.3 | PPL-04-03 | Mengintegrasikan Database Beranda & Katalog Produk | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | Saiful Rijal |
-| 28 | 1.2.1.4 | PPL-04-04 | Mengembangkan Frontend Beranda & Katalog Produk | Tinggi | 2 | 6 Nov 2026 | 7 Nov 2026 | Mohammad Jefri Yusuf |
+| 27 | 1.2.1.3 | PPL-04-03 | Mengintegrasikan Database Beranda & Katalog Produk | Tinggi | 1 | 7 Nov 2026 | 7 Nov 2026 | Saiful Rijal |
+| 28 | 1.2.1.4 | PPL-04-04 | Mengembangkan Frontend Beranda & Katalog Produk | Tinggi | 2 | 6 Nov 2026 | 6 Nov 2026 | Mohammad Jefri Yusuf |
 | 29 | 1.2.1.5 | PPL-04-05 | Menguji Beranda & Katalog Produk | Tinggi | 1 | 8 Nov 2026 | 8 Nov 2026 | Moh. Rafif Zaki |
 | 30 | 1.2.2.1 | PPL-05-01 | Mendesain UI/UX Detail Produk, Varian & Unggah Desain | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 31 | 1.2.2.2 | PPL-05-02 | Mengembangkan Backend & API Detail Produk, Varian & Unggah Desain | Tinggi | 2 | 5 Nov 2026 | 6 Nov 2026 | Saiful Rijal |
-| 32 | 1.2.2.3 | PPL-05-03 | Mengintegrasikan Database Detail Produk, Varian & Unggah Desain | Tinggi | 2 | 6 Nov 2026 | 7 Nov 2026 | Saiful Rijal |
-| 33 | 1.2.2.4 | PPL-05-04 | Mengembangkan Frontend Detail Produk, Varian & Unggah Desain | Tinggi | 2 | 6 Nov 2026 | 7 Nov 2026 | Moh. Ainur Ilyas Akbar |
+| 32 | 1.2.2.3 | PPL-05-03 | Mengintegrasikan Database Detail Produk, Varian & Unggah Desain | Tinggi | 2 | 7 Nov 2026 | 7 Nov 2026 | Saiful Rijal |
+| 33 | 1.2.2.4 | PPL-05-04 | Mengembangkan Frontend Detail Produk, Varian & Unggah Desain | Tinggi | 2 | 6 Nov 2026 | 6 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 34 | 1.2.2.5 | PPL-05-05 | Menguji Detail Produk, Varian & Unggah Desain | Tinggi | 1 | 8 Nov 2026 | 8 Nov 2026 | Moh. Rafif Zaki |
 | 35 | 1.2.3.1 | PPL-06-01 | Mendesain UI/UX Kelola Produk (Admin) | Tinggi | 2 | 3 Nov 2026 | 4 Nov 2026 | Moh Nashrun Yasir |
 | 36 | 1.2.3.2 | PPL-06-02 | Mengembangkan Backend & API Kelola Produk (Admin) | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Saiful Rijal |
-| 37 | 1.2.3.3 | PPL-06-03 | Mengintegrasikan Database Kelola Produk (Admin) | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | Saiful Rijal |
-| 38 | 1.2.3.4 | PPL-06-04 | Mengembangkan Frontend Kelola Produk (Admin) | Tinggi | 1 | 7 Nov 2026 | 7 Nov 2026 | Mohammad Jefri Yusuf |
+| 37 | 1.2.3.3 | PPL-06-03 | Mengintegrasikan Database Kelola Produk (Admin) | Tinggi | 1 | 7 Nov 2026 | 7 Nov 2026 | Saiful Rijal |
+| 38 | 1.2.3.4 | PPL-06-04 | Mengembangkan Frontend Kelola Produk (Admin) | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | Mohammad Jefri Yusuf |
 | 39 | 1.2.3.5 | PPL-06-05 | Menguji Kelola Produk (Admin) | Tinggi | 1 | 8 Nov 2026 | 8 Nov 2026 | Moh. Rafif Zaki |
 | 40 | – | PPL-00-10 | Code Review, Integrasi & Sprint Review Sprint 1 | – | 1 | 8 Nov 2026 | 8 Nov 2026 | Seluruh Tim |
 
