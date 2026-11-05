@@ -70,9 +70,9 @@ export default function AuthLayout({ children, isAdmin = false }: AuthLayoutProp
       <div className="relative z-10 mt-6 text-center">
         <Link
           href="/"
-          className="text-xs text-[#64748B] hover:text-[#1677FF] transition-colors"
+          className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs font-medium text-[#64748B] hover:text-[#1677FF] hover:border-[#9ED9FF] hover:bg-[#EAF4FF] shadow-sm transition-all"
         >
-          ← Kembali ke Beranda Masga Print Store
+          Kembali ke Beranda Masga Print Store
         </Link>
       </div>
 

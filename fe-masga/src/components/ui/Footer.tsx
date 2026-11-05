@@ -67,7 +67,7 @@ export default function Footer() {
             <ul className="space-y-1.5">
               <li>
                 <Link
-                  href="/admin/login"
+                  href="/officemsga/login"
                   className="inline-flex items-center gap-1.5 text-[#1677FF] hover:underline font-semibold"
                 >
                   <Shield className="w-3.5 h-3.5" />
@@ -85,11 +85,6 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <p>&copy; 2026 Masga Print Store. Hak Cipta Dilindungi Undang-Undang.</p>
-          <div className="flex items-center gap-4 text-[11px]">
-            <span>Task PPL-01-04, PPL-03-04, PPL-04-04</span>
-            <span>•</span>
-            <span className="text-[#1677FF] font-medium">Sprint 1</span>
-          </div>
         </div>
       </div>
     </footer>
