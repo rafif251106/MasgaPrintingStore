@@ -229,7 +229,7 @@ Ringkasan: 27 user story · 103 SP · Tinggi 19, Sedang 7, Rendah 1.
 | 25 | 1.2.1.1 | PPL-04-01 | Mendesain UI/UX Beranda & Katalog Produk | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 26 | 1.2.1.2 | PPL-04-02 | Mengembangkan Backend & API Beranda & Katalog Produk | Tinggi | 1 | 5 Nov 2026 | 5 Nov 2026 | Saiful Rijal |
 | 27 | 1.2.1.3 | PPL-04-03 | Mengintegrasikan Database Beranda & Katalog Produk | Tinggi | 1 | 7 Nov 2026 | 7 Nov 2026 | Saiful Rijal |
-| 28 | 1.2.1.4 | PPL-04-04 | Mengembangkan Frontend Beranda & Katalog Produk | Tinggi | 2 | 6 Nov 2026 | 6 Nov 2026 | Mohammad Jefri Yusuf |
+| 28 | 1.2.1.4 | PPL-04-04 | Mengembangkan Frontend Beranda & Katalog Produk | Tinggi | 2 | 06-Nov-2026 | 07-Nov-2026 | Mohammad Jefri Yusuf |
 | 29 | 1.2.1.5 | PPL-04-05 | Menguji Beranda & Katalog Produk | Tinggi | 1 | 8 Nov 2026 | 8 Nov 2026 | Moh. Rafif Zaki |
 | 30 | 1.2.2.1 | PPL-05-01 | Mendesain UI/UX Detail Produk, Varian & Unggah Desain | Tinggi | 1 | 4 Nov 2026 | 4 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 31 | 1.2.2.2 | PPL-05-02 | Mengembangkan Backend & API Detail Produk, Varian & Unggah Desain | Tinggi | 2 | 5 Nov 2026 | 6 Nov 2026 | Saiful Rijal |
@@ -242,6 +242,33 @@ Ringkasan: 27 user story · 103 SP · Tinggi 19, Sedang 7, Rendah 1.
 | 38 | 1.2.3.4 | PPL-06-04 | Mengembangkan Frontend Kelola Produk (Admin) | Tinggi | 1 | 6 Nov 2026 | 6 Nov 2026 | Mohammad Jefri Yusuf |
 | 39 | 1.2.3.5 | PPL-06-05 | Menguji Kelola Produk (Admin) | Tinggi | 1 | 8 Nov 2026 | 8 Nov 2026 | Moh. Rafif Zaki |
 | 40 | – | PPL-00-10 | Code Review, Integrasi & Sprint Review Sprint 1 | – | 1 | 8 Nov 2026 | 8 Nov 2026 | Seluruh Tim |
+
+#### Rincian Pelaksanaan Task: PPL-04-04 — Mengembangkan Frontend Beranda & Katalog Produk
+
+- **Kode & WBS:** PPL-04-04 / 1.2.1.4
+- **Modul:** Modul 2 — Katalog & Produk
+- **User Story Induk:** PPL-04A (3 SP)
+- **PIC:** Mohammad Jefri Yusuf
+- **Jadwal Pelaksanaan:** 06 Nov 2026 – 07 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna (Frontend) untuk halaman Beranda dan Katalog Produk platform e-commerce Masga Print Store berbasis Next.js App Router, React 19, TypeScript, dan Tailwind CSS v4. Tampilan dirancang bersih, modern, dan ramah pengguna sesuai identitas UMKM Masga Printing tanpa elemen generik/AI slop.
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Aksesibilitas Tamu (Guest-Friendly):** Halaman Beranda (`/`) dan seluruh katalog dapat diakses langsung tanpa kewajiban login maupun registrasi akun. *(Status: Terpenuhi)*
+2. **Pencarian Real-Time:** Pengunjung dapat mencari stiker melalui search bar navbar atau query URL (`/?q=...`), hasil katalog tersaring secara otomatis. *(Status: Terpenuhi)*
+3. **Filter Kategori & Urutan:** Tersedia tombol pill kategori (*Semua, Stiker Die Cut, Stiker Label, Stiker Vinyl, Label Kemasan, Lainnya*) serta dropdown sorting (*Terpopuler, Terbaru, Harga Terendah, Harga Tertinggi*). *(Status: Terpenuhi)*
+4. **Proteksi Aksi Transaksi:** Klik tombol keranjang oleh tamu memicu pengalihan ke `/login?redirect=/` untuk login terlebih dahulu sebelum menambahkan barang. *(Status: Terpenuhi)*
+5. **UI States Lengkap:** Dilengkapi skeleton loading animasi pulse, state error ramah pengguna, dan empty state *"Produk tidak ditemukan"* dengan tombol reset filter. *(Status: Terpenuhi)*
+6. **Desain Bersih & Autentik (Bebas AI Slop):** Visual produk menampilkan karakteristik stiker fisik profesional (garis potong die-cut putih timbul, drop shadow realistis, badge varian proporsional), layout katalog mengalir rapi tanpa nesting card berlebihan, dan hero carousel interaktif 3 slide. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/page.tsx` — Beranda utama & controller filter katalog.
+- `src/components/catalog/HeroCarousel.tsx` — Hero slider 3 banner dengan kolase stiker Masga Printing.
+- `src/components/catalog/CategoryChips.tsx` — Bar kategori pill dan dropdown pengurutan.
+- `src/components/catalog/ProductCard.tsx` — Kartu stiker dengan preview visual presisi, harga Rupiah, dan tombol keranjang.
+- `src/services/productService.ts` — Lapisan service katalog dengan fallback data terstruktur.
 
 ### Sprint 2 - Transaksi & Rule-Based System
 
