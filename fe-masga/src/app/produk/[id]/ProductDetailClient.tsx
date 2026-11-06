@@ -116,9 +116,8 @@ export default function ProductDetailClient({ id }: ClientProps) {
           </p>
 
           <div className="pt-2">
-            <p className="text-[11px] text-[#64748B] italic mb-3">
-              * Halaman detail lengkap (pilihan varian ukuran & form upload file desain custom)
-              dikerjakan pada task <strong>PPL-05-04</strong>.
+            <p className="text-[11px] text-[#64748B] mb-3">
+              * Pilihan varian ukuran, laminasi, dan unggah file desain custom dapat Anda tentukan saat memesan.
             </p>
 
             <button

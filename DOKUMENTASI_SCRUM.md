@@ -270,6 +270,34 @@ Mengembangkan antarmuka pengguna (Frontend) untuk halaman Beranda dan Katalog Pr
 - `src/components/catalog/ProductCard.tsx` — Kartu stiker dengan preview visual presisi, harga Rupiah, dan tombol keranjang.
 - `src/services/productService.ts` — Lapisan service katalog dengan fallback data terstruktur.
 
+#### Rincian Pelaksanaan Task: PPL-06-04 — Mengembangkan Frontend Kelola Produk (Admin)
+
+- **Kode & WBS:** PPL-06-04 / 1.2.3.4
+- **Modul:** Modul 2 — Katalog & Produk
+- **User Story Induk:** PPL-06A (5 SP)
+- **PIC:** Mohammad Jefri Yusuf
+- **Jadwal Pelaksanaan:** 06 Nov 2026 – 06 Nov 2026 (Durasi: 1 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna halaman Kelola Produk Admin (`/officemsga/produk`) untuk penjual (pemilik UMKM Masga Printing) agar dapat mengelola seluruh katalog produk stiker, mengatur varian ukuran, memperbarui harga jual dan harga modal, serta memantau kuantitas stok bahan cetak.
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **CRUD Produk Lengkap:** Penjual dapat melihat daftar seluruh produk, menambahkan produk baru, mengedit data produk yang ada, dan menghapus produk dari katalog. *(Status: Terpenuhi)*
+2. **Pengelolaan Multi-Varian Dinamis:** Setiap produk mendukung banyak varian ukuran stiker secara dinamis (input label ukuran, dimensi mm, berat gram, harga jual, harga pokok/modal, kuantitas stok, serta kalkulasi otomatis margin keuntungan). *(Status: Terpenuhi)*
+3. **Peringatan Stok Menipis (*Low Stock Warning*):** Menampilkan filter cepat dan penanda visual berkedip lembut jika ada varian produk yang stoknya berada di bawah ambang batas (*threshold*). *(Status: Terpenuhi)*
+4. **Quick Toggle Status Aktif/Nonaktif:** Tombol switch interaktif pada tabel untuk menayangkan atau menyembunyikan produk dari katalog pembeli secara instan (`PATCH /api/admin/products/{id}/toggle-active`). *(Status: Terpenuhi)*
+5. **Pencarian, Filter Kategori, & Pengurutan:** Dilengkapi pencarian kata kunci live, dropdown kategori, filter status, dan sorting berdasarkan harga, nama, serta jumlah stok. *(Status: Terpenuhi)*
+6. **Proteksi Route Guard Admin:** Rute `/officemsga/produk` diproteksi penuh oleh auth guard; pengakses tanpa hak admin diarahkan ke `/officemsga/login`. *(Status: Terpenuhi)*
+7. **Integrasi Kontrak API Backend:** Mengikuti spesifikasi endpoint RESTful `AdminProductController` pada backend `be-masga` tanpa modifikasi file backend apapun. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/officemsga/produk/page.tsx` — Halaman utama manajemen katalog produk admin.
+- `src/components/admin/AdminHeader.tsx` — Header terpadu panel admin Masga Printing dengan tab navigasi.
+- `src/components/admin/ProductFormModal.tsx` — Modal pop-up formulir tambah dan edit produk beserta varian dinamis.
+- `src/services/adminProductService.ts` — Service API kelola produk admin (CRUD, stats, categories, toggle-active).
+- `src/types/adminProduct.ts` — Definisi tipe data TypeScript modul produk admin.
+
 ### Sprint 2 - Transaksi & Rule-Based System
 
 - **Periode:** 9 Nov 2026 – 15 Nov 2026
