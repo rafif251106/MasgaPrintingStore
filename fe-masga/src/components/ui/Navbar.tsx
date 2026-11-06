@@ -18,8 +18,13 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
-  // Jangan render navbar default di halaman auth terisolasi
-  if (pathname === '/login' || pathname === '/daftar' || pathname === '/register' || pathname === '/officemsga/login') {
+  // Jangan render navbar publik di halaman auth terisolasi dan seluruh rute admin
+  if (
+    pathname === '/login' ||
+    pathname === '/daftar' ||
+    pathname === '/register' ||
+    pathname.startsWith('/officemsga')
+  ) {
     return null;
   }
 

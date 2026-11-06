@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useId } from 'react';
 import Link from 'next/link';
 
 interface LogoProps {
@@ -16,6 +16,11 @@ export default function Logo({
   clickable = true,
   className = '',
 }: LogoProps) {
+  // useId mencegah tabrakan ID gradient SVG di multi-instance render
+  const rawId = useId();
+  const gradId1 = `logoGrad1_${rawId.replace(/:/g, '')}`;
+  const gradId2 = `logoGrad2_${rawId.replace(/:/g, '')}`;
+
   const iconSizes = {
     sm: 'w-7 h-7',
     md: 'w-9 h-9',
@@ -36,7 +41,7 @@ export default function Logo({
 
   const content = (
     <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      {/* Stylized Gradient "M" Logo matching image mockup */}
+      {/* Stylized Gradient "M" Logo */}
       <div className={`relative ${iconSizes[size]} shrink-0 flex items-center justify-center`}>
         <svg
           viewBox="0 0 48 48"
@@ -45,29 +50,30 @@ export default function Logo({
           className="w-full h-full drop-shadow-xs"
         >
           <defs>
-            <linearGradient id="masgaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id={gradId1} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#22A6FF" />
               <stop offset="100%" stopColor="#1677FF" />
             </linearGradient>
-            <linearGradient id="masgaGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+            <linearGradient id={gradId2} x1="0%" y1="100%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#0F6AF0" />
               <stop offset="100%" stopColor="#4DB3FF" />
             </linearGradient>
           </defs>
+
           {/* Rounded "M" shapes matching mockup */}
           <path
             d="M8 36 C8 36 8 16 16 16 C22 16 23 28 24 30 C25 28 26 16 32 16 C40 16 40 36 40 36"
-            stroke="url(#masgaGrad)"
+            stroke={`url(#${gradId1})`}
             strokeWidth="9"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
             d="M12 34 C12 34 14 20 18 20 C22 20 23.5 28 24 30"
-            stroke="url(#masgaGrad2)"
+            stroke={`url(#${gradId2})`}
             strokeWidth="5"
             strokeLinecap="round"
-            opacity="0.8"
+            opacity="0.85"
           />
         </svg>
       </div>
@@ -78,7 +84,7 @@ export default function Logo({
             masga
           </span>
           <span
-            className={`font-semibold tracking-wider text-[#1677FF] uppercase mt-0.5 ${subtextSizes[size]}`}
+            className={`font-bold tracking-wider text-[#1677FF] uppercase mt-0.5 ${subtextSizes[size]}`}
           >
             print store
           </span>
@@ -97,4 +103,3 @@ export default function Logo({
 
   return content;
 }
-

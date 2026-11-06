@@ -2,10 +2,22 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import { Shield } from 'lucide-react';
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  // Sembunyikan footer di rute auth dan seluruh panel admin
+  if (
+    pathname === '/login' ||
+    pathname === '/daftar' ||
+    pathname === '/register' ||
+    pathname.startsWith('/officemsga')
+  ) {
+    return null;
+  }
   return (
     <footer className="mt-auto bg-white border-t border-[#E2E8F0] pt-12 pb-8 text-[#64748B] text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

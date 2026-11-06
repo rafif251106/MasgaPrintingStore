@@ -28,7 +28,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium transition-all duration-150 focus:outline-hidden focus:ring-2 focus:ring-offset-1 focus:ring-[#1677FF] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99] select-none';
+    'inline-flex items-center justify-center flex-row flex-nowrap whitespace-nowrap font-medium transition-all duration-150 focus:outline-hidden focus:ring-2 focus:ring-offset-1 focus:ring-[#1677FF] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer active:scale-[0.99] select-none';
 
   const sizeStyles = {
     sm: 'text-xs px-3.5 py-1.5 gap-1.5',
@@ -59,13 +59,13 @@ export default function Button({
       {isLoading ? (
         <>
           <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-          <span>{children}</span>
+          <span className="inline-flex items-center">{children}</span>
         </>
       ) : (
         <>
-          {leftIcon && <span className="shrink-0">{leftIcon}</span>}
-          <span>{children}</span>
-          {rightIcon && <span className="shrink-0">{rightIcon}</span>}
+          {leftIcon && <span className="shrink-0 inline-flex items-center">{leftIcon}</span>}
+          <span className="inline-flex items-center">{children}</span>
+          {rightIcon && <span className="shrink-0 inline-flex items-center">{rightIcon}</span>}
         </>
       )}
     </button>

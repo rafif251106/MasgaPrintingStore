@@ -1,25 +1,27 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import Logo from '@/components/ui/Logo';
+import { adminProductService } from '@/services/adminProductService';
+import { AdminProductStats } from '@/types/adminProduct';
 import {
-  Shield,
-  LogOut,
   Package,
   TrendingUp,
   Clock,
   AlertTriangle,
   Layers,
-  ArrowLeft,
+  ArrowRight,
   Loader2,
+  CheckCircle2,
+  Plus,
 } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const { user, isAuthenticated, isAdmin, isLoading, logout } = useAuth();
+  const { user, isAuthenticated, isAdmin, isLoading } = useAuth();
+  const [productStats, setProductStats] = useState<AdminProductStats | null>(null);
 
   // Route Guard: Proteksi akses admin — redirect ke /officemsga/login jika belum autentikasi
   useEffect(() => {
@@ -29,6 +31,16 @@ export default function AdminDashboardPage() {
       }
     }
   }, [isLoading, isAuthenticated, isAdmin, router]);
+
+  useEffect(() => {
+    if (isAuthenticated && isAdmin) {
+      adminProductService.getStats().then((res) => {
+        if (res.success && res.data) {
+          setProductStats(res.data);
+        }
+      });
+    }
+  }, [isAuthenticated, isAdmin]);
 
   if (isLoading || !isAuthenticated || !isAdmin) {
     return (
@@ -40,85 +52,55 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
-      {/* Admin Topbar */}
-      <header className="bg-white border-b border-[#E2E8F0] sticky top-0 z-30 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-3">
-              <Logo size="sm" clickable={false} />
-              <span className="hidden sm:inline-block text-[#CBD5E1]">|</span>
-              <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EAF4FF] text-[#1677FF] text-xs font-bold">
-                <Shield className="w-3.5 h-3.5" />
-                Panel Admin (Penjual)
-              </span>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="text-right hidden sm:block">
-                <p className="text-xs font-bold text-[#0F172A]">{user?.name}</p>
-                <p className="text-[11px] text-[#64748B]">{user?.email}</p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  logout();
-                  router.push('/officemsga/login');
-                }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 transition-colors cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Keluar</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Admin Dashboard Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
-        
-        {/* Welcome Banner */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl">
+      {/* Welcome Banner */}
+      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
-                Aktif
+                Toko Aktif
               </span>
-              <span className="text-xs text-[#64748B]">Toko: UMKM Masga Printing</span>
+              <span className="text-xs text-[#64748B]">Masga Printing (Penjual)</span>
             </div>
             <h1 className="text-2xl font-bold text-[#0F172A]">
-              Selamat Datang di Panel Kelola Toko
+              Selamat Datang, {user?.name || 'Admin'}!
             </h1>
             <p className="text-xs text-[#64748B] mt-1">
-              Pantau pesanan stiker masuk, stok bahan cetak, dan laporan penjualan harian.
+              Pantau pesanan stiker masuk, stok bahan cetak, dan kelola katalog produk toko Anda.
             </p>
           </div>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Lihat Toko Publik</span>
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/officemsga/produk"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#1677FF] text-white text-xs font-bold hover:bg-[#0F6AF0] shadow-[0_4px_14px_rgba(22,119,255,0.3)] transition-all cursor-pointer"
+            >
+              <Package className="w-3.5 h-3.5" />
+              <span>Kelola Produk Stiker</span>
+            </Link>
+          </div>
         </div>
 
         {/* Quick Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           
+          {/* Card 1: Total Produk */}
           <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#64748B]">Pesanan Hari Ini</span>
+              <span className="text-xs text-[#64748B]">Katalog Produk</span>
               <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#1677FF] flex items-center justify-center">
                 <Package className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl font-black text-[#0F172A]">18</p>
-            <p className="text-[11px] text-emerald-600 font-medium">↑ +12% dibanding kemarin</p>
+            <p className="text-2xl font-black text-[#0F172A]">
+              {productStats?.total_products ?? 4}
+            </p>
+            <p className="text-[11px] text-emerald-600 font-medium">
+              {productStats?.active_products ?? 4} produk aktif tayang
+            </p>
           </div>
 
+          {/* Card 2: Pesanan Masuk */}
           <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#64748B]">Perlu Diproses</span>
@@ -130,6 +112,7 @@ export default function AdminDashboardPage() {
             <p className="text-[11px] text-amber-600 font-medium">Siap cetak &amp; potong</p>
           </div>
 
+          {/* Card 3: Omset */}
           <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#64748B]">Pendapatan Harian</span>
@@ -141,6 +124,7 @@ export default function AdminDashboardPage() {
             <p className="text-[11px] text-emerald-600 font-medium">Terverifikasi otomatis</p>
           </div>
 
+          {/* Card 4: Peringatan Stok */}
           <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#64748B]">Peringatan Stok</span>
@@ -148,29 +132,53 @@ export default function AdminDashboardPage() {
                 <AlertTriangle className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl font-black text-[#0F172A]">1 Bahan</p>
-            <p className="text-[11px] text-red-600 font-medium">Vinyl Doff menipis</p>
+            <p className="text-2xl font-black text-[#0F172A]">
+              {productStats?.low_stock_products ?? 1} Bahan
+            </p>
+            <p className="text-[11px] text-red-600 font-medium">Stok bahan menipis</p>
           </div>
 
         </div>
 
-        {/* Feature Notice matching Roadmap */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-2xs">
-          <div className="flex items-center gap-2 mb-3">
-            <Layers className="w-5 h-5 text-[#1677FF]" />
-            <h2 className="text-base font-bold text-[#0F172A]">
-              Modul Manajemen Toko Masga Printing
+        {/* Section Kelola Produk Banner & Shortcut */}
+        <div className="bg-gradient-to-r from-white via-white to-[#EAF4FF] rounded-3xl p-6 sm:p-8 border border-[#C5E8FF] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF4FF] text-[#1677FF] text-xs font-bold">
+              <Layers className="w-3.5 h-3.5" />
+              <span>Kelola Produk &amp; Varian</span>
+            </div>
+            <h2 className="text-xl font-bold text-[#0F172A]">
+              Kelola Varian Ukuran, Harga Jual, dan Stok Bahan Cetak
             </h2>
+            <p className="text-xs text-[#64748B] leading-relaxed">
+              Atur seluruh katalog stiker die-cut, vinyl, dan kemasan kraft. Perubahan harga, varian ukuran,
+              serta stok bahan cetak langsung tersinkronisasi ke katalog pembeli di beranda.
+            </p>
           </div>
-          <p className="text-xs text-[#64748B] leading-relaxed max-w-2xl">
-            Sistem autentikasi Admin (PPL-03-04) telah aktif dengan route guard terverifikasi.
-            Modul pengelolaan produk (PPL-06) dan antrean pesanan per tab status (PPL-13)
-            terhubung dengan kontrak API backend Laravel <code>be-masga</code>.
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/officemsga/produk"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1677FF] hover:bg-[#0F6AF0] text-white text-xs font-bold shadow-[0_6px_20px_rgba(22,119,255,0.3)] transition-all cursor-pointer"
+            >
+              <span>Buka Menu Kelola Produk</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Info Integrasi Backend */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-2xs space-y-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#0F172A]">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <span>Kepatuhan Kontrak API Laravel `be-masga`</span>
+          </div>
+          <p className="text-xs text-[#64748B] leading-relaxed">
+            Frontend terintegrasi dengan endpoint RESTful <code>/api/admin/products</code> (index, show, store, update, destroy, toggle-active, stats, categories)
+            dengan autentikasi Sanctum Bearer token dan otorisasi role <code>penjual</code>.
           </p>
         </div>
 
-      </main>
     </div>
   );
 }
-
