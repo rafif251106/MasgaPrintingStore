@@ -99,11 +99,16 @@ export default function AdminProductManagementPage() {
 
     filters.sort = sortBy;
 
-    const res = await adminProductService.getProducts(filters);
-    if (res.success && res.data) {
-      setProducts(res.data);
+    try {
+      const res = await adminProductService.getProducts(filters);
+      if (res.success && res.data) {
+        setProducts(res.data);
+      } else {
+        setFeedbackMsg({ type: 'error', text: res.error || 'Gagal memuat daftar produk.' });
+      }
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [searchQuery, selectedCategory, statusFilter, sortBy]);
 
   useEffect(() => {
@@ -234,7 +239,7 @@ export default function AdminProductManagementPage() {
                 <Package className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl font-black text-[#0F172A]">{stats?.total_products || products.length}</p>
+            <p className="text-2xl font-black text-[#0F172A]">{stats?.total_products ?? products.length}</p>
             <p className="text-[11px] text-[#64748B]">Terdaftar di sistem</p>
           </div>
 
@@ -246,7 +251,7 @@ export default function AdminProductManagementPage() {
               </div>
             </div>
             <p className="text-2xl font-black text-emerald-600">
-              {stats?.active_products || products.filter((p) => p.is_active).length}
+              {stats?.active_products ?? products.filter((p) => p.is_active).length}
             </p>
             <p className="text-[11px] text-[#64748B]">Tayang di katalog publik</p>
           </div>
@@ -259,7 +264,7 @@ export default function AdminProductManagementPage() {
               </div>
             </div>
             <p className="text-2xl font-black text-amber-600">
-              {stats?.low_stock_products || products.filter((p) => p.has_low_stock).length}
+              {stats?.low_stock_products ?? products.filter((p) => p.has_low_stock).length}
             </p>
             <p className="text-[11px] text-amber-700 font-medium">Stok varian ≤ threshold</p>
           </div>
@@ -272,7 +277,7 @@ export default function AdminProductManagementPage() {
               </div>
             </div>
             <p className="text-2xl font-black text-[#0F172A]">
-              {stats?.total_stock?.toLocaleString('id-ID') ||
+              {stats?.total_stock?.toLocaleString('id-ID') ??
                 products.reduce((acc, p) => acc + p.total_stock, 0).toLocaleString('id-ID')}
             </p>
             <p className="text-[11px] text-[#64748B]">Total lembar siap cetak</p>

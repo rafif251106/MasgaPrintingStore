@@ -42,12 +42,12 @@ export default function ProductGallery({
 
         {/* Center Sticker Illustration / Image */}
         <div className="relative z-10 w-48 h-48 sm:w-60 sm:h-60 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-          {selectedImage && selectedImage.startsWith('/') && !selectedImage.includes('astronaut') && !selectedImage.includes('logo-custom') ? (
+          {selectedImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={selectedImage}
               alt={name}
-              className="max-w-full max-h-full object-contain drop-shadow-[0_12px_24px_rgba(22,119,255,0.2)]"
+              className="w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(22,119,255,0.2)]"
             />
           ) : (
             /* High-Fidelity Die-Cut Sticker Graphic */

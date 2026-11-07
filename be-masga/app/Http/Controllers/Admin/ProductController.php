@@ -146,36 +146,57 @@ class ProductController extends Controller
         $variants = $validated['variants'] ?? [];
         $templates = $validated['design_templates'] ?? [];
 
-        $product = DB::transaction(function () use ($validated, $variants, $templates) {
-            $product = Product::create([
-                'category_id' => $validated['category_id'],
-                'name' => strip_tags($validated['name']),
-                'description' => isset($validated['description'])
-                    ? strip_tags($validated['description'])
-                    : null,
-                'image_url' => $validated['image_url'] ?? null,
-                'low_stock_threshold' => $validated['low_stock_threshold'] ?? 5,
-                'is_active' => $validated['is_active'] ?? true,
+        try {
+            $product = DB::transaction(function () use ($validated, $variants, $templates) {
+                $product = Product::create([
+                    'category_id' => $validated['category_id'],
+                    'name' => strip_tags($validated['name']),
+                    'description' => isset($validated['description'])
+                        ? strip_tags($validated['description'])
+                        : null,
+                    'image_url' => $validated['image_url']
+                        ?? Product::query()
+                            ->where('category_id', $validated['category_id'])
+                            ->whereNotNull('image_url')
+                            ->value('image_url'),
+                    'low_stock_threshold' => $validated['low_stock_threshold'] ?? 5,
+                    'is_active' => $validated['is_active'] ?? true,
+                ]);
+
+                foreach ($variants as $variant) {
+                    $product->variants()->create($this->variantAttributes($variant));
+                }
+
+                foreach ($templates as $template) {
+                    $product->designTemplates()->create($this->templateAttributes($template));
+                }
+
+                return $product;
+            });
+
+            $product->load($this->detailRelations());
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Produk berhasil ditambahkan.',
+                'data' => AdminProductPresenter::detail($product),
+            ], 201);
+        } catch (\Throwable $e) {
+            // Log error for debugging
+            \Log::error('Product creation failed', [
+                'error' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'validated' => $validated,
+                'variants_count' => count($variants),
+                'templates_count' => count($templates),
             ]);
 
-            foreach ($variants as $variant) {
-                $product->variants()->create($this->variantAttributes($variant));
-            }
-
-            foreach ($templates as $template) {
-                $product->designTemplates()->create($this->templateAttributes($template));
-            }
-
-            return $product;
-        });
-
-        $product->load($this->detailRelations());
-
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Produk berhasil ditambahkan.',
-            'data' => AdminProductPresenter::detail($product),
-        ], 201);
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal menambahkan produk: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 
     /**
@@ -301,7 +322,12 @@ class ProductController extends Controller
             ], 502);
         }
 
-        $images->delete($product->image_url);
+        if ($product->image_url && ! Product::query()
+            ->where('image_url', $product->image_url)
+            ->whereKeyNot($product->id)
+            ->exists()) {
+            $images->delete($product->image_url);
+        }
         $product->update(['image_url' => $stored['url']]);
 
         return response()->json([
@@ -335,7 +361,12 @@ class ProductController extends Controller
             ], 404);
         }
 
-        $images->delete($product->image_url);
+        if (! Product::query()
+            ->where('image_url', $product->image_url)
+            ->whereKeyNot($product->id)
+            ->exists()) {
+            $images->delete($product->image_url);
+        }
         $product->update(['image_url' => null]);
 
         return response()->json([

@@ -5,6 +5,18 @@
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api';
 
+/** Resolve Laravel public-storage paths against the backend host. */
+export function resolveApiAssetUrl(url?: string | null): string {
+  if (!url || !url.startsWith('/storage/')) return url || '';
+
+  try {
+    const backendOrigin = API_BASE_URL.replace(/\/api\/?$/, '');
+    return new URL(url, `${backendOrigin}/`).toString();
+  } catch {
+    return url;
+  }
+}
+
 export interface ApiResponse<T = unknown> {
   success: boolean;
   data?: T;

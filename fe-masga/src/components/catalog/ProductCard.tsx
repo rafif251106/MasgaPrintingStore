@@ -231,7 +231,17 @@ export default function ProductCard({ product }: ProductCardProps) {
       <Link href={`/produk/${product.id}`} className="block p-3.5 sm:p-4">
         {/* Product Visual Box */}
         <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-3.5 border border-[#F1F5F9] relative bg-white">
-          {renderProductGraphic(product.name)}
+          {product.imageUrl ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={product.imageUrl}
+              alt={product.name}
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+          ) : (
+            renderProductGraphic(product.name)
+          )}
         </div>
 
         {/* Category Chip Tag */}
