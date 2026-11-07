@@ -4,15 +4,13 @@
 
 | Informasi | Keterangan |
 | --- | --- |
-| Penguji | M. Andhika Erdy Rabbani |
 | Proyek | Masga Print Store |
 | Tugas | PPL-03 Login Admin |
 | Tanggal pengujian tercatat | 6 November 2026 |
-| Jam pelaksanaan per kasus | [Perlu diisi penguji] |
 | Versi frontend | 0.1.0 |
 | Branch | `main` |
 | Commit | `703e35a0a01372d4625a830afe9642fae292dde4` |
-| Tautan task dan sprint | [Perlu diisi penguji] |
+
 
 Dokumen ini mencatat pengujian formulir login admin, validasi kredensial, pengalihan ke dashboard, pembatasan peran, logout, serta perilaku refresh dan sesi. Login admin sampai dashboard memiliki bukti keberhasilan. Hydration error saat refresh dicatat sebagai kegagalan terpisah yang belum diverifikasi perbaikannya.
 
@@ -362,10 +360,8 @@ Tampilan sempit merupakan bukti pemeriksaan responsif; penggunaan ponsel fisik t
 | Hasil yang diharapkan | Dashboard dapat dimuat ulang tanpa hydration error |
 | Hasil aktual | Overlay Recoverable Error menyatakan HTML server tidak cocok dengan klien; indikator 1 Issue terlihat |
 | Dampak terbukti | Pesan error development saat refresh; dampak pada transaksi, data, dan sesi belum dibuktikan |
-| Frekuensi kejadian | [Perlu diisi penguji] |
 | Prioritas usulan | P2 atau sedang, sesuai usulan pada laporan sumber; belum menjadi penetapan prioritas tim |
-| Penanggung jawab usulan | Tim pengembang frontend; nama pelaksana [Perlu diisi penguji] |
-| Tautan bug dan PR | [Perlu diisi penguji] |
+
 
 Langkah reproduksi yang dirangkum dari catatan:
 
@@ -428,8 +424,8 @@ Daftar ini merupakan rencana tindak lanjut; tidak menyatakan pengujian tambahan 
 
 ## Acuan dokumentasi
 
-- Sumber rincian dan bukti: [laporan_login_pembeli_admin_final.docx](https://chatgpt.com/library?file_id=libfile_ac4f74581308819184d7fe422381776a&account_id=personal), bagian pengujian admin, BUG-01, OBS-01, serta CM-01 sampai CM-05.
-- Acuan ringkasan: [laporan_QA_Masga_Print_Store_format_kartu.docx](https://chatgpt.com/library?file_id=libfile_b5a3af12dc30819190478b7b4e1b924c&account_id=personal), kartu pengujian admin.
-- Kriteria penerimaan resmi, tautan requirement, dan persetujuan penutupan: [Perlu diisi penguji].
+- https://docs.google.com/document/d/1eaEbVc1aKjo27f0Kut6_Sxyuhd9QlRh0/edit?usp=drive_link&ouid=101602328068984469222&rtpof=true&sd=true
 
 **Rangkuman untuk tim:** Login admin sampai dashboard memiliki bukti berhasil; logout dan pembatasan akses didukung catatan manual. Hydration error saat refresh masih terbuka, sedangkan Ingat saya, akun tidak terdaftar, dan beberapa status perlu dikonfirmasi sebelum tugas ditutup.
+
+
