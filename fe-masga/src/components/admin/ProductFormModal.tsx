@@ -54,13 +54,6 @@ const DEFAULT_VARIANT: VariantFormItem = {
   is_active: true,
 };
 
-const PRESET_IMAGES = [
-  { label: 'Stiker Astronaut (Die Cut)', url: '/images/products/astronaut.webp' },
-  { label: 'Logo Custom Masga', url: '/images/products/logo-custom.webp' },
-  { label: 'Vinyl Good Vibes (Waterproof)', url: '/images/products/vinyl-premium.webp' },
-  { label: 'Label Kemasan Kraft', url: '/images/products/kraft.webp' },
-];
-
 export default function ProductFormModal({
   isOpen,
   onClose,
@@ -75,7 +68,8 @@ export default function ProductFormModal({
   const [name, setName] = useState('');
   const [categoryId, setCategoryId] = useState<number>(1);
   const [description, setDescription] = useState('');
-  const [imageUrl, setImageUrl] = useState('/images/products/vinyl-premium.webp');
+  const [imageUrl, setImageUrl] = useState('');
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const [lowStockThreshold, setLowStockThreshold] = useState<number>(10);
   const [isActive, setIsActive] = useState<boolean>(true);
   const [variants, setVariants] = useState<VariantFormItem[]>([{ ...DEFAULT_VARIANT }]);
@@ -108,7 +102,7 @@ export default function ProductFormModal({
       const editName = editingProduct.name || '';
       const editCat = editingProduct.category_id || categories[0]?.id || 1;
       const editDesc = editingProduct.description || '';
-      const editImg = editingProduct.image_url || '/images/products/vinyl-premium.webp';
+      const editImg = editingProduct.image_url || '';
       const editThreshold = editingProduct.low_stock_threshold || 10;
       const editActive = editingProduct.is_active;
 
@@ -131,6 +125,7 @@ export default function ProductFormModal({
       setCategoryId(editCat);
       setDescription(editDesc);
       setImageUrl(editImg);
+      setImageFile(null);
       setLowStockThreshold(editThreshold);
       setIsActive(editActive);
       setVariants(editVariants);
@@ -150,7 +145,8 @@ export default function ProductFormModal({
       setName('');
       setCategoryId(defaultCat);
       setDescription('');
-      setImageUrl('/images/products/vinyl-premium.webp');
+      setImageUrl('');
+      setImageFile(null);
       setLowStockThreshold(10);
       setIsActive(true);
       setVariants([{ ...DEFAULT_VARIANT }]);
@@ -221,14 +217,8 @@ export default function ProductFormModal({
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = (uploadEvent) => {
-      const result = uploadEvent.target?.result as string;
-      if (result) {
-        setImageUrl(result);
-      }
-    };
-    reader.readAsDataURL(file);
+    setImageFile(file);
+    setImageUrl(URL.createObjectURL(file));
   };
 
   const handleAddVariant = () => {
@@ -343,10 +333,11 @@ export default function ProductFormModal({
       category_id: Number(categoryId),
       name: name.trim(),
       description: description.trim() || undefined,
-      image_url: imageUrl,
+      image_url: imageFile ? undefined : imageUrl || undefined,
       low_stock_threshold: Number(lowStockThreshold),
       is_active: isActive,
       variants: variants.map((v) => ({
+        ...(isEdit && v.id ? { id: v.id } : {}),
         size_label: v.size_label.trim(),
         width_mm: Number(v.width_mm),
         height_mm: Number(v.height_mm),
@@ -361,7 +352,15 @@ export default function ProductFormModal({
     try {
       if (isEdit && editingProduct) {
         const res = await adminProductService.updateProduct(editingProduct.id, payload);
-        if (res.success) {
+        if (res.success && res.data) {
+          if (imageFile) {
+            const imageRes = await adminProductService.uploadProductImage(res.data.id, imageFile);
+            if (!imageRes.success) {
+              onSuccess(`Produk tersimpan, tetapi gambar gagal diunggah: ${imageRes.error || 'silakan coba lagi lewat edit produk.'}`);
+              onClose();
+              return;
+            }
+          }
           onSuccess(`Produk "${payload.name}" berhasil diperbarui!`);
           onClose();
         } else {
@@ -369,7 +368,15 @@ export default function ProductFormModal({
         }
       } else {
         const res = await adminProductService.createProduct(payload);
-        if (res.success) {
+        if (res.success && res.data) {
+          if (imageFile) {
+            const imageRes = await adminProductService.uploadProductImage(res.data.id, imageFile);
+            if (!imageRes.success) {
+              onSuccess(`Produk tersimpan, tetapi gambar gagal diunggah: ${imageRes.error || 'silakan coba lagi lewat edit produk.'}`);
+              onClose();
+              return;
+            }
+          }
           onSuccess(`Produk baru "${payload.name}" berhasil ditambahkan ke katalog!`);
           onClose();
         } else {
@@ -493,28 +500,11 @@ export default function ProductFormModal({
                   </button>
                 </div>
 
-                {/* Preset Cepat */}
-                <div className="pt-2">
-                  <span className="text-[10px] text-[#94A3B8] font-semibold uppercase tracking-wider block mb-1">
-                    Atau gunakan template stiker Masga:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5 justify-center sm:justify-start">
-                    {PRESET_IMAGES.map((preset, pIdx) => (
-                      <button
-                        key={pIdx}
-                        type="button"
-                        onClick={() => setImageUrl(preset.url)}
-                        className={`text-[10px] px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
-                          imageUrl === preset.url
-                            ? 'bg-[#1677FF] text-white border-[#1677FF] font-bold shadow-2xs'
-                            : 'bg-white text-[#64748B] border-[#E2E8F0] hover:border-[#9ED9FF]'
-                        }`}
-                      >
-                        {preset.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                {!isEdit && !imageFile && (
+                  <p className="pt-2 text-[11px] text-[#64748B]">
+                    Jika gambar tidak diunggah, produk akan memakai gambar default toko dari Cloudinary.
+                  </p>
+                )}
               </div>
             </div>
           </div>

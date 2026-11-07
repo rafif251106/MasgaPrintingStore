@@ -121,6 +121,7 @@ export interface CreateProductPayload {
   low_stock_threshold?: number;
   is_active?: boolean;
   variants: Array<{
+    id?: number;
     size_label: string;
     width_mm: number;
     height_mm: number;
