@@ -97,37 +97,44 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-### 3. Migrasi Database
-Jalankan migrasi untuk membuat tabel:
+### 3. Migrasi & Seeding Database
+Jalankan migrasi untuk membuat tabel sesuai ERD:
 ```bash
 php artisan migrate
 ```
 
-Akun admin (role `penjual`) otomatis dibuat saat migrasi berdasarkan nilai env
-`ADMIN_NAME`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD`:
-```env
-ADMIN_NAME="Admin Masga Printing"
-ADMIN_EMAIL=admin@masgaprinting.test
-ADMIN_PASSWORD=admin12345
+**Penting: Isi data awal ke database dari seeder:**
+```bash
+php artisan db:seed
+# atau sekaligus dengan migrasi:
+php artisan migrate:fresh --seed
 ```
-Ubah nilai tersebut di `.env` sebelum menjalankan `php artisan migrate` jika ingin
-menggunakan kredensial admin yang berbeda. Jika migrasi sudah pernah dijalankan,
-buat ulang database (`php artisan migrate:fresh`) atau update akun admin secara manual.
+
+Data yang tersimpan:
+- **6 Kategori**: Stiker Die Cut, Stiker Label, Stiker Vinyl, Label Kemasan, Stiker Hologram, Stiker Transparan
+- **6 Produk**: Setiap produk punya relasi ke kategori beserta deskripsi dan status aktif
 
 ### 4. Menjalankan Server
 ```bash
 php artisan serve
 ```
 - Server API: `http://127.0.0.1:8000`
-- Dokumentasi API: `http://127.0.0.1:8000/api-documentation.html`
+- Endpoint Katalog: `GET http://127.0.0.1:8000/api/products`
+- Endpoint Detail Produk: `GET http://127.0.0.1:8000/api/products/{id}`
 
-### 5. Menjalankan Pengujian (Testing)
+### 5. Menjalankan Frontend
+```bash
+# di folder fe-masga
+npm install
+npm run dev
+```
+- Frontend akan otomatis mengambil data dari backend API
+- Data produk muncul dari database, bukan mock static
+
+### 6. Menjalankan Pengujian (Testing)
 ```bash
 php artisan test
 ```
-
-
----
 
 ## PPL-02-02-18: Mengembangkan Backend API Profil & Alamat Pembeli
 
