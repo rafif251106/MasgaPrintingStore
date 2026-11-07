@@ -9,6 +9,7 @@ use App\Support\ProductPresenter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -161,6 +162,79 @@ class ProductController extends Controller
             'message' => 'Daftar kategori berhasil diambil.',
             'data' => $categories,
         ]);
+    }
+
+    /**
+     * POST /api/admin/products/{id}/image
+     * Mengunggah gambar produk ke Cloudinary.
+     */
+    public function uploadImage(Request $request, int $id): JsonResponse
+    {
+        $product = Product::find($id);
+
+        if (! $product) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Produk tidak ditemukan.',
+            ], 404);
+        }
+
+        $photo = $request->file('image');
+
+        if (! $photo) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'File gambar wajib disediakan.',
+            ], 400);
+        }
+
+        $cloudName = config('services.cloudinary.cloud_name');
+        $apiKey = config('services.cloudinary.api_key');
+        $apiSecret = config('services.cloudinary.api_secret');
+
+        if (! $cloudName || ! $apiKey || ! $apiSecret) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Konfigurasi Cloudinary belum lengkap.',
+            ], 503);
+        }
+
+        $timestamp = time();
+        $originalBasename = Str::slug($product->name) . '_' . $timestamp;
+        $publicId = 'products/' . $originalBasename;
+        $signature = sha1("folder=product-images&public_id={$publicId}&timestamp={$timestamp}" . $apiSecret);
+
+        $upload = Http::withOptions([
+                'verify' => config('services.cloudinary.ca_bundle') ?: true,
+            ])
+            ->asMultipart()
+            ->attach('file', file_get_contents($photo->getRealPath()), $photo->getClientOriginalName())
+            ->post("https://api.cloudinary.com/v1_1/{$cloudName}/image/upload", [
+                ['name' => 'api_key', 'contents' => $apiKey],
+                ['name' => 'folder', 'contents' => 'product-images'],
+                ['name' => 'public_id', 'contents' => $publicId],
+                ['name' => 'timestamp', 'contents' => (string) $timestamp],
+                ['name' => 'signature', 'contents' => $signature],
+                ['name' => 'transformation', 'contents' => 'width_500|quality_auto|format_auto'],
+            ]);
+
+        if (! $upload->successful() || ! $upload->json('secure_url')) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal mengunggah gambar ke Cloudinary.',
+            ], 502);
+        }
+
+        $imageUrl = $upload->json('secure_url');
+        $product->update(['image_url' => $imageUrl]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Gambar produk berhasil diunggah ke Cloudinary.',
+            'data' => [
+                'image_url' => $imageUrl,
+            ],
+        ], 201);
     }
 
     private function applySearch(Builder $query, ?string $search): void

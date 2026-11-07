@@ -1,13 +1,6 @@
 import { Product, ProductCategory, SortOption } from '@/types/product';
 import { request, ApiResponse } from './apiClient';
 
-/**
- * Data Mock Produk sesuai desain pada gambar mockup:
- * 1. Stiker Die Cut Astronaut - Rp 25.000
- * 2. Stiker Logo Custom - Rp 15.000
- * 3. Stiker Vinyl Premium - Rp 30.000
- * 4. Label Kemasan Kraft - Rp 12.000
- */
 export const MOCK_PRODUCTS: Product[] = [
   {
     id: 1,
@@ -24,7 +17,7 @@ export const MOCK_PRODUCTS: Product[] = [
   },
   {
     id: 2,
-    name: 'Stiker Logo Custom',
+    name: 'Sticker Logo Custom',
     slug: 'stiker-logo-custom',
     category: 'Stiker Label',
     price: 15000,
@@ -32,12 +25,12 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: '/images/products/logo-custom.webp',
     rating: 4.8,
     soldCount: 840,
-    description: 'Cetak logo brand atau bisnis UMKM Anda dalam bentuk stiker bulat atau persegi kiss-cut.',
+    description: 'Cetak logo brand atau bisnis UMKM Anda dalam bentuk stiker bulat atau kiss-cut.',
     stock: 1200,
   },
   {
     id: 3,
-    name: 'Stiker Vinyl Premium',
+    name: 'Sticker Vinyl Premium',
     slug: 'stiker-vinyl-premium',
     category: 'Stiker Vinyl',
     price: 30000,
@@ -58,33 +51,33 @@ export const MOCK_PRODUCTS: Product[] = [
     imageUrl: '/images/products/kraft.webp',
     rating: 4.7,
     soldCount: 620,
-    description: 'Stiker kertas kraft cokelat bergaya vintage natural untuk toples, box kue, dan packaging UMKM.',
+    description: 'Sticker kertas kraft cokelat bergaya vintage natural untuk toples, box kue, dan packaging UMKM.',
     stock: 800,
   },
   {
     id: 5,
-    name: 'Stiker Hologram Pelangi',
-    slug: 'stiker-hologram-pelangi',
+    name: 'Sticker Hologram Pelangi',
+    slug: 'sticker-hologram-pelangi',
     category: 'Stiker Die Cut',
     price: 28000,
     priceFormatted: 'Rp 28.000',
     imageUrl: '/images/products/hologram.webp',
     rating: 4.9,
     soldCount: 210,
-    description: 'Stiker hologram dengan efek pantulan cahaya spektrum pelangi mewah untuk keamanan & branding.',
+    description: 'Sticker hologram dengan efek pantulan cahaya spektrum pelangi mewah untuk keamanan & branding.',
     stock: 350,
   },
   {
     id: 6,
-    name: 'Stiker Transparan Bening',
-    slug: 'stiker-transparan-bening',
+    name: 'Sticker Transparan Bening',
+    slug: 'sticker-transparan-bening',
     category: 'Stiker Label',
     price: 18000,
     priceFormatted: 'Rp 18.000',
     imageUrl: '/images/products/transparan.webp',
     rating: 4.8,
     soldCount: 390,
-    description: 'Stiker tembus pandang cocok untuk botol minuman kopi, jus, dan wadah kosmetik bening.',
+    description: 'Sticker tembus pandang cocok untuk botol minuman kopi, jus, dan wadah kosmetik bening.',
     stock: 700,
   },
 ];
@@ -97,11 +90,8 @@ export interface GetProductsFilter {
 
 export const productService = {
   /**
-   * PPL-04-04: Ambil daftar katalog produk
-   * // TODO: Menunggu endpoint backend GET /api/products (PPL-04-02).
-   * Fungsi ini akan mencoba memanggil backend terlebih dahulu.
-   * Jika endpoint belum tersedia di backend (404/500/koneksi gagal),
-   * frontend akan otomatis menggunakan data mock terstandar.
+   * PPL-04-04: Ambil daftar katalog produk - mengambil data dari database,
+   * fallback ke mock hanya jika koneksi backend total gagal.
    */
   async getProducts(filter: GetProductsFilter = {}): Promise<ApiResponse<Product[]>> {
     const query = new URLSearchParams();
@@ -112,12 +102,54 @@ export const productService = {
     const endpoint = `/products${query.toString() ? `?${query.toString()}` : ''}`;
     const res = await request<Product[]>(endpoint, { method: 'GET' });
 
-    // Jika backend berhasil merespon data produk
-    if (res.success && Array.isArray(res.data) && res.data.length > 0) {
-      return res;
+    if (res.success) {
+      let data = res.data ?? [];
+
+      if (filter.category && filter.category !== 'Semua') {
+        if (filter.category === 'Lainnya') {
+          data = data.filter(
+            (p) => !['Stiker Die Cut', 'Stiker Label', 'Stiker Vinyl', 'Label Kemasan'].includes(p.category)
+          );
+        } else {
+          data = data.filter((p) => p.category === filter.category);
+        }
+      }
+
+      if (filter.search && filter.search.trim()) {
+        const keyword = filter.search.toLowerCase().trim();
+        data = data.filter(
+          (p) =>
+            p.name.toLowerCase().includes(keyword) ||
+            p.category.toLowerCase().includes(keyword) ||
+            p.description?.toLowerCase().includes(keyword)
+        );
+      }
+
+      if (filter.sort) {
+        switch (filter.sort) {
+          case 'terpopuler':
+            data.sort((a, b) => (b.soldCount || 0) - (a.soldCount || 0));
+            break;
+          case 'terbaru':
+            data.sort((a, b) => Number(b.id) - Number(a.id));
+            break;
+          case 'harga-terendah':
+            data.sort((a, b) => a.price - b.price);
+            break;
+          case 'harga-tertinggi':
+            data.sort((a, b) => b.price - a.price);
+            break;
+        }
+      }
+
+      await new Promise((r) => setTimeout(r, 150));
+
+      return {
+        success: true,
+        data,
+      };
     }
 
-    // Fallback Mock Data di frontend untuk tamu & pengujian
     let filtered = [...MOCK_PRODUCTS];
 
     if (filter.category && filter.category !== 'Semua') {
@@ -157,7 +189,6 @@ export const productService = {
       }
     }
 
-    // Simulasi delay jaringan kecil (150ms) agar terasa natural
     await new Promise((r) => setTimeout(r, 150));
 
     return {
@@ -168,7 +199,9 @@ export const productService = {
 
   /**
    * Ambil detail 1 produk berdasarkan ID
-   * // TODO: Menunggu endpoint backend GET /api/products/:id
+   * Fungsi ini akan mencoba memanggil backend terlebih dahulu.
+   * Jika endpoint backend tidak tersedia (koneksi gagal/500),
+   * frontend akan menggunakan data mock sebagai fallback.
    */
   async getProductById(id: string | number): Promise<ApiResponse<Product>> {
     const res = await request<Product>(`/products/${id}`, { method: 'GET' });
@@ -184,4 +217,3 @@ export const productService = {
     return { success: false, error: 'Produk tidak ditemukan.' };
   },
 };
-

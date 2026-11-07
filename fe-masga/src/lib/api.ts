@@ -10,6 +10,15 @@ export interface ApiResponse<T> {
   status?: number;
 }
 
+export function formatRupiah(amount: number): string {
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
 export async function loginBuyerApi(payload: LoginPayload): Promise<ApiResponse<{ user: User; token: string }>> {
   try {
     const res = await fetch(`${API_BASE_URL}/login`, {
