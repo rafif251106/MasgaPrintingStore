@@ -1490,6 +1490,13 @@
                     <a class="side-link" href="#cart-update"><span class="side-endpoint"><span class="side-method method-put">PUT</span><span>Ubah Jumlah Item</span></span></a>
                     <a class="side-link" href="#cart-destroy"><span class="side-endpoint"><span class="side-method method-delete">DEL</span><span>Hapus Item Keranjang</span></span></a>
                     <a class="side-link" href="#cart-clear"><span class="side-endpoint"><span class="side-method method-delete">DEL</span><span>Kosongkan Keranjang</span></span></a>
+                    <p class="side-label" style="margin-top: 14px; font-size: 10px; opacity: 0.85;">Pesanan &amp; Checkout</p>
+                    <a class="side-link" href="#checkout-store"><span class="side-endpoint"><span class="side-method method-post">POST</span><span>Buat Pesanan</span></span></a>
+                    <a class="side-link" href="#checkout-index"><span class="side-endpoint"><span class="side-method method-get">GET</span><span>Daftar Pesanan</span></span></a>
+                    <a class="side-link" href="#checkout-show"><span class="side-endpoint"><span class="side-method method-get">GET</span><span>Detail Pesanan</span></span></a>
+                    <a class="side-link" href="#checkout-shipping-cost"><span class="side-endpoint"><span class="side-method method-post">POST</span><span>Ongkos Kirim</span></span></a>
+                    <a class="side-link" href="#checkout-add-note"><span class="side-endpoint"><span class="side-method method-post">POST</span><span>Catatan Pesanan</span></span></a>
+                    <a class="side-link" href="#checkout-payment"><span class="side-endpoint"><span class="side-method method-get">GET</span><span>Pembayaran Pesanan</span></span></a>
                 </div>
                 <div class="side-group">
                     <p class="side-label">Resources</p>
@@ -1693,7 +1700,7 @@
                                         Masga Printing Store.
                                     </p>
                                 </div>
-                                <span class="version-pill">50 endpoints</span>
+                                <span class="version-pill">56 endpoints</span>
                             </div>
                             <div class="endpoint-list" id="endpoint-list">
                                 <!-- Modul Katalog Publik -->
@@ -2244,6 +2251,73 @@
                                     ><span class="auth-label">Required</span
                                     ><span class="endpoint-desc"
                                         >Mengosongkan seluruh item keranjang belanja</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <!-- Checkout -->
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="checkout pesanan buat post api checkout"
+                                    href="#checkout-store"
+                                    ><code class="endpoint-path">/api/checkout</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Membuat pesanan baru dari keranjang belanja</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="checkout daftar pesanan get api checkout"
+                                    href="#checkout-index"
+                                    ><code class="endpoint-path">/api/checkout</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Melihat daftar pesanan pengguna</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="checkout detail pesanan get api checkout id"
+                                    href="#checkout-show"
+                                    ><code class="endpoint-path">/api/checkout/{id}</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Melihat detail satu pesanan berdasarkan ID</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="checkout ongkos kirim hitung biaya post api checkout shipping-cost"
+                                    href="#checkout-shipping-cost"
+                                    ><code class="endpoint-path">/api/checkout/shipping-cost</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Menghitung estimasi ongkos kirim pengiriman</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="checkout catatan pesanan post api checkout id note"
+                                    href="#checkout-add-note"
+                                    ><code class="endpoint-path">/api/checkout/{id}/note</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Menambahkan atau memperbarui catatan pesanan</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="checkout pembayaran pesanan get api checkout id payment"
+                                    href="#checkout-payment"
+                                    ><code class="endpoint-path">/api/checkout/{id}/payment</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Melihat detail pembayaran pesanan</span
                                     ><span class="row-arrow">↗</span></a
                                 >
                                 <div class="no-results" id="no-results">
@@ -10399,6 +10473,1246 @@ echo $response;</code></pre>
                             </div>
                         </section>
 
+                        <section
+                            class="endpoint-detail searchable"
+                            id="checkout-store"
+                            data-search="checkout pesanan buat post api checkout"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Pesanan &amp; Checkout</p>
+                                    <h2>Buat Pesanan</h2>
+                                    <p class="section-desc">
+                                        Membuat pesanan baru dari semua item yang
+                                        ada dalam keranjang belanja pengguna.
+                                        Keranjang akan dikosongkan otomatis setelah
+                                        pesanan berhasil dibuat.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post"
+                                                >POST</span
+                                            >
+                                            <h3>/api/checkout</h3>
+                                        </div>
+                                        <p>
+                                            Membuat order, order_items, shipment,
+                                            dan payment dari keranjang belanja.
+                                            Status awal pesanan adalah
+                                            <code>belum_bayar</code>.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/checkout</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Content-Type</span
+                                            ><code>application/json</code>
+                                        </div>
+                                    </div>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Field</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>recipient_name</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Nama penerima paket.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>recipient_phone</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Nomor telepon penerima (format Indonesia).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>shipping_address</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Alamat lengkap pengiriman.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>city</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Kota tujuan pengiriman.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>province</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Provinsi tujuan pengiriman.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>postal_code</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Kode pos tujuan (5 digit).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>courier</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Kurir: <code>jne</code>, <code>pos</code>,
+                                                <code>anteraja</code>, <code>sicepat</code>,
+                                                <code>jnt</code>.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>service</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Layanan pengiriman (misal: REG, YES, dll).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>note</code></td>
+                                                <td>string</td>
+                                                <td>Tidak</td>
+                                                <td>Catatan tambahan untuk pesanan (maks 500 karakter).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>payment_method</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Metode pembayaran: <code>qris</code> atau <code>va</code>.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>payment_bank</code></td>
+                                                <td>string</td>
+                                                <td>Kondisional</td>
+                                                <td>Wajib jika payment_method adalah <code>va</code>
+                                                (<code>bca</code>, <code>bni</code>,
+                                                <code>mandiri</code>, <code>bri</code>).</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Request example
+                                        <small>Pilih bahasa pemrograman</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="checkout-store"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >REQUEST</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy code
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab active"
+                                                    data-lang="curl"
+                                                >
+                                                    cURL</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="node"
+                                                >
+                                                    Node.js</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="php"
+                                                >
+                                                    PHP
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="curl"
+                                        ><code>curl -X POST "http://localhost:8000/api/checkout" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer {token}" \
+  -d '{
+    "recipient_name": "Budi Santoso",
+    "recipient_phone": "081234567890",
+    "shipping_address": "Jl. Contoh No. 123",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "postal_code": "10110",
+    "courier": "jne",
+    "service": "REG",
+    "note": "Tolong dikemas rapi.",
+    "payment_method": "qris"
+  }'</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/checkout", {
+    method: "POST",
+    headers: {
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization": "Bearer {token}"
+    },
+    body: JSON.stringify({
+        recipient_name: "Budi Santoso",
+        recipient_phone: "081234567890",
+        shipping_address: "Jl. Contoh No. 123",
+        city: "Jakarta",
+        province: "DKI Jakarta",
+        postal_code: "10110",
+        courier: "jne",
+        service: "REG",
+        note: "Tolong dikemas rapi.",
+        payment_method: "qris"
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/checkout",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer {token}"
+    ],
+    CURLOPT_POSTFIELDS => json_encode([
+        "recipient_name" => "Budi Santoso",
+        "recipient_phone" => "081234567890",
+        "shipping_address" => "Jl. Contoh No. 123",
+        "city" => "Jakarta",
+        "province" => "DKI Jakarta",
+        "postal_code" => "10110",
+        "courier" => "jne",
+        "service" => "REG",
+        "note" => "Tolong dikemas rapi.",
+        "payment_method" => "qris"
+    ])
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="checkout-store-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-201"
+                                                >
+                                                    201 Created
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-422"
+                                                >
+                                                    422 Validation Error
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-201"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Pesanan berhasil dibuat. Silakan lakukan pembayaran."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"order_number"</span>: <span class="token-string">"ORD-20261109-ABCDEF"</span>,
+    <span class="token-key">"order_id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"status"</span>: <span class="token-string">"belum_bayar"</span>,
+    <span class="token-key">"grand_total"</span>: <span class="token-string">"80000.00"</span>,
+    <span class="token-key">"expires_at"</span>: <span class="token-string">"2026-11-10T10:00:00.000000Z"</span>,
+    <span class="token-key">"payment"</span>: {
+      <span class="token-key">"method"</span>: <span class="token-string">"qris"</span>,
+      <span class="token-key">"amount"</span>: <span class="token-string">"80000.00"</span>,
+      <span class="token-key">"status"</span>: <span class="token-string">"pending"</span>,
+      <span class="token-key">"gateway_ref"</span>: <span class="token-string">"PAX-AB12CD34EF"</span>
+    }
+  }
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Keranjang belanja kosong. Tambah item sebelum checkout."</span>,
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="checkout-index"
+                            data-search="checkout daftar pesanan get api checkout"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Pesanan &amp; Checkout</p>
+                                    <h2>Daftar Pesanan</h2>
+                                    <p class="section-desc">
+                                        Melihat semua pesanan milik pengguna yang
+                                        sedang login, lengkap dengan item,
+                                        shipment, dan pembayaran.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get"
+                                                >GET</span
+                                            >
+                                            <h3>/api/checkout</h3>
+                                        </div>
+                                        <p>
+                                            Mengembalikan daftar pesanan yang
+                                            diurutkan dari yang terbaru.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/checkout</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                    </div>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="checkout-index-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Daftar pesanan berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: [
+    {
+      <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+      <span class="token-key">"order_number"</span>: <span class="token-string">"ORD-20261109-ABCDEF"</span>,
+      <span class="token-key">"user_id"</span>: <span class="token-number">1</span>,
+      <span class="token-key">"status"</span>: <span class="token-string">"belum_bayar"</span>,
+      <span class="token-key">"is_processed"</span>: <span class="token-boolean">false</span>,
+      <span class="token-key">"note"</span>: <span class="token-string">"Tolong dikemas rapi."</span>,
+      <span class="token-key">"subtotal"</span>: <span class="token-string">"50000.00"</span>,
+      <span class="token-key">"discount_total"</span>: <span class="token-string">"0.00"</span>,
+      <span class="token-key">"shipping_cost"</span>: <span class="token-string">"30000.00"</span>,
+      <span class="token-key">"grand_total"</span>: <span class="token-string">"80000.00"</span>,
+      <span class="token-key">"expires_at"</span>: <span class="token-string">"2026-11-10T10:00:00.000000Z"</span>,
+      <span class="token-key">"items"</span>: [
+        {
+          <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+          <span class="token-key">"product_name"</span>: <span class="token-string">"Sticker Die Cut Astronaut"</span>,
+          <span class="token-key">"size_label"</span>: <span class="token-string">"5 x 5 cm"</span>,
+          <span class="token-key">"design_type"</span>: <span class="token-string">"template"</span>,
+          <span class="token-key">"quantity"</span>: <span class="token-number">2</span>,
+          <span class="token-key">"unit_price"</span>: <span class="token-string">"25000.00"</span>,
+          <span class="token-key">"subtotal"</span>: <span class="token-string">"50000.00"</span>
+        }
+      ],
+      <span class="token-key">"shipment"</span>: {
+        <span class="token-key">"recipient_name"</span>: <span class="token-string">"Budi Santoso"</span>,
+        <span class="token-key">"courier"</span>: <span class="token-string">"jne"</span>,
+        <span class="token-key">"service"</span>: <span class="token-string">"REG"</span>,
+        <span class="token-key">"city"</span>: <span class="token-string">"Jakarta"</span>,
+        <span class="token-key">"province"</span>: <span class="token-string">"DKI Jakarta"</span>
+      },
+      <span class="token-key">"payment"</span>: {
+        <span class="token-key">"method"</span>: <span class="token-string">"qris"</span>,
+        <span class="token-key">"amount"</span>: <span class="token-string">"80000.00"</span>,
+        <span class="token-key">"status"</span>: <span class="token-string">"pending"</span>
+      }
+    }
+  ]
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="checkout-show"
+                            data-search="checkout detail pesanan get api checkout id"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Pesanan &amp; Checkout</p>
+                                    <h2>Detail Pesanan</h2>
+                                    <p class="section-desc">
+                                        Mengambil detail lengkap satu pesanan
+                                        berdasarkan ID, termasuk item, shipment,
+                                        pembayaran, dan riwayat status.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get"
+                                                >GET</span
+                                            >
+                                            <h3>/api/checkout/{id}</h3>
+                                        </div>
+                                        <p>
+                                            Mengembalikan detail order beserta
+                                            relasi order_items, shipment,
+                                            payment, dan status_logs.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/checkout/{id}</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                    </div>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Parameter</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>id</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>ID pesanan yang ingin dilihat.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="checkout-show-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-404"
+                                                >
+                                                    404 Not Found
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Detail pesanan berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"order_number"</span>: <span class="token-string">"ORD-20261109-ABCDEF"</span>,
+    <span class="token-key">"status"</span>: <span class="token-string">"belum_bayar"</span>,
+    <span class="token-key">"grand_total"</span>: <span class="token-string">"80000.00"</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Pesanan tidak ditemukan."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="checkout-shipping-cost"
+                            data-search="checkout ongkos kirim hitung biaya post api checkout shipping-cost"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Pesanan &amp; Checkout</p>
+                                    <h2>Ongkos Kirim</h2>
+                                    <p class="section-desc">
+                                        Menghitung estimasi ongkos kirim berdasarkan
+                                        berat paket, kota asal, kota tujuan, kurir,
+                                        dan layanan yang dipilih.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post"
+                                                >POST</span
+                                            >
+                                            <h3>/api/checkout/shipping-cost</h3>
+                                        </div>
+                                        <p>
+                                            Menghitung estimasi biaya pengiriman
+                                            dan waktu estimasi pengiriman.
+                                            Diskon berlaku untuk pengiriman
+                                            dalam kota yang sama.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code>http://localhost:8000/api/checkout/shipping-cost</code>
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Content-Type</span
+                                            ><code>application/json</code>
+                                        </div>
+                                    </div>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Field</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>origin_city</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Kota asal pengiriman.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>origin_postal_code</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Kode pos asal (5 digit).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>destination_city</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Kota tujuan pengiriman.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>destination_postal_code</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Kode pos tujuan (5 digit).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>weight_gram</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>Berat paket dalam gram (1-50000).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>courier</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Kurir: <code>jne</code>, <code>pos</code>,
+                                                <code>anteraja</code>, <code>sicepat</code>,
+                                                <code>jnt</code>.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>service</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Layanan pengiriman.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="checkout-shipping-cost-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-422"
+                                                >
+                                                    422 Validation Error
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Estimasi ongkos kirim berhasil dihitung."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"courier"</span>: <span class="token-string">"jne"</span>,
+    <span class="token-key">"service"</span>: <span class="token-string">"REG"</span>,
+    <span class="token-key">"origin_city"</span>: <span class="token-string">"Bandung"</span>,
+    <span class="token-key">"destination_city"</span>: <span class="token-string">"Jakarta"</span>,
+    <span class="token-key">"weight_gram"</span>: <span class="token-number">500</span>,
+    <span class="token-key">"estimated_cost"</span>: <span class="token-number">35000</span>,
+    <span class="token-key">"estimated_days"</span>: <span class="token-number">3</span>,
+    <span class="token-key">"is_holiday"</span>: <span class="token-boolean">false</span>,
+    <span class="token-key">"holiday_message"</span>: <span class="token-null">null</span>,
+    <span class="token-key">"note"</span>: <span class="token-null">null</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"The weight_gram field is required."</span>,
+  <span class="token-key">"errors"</span>: {
+    <span class="token-key">"weight_gram"</span>: [
+      <span class="token-string">"The weight_gram field is required."</span>
+    ]
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="checkout-add-note"
+                            data-search="checkout catatan pesanan post api checkout id note"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Pesanan &amp; Checkout</p>
+                                    <h2>Catatan Pesanan</h2>
+                                    <p class="section-desc">
+                                        Menambahkan atau memperbarui catatan
+                                        tambahan pada pesanan yang sudah dibuat.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post"
+                                                >POST</span
+                                            >
+                                            <h3>/api/checkout/{id}/note</h3>
+                                        </div>
+                                        <p>
+                                            Memperbarui field <code>note</code>
+                                            pada order dan mencatat perubahan
+                                            ke order_status_logs.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/checkout/{id}/note</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Content-Type</span
+                                            ><code>application/json</code>
+                                        </div>
+                                    </div>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Parameter</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>id</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>ID pesanan yang ingin ditambahi catatan.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Field</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>note</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Isi catatan pesanan (maks 500 karakter).</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="checkout-add-note-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-404"
+                                                >
+                                                    404 Not Found
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-422"
+                                                >
+                                                    422 Validation Error
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Catatan pesanan berhasil diperbarui."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"order_id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"note"</span>: <span class="token-string">"Tolong dikemas dengan hati-hati."</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Pesanan tidak ditemukan."</span>
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"The note field is required."</span>,
+  <span class="token-key">"errors"</span>: {
+    <span class="token-key">"note"</span>: [
+      <span class="token-string">"The note field is required."</span>
+    ]
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="checkout-payment"
+                            data-search="checkout pembayaran pesanan get api checkout id payment"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Pesanan &amp; Checkout</p>
+                                    <h2>Pembayaran Pesanan</h2>
+                                    <p class="section-desc">
+                                        Mengambil detail pembayaran pesanan,
+                                        termasuk metode, jumlah, status, VA number,
+                                        atau QR string.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get"
+                                                >GET</span
+                                            >
+                                            <h3>/api/checkout/{id}/payment</h3>
+                                        </div>
+                                        <p>
+                                            Mengembalikan data payment termasuk
+                                            metode pembayaran (QRIS atau VA),
+                                            nominal, status, dan referensi gateway.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/checkout/{id}/payment</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                    </div>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Parameter</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>id</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>ID pesanan yang ingin dilihat pembayarannya.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="checkout-payment-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-404"
+                                                >
+                                                    404 Not Found
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Detail pembayaran berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"order_id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"method"</span>: <span class="token-string">"qris"</span>,
+    <span class="token-key">"bank"</span>: <span class="token-null">null</span>,
+    <span class="token-key">"gateway_ref"</span>: <span class="token-string">"PAX-AB12CD34EF"</span>,
+    <span class="token-key">"va_number"</span>: <span class="token-null">null</span>,
+    <span class="token-key">"qr_string"</span>: <span class="token-string">"QRIS://abc123def456"</span>,
+    <span class="token-key">"amount"</span>: <span class="token-string">"80000.00"</span>,
+    <span class="token-key">"status"</span>: <span class="token-string">"pending"</span>,
+    <span class="token-key">"expires_at"</span>: <span class="token-string">"2026-11-10T10:00:00.000000Z"</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Pesanan tidak ditemukan."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
                         <section class="section" id="response-info">
                             <div class="section-heading">
                                 <div>
@@ -10657,7 +11971,7 @@ echo $response;</code></pre>
             // Mark the current sidebar link while scrolling.
             const sections = [
                 ...document.querySelectorAll(
-                    "#overview, #getting-started, #authentication, #home, #categories, #products, #product-detail, #design-files-store, #design-file-show, #design-file-destroy, #api-reference, #register, #login, #google-login, #admin-login, #logout, #user-profile, #profile-show, #profile-update, #profile-photo, #profile-photo-delete, #profile-send-verification, #profile-verify-email, #address-index, #address-store, #address-show, #address-update, #address-destroy, #address-set-default, #response-info",
+                    "#overview, #getting-started, #authentication, #home, #categories, #products, #product-detail, #design-files-store, #design-file-show, #design-file-destroy, #api-reference, #register, #login, #google-login, #admin-login, #logout, #user-profile, #profile-show, #profile-update, #profile-photo, #profile-photo-delete, #profile-send-verification, #profile-verify-email, #address-index, #address-store, #address-show, #address-update, #address-destroy, #address-set-default, #cart-index, #cart-store, #cart-show, #cart-update, #cart-destroy, #cart-clear, #checkout-store, #checkout-index, #checkout-show, #checkout-shipping-cost, #checkout-add-note, #checkout-payment, #response-info",
                 ),
             ];
             const sideLinks = [
