@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\AuthController;
@@ -68,6 +69,20 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/{id}', [AddressController::class, 'update']);
         Route::delete('/{id}', [AddressController::class, 'destroy']);
         Route::patch('/{id}/set-default', [AddressController::class, 'setDefault']);
+    });
+
+    /*
+    |------------------------------------------------------------------
+    | Cart Routes
+    |------------------------------------------------------------------
+    */
+    Route::prefix('cart')->group(function () {
+        Route::get('/', [CartController::class, 'index']);
+        Route::post('/', [CartController::class, 'store']);
+        Route::get('/{id}', [CartController::class, 'show'])->whereNumber('id');
+        Route::put('/{id}', [CartController::class, 'update'])->whereNumber('id');
+        Route::delete('/{id}', [CartController::class, 'destroy'])->whereNumber('id');
+        Route::delete('/', [CartController::class, 'clear']);
     });
 
     /*

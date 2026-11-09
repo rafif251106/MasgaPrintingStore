@@ -58,6 +58,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Relationship: User has one shopping cart.
+     */
+    public function cart(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Cart::class);
+    }
+
+    /**
      * Relationship: User has many uploaded design files.
      */
     public function designFiles(): HasMany
