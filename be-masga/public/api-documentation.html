@@ -1483,6 +1483,13 @@
                     <a class="side-link" href="#admin-categories-store"><span class="side-endpoint"><span class="side-method method-post">POST</span><span>Tambah Kategori</span></span></a>
                     <a class="side-link" href="#admin-categories-update"><span class="side-endpoint"><span class="side-method method-put">PUT</span><span>Perbarui Kategori</span></span></a>
                     <a class="side-link" href="#admin-categories-destroy"><span class="side-endpoint"><span class="side-method method-delete">DEL</span><span>Hapus Kategori</span></span></a>
+                    <p class="side-label" style="margin-top: 14px; font-size: 10px; opacity: 0.85;">Keranjang Belanja</p>
+                    <a class="side-link" href="#cart-index"><span class="side-endpoint"><span class="side-method method-get">GET</span><span>Lihat Keranjang</span></span></a>
+                    <a class="side-link" href="#cart-store"><span class="side-endpoint"><span class="side-method method-post">POST</span><span>Tambah Item Keranjang</span></span></a>
+                    <a class="side-link" href="#cart-show"><span class="side-endpoint"><span class="side-method method-get">GET</span><span>Detail Item Keranjang</span></span></a>
+                    <a class="side-link" href="#cart-update"><span class="side-endpoint"><span class="side-method method-put">PUT</span><span>Ubah Jumlah Item</span></span></a>
+                    <a class="side-link" href="#cart-destroy"><span class="side-endpoint"><span class="side-method method-delete">DEL</span><span>Hapus Item Keranjang</span></span></a>
+                    <a class="side-link" href="#cart-clear"><span class="side-endpoint"><span class="side-method method-delete">DEL</span><span>Kosongkan Keranjang</span></span></a>
                 </div>
                 <div class="side-group">
                     <p class="side-label">Resources</p>
@@ -1686,7 +1693,7 @@
                                         Masga Printing Store.
                                     </p>
                                 </div>
-                                <span class="version-pill">45 endpoints</span>
+                                <span class="version-pill">50 endpoints</span>
                             </div>
                             <div class="endpoint-list" id="endpoint-list">
                                 <!-- Modul Katalog Publik -->
@@ -2170,6 +2177,73 @@
                                     ><span class="method-badge delete">DELETE</span
                                     ><span class="auth-label">Admin</span
                                     ><span class="endpoint-desc">Menghapus kategori kosong.</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <!-- Keranjang Belanja -->
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="keranjang cart lihat daftar item get api cart"
+                                    href="#cart-index"
+                                    ><code class="endpoint-path">/api/cart</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Melihat semua item dalam keranjang belanja pengguna</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="keranjang cart tambah item post api cart"
+                                    href="#cart-store"
+                                    ><code class="endpoint-path">/api/cart</code
+                                    ><span class="method-badge post">POST</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Menambahkan item produk ke keranjang belanja</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="keranjang cart detail item get api cart id"
+                                    href="#cart-show"
+                                    ><code class="endpoint-path">/api/cart/{id}</code
+                                    ><span class="method-badge get">GET</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Melihat detail satu item keranjang berdasarkan ID</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="keranjang cart ubah jumlah put api cart id"
+                                    href="#cart-update"
+                                    ><code class="endpoint-path">/api/cart/{id}</code
+                                    ><span class="method-badge put">PUT</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Memperbarui jumlah item keranjang belanja</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="keranjang cart hapus item delete api cart id"
+                                    href="#cart-destroy"
+                                    ><code class="endpoint-path">/api/cart/{id}</code
+                                    ><span class="method-badge delete">DELETE</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Menghapus satu item dari keranjang belanja</span
+                                    ><span class="row-arrow">↗</span></a
+                                >
+                                <a
+                                    class="endpoint-row searchable"
+                                    data-search="keranjang cart kosongkan delete api cart"
+                                    href="#cart-clear"
+                                    ><code class="endpoint-path">/api/cart</code
+                                    ><span class="method-badge delete">DELETE</span
+                                    ><span class="auth-label">Required</span
+                                    ><span class="endpoint-desc"
+                                        >Mengosongkan seluruh item keranjang belanja</span
                                     ><span class="row-arrow">↗</span></a
                                 >
                                 <div class="no-results" id="no-results">
@@ -8957,6 +9031,1368 @@ echo $response;</code></pre>
                                         <pre data-code="res-403"><code>{
   "status": "error",
   "message": "Akses ditolak. Endpoint ini hanya untuk admin/penjual."
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="cart-index"
+                            data-search="keranjang cart lihat daftar item get api cart lihat keranjang"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Keranjang Belanja</p>
+                                    <h2>Lihat Keranjang</h2>
+                                    <p class="section-desc">
+                                        Mengambil semua item yang terdapat dalam
+                                        keranjang belanja pengguna yang sedang login.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get"
+                                                >GET</span
+                                            >
+                                            <h3>/api/cart</h3>
+                                        </div>
+                                        <p>
+                                            Mengembalikan daftar item keranjang
+                                            beserta detail varian, template, dan
+                                            file desain yang terkait.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/cart</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                    </div>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Request example
+                                        <small>Pilih bahasa pemrograman</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-index"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >REQUEST</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy code
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab active"
+                                                    data-lang="curl"
+                                                >
+                                                    cURL</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="node"
+                                                >
+                                                    Node.js</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="php"
+                                                >
+                                                    PHP
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="curl"
+                                        ><code>curl -X GET "http://localhost:8000/api/cart" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer {token}"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/cart", {
+    method: "GET",
+    headers: {
+        "Accept: application/json",
+        "Authorization": "Bearer {token}"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/cart",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "GET",
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer {token}"
+    ],
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-index-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Item keranjang berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: [
+    {
+      <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+      <span class="token-key">"cart_id"</span>: <span class="token-number">1</span>,
+      <span class="token-key">"variant_id"</span>: <span class="token-number">4</span>,
+      <span class="token-key">"design_type"</span>: <span class="token-string">"template"</span>,
+      <span class="token-key">"design_template_id"</span>: <span class="token-number">2</span>,
+      <span class="token-key">"design_file_id"</span>: <span class="token-null">null</span>,
+      <span class="token-key">"quantity"</span>: <span class="token-number">2</span>,
+      <span class="token-key">"created_at"</span>: <span class="token-string">"2026-11-09T10:00:00.000000Z"</span>,
+      <span class="token-key">"variant"</span>: {
+        <span class="token-key">"id"</span>: <span class="token-number">4</span>,
+        <span class="token-key">"product_id"</span>: <span class="token-number">1</span>,
+        <span class="token-key">"size_label"</span>: <span class="token-string">"5 x 5 cm"</span>,
+        <span class="token-key">"price"</span>: <span class="token-number">25000</span>,
+        <span class="token-key">"stock"</span>: <span class="token-number">300</span>
+      },
+      <span class="token-key">"designTemplate"</span>: {
+        <span class="token-key">"id"</span>: <span class="token-number">2</span>,
+        <span class="token-key">"product_id"</span>: <span class="token-number">1</span>,
+        <span class="token-key">"name"</span>: <span class="token-string">"Template Default"</span>,
+        <span class="token-key">"image_url"</span>: <span class="token-string">"https://example.com/template.svg"</span>
+      }
+    }
+  ]
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="cart-store"
+                            data-search="keranjang cart tambah item post api cart tambah item keranjang"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Keranjang Belanja</p>
+                                    <h2>Tambah Item Keranjang</h2>
+                                    <p class="section-desc">
+                                        Menambahkan satu item produk ke keranjang
+                                        belanja. Jika item yang sama sudah ada,
+                                        jumlah akan ditambahkan.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge post"
+                                                >POST</span
+                                            >
+                                            <h3>/api/cart</h3>
+                                        </div>
+                                        <p>
+                                            Membuat item keranjang baru atau
+                                            menambah jumlah jika item duplikat.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/cart</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Content-Type</span
+                                            ><code>application/json</code>
+                                        </div>
+                                    </div>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Field</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>variant_id</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>ID varian produk yang akan dimasukkan ke keranjang.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>design_type</code></td>
+                                                <td>string</td>
+                                                <td>Wajib</td>
+                                                <td>Tipe desain: <code>template</code> atau <code>custom</code>.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>design_template_id</code></td>
+                                                <td>integer</td>
+                                                <td>Kondisional</td>
+                                                <td>Wajib jika <code>design_type</code> adalah <code>template</code>.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>design_file_id</code></td>
+                                                <td>integer</td>
+                                                <td>Kondisional</td>
+                                                <td>Wajib jika <code>design_type</code> adalah <code>custom</code>.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>quantity</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>Jumlah item, minimal 1 dan maksimal 99.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Request example
+                                        <small>Pilih bahasa pemrograman</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-store"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >REQUEST</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy code
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab active"
+                                                    data-lang="curl"
+                                                >
+                                                    cURL</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="node"
+                                                >
+                                                    Node.js</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="php"
+                                                >
+                                                    PHP
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="curl"
+                                        ><code>curl -X POST "http://localhost:8000/api/cart" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer {token}" \
+  -d '{
+    "variant_id": 4,
+    "design_type": "template",
+    "design_template_id": 2,
+    "quantity": 2
+  }'</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/cart", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept: application/json",
+        "Authorization": "Bearer {token}"
+    },
+    body: JSON.stringify({
+        variant_id: 4,
+        design_type: "template",
+        design_template_id: 2,
+        quantity: 2
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/cart",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST => true,
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer {token}"
+    ],
+    CURLOPT_POSTFIELDS => json_encode([
+        "variant_id" => 4,
+        "design_type" => "template",
+        "design_template_id" => 2,
+        "quantity" => 2
+    ])
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-store-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-201"
+                                                >
+                                                    201 Created
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-422"
+                                                >
+                                                    422 Validation Error
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-201"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Item berhasil ditambahkan ke keranjang."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"cart_id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"variant_id"</span>: <span class="token-number">4</span>,
+    <span class="token-key">"design_type"</span>: <span class="token-string">"template"</span>,
+    <span class="token-key">"design_template_id"</span>: <span class="token-number">2</span>,
+    <span class="token-key">"design_file_id"</span>: <span class="token-null">null</span>,
+    <span class="token-key">"quantity"</span>: <span class="token-number">2</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"The variant_id field is required."</span>,
+  <span class="token-key">"errors"</span>: {
+    <span class="token-key">"variant_id"</span>: [
+      <span class="token-string">"The variant_id field is required."</span>
+    ]
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="cart-show"
+                            data-search="keranjang cart detail item get api cart id detail item keranjang"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Keranjang Belanja</p>
+                                    <h2>Detail Item Keranjang</h2>
+                                    <p class="section-desc">
+                                        Mengambil detail satu item keranjang
+                                        belanja berdasarkan ID item.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge get"
+                                                >GET</span
+                                            >
+                                            <h3>/api/cart/{id}</h3>
+                                        </div>
+                                        <p>
+                                            Mengembalikan detail item keranjang
+                                            termasuk informasi varian dan desain.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/cart/{id}</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                    </div>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Parameter</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>id</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>ID item keranjang yang ingin dilihat.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Request example
+                                        <small>Pilih bahasa pemrograman</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-show"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >REQUEST</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy code
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab active"
+                                                    data-lang="curl"
+                                                >
+                                                    cURL</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="node"
+                                                >
+                                                    Node.js</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="php"
+                                                >
+                                                    PHP
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="curl"
+                                        ><code>curl -X GET "http://localhost:8000/api/cart/1" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer {token}"</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/cart/1", {
+    method: "GET",
+    headers: {
+        "Accept: application/json",
+        "Authorization": "Bearer {token}"
+    }
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/cart/1",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "GET",
+    CURLOPT_HTTPHEADER => [
+        "Accept: application/json",
+        "Authorization: Bearer {token}"
+    ],
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-show-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-404"
+                                                >
+                                                    404 Not Found
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Detail item keranjang berhasil diambil."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"cart_id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"variant_id"</span>: <span class="token-number">4</span>,
+    <span class="token-key">"design_type"</span>: <span class="token-string">"template"</span>,
+    <span class="token-key">"design_template_id"</span>: <span class="token-number">2</span>,
+    <span class="token-key">"design_file_id"</span>: <span class="token-null">null</span>,
+    <span class="token-key">"quantity"</span>: <span class="token-number">2</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Item keranjang tidak ditemukan."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="cart-update"
+                            data-search="keranjang cart ubah jumlah put api cart id update item keranjang"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Keranjang Belanja</p>
+                                    <h2>Ubah Jumlah Item</h2>
+                                    <p class="section-desc">
+                                        Memperbarui jumlah item keranjang
+                                        belanja yang sudah ada.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge put"
+                                                >PUT</span
+                                            >
+                                            <h3>/api/cart/{id}</h3>
+                                        </div>
+                                        <p>
+                                            Mengubah jumlah item keranjang.
+                                            Maksimal 99 item per varian.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/cart/{id}</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Content-Type</span
+                                            ><code>application/json</code>
+                                        </div>
+                                    </div>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Parameter</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>id</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>ID item keranjang yang ingin diperbarui.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Field</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>quantity</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>Jumlah baru, minimal 1 dan maksimal 99.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Request example
+                                        <small>Pilih bahasa pemrograman</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-update"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >REQUEST</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy code
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab active"
+                                                    data-lang="curl"
+                                                >
+                                                    cURL</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="node"
+                                                >
+                                                    Node.js</button
+                                                ><button
+                                                    class="code-tab"
+                                                    data-lang="php"
+                                                >
+                                                    PHP
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="curl"
+                                        ><code>curl -X PUT "http://localhost:8000/api/cart/1" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer {token}" \
+  -d '{
+    "quantity": 5
+  }'</code></pre>
+                                        <pre data-code="node"><code>const response = await fetch("http://localhost:8000/api/cart/1", {
+    method: "PUT",
+    headers: {
+        "Content-Type": "application/json",
+        "Accept: application/json",
+        "Authorization": "Bearer {token}"
+    },
+    body: JSON.stringify({
+        quantity: 5
+    })
+});
+
+const result = await response.json();
+console.log(result);</code></pre>
+                                        <pre data-code="php"><code>&lt;?php
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+    CURLOPT_URL => "http://localhost:8000/api/cart/1",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => "PUT",
+    CURLOPT_HTTPHEADER => [
+        "Content-Type: application/json",
+        "Accept: application/json",
+        "Authorization: Bearer {token}"
+    ],
+    CURLOPT_POSTFIELDS => json_encode([
+        "quantity" => 5
+    ])
+]);
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;</code></pre>
+                                    </div>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-update-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-404"
+                                                >
+                                                    404 Not Found
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-422"
+                                                >
+                                                    422 Validation Error
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Jumlah item keranjang diperbarui."</span>,
+  <span class="token-key">"data"</span>: {
+    <span class="token-key">"id"</span>: <span class="token-number">1</span>,
+    <span class="token-key">"quantity"</span>: <span class="token-number">5</span>
+  }
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Item keranjang tidak ditemukan."</span>
+}</code></pre>
+                                        <pre data-code="res-422"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"The quantity field is required."</span>,
+  <span class="token-key">"errors"</span>: {
+    <span class="token-key">"quantity"</span>: [
+      <span class="token-string">"The quantity field is required."</span>
+    ]
+  }
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="cart-destroy"
+                            data-search="keranjang cart hapus item delete api cart id hapus item keranjang"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Keranjang Belanja</p>
+                                    <h2>Hapus Item Keranjang</h2>
+                                    <p class="section-desc">
+                                        Menghapus satu item dari keranjang
+                                        belanja berdasarkan ID item.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge delete"
+                                                >DELETE</span
+                                            >
+                                            <h3>/api/cart/{id}</h3>
+                                        </div>
+                                        <p>
+                                            Menghapus item keranjang yang
+                                            dipilih oleh pengguna.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/cart/{id}</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                    </div>
+                                    <table class="params-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Parameter</th>
+                                                <th>Tipe</th>
+                                                <th>Wajib?</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>id</code></td>
+                                                <td>integer</td>
+                                                <td>Wajib</td>
+                                                <td>ID item keranjang yang ingin dihapus.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-destroy-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-404"
+                                                >
+                                                    404 Not Found
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Item berhasil dihapus dari keranjang."</span>
+}</code></pre>
+                                        <pre data-code="res-404"><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"error"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Item keranjang tidak ditemukan."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="endpoint-detail searchable"
+                            id="cart-clear"
+                            data-search="keranjang cart kosongkan delete api cart kosongkan keranjang"
+                        >
+                            <div class="section-heading">
+                                <div>
+                                    <p class="section-kicker">Keranjang Belanja</p>
+                                    <h2>Kosongkan Keranjang</h2>
+                                    <p class="section-desc">
+                                        Mengosongkan seluruh item yang ada dalam
+                                        keranjang belanja pengguna.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="endpoint-card">
+                                <div class="endpoint-head">
+                                    <div>
+                                        <div class="endpoint-title-line">
+                                            <span class="method-badge delete"
+                                                >DELETE</span
+                                            >
+                                            <h3>/api/cart</h3>
+                                        </div>
+                                        <p>
+                                            Menghapus semua item keranjang
+                                            belanja sekaligus.
+                                        </p>
+                                    </div>
+                                    <span class="auth-required"
+                                        >● Auth Required</span
+                                    >
+                                </div>
+                                <div class="endpoint-body">
+                                    <div class="request-meta">
+                                        <div class="meta-box">
+                                            <span>Request URL</span
+                                            ><code
+                                                >http://localhost:8000/api/cart</code
+                                            >
+                                        </div>
+                                        <div class="meta-box">
+                                            <span>Authorization</span
+                                            ><code>Bearer &lt;your-token&gt;</code
+                                            >
+                                        </div>
+                                    </div>
+                                    <p
+                                        class="subheading"
+                                        style="margin-top: 24px"
+                                    >
+                                        Response example
+                                        <small>Contoh output JSON server</small>
+                                    </p>
+                                    <div
+                                        class="code-shell"
+                                        data-code-group="cart-clear-response"
+                                    >
+                                        <div class="code-toolbar">
+                                            <div class="code-toolbar-main">
+                                                <div class="code-dots">
+                                                    <i></i><i></i><i></i
+                                                    ><span class="code-language"
+                                                        >RESPONSE</span
+                                                    >
+                                                </div>
+                                                <button
+                                                    class="copy-code"
+                                                    type="button"
+                                                >
+                                                    <svg
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="1.8"
+                                                    >
+                                                        <rect
+                                                            x="8"
+                                                            y="8"
+                                                            width="12"
+                                                            height="12"
+                                                            rx="2"
+                                                        />
+                                                        <path
+                                                            d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                                                        />
+                                                    </svg
+                                                    >Copy JSON
+                                                </button>
+                                            </div>
+                                            <div class="code-tabs">
+                                                <button
+                                                    class="code-tab status-tab status-2xx active"
+                                                    data-lang="res-200"
+                                                >
+                                                    200 OK
+                                                </button>
+                                                <button
+                                                    class="code-tab status-tab status-4xx"
+                                                    data-lang="res-401"
+                                                >
+                                                    401 Unauthenticated
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <pre
+                                            class="active"
+                                            data-code="res-200"
+                                        ><code>{
+  <span class="token-key">"status"</span>: <span class="token-string">"success"</span>,
+  <span class="token-key">"message"</span>: <span class="token-string">"Keranjang belanja dikosongkan."</span>
+}</code></pre>
+                                        <pre data-code="res-401"><code>{
+  <span class="token-key">"message"</span>: <span class="token-string">"Unauthenticated."</span>
 }</code></pre>
                                     </div>
                                 </div>
