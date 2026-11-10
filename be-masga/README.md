@@ -6,12 +6,18 @@ Backend REST API untuk platform e-commerce UMKM **Masga Printing** yang melayani
 
 ## Dokumentasi API
 
-Dokumentasi interaktif REST API yang telah diimplementasikan dapat diakses melalui:
-- **URL:** `http://127.0.0.1:8000/api-documentation.html`
-- **Web Tester UI:** `http://127.0.0.1:8000/test-ui.html` (Testing interaktif via browser)
-- **File:** `public/api-documentation.html`
+Dokumentasi REST API dihasilkan secara otomatis oleh **[Scramble](https://scramble.dedoc.co/)** (OpenAPI 3.1) dan tidak lagi ditulis secara manual. Akses dokumentasi interaktif melalui:
 
-Memuat spesifikasi endpoint, parameter input, format payload JSON, serta contoh response sukses dan error.
+- **UI Dokumentasi:** `http://127.0.0.1:8000/docs/api`
+- **OpenAPI JSON:** `http://127.0.0.1:8000/docs/api.json`
+- **File spesifikasi:** `public/api.json` (dihasilkan dengan `php artisan scramble:export`)
+
+Dokumentasi selalu sinkron dengan kode karena di-generate otomatis dari route, form request (validasi), dan return type controller.
+
+Untuk memperbarui spesifikasi setelah perubahan endpoint:
+```bash
+php artisan scramble:export
+```
 
 ---
 
@@ -69,7 +75,7 @@ Tambahkan kredensial Cloudinary ke `.env` backend (`CLOUDINARY_CLOUD_NAME`, `CLO
 - **Bahasa:** PHP 8.3+
 - **Database:** MySQL
 - **Autentikasi:** Token-based API Authentication
-- **Dokumentasi:** Standalone HTML (`public/api-documentation.html`)
+- **Dokumentasi:** Scramble (OpenAPI 3.1, otomatis) — `http://127.0.0.1:8000/docs/api`
 
 ---
 
@@ -243,7 +249,7 @@ Semua endpoint di bawah ini memerlukan Bearer token admin dan role `penjual`.
 - **`app/Services/ImageStorageService.php`**: Unggah/hapus gambar ke Cloudinary dengan fallback ke disk publik lokal.
 
 #### 5. Dokumentasi API
-- **`public/api-documentation.html`**: Menambahkan 20 endpoint admin (total 42 endpoint) beserta parameter, contoh request, dan contoh response.
+- Dokumentasi admin otomatis via Scramble (`/docs/api`): 20 endpoint admin (total 42 endpoint) beserta parameter, contoh request, dan contoh response.
 
 #### 6. Pengujian Otomatis (Testing)
 - **`tests/Feature/AdminProductManagementTest.php`**: 13 skenario pengujian produk, varian, template, statistik, filter, sort, serta proteksi penghapusan data yang sudah dipakai transaksi.
@@ -278,7 +284,7 @@ Semua endpoint memerlukan Bearer token pembeli melalui middleware `auth:sanctum`
 - File milik pengguna lain tidak dapat dilihat atau dihapus dan direspons `404`.
 
 #### 4. Dokumentasi API
-- **`public/api-documentation.html`**: Menambahkan 3 endpoint unggah desain (total 45 endpoint), memperbarui sidebar, daftar endpoint, pencarian, dan contoh respons detail produk dengan `design_upload`.
+- Dokumentasi otomatis via Scramble (`/docs/api`): 3 endpoint unggah desain (total 45 endpoint) beserta parameter, daftar endpoint, dan contoh respons detail produk dengan `design_upload`.
 
 #### 5. Pengujian Otomatis (Testing)
 - **`tests/Feature/DesignFileTest.php`**: 9 skenario pengujian unggah PNG/PDF, validasi format dan ukuran, kepemilikan file, penghapusan, serta proteksi file yang dipakai keranjang.
