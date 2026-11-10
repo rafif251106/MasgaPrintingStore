@@ -128,6 +128,13 @@ class ProductSeeder extends Seeder
             if (! $product->image_url || $hasSeedDefaultImage) {
                 $product->update(['image_url' => $seed['image_url']]);
             }
+
+            $product->designTemplates()->firstOrCreate([
+                'name' => 'Template Default ' . $product->name,
+                'image_url' => $seed['image_url'],
+            ], [
+                'is_active' => true,
+            ]);
         }
     }
 }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\AuthController;
@@ -83,6 +84,20 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/{id}', [CartController::class, 'update'])->whereNumber('id');
         Route::delete('/{id}', [CartController::class, 'destroy'])->whereNumber('id');
         Route::delete('/', [CartController::class, 'clear']);
+    });
+
+    /*
+    |------------------------------------------------------------------
+    | Checkout Routes
+    |------------------------------------------------------------------
+    */
+    Route::prefix('checkout')->group(function () {
+        Route::post('/', [CheckoutController::class, 'store']);
+        Route::get('/', [CheckoutController::class, 'index']);
+        Route::get('/{id}', [CheckoutController::class, 'show'])->whereNumber('id');
+        Route::post('/shipping-cost', [CheckoutController::class, 'shippingCost']);
+        Route::post('/{id}/note', [CheckoutController::class, 'addNote'])->whereNumber('id');
+        Route::get('/{id}/payment', [CheckoutController::class, 'payment'])->whereNumber('id');
     });
 
     /*

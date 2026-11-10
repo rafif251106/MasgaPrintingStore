@@ -17,9 +17,11 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
+        User::firstOrCreate(['email' => 'test@example.com'], [
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'password_hash' => bcrypt('password'),
+            'role' => 'pembeli',
+            'auth_provider' => 'manual',
         ]);
 
         $this->call(ProductSeeder::class);

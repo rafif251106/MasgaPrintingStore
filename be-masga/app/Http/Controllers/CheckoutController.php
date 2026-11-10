@@ -1,0 +1,476 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\CalculateShippingRequest;
+use App\Http\Requests\StoreCheckoutRequest;
+use App\Http\Requests\UpdateOrderNoteRequest;
+use App\Models\Cart;
+use App\Models\CartItem;
+use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\OrderStatusLog;
+use App\Models\Payment;
+use App\Models\Shipment;
+use App\Models\StoreSetting;
+use App\Services\MidtransService;
+use App\Services\RajaOngkirService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+
+class CheckoutController extends Controller
+{
+    protected MidtransService $midtrans;
+    protected RajaOngkirService $rajaongkir;
+
+    public function __construct(MidtransService $midtrans, RajaOngkirService $rajaongkir)
+    {
+        $this->midtrans = $midtrans;
+        $this->rajaongkir = $rajaongkir;
+    }
+
+    /**
+     * POST /api/checkout
+     * Membuat pesanan baru dari keranjang belanja pengguna.
+     */
+    public function store(StoreCheckoutRequest $request): JsonResponse
+    {
+        $user = $request->user();
+        $validated = $request->validated();
+
+        $cart = $user->cart;
+
+        if (! $cart || $cart->items()->count() === 0) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Keranjang belanja kosong. Tambah item sebelum checkout.',
+            ], 422);
+        }
+
+        $cartItems = $cart->items()->with(['variant'])->get();
+
+        $subtotal = 0;
+        $totalWeight = 0;
+        foreach ($cartItems as $item) {
+            $variant = $item->variant;
+            $subtotal += (float) $variant->price * (int) $item->quantity;
+            $totalWeight += (int) $variant->weight_gram * (int) $item->quantity;
+        }
+
+        $shippingCost = (float) ($validated['shipping_cost'] ?? 0);
+        $grandTotal = $subtotal + $shippingCost;
+
+        $setting = StoreSetting::first();
+        $autoCancelHours = $setting?->auto_cancel_hours ?? 24;
+        $expiresAt = Carbon::now()->addHours($autoCancelHours);
+
+        $orderNumber = 'ORD-' . Carbon::now()->format('Ymd') . '-' . Str::upper(Str::random(6));
+
+        $order = null;
+        $paymentData = [];
+        $midtransResult = null;
+        $paymentMethod = $validated['payment_method'];
+
+        DB::transaction(function () use (
+            $user, $validated, $cartItems, $cart, $subtotal, $shippingCost,
+            $grandTotal, $orderNumber, $expiresAt, $totalWeight, &$order, &$paymentData, &$midtransResult, &$paymentMethod
+        ) {
+            $order = Order::create([
+                'order_number'  => $orderNumber,
+                'user_id'       => $user->id,
+                'status'        => 'belum_bayar',
+                'is_processed'  => false,
+                'note'          => $validated['note'] ?? null,
+                'subtotal'      => $subtotal,
+                'discount_total'=> 0,
+                'shipping_cost' => $shippingCost,
+                'grand_total'   => $grandTotal,
+                'expires_at'    => $expiresAt,
+            ]);
+
+            foreach ($cartItems as $cartItem) {
+                $variant = $cartItem->variant;
+                OrderItem::create([
+                    'order_id'           => $order->id,
+                    'variant_id'         => $variant->id,
+                    'product_name'       => $variant->product->name,
+                    'size_label'         => $variant->size_label,
+                    'design_type'        => $cartItem->design_type,
+                    'design_template_id' => $cartItem->design_template_id,
+                    'design_file_id'     => $cartItem->design_file_id,
+                    'quantity'           => $cartItem->quantity,
+                    'unit_price'         => $variant->price,
+                    'unit_cost'          => $variant->cost_price,
+                    'discount_amount'    => 0,
+                    'subtotal'           => (float) $variant->price * (int) $cartItem->quantity,
+                ]);
+            }
+
+            Shipment::create([
+                'order_id'            => $order->id,
+                'recipient_name'      => $validated['recipient_name'],
+                'recipient_phone'     => $validated['recipient_phone'],
+                'shipping_address'    => $validated['shipping_address'],
+                'city'                => $validated['city'],
+                'province'            => $validated['province'],
+                'postal_code'         => $validated['postal_code'],
+                'courier'             => $validated['courier'],
+                'service'             => $validated['service'],
+                'total_weight_gram'   => $totalWeight,
+                'package_length_cm'   => 20,
+                'package_width_cm'    => 15,
+                'package_height_cm'   => 5,
+            ]);
+
+            // Buat transaksi Midtrans Snap untuk qris atau va
+            $midtransResult = null;
+            if ($paymentMethod === 'qris' || $paymentMethod === 'va') {
+                $midtransResult = $this->midtrans->createSnapTransaction([
+                    'transaction_details' => [
+                        'order_id' => $orderNumber,
+                        'gross_amount' => (int) $grandTotal,
+                    ],
+                    'item_details' => $cartItems->map(fn ($item) => [
+                        'id' => $item->variant_id,
+                        'price' => (int) $item->variant->price,
+                        'qty' => (int) $item->quantity,
+                        'name' => $item->variant->product->name,
+                    ])->toArray(),
+                    'customer_details' => [
+                        'first_name' => $validated['recipient_name'],
+                        'phone' => $validated['recipient_phone'],
+                    ],
+                    'enabled_payments' => $paymentMethod === 'qris'
+                        ? ['qris']
+                        : ['bank_transfer', 'echannel'],
+                    'vtweb' => [],
+                    'expiry' => [
+                        'unit' => 'hour',
+                        'duration' => $setting?->auto_cancel_hours ?? 24,
+                    ],
+                ]);
+            }
+
+            $paymentData = [
+                'order_id'      => $order->id,
+                'method'        => $paymentMethod,
+                'amount'        => $grandTotal,
+                'status'        => 'pending',
+                'gateway_ref'   => 'PAY-' . Str::upper(Str::random(10)),
+                'expires_at'    => $expiresAt,
+                'created_at'    => Carbon::now(),
+            ];
+
+            if ($midtransResult && $midtransResult['success']) {
+                $paymentData['snap_token'] = $midtransResult['snap_token'];
+                $paymentData['redirect_url'] = $midtransResult['redirect_url'];
+                $paymentData['midtrans_order_id'] = $orderNumber;
+            }
+
+            if ($paymentMethod === 'va') {
+                $paymentData['bank'] = $validated['payment_bank'] ?? 'bca';
+                $paymentData['va_number'] = '812' . Str::random(8);
+            } elseif ($paymentMethod === 'qris') {
+                $paymentData['qr_string'] = 'QRIS://' . Str::random(32);
+            }
+
+            Payment::create($paymentData);
+
+            OrderStatusLog::create([
+                'order_id'        => $order->id,
+                'changed_by'      => $user->id,
+                'changed_by_type' => 'pembeli',
+                'old_status'      => null,
+                'new_status'      => 'belum_bayar',
+                'note'            => 'Pesanan dibuat melalui checkout.',
+                'created_at'      => Carbon::now(),
+            ]);
+
+            $cart->items()->delete();
+        });
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Pesanan berhasil dibuat. Silakan lakukan pembayaran.',
+            'data'    => [
+                'order_number' => $orderNumber,
+                'order_id'     => $order->id,
+                'status'       => 'belum_bayar',
+                'grand_total'  => $grandTotal,
+                'expires_at'   => $expiresAt,
+                'payment'      => [
+                    'method'        => $paymentMethod,
+                    'amount'        => $grandTotal,
+                    'status'        => 'pending',
+                    'gateway_ref'   => $paymentData['gateway_ref'] ?? null,
+                    'snap_token'    => $paymentData['snap_token'] ?? null,
+                    'redirect_url'  => $paymentData['redirect_url'] ?? null,
+                    'midtrans_order_id' => $paymentData['midtrans_order_id'] ?? null,
+                ],
+            ],
+        ], 201);
+    }
+
+    /**
+     * GET /api/checkout
+     * Mengambil daftar pesanan milik pengguna yang sedang login.
+     */
+    public function index(Request $request): JsonResponse
+    {
+        $orders = $request->user()->orders()
+            ->with(['items.variant', 'shipment', 'payment'])
+            ->get();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Daftar pesanan berhasil diambil.',
+            'data'    => $orders,
+        ]);
+    }
+
+    /**
+     * GET /api/checkout/{id}
+     * Mengambil detail satu pesanan berdasarkan ID.
+     */
+    public function show(Request $request, int $id): JsonResponse
+    {
+        $order = $request->user()->orders()
+            ->with(['items.variant', 'shipment', 'payment', 'statusLogs'])
+            ->find($id);
+
+        if (! $order) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Pesanan tidak ditemukan.',
+            ], 404);
+        }
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Detail pesanan berhasil diambil.',
+            'data'    => $order,
+        ]);
+    }
+
+    /**
+     * POST /api/checkout/shipping-cost
+     * Menghitung estimasi ongkos kirim berdasarkan berat dan tujuan.
+     */
+    public function shippingCost(CalculateShippingRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+
+        $rajaResult = $this->calculateViaRajaOngkir($validated);
+
+        if ($rajaResult['success']) {
+            $setting = StoreSetting::first();
+            $isHoliday = $setting?->is_holiday ?? false;
+            $holidayMessage = $setting?->holiday_message;
+            $estimatedDays = $rajaResult['estimated_days'] ?? 3;
+
+            if ($isHoliday) {
+                $estimatedDays += 2;
+            }
+
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Estimasi ongkos kirim berhasil dihitung.',
+                'data'    => [
+                    'courier'         => $validated['courier'],
+                    'service'         => $rajaResult['service'] ?? $validated['service'],
+                    'origin_city'     => $validated['origin_city'],
+                    'destination_city'=> $validated['destination_city'],
+                    'weight_gram'     => $validated['weight_gram'],
+                    'estimated_cost'  => (float) $rajaResult['estimated_cost'],
+                    'estimated_days'  => $estimatedDays,
+                    'is_holiday'      => $isHoliday,
+                    'holiday_message' => $holidayMessage,
+                    'note'            => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
+                ],
+            ]);
+        }
+
+        return $this->calculateShippingFallback($validated);
+    }
+
+    /**
+     * Hitung ongkos kirim melalui API RajaOngkir.
+     */
+    protected function calculateViaRajaOngkir(array $validated): array
+    {
+        $result = $this->attemptRajaOngkir($validated);
+
+        if (! $result['success']) {
+            Log::warning('RajaOngkir: falling back to internal calculation', [
+                'origin_city' => $validated['origin_city'],
+                'destination_city' => $validated['destination_city'],
+                'courier' => $validated['courier'],
+                'error' => $result['error'] ?? null,
+            ]);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Hitung ongkos kirim melalui API RajaOngkir.
+     */
+    protected function attemptRajaOngkir(array $validated): array
+    {
+        if (! $this->rajaongkir->isConfigured()) {
+            return ['success' => false, 'error' => 'RajaOngkir not configured'];
+        }
+
+        $originId = $this->rajaongkir->findCityId($validated['origin_city']);
+        $destinationId = $this->rajaongkir->findCityId($validated['destination_city']);
+
+        if (! $originId || ! $destinationId) {
+            return [
+                'success' => false,
+                'error' => 'Unable to resolve city IDs via RajaOngkir.',
+            ];
+        }
+
+        return $this->rajaongkir->calculateCost([
+            'origin_city_id' => $originId,
+            'destination_city_id' => $destinationId,
+            'weight_gram' => $validated['weight_gram'],
+            'courier' => $validated['courier'],
+            'service' => $validated['service'],
+        ]);
+    }
+
+    /**
+     * Hitung ongkos kirim dengan rumus internal (fallback).
+     */
+    protected function calculateShippingFallback(array $validated): JsonResponse
+    {
+        $weightKg = (int) $validated['weight_gram'] / 1000;
+        $courier = $validated['courier'];
+        $service = $validated['service'];
+        $sameCity = strtolower($validated['origin_city']) === strtolower($validated['destination_city']);
+
+        $baseRates = [
+            'jne'        => ['base' => 30000, 'per_kg' => 5000],
+            'pos'        => ['base' => 25000, 'per_kg' => 4000],
+            'anteraja'   => ['base' => 28000, 'per_kg' => 4500],
+            'sicepat'    => ['base' => 35000, 'per_kg' => 6000],
+            'jnt'        => ['base' => 27000, 'per_kg' => 4200],
+        ];
+
+        $rate = $baseRates[$courier] ?? $baseRates['jne'];
+        $sameCityDiscount = 0.8;
+
+        $estimatedCost = $rate['base'] + ($weightKg * $rate['per_kg']);
+        if ($sameCity) {
+            $estimatedCost *= $sameCityDiscount;
+        }
+
+        $estimatedCost = ceil($estimatedCost / 100) * 100;
+
+        $deliveryDays = $sameCity ? 1 : 3;
+        if ($courier === 'sicepat') {
+            $deliveryDays = max(1, $deliveryDays - 1);
+        }
+
+        $setting = StoreSetting::first();
+        $isHoliday = $setting?->is_holiday ?? false;
+        $holidayMessage = $setting?->holiday_message;
+
+        if ($isHoliday) {
+            $deliveryDays += 2;
+        }
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Estimasi ongkos kirim berhasil dihitung.',
+            'data'    => [
+                'courier'         => $courier,
+                'service'         => $service,
+                'origin_city'     => $validated['origin_city'],
+                'destination_city'=> $validated['destination_city'],
+                'weight_gram'     => $validated['weight_gram'],
+                'estimated_cost'  => (float) $estimatedCost,
+                'estimated_days'  => $deliveryDays,
+                'is_holiday'      => $isHoliday,
+                'holiday_message' => $holidayMessage,
+                'note'            => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
+            ],
+        ]);
+    }
+
+    /**
+     * POST /api/checkout/{id}/note
+     * Menambahkan atau memperbarui catatan pada pesanan.
+     */
+    public function addNote(UpdateOrderNoteRequest $request, int $id): JsonResponse
+    {
+        $user = $request->user();
+        $order = $user->orders()->find($id);
+
+        if (! $order) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Pesanan tidak ditemukan.',
+            ], 404);
+        }
+
+        $oldNote = $order->note;
+
+        $order->update(['note' => $request->validated('note')]);
+
+        OrderStatusLog::create([
+            'order_id'        => $order->id,
+            'changed_by'      => $user->id,
+            'changed_by_type' => 'pembeli',
+            'old_status'      => $order->status,
+            'new_status'      => $order->status,
+            'note'            => 'Catatan diperbarui: ' . ($oldNote ?? '(kosong)') . ' → ' . $request->validated('note'),
+            'created_at'      => now(),
+        ]);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Catatan pesanan berhasil diperbarui.',
+            'data'    => [
+                'order_id' => $order->id,
+                'note'     => $order->note,
+            ],
+        ]);
+    }
+
+    /**
+     * GET /api/checkout/{id}/payment
+     * Mengambil detail pembayaran pesanan.
+     */
+    public function payment(Request $request, int $id): JsonResponse
+    {
+        $order = $request->user()->orders()
+            ->with('payment')
+            ->find($id);
+
+        if (! $order) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Pesanan tidak ditemukan.',
+            ], 404);
+        }
+
+        if (! $order->payment) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Data pembayaran tidak ditemukan.',
+            ], 404);
+        }
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Detail pembayaran berhasil diambil.',
+            'data'    => $order->payment,
+        ]);
+    }
+}
