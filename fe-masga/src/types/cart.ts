@@ -56,11 +56,12 @@ export interface CartItem {
 }
 
 export interface AddToCartPayload {
-  variant_id: number;
-  design_type: 'template' | 'custom';
+  product_id?: number;
+  variant_id?: number;
+  design_type?: 'template' | 'custom';
   design_template_id?: number | null;
   design_file_id?: number | null;
-  quantity: number;
+  quantity?: number;
 }
 
 export interface UpdateCartItemPayload {

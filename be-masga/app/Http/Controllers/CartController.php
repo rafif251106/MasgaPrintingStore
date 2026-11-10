@@ -45,6 +45,7 @@ class CartController extends Controller
     {
         $user = $request->user();
         $validated = $request->validated();
+        unset($validated['product_id']);
 
         $cart = $user->cart ?? Cart::create(['user_id' => $user->id]);
 

@@ -19,6 +19,7 @@ class CartTest extends TestCase
 
     private User $user;
     private string $token;
+    private Product $product;
     private ProductVariant $variant;
     private DesignTemplate $template;
     private DesignFile $designFile;
@@ -39,7 +40,7 @@ class CartTest extends TestCase
             'slug' => 'stiker-die-cut',
         ]);
 
-        $product = Product::firstOrCreate([
+        $this->product = Product::firstOrCreate([
             'category_id' => $category->id,
             'name'        => 'Test Product',
         ], [
@@ -48,7 +49,7 @@ class CartTest extends TestCase
             'is_active'   => true,
         ]);
 
-        $this->variant = $product->variants()->firstOrCreate([
+        $this->variant = $this->product->variants()->firstOrCreate([
             'size_label'  => '5 x 5 cm',
         ], [
             'width_mm'     => 50,
@@ -61,7 +62,7 @@ class CartTest extends TestCase
         ]);
 
         $this->template = DesignTemplate::firstOrCreate([
-            'product_id' => $product->id,
+            'product_id' => $this->product->id,
             'name'       => 'Template Default',
         ], [
             'image_url'  => 'https://example.com/template.svg',
@@ -268,6 +269,33 @@ class CartTest extends TestCase
             ])
             ->assertStatus(422)
             ->assertJsonValidationErrors(['variant_id']);
+    }
+
+    public function test_user_can_add_item_from_product_card_using_product_id(): void
+    {
+        $response = $this->withToken($this->token)
+            ->postJson('/api/cart', [
+                'product_id' => $this->product->id,
+            ]);
+
+        $response->assertStatus(201)
+            ->assertJson([
+                'status'  => 'success',
+                'message' => 'Item berhasil ditambahkan ke keranjang.',
+                'data'    => [
+                    'variant_id'         => $this->variant->id,
+                    'design_type'        => 'template',
+                    'design_template_id' => $this->template->id,
+                    'quantity'           => 1,
+                ],
+            ]);
+
+        $this->assertDatabaseHas('cart_items', [
+            'variant_id'         => $this->variant->id,
+            'design_type'        => 'template',
+            'design_template_id' => $this->template->id,
+            'quantity'           => 1,
+        ]);
     }
 
     // ─── GET /api/cart/{id} ──────────────────────────────────────

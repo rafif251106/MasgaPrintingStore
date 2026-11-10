@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { UploadedFileState, DesignUploadConfig } from '../types';
+import { designUploadService } from '../services/designUploadService';
 
 export const DEFAULT_UPLOAD_CONFIG: DesignUploadConfig = {
   allowedFileTypes: ['image/jpeg', 'image/png', 'application/pdf'],
@@ -13,6 +14,7 @@ export const DEFAULT_UPLOAD_CONFIG: DesignUploadConfig = {
 export interface UseDesignUploadOptions {
   config?: Partial<DesignUploadConfig>;
   initialFile?: UploadedFileState | null;
+  token?: string | null;
   onFileAccepted?: (fileState: UploadedFileState) => void;
   onFileRemoved?: () => void;
 }
@@ -20,6 +22,7 @@ export interface UseDesignUploadOptions {
 export function useDesignUpload({
   config: customConfig,
   initialFile = null,
+  token = null,
   onFileAccepted,
   onFileRemoved,
 }: UseDesignUploadOptions = {}) {
@@ -100,10 +103,10 @@ export function useDesignUpload({
   );
 
   /**
-   * Proses file terpilih: buat preview object URL, set state, dan trigger callback
+   * Proses file terpilih: validasi lokal → upload ke backend (Cloudinary via BE) → update state
    */
   const processFile = useCallback(
-    (file: File) => {
+    async (file: File) => {
       setValidationError(null);
 
       const validation = validateFile(file);
@@ -127,7 +130,8 @@ export function useDesignUpload({
       const extMatch = file.name.match(/\.[0-9a-z]+$/i);
       const extension = extMatch ? extMatch[0].toUpperCase().replace('.', '') : (isPdf ? 'PDF' : 'IMG');
 
-      const newFileState: UploadedFileState = {
+      // Set state uploading sementara sambil menunggu respons BE
+      const uploadingState: UploadedFileState = {
         file,
         name: file.name,
         sizeFormatted: formatFileSize(file.size),
@@ -135,18 +139,45 @@ export function useDesignUpload({
         extension,
         previewUrl,
         isPdf,
+        uploadStatus: 'uploading',
+        uploadProgress: 0,
+      };
+      setFileState(uploadingState);
+
+      // Upload ke backend (BE akan upload ke Cloudinary jika dikonfigurasi)
+      const uploadResult = await designUploadService.uploadFile(file, token);
+
+      if (!uploadResult.success || !uploadResult.data) {
+        const errorMsg = uploadResult.error || 'Gagal mengunggah file desain ke server.';
+        const errorState: UploadedFileState = {
+          ...uploadingState,
+          uploadStatus: 'error',
+          uploadProgress: 0,
+          errorMessage: errorMsg,
+        };
+        setFileState(errorState);
+        setValidationError(errorMsg);
+        return false;
+      }
+
+      // Upload berhasil — simpan serverFileId & serverUrl dari response backend
+      const uploadedData = uploadResult.data;
+      const finalState: UploadedFileState = {
+        ...uploadingState,
         uploadStatus: 'uploaded',
         uploadProgress: 100,
+        serverFileId: uploadedData.id,
+        serverUrl: uploadedData.file_url ?? uploadedData.file_path,
       };
 
-      setFileState(newFileState);
+      setFileState(finalState);
       if (onFileAccepted) {
-        onFileAccepted(newFileState);
+        onFileAccepted(finalState);
       }
 
       return true;
     },
-    [validateFile, revokeActiveBlob, onFileAccepted]
+    [validateFile, revokeActiveBlob, onFileAccepted, token]
   );
 
   /**
@@ -172,7 +203,7 @@ export function useDesignUpload({
 
       const droppedFiles = e.dataTransfer.files;
       if (droppedFiles && droppedFiles.length > 0) {
-        processFile(droppedFiles[0]);
+        void processFile(droppedFiles[0]);
       }
     },
     [processFile]
@@ -185,7 +216,7 @@ export function useDesignUpload({
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const selectedFiles = e.target.files;
       if (selectedFiles && selectedFiles.length > 0) {
-        processFile(selectedFiles[0]);
+        void processFile(selectedFiles[0]);
       }
       // Reset value agar pengguna dapat memilih ulang file yang sama jika diinginkan
       e.target.value = '';

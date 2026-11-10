@@ -41,7 +41,9 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
   }, [product.materials]);
 
   const defaultDesignType = useMemo(() => {
-    return product.design_types.includes('custom') ? 'custom' : 'template';
+    // Prioritaskan 'template' jika produk memiliki template tersedia,
+    // karena pengguna tidak perlu upload file untuk mode template.
+    return product.design_types.includes('template') ? 'template' : 'custom';
   }, [product.design_types]);
 
   const defaultTemplate = useMemo(() => {

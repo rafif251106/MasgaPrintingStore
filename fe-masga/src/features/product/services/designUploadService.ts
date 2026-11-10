@@ -3,7 +3,7 @@ import { API_BASE_URL, ApiResponse } from '@/services/apiClient';
 export interface UploadDesignResponse {
   id: number;
   original_name: string;
-  file_path: string;
+  file_url: string;   // URL Cloudinary atau local storage dari backend
   file_type: string;
   file_size_kb: number;
   uploaded_at: string;

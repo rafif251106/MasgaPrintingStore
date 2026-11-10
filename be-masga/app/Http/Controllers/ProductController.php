@@ -47,6 +47,9 @@ class ProductController extends Controller
                 'variants' => fn ($variants) => $variants
                     ->where('is_active', true)
                     ->orderBy('price'),
+                'designTemplates' => fn ($templates) => $templates
+                    ->where('is_active', true)
+                    ->orderBy('id'),
             ]);
 
         $this->applySearch($query, $validated['q'] ?? null);

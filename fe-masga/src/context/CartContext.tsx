@@ -151,9 +151,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return false;
       }
 
-      const variantId = options?.variantId || (typeof product.id === 'number' ? product.id : 1);
+      const numProductId = typeof product.id === 'number' ? product.id : parseInt(String(product.id), 10) || undefined;
+      const variantId = options?.variantId ?? product.defaultVariantId;
+      // resolvedVariantId: gunakan variant yang dipilih; jika tidak ada, biarkan undefined
+      // agar backend mengambil variant pertama yang aktif via prepareForValidation()
+      const resolvedVariantId = variantId ?? undefined;
+      // fallbackVariantId: untuk offline local state, harus selalu number
+      const fallbackVariantId = variantId ?? 0;
       const designType = options?.designType || 'template';
-      const designTemplateId = options?.designTemplateId ?? null;
+      const designTemplateId = options?.designTemplateId ?? product.defaultTemplateId ?? null;
       const designFileId = options?.designFileId ?? null;
 
       // Real API Call if authenticated
@@ -161,7 +167,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setIsLoading(true);
         const res = await cartService.addToCart(
           {
-            variant_id: variantId,
+            product_id: numProductId,
+            variant_id: resolvedVariantId,
             design_type: designType,
             design_template_id: designTemplateId,
             design_file_id: designFileId,
@@ -174,13 +181,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (res.success && res.data) {
           await refreshCart();
           return true;
+        } else {
+          setError(res.error || 'Gagal menambahkan produk ke keranjang belanja.');
+          return false;
         }
       }
 
       // Offline / Local state fallback
       const price = typeof product.price === 'number' ? product.price : 0;
       const fallbackVariant: CartItemVariant = {
-        id: options?.variant?.id ?? variantId,
+        id: options?.variant?.id ?? fallbackVariantId,
         product_id: options?.variant?.product_id ?? (typeof product.id === 'number' ? product.id : 1),
         size_label: options?.variant?.size_label ?? 'Standar',
         width_mm: options?.variant?.width_mm ?? 50,
@@ -217,7 +227,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       const newItem: CartItem = {
         id: Date.now(),
-        variant_id: variantId,
+        variant_id: fallbackVariantId,
         design_type: designType,
         design_template_id: designTemplateId,
         design_file_id: designFileId,
@@ -281,6 +291,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const removeFromCart = useCallback(
     async (itemId: number | string): Promise<boolean> => {
       const idNum = Number(itemId);
+      const itemToRemove = items.find((it) => it.id === idNum);
       const prevItems = [...items];
       const nextItems = items.filter((it) => it.id !== idNum);
       saveItemsLocally(nextItems);
@@ -291,6 +302,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
           saveItemsLocally(prevItems);
           setError(res.error || 'Gagal menghapus item dari keranjang.');
           return false;
+        }
+
+        // Hapus file desain di Cloudinary setelah item berhasil dihapus dari keranjang
+        if (itemToRemove?.design_type === 'custom' && itemToRemove.design_file_id) {
+          await cartService.deleteDesignFile(itemToRemove.design_file_id, token);
         }
       }
 
@@ -310,6 +326,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
         saveItemsLocally(prevItems);
         setError(res.error || 'Gagal mengosongkan keranjang.');
         return false;
+      }
+
+      // Hapus semua file desain custom di Cloudinary setelah keranjang dikosongkan
+      const customFiles = prevItems.filter(
+        (it) => it.design_type === 'custom' && it.design_file_id
+      );
+      for (const item of customFiles) {
+        if (item.design_file_id) {
+          await cartService.deleteDesignFile(item.design_file_id, token);
+        }
       }
     }
 

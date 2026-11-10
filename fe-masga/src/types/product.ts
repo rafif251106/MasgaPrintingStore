@@ -21,5 +21,7 @@ export interface Product {
   soldCount?: number;
   description?: string;
   stock?: number;
+  defaultVariantId?: number;
+  defaultTemplateId?: number;
 }
 

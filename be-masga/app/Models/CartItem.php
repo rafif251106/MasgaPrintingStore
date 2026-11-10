@@ -9,6 +9,15 @@ class CartItem extends Model
 {
     public $timestamps = false;
 
+    protected static function booted(): void
+    {
+        static::creating(function (CartItem $item) {
+            if (empty($item->created_at)) {
+                $item->created_at = now();
+            }
+        });
+    }
+
     protected $fillable = [
         'cart_id', 'variant_id', 'design_type',
         'design_template_id', 'design_file_id', 'quantity',

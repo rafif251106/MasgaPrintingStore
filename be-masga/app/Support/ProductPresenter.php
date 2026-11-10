@@ -48,6 +48,9 @@ class ProductPresenter
     public static function summary(Product $product): array
     {
         $variants = $product->relationLoaded('variants') ? $product->variants : collect();
+        $templates = $product->relationLoaded('designTemplates') ? $product->designTemplates : collect();
+        $firstVariant = $variants->first();
+        $firstTemplate = $templates->first();
         $prices = $variants->map(fn (ProductVariant $variant) => (float) $variant->price);
         $totalStock = (int) $variants->sum('stock');
         $galleryImages = is_array($product->gallery_images) && count($product->gallery_images) > 0
@@ -67,9 +70,15 @@ class ProductPresenter
             'price_max' => $prices->isEmpty() ? null : $prices->max(),
             'total_stock' => $totalStock,
             'is_in_stock' => $totalStock > 0,
+            'default_variant_id' => $firstVariant?->id,
+            'default_template_id' => $firstTemplate?->id,
             'variants_count' => $variants->count(),
             'variants' => $variants
                 ->map(fn (ProductVariant $variant) => self::variant($variant))
+                ->values()
+                ->all(),
+            'design_templates' => $templates
+                ->map(fn (DesignTemplate $template) => self::template($template))
                 ->values()
                 ->all(),
             'created_at' => $product->created_at,

@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Product;
+use App\Models\ProductVariant;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCartItemRequest extends FormRequest
@@ -11,9 +13,45 @@ class StoreCartItemRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        // Penanganan khusus quick add to cart dari kartu produk (card) via product_id
+        if ($this->filled('product_id')) {
+            $product = Product::with([
+                'variants' => fn ($q) => $q->where('is_active', true)->orderBy('price'),
+                'designTemplates' => fn ($q) => $q->where('is_active', true)->orderBy('id'),
+            ])->find($this->input('product_id'));
+
+            if ($product) {
+                if (! $this->filled('variant_id')) {
+                    $firstVariant = $product->variants->first();
+                    if ($firstVariant) {
+                        $this->merge(['variant_id' => $firstVariant->id]);
+                    }
+                }
+
+                if (! $this->filled('design_type')) {
+                    $this->merge(['design_type' => 'template']);
+                }
+
+                if (! $this->filled('quantity')) {
+                    $this->merge(['quantity' => 1]);
+                }
+
+                if (! $this->filled('design_template_id') && $this->input('design_type', 'template') === 'template') {
+                    $firstTemplate = $product->designTemplates->first();
+                    if ($firstTemplate) {
+                        $this->merge(['design_template_id' => $firstTemplate->id]);
+                    }
+                }
+            }
+        }
+    }
+
     public function rules(): array
     {
         return [
+            'product_id'         => ['nullable', 'integer', 'exists:products,id'],
             'variant_id'         => ['required', 'integer', 'exists:product_variants,id'],
             'design_type'        => ['required', 'string', 'in:template,custom'],
             'design_template_id' => ['required_if:design_type,template', 'nullable', 'integer', 'exists:design_templates,id'],
