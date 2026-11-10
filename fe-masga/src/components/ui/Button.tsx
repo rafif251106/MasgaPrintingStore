@@ -4,7 +4,7 @@ import React, { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Loader2 } from 'lucide-react';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
   fullWidth?: boolean;
@@ -41,6 +41,8 @@ export default function Button({
       'bg-[#1677FF] hover:bg-[#0F6AF0] active:bg-[#0B57CC] text-white shadow-[0_4px_14px_rgba(22,119,255,0.3)] hover:shadow-[0_6px_20px_rgba(22,119,255,0.38)] border border-transparent',
     secondary:
       'bg-white hover:bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0] hover:border-[#CBD5E1] shadow-2xs',
+    outline:
+      'bg-transparent hover:bg-[#F8FAFC] text-[#0F172A] border border-[#CBD5E1] shadow-2xs',
     ghost:
       'bg-transparent hover:bg-[#EAF4FF] text-[#1677FF] border border-transparent',
     danger:

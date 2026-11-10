@@ -19,9 +19,12 @@ import {
   Save,
   Image as ImageIcon,
   Upload,
-  RefreshCw,
+  Star,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import Button from '@/components/ui/Button';
+import CategoryFormModal from './CategoryFormModal';
 
 interface ProductFormModalProps {
   isOpen: boolean;
@@ -29,6 +32,14 @@ interface ProductFormModalProps {
   onSuccess: (message: string) => void;
   editingProduct?: AdminProductSummary | null;
   categories: AdminCategory[];
+  onCategoryCreated?: (newCategory: AdminCategory) => void;
+}
+
+interface ProductPhotoItem {
+  id: string;
+  url: string;
+  file?: File;
+  isCatalog: boolean;
 }
 
 interface VariantFormItem {
@@ -60,16 +71,25 @@ export default function ProductFormModal({
   onSuccess,
   editingProduct,
   categories,
+  onCategoryCreated,
 }: ProductFormModalProps) {
   const isEdit = !!editingProduct;
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Category State
+  const [extraCategories, setExtraCategories] = useState<AdminCategory[]>([]);
+  const localCategories = [
+    ...categories,
+    ...extraCategories.filter((c) => !categories.some((cat) => cat.id === c.id)),
+  ];
+  const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
+
   // Form Fields State
   const [name, setName] = useState('');
-  const [categoryId, setCategoryId] = useState<number>(1);
+  const [categoryId, setCategoryId] = useState<number>(categories[0]?.id || 1);
   const [description, setDescription] = useState('');
   const [imageUrl, setImageUrl] = useState('');
-  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [photoList, setPhotoList] = useState<ProductPhotoItem[]>([]);
   const [lowStockThreshold, setLowStockThreshold] = useState<number>(10);
   const [isActive, setIsActive] = useState<boolean>(true);
   const [variants, setVariants] = useState<VariantFormItem[]>([{ ...DEFAULT_VARIANT }]);
@@ -92,82 +112,111 @@ export default function ProductFormModal({
 
   // Sync state saat modal dibuka / mode edit
   useEffect(() => {
-    if (!isOpen) {
+    let active = true;
+
+    void Promise.resolve().then(() => {
+      if (!active) return;
+
+      if (!isOpen) {
+        setShowDiscardConfirm(false);
+        return;
+      }
+
+      let initialData;
+      if (editingProduct) {
+        const editName = editingProduct.name || '';
+        const editCat = editingProduct.category_id || categories[0]?.id || 1;
+        const editDesc = editingProduct.description || '';
+        const editImg = editingProduct.image_url || '';
+        const editThreshold = editingProduct.low_stock_threshold || 10;
+        const editActive = editingProduct.is_active;
+
+        const editGallery =
+          Array.isArray(editingProduct.gallery_images) && editingProduct.gallery_images.length > 0
+            ? editingProduct.gallery_images
+            : editImg
+            ? [editImg]
+            : [];
+
+        const loadedPhotos: ProductPhotoItem[] = editGallery.map((url, idx) => ({
+          id: `existing-${idx}-${url}`,
+          url,
+          isCatalog: url === editImg || idx === 0,
+        }));
+
+        if (loadedPhotos.length > 0 && !loadedPhotos.some((p) => p.isCatalog)) {
+          loadedPhotos[0].isCatalog = true;
+        }
+
+        const editVariants =
+          editingProduct.variants && editingProduct.variants.length > 0
+            ? editingProduct.variants.map((v: AdminProductVariant) => ({
+                id: v.id,
+                size_label: v.size_label,
+                width_mm: v.width_mm,
+                height_mm: v.height_mm,
+                weight_gram: v.weight_gram,
+                price: Number(v.price),
+                cost_price: Number(v.cost_price),
+                stock: Number(v.stock),
+                is_active: v.is_active,
+              }))
+            : [{ ...DEFAULT_VARIANT }];
+
+        setName(editName);
+        setCategoryId(editCat);
+        setDescription(editDesc);
+        setImageUrl(editImg);
+        setPhotoList(loadedPhotos);
+        setLowStockThreshold(editThreshold);
+        setIsActive(editActive);
+        setVariants(editVariants);
+
+        initialData = {
+          name: editName,
+          categoryId: editCat,
+          description: editDesc,
+          imageUrl: editImg,
+          photosCount: loadedPhotos.length,
+          lowStockThreshold: editThreshold,
+          isActive: editActive,
+          variants: editVariants,
+        };
+      } else {
+        // Reset form mode tambah baru
+        const defaultCat = categories[0]?.id || 1;
+        setName('');
+        setCategoryId(defaultCat);
+        setDescription('');
+        setImageUrl('');
+        setPhotoList([]);
+        setLowStockThreshold(10);
+        setIsActive(true);
+        setVariants([{ ...DEFAULT_VARIANT }]);
+
+        initialData = {
+          name: '',
+          categoryId: defaultCat,
+          description: '',
+          imageUrl: '',
+          photosCount: 0,
+          lowStockThreshold: 10,
+          isActive: true,
+          variants: [{ ...DEFAULT_VARIANT }],
+        };
+      }
+
+      setInitialSnapshot(JSON.stringify(initialData));
+      setNameError(undefined);
+      setCategoryError(undefined);
+      setVariantErrors({});
+      setServerErrorMsg(null);
       setShowDiscardConfirm(false);
-      return;
-    }
+    });
 
-    let initialData;
-    if (editingProduct) {
-      const editName = editingProduct.name || '';
-      const editCat = editingProduct.category_id || categories[0]?.id || 1;
-      const editDesc = editingProduct.description || '';
-      const editImg = editingProduct.image_url || '';
-      const editThreshold = editingProduct.low_stock_threshold || 10;
-      const editActive = editingProduct.is_active;
-
-      const editVariants =
-        editingProduct.variants && editingProduct.variants.length > 0
-          ? editingProduct.variants.map((v: AdminProductVariant) => ({
-              id: v.id,
-              size_label: v.size_label,
-              width_mm: v.width_mm,
-              height_mm: v.height_mm,
-              weight_gram: v.weight_gram,
-              price: Number(v.price),
-              cost_price: Number(v.cost_price),
-              stock: Number(v.stock),
-              is_active: v.is_active,
-            }))
-          : [{ ...DEFAULT_VARIANT }];
-
-      setName(editName);
-      setCategoryId(editCat);
-      setDescription(editDesc);
-      setImageUrl(editImg);
-      setImageFile(null);
-      setLowStockThreshold(editThreshold);
-      setIsActive(editActive);
-      setVariants(editVariants);
-
-      initialData = {
-        name: editName,
-        categoryId: editCat,
-        description: editDesc,
-        imageUrl: editImg,
-        lowStockThreshold: editThreshold,
-        isActive: editActive,
-        variants: editVariants,
-      };
-    } else {
-      // Reset form mode tambah baru
-      const defaultCat = categories[0]?.id || 1;
-      setName('');
-      setCategoryId(defaultCat);
-      setDescription('');
-      setImageUrl('');
-      setImageFile(null);
-      setLowStockThreshold(10);
-      setIsActive(true);
-      setVariants([{ ...DEFAULT_VARIANT }]);
-
-      initialData = {
-        name: '',
-        categoryId: defaultCat,
-        description: '',
-        imageUrl: '/images/products/vinyl-premium.webp',
-        lowStockThreshold: 10,
-        isActive: true,
-        variants: [{ ...DEFAULT_VARIANT }],
-      };
-    }
-
-    setInitialSnapshot(JSON.stringify(initialData));
-    setNameError(undefined);
-    setCategoryError(undefined);
-    setVariantErrors({});
-    setServerErrorMsg(null);
-    setShowDiscardConfirm(false);
+    return () => {
+      active = false;
+    };
   }, [editingProduct, categories, isOpen]);
 
   // Cek apakah form mengalami perubahan
@@ -178,12 +227,94 @@ export default function ProductFormModal({
       categoryId,
       description,
       imageUrl,
+      photosCount: photoList.length,
       lowStockThreshold,
       isActive,
       variants,
     };
     return JSON.stringify(currentData) !== initialSnapshot;
-  }, [name, categoryId, description, imageUrl, lowStockThreshold, isActive, variants, initialSnapshot]);
+  }, [name, categoryId, description, imageUrl, photoList.length, lowStockThreshold, isActive, variants, initialSnapshot]);
+
+  // Handle kategori baru dibuat
+  const handleCategoryCreated = (newCat: AdminCategory) => {
+    setExtraCategories((prev) => {
+      if (prev.some((c) => c.id === newCat.id)) return prev;
+      return [...prev, newCat];
+    });
+    setCategoryId(newCat.id);
+    setCategoryError(undefined);
+    if (onCategoryCreated) {
+      onCategoryCreated(newCat);
+    }
+  };
+
+  // Handle multiple file upload (up to 20 photos)
+  const handleMultiFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+
+    const remainingSlots = 20 - photoList.length;
+    if (remainingSlots <= 0) {
+      alert('Maksimal foto produk adalah 20 foto!');
+      return;
+    }
+
+    const acceptedFiles = files.slice(0, remainingSlots);
+    if (files.length > remainingSlots) {
+      alert(`Hanya ${remainingSlots} foto yang dapat ditambahkan karena batas maksimal 20 foto.`);
+    }
+
+    const newPhotoItems: ProductPhotoItem[] = acceptedFiles.map((file, idx) => ({
+      id: `new-${Date.now()}-${idx}-${Math.random().toString(36).substring(2, 7)}`,
+      url: URL.createObjectURL(file),
+      file,
+      isCatalog: photoList.length === 0 && idx === 0,
+    }));
+
+    setPhotoList((prev) => {
+      const combined = [...prev, ...newPhotoItems];
+      if (!combined.some((p) => p.isCatalog) && combined.length > 0) {
+        combined[0].isCatalog = true;
+      }
+      return combined;
+    });
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  const handleSetCatalogPhoto = (id: string) => {
+    setPhotoList((prev) =>
+      prev.map((p) => ({
+        ...p,
+        isCatalog: p.id === id,
+      }))
+    );
+  };
+
+  const handleRemovePhoto = (id: string) => {
+    setPhotoList((prev) => {
+      const target = prev.find((p) => p.id === id);
+      const remaining = prev.filter((p) => p.id !== id);
+      if (target?.isCatalog && remaining.length > 0) {
+        remaining[0].isCatalog = true;
+      }
+      return remaining;
+    });
+  };
+
+  const handleMovePhoto = (index: number, direction: 'left' | 'right') => {
+    setPhotoList((prev) => {
+      const targetIndex = direction === 'left' ? index - 1 : index + 1;
+      if (targetIndex < 0 || targetIndex >= prev.length) return prev;
+      const copy = [...prev];
+      const temp = copy[index];
+      copy[index] = copy[targetIndex];
+      copy[targetIndex] = temp;
+      return copy;
+    });
+  };
 
   // Handle klik Batal, X, atau klik area luar
   const handleAttemptClose = () => {
@@ -199,26 +330,6 @@ export default function ProductFormModal({
   const handleConfirmDiscard = () => {
     setShowDiscardConfirm(false);
     onClose();
-  };
-
-  // Upload Gambar dari file lokal
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    // Validasi ukuran & tipe file
-    if (!file.type.startsWith('image/')) {
-      alert('File yang diunggah harus berformat gambar (JPG, PNG, atau WebP).');
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      alert('Ukuran file gambar maksimal 5 MB.');
-      return;
-    }
-
-    setImageFile(file);
-    setImageUrl(URL.createObjectURL(file));
   };
 
   const handleAddVariant = () => {
@@ -322,18 +433,18 @@ export default function ProductFormModal({
     e.preventDefault();
     setServerErrorMsg(null);
 
-    // Jalankan validasi kustom (tanpa HTML tooltip)
-    if (!validateForm()) {
-      return;
-    }
-
+    if (!validateForm()) return;
     setSubmitting(true);
+
+    const catalogPhoto = photoList.find((p) => p.isCatalog) ?? photoList[0];
+    const existingGalleryUrls = photoList.filter((p) => !p.file).map((p) => p.url);
 
     const payload: CreateProductPayload = {
       category_id: Number(categoryId),
       name: name.trim(),
       description: description.trim() || undefined,
-      image_url: imageFile ? undefined : imageUrl || undefined,
+      image_url: catalogPhoto && !catalogPhoto.file ? catalogPhoto.url : undefined,
+      gallery_images: existingGalleryUrls.length > 0 ? existingGalleryUrls : undefined,
       low_stock_threshold: Number(lowStockThreshold),
       is_active: isActive,
       variants: variants.map((v) => ({
@@ -350,39 +461,45 @@ export default function ProductFormModal({
     };
 
     try {
+      let productId: number;
       if (isEdit && editingProduct) {
         const res = await adminProductService.updateProduct(editingProduct.id, payload);
-        if (res.success && res.data) {
-          if (imageFile) {
-            const imageRes = await adminProductService.uploadProductImage(res.data.id, imageFile);
-            if (!imageRes.success) {
-              onSuccess(`Produk tersimpan, tetapi gambar gagal diunggah: ${imageRes.error || 'silakan coba lagi lewat edit produk.'}`);
-              onClose();
-              return;
-            }
-          }
-          onSuccess(`Produk "${payload.name}" berhasil diperbarui!`);
-          onClose();
-        } else {
+        if (!res.success || !res.data) {
           setServerErrorMsg(res.error || 'Gagal memperbarui produk.');
+          return;
         }
+        productId = res.data.id;
       } else {
         const res = await adminProductService.createProduct(payload);
-        if (res.success && res.data) {
-          if (imageFile) {
-            const imageRes = await adminProductService.uploadProductImage(res.data.id, imageFile);
-            if (!imageRes.success) {
-              onSuccess(`Produk tersimpan, tetapi gambar gagal diunggah: ${imageRes.error || 'silakan coba lagi lewat edit produk.'}`);
-              onClose();
-              return;
-            }
-          }
-          onSuccess(`Produk baru "${payload.name}" berhasil ditambahkan ke katalog!`);
-          onClose();
-        } else {
+        if (!res.success || !res.data) {
           setServerErrorMsg(res.error || 'Gagal menambahkan produk baru.');
+          return;
+        }
+        productId = res.data.id;
+      }
+
+      // Upload foto-foto baru (file lokal)
+      const newPhotoFiles = photoList.filter((p) => p.file).map((p) => p.file!);
+      if (newPhotoFiles.length > 0) {
+        const galleryRes = await adminProductService.uploadGalleryImages(productId, newPhotoFiles);
+        if (!galleryRes.success) {
+          onSuccess(`Produk tersimpan, tetapi ${newPhotoFiles.length} foto gagal diunggah.`);
+          onClose();
+          return;
         }
       }
+
+      // Set foto katalog jika berupa URL yang sudah ada (bukan file baru)
+      if (catalogPhoto && !catalogPhoto.file && catalogPhoto.url) {
+        await adminProductService.setCatalogImage(productId, catalogPhoto.url);
+      }
+
+      onSuccess(
+        isEdit
+          ? `Produk "${payload.name}" berhasil diperbarui!`
+          : `Produk baru "${payload.name}" berhasil ditambahkan ke katalog!`
+      );
+      onClose();
     } catch {
       setServerErrorMsg('Terjadi kesalahan saat memproses data produk.');
     } finally {
@@ -445,68 +562,124 @@ export default function ProductFormModal({
             </div>
           )}
 
-          {/* Section 1: Gambar Produk Stiker (Ketentuan Scrum) */}
+          {/* Section 1: Galeri Foto Produk (maks. 20 foto) */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-[#1677FF] uppercase tracking-wider flex items-center gap-1.5">
-              <ImageIcon className="w-3.5 h-3.5" />
-              Foto &amp; Gambar Produk Stiker
-            </h4>
+            <div className="flex items-center justify-between">
+              <h4 className="text-xs font-bold text-[#1677FF] uppercase tracking-wider flex items-center gap-1.5">
+                <ImageIcon className="w-3.5 h-3.5" />
+                Galeri Foto Produk
+                <span className="ml-1 text-[#64748B] font-normal normal-case">
+                  ({photoList.length}/20 foto)
+                </span>
+              </h4>
+              {photoList.length < 20 && (
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EAF4FF] text-[#1677FF] text-xs font-bold hover:bg-[#C5E8FF] transition-colors cursor-pointer"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  Tambah Foto
+                </button>
+              )}
+            </div>
 
-            <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row items-center gap-4">
-              {/* Preview Box */}
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border border-[#CBD5E1] shadow-xs flex items-center justify-center overflow-hidden shrink-0 relative group">
-                {imageUrl ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={imageUrl}
-                    alt="Preview Stiker"
-                    className="w-full h-full object-contain p-2"
-                  />
-                ) : (
-                  <div className="text-center p-2 text-[#94A3B8]">
-                    <ImageIcon className="w-8 h-8 mx-auto opacity-50" />
-                    <span className="text-[10px] block mt-1">Belum Ada Foto</span>
-                  </div>
-                )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              accept="image/png,image/jpeg,image/webp"
+              onChange={handleMultiFileUpload}
+              className="hidden"
+            />
+
+            {photoList.length === 0 ? (
+              <div
+                className="p-8 rounded-2xl bg-[#F8FAFC] border-2 border-dashed border-[#CBD5E1] text-center cursor-pointer hover:border-[#1677FF] hover:bg-[#EAF4FF]/30 transition-all"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <ImageIcon className="w-10 h-10 mx-auto text-[#94A3B8] mb-2" />
+                <p className="text-xs font-bold text-[#64748B]">Klik atau seret foto di sini</p>
+                <p className="text-[11px] text-[#94A3B8] mt-1">
+                  JPG, PNG, WebP — Maks. 5MB/foto, hingga 20 foto
+                </p>
               </div>
+            ) : (
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
+                {photoList.map((photo, idx) => (
+                  <div
+                    key={photo.id}
+                    className="relative group aspect-square rounded-xl overflow-hidden border-2 bg-[#F8FAFC] transition-all"
+                    style={{ borderColor: photo.isCatalog ? '#1677FF' : '#E2E8F0' }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photo.url}
+                      alt={`Foto produk ${idx + 1}`}
+                      className="w-full h-full object-contain p-1"
+                    />
 
-              {/* Upload & Preset Options */}
-              <div className="space-y-2 flex-1 w-full text-center sm:text-left">
-                <div>
-                  <p className="text-xs font-bold text-[#0F172A]">Unggah File Gambar Baru</p>
-                  <p className="text-[11px] text-[#64748B]">
-                    Format JPG, PNG, atau WebP (Maksimal 5 MB). Menampilkan preview stiker secara instan.
-                  </p>
-                </div>
+                    {/* Catalog Badge */}
+                    {photo.isCatalog && (
+                      <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded-md bg-[#1677FF] text-white text-[9px] font-bold flex items-center gap-0.5 shadow-xs">
+                        <Star className="w-2.5 h-2.5 fill-white" /> Katalog
+                      </div>
+                    )}
 
-                <div className="flex flex-wrap items-center gap-2 pt-1 justify-center sm:justify-start">
-                  {/* Hidden Native File Input */}
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    onChange={handleFileUpload}
-                    className="hidden"
-                  />
-
-                  {/* Tombol Pilih File */}
+                    {/* Hover Controls */}
+                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 p-1">
+                      {!photo.isCatalog && (
+                        <button
+                          type="button"
+                          onClick={() => handleSetCatalogPhoto(photo.id)}
+                          className="w-full flex items-center justify-center gap-1 px-2 py-1 rounded-lg bg-[#1677FF] text-white text-[10px] font-bold cursor-pointer hover:bg-blue-600 transition-colors"
+                        >
+                          <Star className="w-3 h-3 fill-white" /> Set Katalog
+                        </button>
+                      )}
+                      <div className="flex gap-1">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => handleMovePhoto(idx, 'left')}
+                          className="p-1.5 rounded-lg bg-white/90 text-[#0F172A] disabled:opacity-30 cursor-pointer hover:bg-white"
+                          title="Geser ke kiri"
+                        >
+                          <ChevronLeft className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === photoList.length - 1}
+                          onClick={() => handleMovePhoto(idx, 'right')}
+                          className="p-1.5 rounded-lg bg-white/90 text-[#0F172A] disabled:opacity-30 cursor-pointer hover:bg-white"
+                          title="Geser ke kanan"
+                        >
+                          <ChevronRight className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleRemovePhoto(photo.id)}
+                          className="p-1.5 rounded-lg bg-red-500 text-white cursor-pointer hover:bg-red-600"
+                          title="Hapus foto"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {photoList.length < 20 && (
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#CBD5E1] hover:border-[#1677FF] hover:bg-[#EAF4FF] text-[#0F172A] hover:text-[#1677FF] text-xs font-bold shadow-2xs transition-all cursor-pointer active:scale-95"
+                    className="aspect-square rounded-xl border-2 border-dashed border-[#CBD5E1] hover:border-[#1677FF] hover:bg-[#EAF4FF]/30 flex flex-col items-center justify-center gap-1 text-[#94A3B8] hover:text-[#1677FF] transition-all cursor-pointer"
                   >
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>Pilih Gambar dari Komputer</span>
+                    <Plus className="w-6 h-6" />
+                    <span className="text-[9px] font-bold">Tambah</span>
                   </button>
-                </div>
-
-                {!isEdit && !imageFile && (
-                  <p className="pt-2 text-[11px] text-[#64748B]">
-                    Jika gambar tidak diunggah, produk akan memakai gambar default toko dari Cloudinary.
-                  </p>
                 )}
               </div>
-            </div>
+            )}
           </div>
 
           {/* Section 2: Informasi Dasar Produk */}
@@ -551,24 +724,34 @@ export default function ProductFormModal({
                 <label className="text-xs font-bold text-[#0F172A]">
                   Kategori Produk <span className="text-red-500">*</span>
                 </label>
-                <select
-                  value={categoryId}
-                  onChange={(e) => {
-                    setCategoryId(Number(e.target.value));
-                    if (categoryError) setCategoryError(undefined);
-                  }}
-                  className={`w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl border transition-all bg-white cursor-pointer font-medium focus:outline-hidden focus:ring-2 ${
-                    categoryError
-                      ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
-                      : 'border-[#CBD5E1] focus:border-[#1677FF] focus:ring-[#1677FF]/20 text-[#0F172A]'
-                  }`}
-                >
-                  {categories.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
+                <div className="flex gap-2">
+                  <select
+                    value={categoryId}
+                    onChange={(e) => {
+                      setCategoryId(Number(e.target.value));
+                      if (categoryError) setCategoryError(undefined);
+                    }}
+                    className={`flex-1 px-4 py-2.5 text-xs sm:text-sm rounded-xl border transition-all bg-white cursor-pointer font-medium focus:outline-hidden focus:ring-2 ${
+                      categoryError
+                        ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
+                        : 'border-[#CBD5E1] focus:border-[#1677FF] focus:ring-[#1677FF]/20 text-[#0F172A]'
+                    }`}
+                  >
+                    {localCategories.map((cat) => (
+                      <option key={cat.id} value={cat.id}>
+                        {cat.name}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => setIsCategoryModalOpen(true)}
+                    className="px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] bg-[#EAF4FF] text-[#1677FF] hover:bg-[#C5E8FF] transition-colors cursor-pointer flex items-center justify-center shrink-0"
+                    title="Tambah kategori baru"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
+                </div>
                 {categoryError && (
                   <p className="text-xs text-red-500 mt-1 font-medium flex items-center gap-1">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -891,6 +1074,13 @@ export default function ProductFormModal({
           </div>
         </div>
       )}
+
+      {/* Modal Tambah Kategori Baru */}
+      <CategoryFormModal
+        isOpen={isCategoryModalOpen}
+        onClose={() => setIsCategoryModalOpen(false)}
+        onSuccess={handleCategoryCreated}
+      />
 
     </div>
   );

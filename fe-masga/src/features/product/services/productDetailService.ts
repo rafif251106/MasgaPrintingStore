@@ -39,6 +39,7 @@ interface BackendProductDetail {
   slug?: string;
   description?: string;
   image_url?: string;
+  gallery_images?: string[];
   category?: { id: number; name: string; slug: string };
   price_min?: number;
   price_max?: number;
@@ -71,6 +72,9 @@ export const productDetailService = {
         rating: 4.9,
         soldCount: 320,
         imageUrl: resolveApiAssetUrl(bData.image_url),
+        galleryImages: Array.isArray(bData.gallery_images) && bData.gallery_images.length > 0
+          ? bData.gallery_images.map((img: string) => resolveApiAssetUrl(img))
+          : (bData.image_url ? [resolveApiAssetUrl(bData.image_url)] : []),
         price_min: bData.price_min ?? 0,
         price_max: bData.price_max ?? 0,
         total_stock: bData.total_stock ?? 0,

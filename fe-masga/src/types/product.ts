@@ -1,12 +1,11 @@
-export type ProductCategory =
-  | 'Semua'
-  | 'Stiker Die Cut'
-  | 'Stiker Label'
-  | 'Stiker Vinyl'
-  | 'Label Kemasan'
-  | 'Stiker Hologram'
-  | 'Stiker Transparan'
-  | 'Lainnya';
+export type ProductCategory = string;
+
+export interface CategoryOption {
+  id?: number;
+  name: string;
+  slug?: string;
+  count?: number;
+}
 
 export type SortOption = 'terpopuler' | 'terbaru' | 'harga-terendah' | 'harga-tertinggi';
 

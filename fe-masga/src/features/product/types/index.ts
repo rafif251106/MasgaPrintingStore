@@ -135,7 +135,7 @@ export interface ProductConfigActions {
   decrementQuantity: () => void;
   setNotes: (notes: string) => void;
   validateConfig: () => boolean;
-  handleAddToCart: () => boolean;
+  handleAddToCart: () => boolean | Promise<boolean>;
 }
 
 /**

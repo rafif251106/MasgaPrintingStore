@@ -1,93 +1,348 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Product } from '@/types/product';
-import { useAuth } from './AuthContext';
+import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAuth } from './AuthContext';
+import { CartItem, CartItemVariant, CartItemDesignTemplate, CartItemDesignFile } from '@/types/cart';
+import { Product } from '@/types/product';
+import { cartService } from '@/services/cartService';
 
-export interface CartItem {
-  product: Product;
-  quantity: number;
+export interface AddToCartOptions {
+  variantId?: number;
+  designType?: 'template' | 'custom';
+  designTemplateId?: number | null;
+  designFileId?: number | null;
+  variant?: Partial<CartItemVariant> | null;
+  designTemplate?: Partial<CartItemDesignTemplate> | null;
+  designFile?: Partial<CartItemDesignFile> | null;
 }
 
 interface CartContextType {
   items: CartItem[];
   totalCount: number;
-  addToCart: (product: Product, quantity?: number) => boolean;
-  removeFromCart: (productId: string | number) => void;
-  clearCart: () => void;
+  totalPrice: number;
+  totalWeightGram: number;
+  isLoading: boolean;
+  error: string | null;
+  refreshCart: () => Promise<void>;
+  addToCart: (product: Product, quantity?: number, options?: AddToCartOptions) => Promise<boolean>;
+  updateQuantity: (itemId: number, quantity: number) => Promise<boolean>;
+  removeFromCart: (itemId: number | string) => Promise<boolean>;
+  clearCart: () => Promise<boolean>;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export function CartProvider({ children }: { children: ReactNode }) {
-  // Default mock 2 items to match the "2" badge in the design mockup
-  const [items, setItems] = useState<CartItem[]>([
-    {
-      product: {
-        id: 1,
-        name: 'Stiker Die Cut Astronaut',
-        slug: 'stiker-die-cut-astronaut',
-        category: 'Stiker Die Cut',
-        price: 25000,
-        priceFormatted: 'Rp 25.000',
-        imageUrl: '/images/products/astronaut.webp',
-      },
-      quantity: 1,
-    },
-    {
-      product: {
-        id: 2,
-        name: 'Stiker Logo Custom',
-        slug: 'stiker-logo-custom',
-        category: 'Stiker Label',
-        price: 15000,
-        priceFormatted: 'Rp 15.000',
-        imageUrl: '/images/products/logo-custom.webp',
-      },
-      quantity: 1,
-    },
-  ]);
+const LOCAL_STORAGE_KEY = 'masga_cart_items';
 
-  const { isAuthenticated } = useAuth();
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const { token, isAuthenticated } = useAuth();
   const router = useRouter();
 
-  const totalCount = items.reduce((acc, curr) => acc + curr.quantity, 0);
-
-  const addToCart = (product: Product, quantity = 1): boolean => {
-    // Sesuai aturan PPL-04-04:
-    // "Login hanya diminta saat menekan tombol keranjang atau checkout (redirect ke /login dengan parameter redirect)"
-    if (!isAuthenticated) {
-      router.push(`/login?redirect=${encodeURIComponent(window.location.pathname)}`);
-      return false;
+  // 1. Fetch Cart from Backend or LocalStorage
+  const refreshCart = useCallback(async () => {
+    if (!token) {
+      try {
+        const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (stored) {
+          setItems(JSON.parse(stored));
+        } else {
+          setItems([]);
+        }
+      } catch {
+        setItems([]);
+      }
+      return;
     }
 
-    setItems((prev) => {
-      const existing = prev.find((item) => item.product.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.product.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
-        );
+    setIsLoading(true);
+    setError(null);
+    try {
+      const res = await cartService.getCart(token);
+      if (res.success && res.data) {
+        setItems(res.data);
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(res.data));
+        } catch {
+          // Ignore local storage error
+        }
+      } else {
+        // Fallback to local storage if API call returned non-success
+        const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (stored) setItems(JSON.parse(stored));
       }
-      return [...prev, { product, quantity }];
-    });
+    } catch (err: unknown) {
+      console.warn('Gagal memuat keranjang dari API, menggunakan penyimpanan lokal:', err);
+      const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (stored) setItems(JSON.parse(stored));
+    } finally {
+      setIsLoading(false);
+    }
+  }, [token]);
+
+  // Load cart asynchronously when token changes
+  useEffect(() => {
+    let active = true;
+
+    async function loadData() {
+      if (!token) {
+        try {
+          const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (active) setItems(stored ? JSON.parse(stored) : []);
+        } catch {
+          if (active) setItems([]);
+        }
+        return;
+      }
+
+      setIsLoading(true);
+      setError(null);
+      try {
+        const res = await cartService.getCart(token);
+        if (!active) return;
+        if (res.success && res.data) {
+          setItems(res.data);
+          try {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(res.data));
+          } catch {
+            // Ignore storage write error
+          }
+        } else {
+          const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (stored) setItems(JSON.parse(stored));
+        }
+      } catch (err: unknown) {
+        if (!active) return;
+        console.warn('Gagal memuat keranjang dari API, menggunakan penyimpanan lokal:', err);
+        const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (stored) setItems(JSON.parse(stored));
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    }
+
+    void loadData();
+    return () => {
+      active = false;
+    };
+  }, [token]);
+
+  // Save to local storage whenever items state changes
+  const saveItemsLocally = (newItems: CartItem[]) => {
+    setItems(newItems);
+    try {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(newItems));
+    } catch {
+      // Ignore
+    }
+  };
+
+  // 2. Add Item to Cart
+  const addToCart = useCallback(
+    async (product: Product, quantity = 1, options?: AddToCartOptions): Promise<boolean> => {
+      // Rule PPL-04-04 & PPL-07: Redirect to login if user is not authenticated
+      if (!isAuthenticated) {
+        const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+        router.push(`/login?redirect=${encodeURIComponent(currentPath)}`);
+        return false;
+      }
+
+      const variantId = options?.variantId || (typeof product.id === 'number' ? product.id : 1);
+      const designType = options?.designType || 'template';
+      const designTemplateId = options?.designTemplateId ?? null;
+      const designFileId = options?.designFileId ?? null;
+
+      // Real API Call if authenticated
+      if (token) {
+        setIsLoading(true);
+        const res = await cartService.addToCart(
+          {
+            variant_id: variantId,
+            design_type: designType,
+            design_template_id: designTemplateId,
+            design_file_id: designFileId,
+            quantity,
+          },
+          token
+        );
+        setIsLoading(false);
+
+        if (res.success && res.data) {
+          await refreshCart();
+          return true;
+        }
+      }
+
+      // Offline / Local state fallback
+      const price = typeof product.price === 'number' ? product.price : 0;
+      const fallbackVariant: CartItemVariant = {
+        id: options?.variant?.id ?? variantId,
+        product_id: options?.variant?.product_id ?? (typeof product.id === 'number' ? product.id : 1),
+        size_label: options?.variant?.size_label ?? 'Standar',
+        width_mm: options?.variant?.width_mm ?? 50,
+        height_mm: options?.variant?.height_mm ?? 50,
+        weight_gram: options?.variant?.weight_gram ?? 2,
+        price: options?.variant?.price ?? price,
+        stock: options?.variant?.stock ?? 100,
+        is_active: options?.variant?.is_active ?? true,
+        product: {
+          id: typeof product.id === 'number' ? product.id : 1,
+          name: product.name,
+          slug: product.slug,
+          image_url: product.imageUrl,
+        },
+      };
+
+      const fallbackTemplate: CartItemDesignTemplate | null = options?.designTemplate
+        ? {
+            id: options.designTemplate.id ?? (designTemplateId ?? 1),
+            name: options.designTemplate.name ?? '',
+            image_url: options.designTemplate.image_url ?? '',
+          }
+        : null;
+
+      const fallbackFile: CartItemDesignFile | null = options?.designFile
+        ? {
+            id: options.designFile.id ?? (designFileId ?? Date.now()),
+            original_name: options.designFile.original_name ?? '',
+            file_path: options.designFile.file_path ?? '',
+            file_type: options.designFile.file_type,
+            file_size_kb: options.designFile.file_size_kb,
+          }
+        : null;
+
+      const newItem: CartItem = {
+        id: Date.now(),
+        variant_id: variantId,
+        design_type: designType,
+        design_template_id: designTemplateId,
+        design_file_id: designFileId,
+        quantity,
+        product_name: product.name,
+        product_image: product.imageUrl,
+        unit_price: price,
+        variant: fallbackVariant,
+        design_template: fallbackTemplate,
+        design_file: fallbackFile,
+      };
+
+      const existingIndex = items.findIndex(
+        (it) =>
+          it.variant_id === variantId &&
+          it.design_type === designType &&
+          it.design_template_id === designTemplateId &&
+          it.design_file_id === designFileId
+      );
+
+      let updatedList: CartItem[];
+      if (existingIndex > -1) {
+        updatedList = items.map((it, idx) =>
+          idx === existingIndex ? { ...it, quantity: Math.min(99, it.quantity + quantity) } : it
+        );
+      } else {
+        updatedList = [...items, newItem];
+      }
+
+      saveItemsLocally(updatedList);
+      return true;
+    },
+    [isAuthenticated, token, router, refreshCart, items]
+  );
+
+  // 3. Update Item Quantity
+  const updateQuantity = useCallback(
+    async (itemId: number, quantity: number): Promise<boolean> => {
+      if (quantity < 1 || quantity > 99) return false;
+
+      // Optimistic update
+      const prevItems = [...items];
+      const nextItems = items.map((it) => (it.id === itemId ? { ...it, quantity } : it));
+      saveItemsLocally(nextItems);
+
+      if (token) {
+        const res = await cartService.updateQuantity(itemId, { quantity }, token);
+        if (!res.success) {
+          saveItemsLocally(prevItems);
+          setError(res.error || 'Gagal memperbarui jumlah item.');
+          return false;
+        }
+      }
+
+      return true;
+    },
+    [items, token]
+  );
+
+  // 4. Remove Item from Cart
+  const removeFromCart = useCallback(
+    async (itemId: number | string): Promise<boolean> => {
+      const idNum = Number(itemId);
+      const prevItems = [...items];
+      const nextItems = items.filter((it) => it.id !== idNum);
+      saveItemsLocally(nextItems);
+
+      if (token) {
+        const res = await cartService.deleteItem(idNum, token);
+        if (!res.success) {
+          saveItemsLocally(prevItems);
+          setError(res.error || 'Gagal menghapus item dari keranjang.');
+          return false;
+        }
+      }
+
+      return true;
+    },
+    [items, token]
+  );
+
+  // 5. Clear Entire Cart
+  const clearCart = useCallback(async (): Promise<boolean> => {
+    const prevItems = [...items];
+    saveItemsLocally([]);
+
+    if (token) {
+      const res = await cartService.clearCart(token);
+      if (!res.success) {
+        saveItemsLocally(prevItems);
+        setError(res.error || 'Gagal mengosongkan keranjang.');
+        return false;
+      }
+    }
+
     return true;
-  };
+  }, [items, token]);
 
-  const removeFromCart = (productId: string | number) => {
-    setItems((prev) => prev.filter((item) => item.product.id !== productId));
-  };
+  // Derived Metrics
+  const totalCount = items.reduce((acc, curr) => acc + (curr.quantity || 0), 0);
 
-  const clearCart = () => {
-    setItems([]);
-  };
+  const totalPrice = items.reduce((acc, curr) => {
+    const unitPrice =
+      curr.unit_price ??
+      (curr.variant?.price !== undefined ? Number(curr.variant.price) : 0);
+    return acc + unitPrice * (curr.quantity || 0);
+  }, 0);
+
+  const totalWeightGram = items.reduce((acc, curr) => {
+    const weight = curr.variant?.weight_gram ? Number(curr.variant.weight_gram) : 2;
+    return acc + weight * (curr.quantity || 0);
+  }, 0);
 
   return (
     <CartContext.Provider
       value={{
         items,
         totalCount,
+        totalPrice,
+        totalWeightGram,
+        isLoading,
+        error,
+        refreshCart,
         addToCart,
+        updateQuantity,
         removeFromCart,
         clearCart,
       }}
@@ -104,4 +359,3 @@ export function useCart() {
   }
   return context;
 }
-

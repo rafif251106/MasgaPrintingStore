@@ -102,26 +102,19 @@ export default function Navbar() {
 
           {/* 4. Right: Cart Icon & Auth Action */}
           <div className="flex items-center gap-4">
-            {/* Cart Icon with Red Badge (2 items by default) */}
-            <button
-              type="button"
-              onClick={() => {
-                if (!isAuthenticated) {
-                  router.push('/login?redirect=/');
-                } else {
-                  alert(`Keranjang Belanja: Ada ${totalCount} stiker di keranjang Anda.`);
-                }
-              }}
+            {/* Cart Icon with Red Badge */}
+            <Link
+              href={isAuthenticated ? '/keranjang' : '/login?redirect=/keranjang'}
               className="relative p-2.5 text-[#0F172A] hover:text-[#1677FF] transition-colors rounded-full hover:bg-[#EAF4FF] cursor-pointer"
               aria-label="Keranjang belanja stiker"
             >
               <ShoppingCart className="w-5 h-5" />
               {totalCount > 0 && (
                 <span className="absolute top-1 right-1 w-5 h-5 bg-[#EF4444] text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-xs">
-                  {totalCount}
+                  {totalCount > 99 ? '99+' : totalCount}
                 </span>
               )}
-            </button>
+            </Link>
 
             {/* Auth Button (Masuk or User Dropdown) */}
             {isAuthenticated && user ? (
@@ -239,6 +232,18 @@ export default function Navbar() {
                 className="py-1 hover:text-[#1677FF]"
               >
                 Katalog
+              </Link>
+              <Link
+                href={isAuthenticated ? '/keranjang' : '/login?redirect=/keranjang'}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 hover:text-[#1677FF] flex items-center justify-between"
+              >
+                <span>Keranjang Belanja</span>
+                {totalCount > 0 && (
+                  <span className="px-2 py-0.5 text-[11px] font-bold bg-[#EF4444] text-white rounded-full">
+                    {totalCount}
+                  </span>
+                )}
               </Link>
               <a
                 href="#cara-pesan"

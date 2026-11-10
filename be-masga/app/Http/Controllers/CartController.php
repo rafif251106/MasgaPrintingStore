@@ -28,7 +28,7 @@ class CartController extends Controller
             ]);
         }
 
-        $items = $cart->items()->with(['variant', 'designTemplate', 'designFile'])->get();
+        $items = $cart->items()->with(['variant.product', 'designTemplate', 'designFile'])->get();
 
         return response()->json([
             'status'  => 'success',
@@ -72,7 +72,7 @@ class CartController extends Controller
             return response()->json([
                 'status'  => 'success',
                 'message' => 'Jumlah item keranjang diperbarui.',
-                'data'    => $existingItem->fresh(),
+                'data'    => $existingItem->fresh(['variant.product', 'designTemplate', 'designFile']),
             ]);
         }
 
@@ -85,7 +85,7 @@ class CartController extends Controller
         return response()->json([
             'status'  => 'success',
             'message' => 'Item berhasil ditambahkan ke keranjang.',
-            'data'    => $item->fresh(),
+            'data'    => $item->fresh(['variant.product', 'designTemplate', 'designFile']),
         ], 201);
     }
 
@@ -104,7 +104,7 @@ class CartController extends Controller
             ], 404);
         }
 
-        $item = $cart->items()->with(['variant', 'designTemplate', 'designFile'])->find($id);
+        $item = $cart->items()->with(['variant.product', 'designTemplate', 'designFile'])->find($id);
 
         if (! $item) {
             return response()->json([
@@ -149,7 +149,7 @@ class CartController extends Controller
         return response()->json([
             'status'  => 'success',
             'message' => 'Jumlah item keranjang diperbarui.',
-            'data'    => $item->fresh(),
+            'data'    => $item->fresh(['variant.product', 'designTemplate', 'designFile']),
         ]);
     }
 
