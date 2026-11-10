@@ -53,4 +53,9 @@ return [
         'client_key' => env('MIDTRANS_CLIENT_KEY'),
         'is_production' => env('MIDTRANS_IS_PRODUCTION', false),
     ],
+
+    'rajaongkir' => [
+        'type' => env('RAJAONGKIR_TYPE', 'starter'),
+        'api_key' => env('RAJAONGKIR_API_KEY'),
+    ],
 ];

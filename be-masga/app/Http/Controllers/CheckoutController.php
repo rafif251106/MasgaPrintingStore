@@ -14,19 +14,23 @@ use App\Models\Payment;
 use App\Models\Shipment;
 use App\Models\StoreSetting;
 use App\Services\MidtransService;
+use App\Services\RajaOngkirService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
     protected MidtransService $midtrans;
+    protected RajaOngkirService $rajaongkir;
 
-    public function __construct(MidtransService $midtrans)
+    public function __construct(MidtransService $midtrans, RajaOngkirService $rajaongkir)
     {
         $this->midtrans = $midtrans;
+        $this->rajaongkir = $rajaongkir;
     }
 
     /**
@@ -260,6 +264,91 @@ class CheckoutController extends Controller
     {
         $validated = $request->validated();
 
+        $rajaResult = $this->calculateViaRajaOngkir($validated);
+
+        if ($rajaResult['success']) {
+            $setting = StoreSetting::first();
+            $isHoliday = $setting?->is_holiday ?? false;
+            $holidayMessage = $setting?->holiday_message;
+            $estimatedDays = $rajaResult['estimated_days'] ?? 3;
+
+            if ($isHoliday) {
+                $estimatedDays += 2;
+            }
+
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Estimasi ongkos kirim berhasil dihitung.',
+                'data'    => [
+                    'courier'         => $validated['courier'],
+                    'service'         => $rajaResult['service'] ?? $validated['service'],
+                    'origin_city'     => $validated['origin_city'],
+                    'destination_city'=> $validated['destination_city'],
+                    'weight_gram'     => $validated['weight_gram'],
+                    'estimated_cost'  => (float) $rajaResult['estimated_cost'],
+                    'estimated_days'  => $estimatedDays,
+                    'is_holiday'      => $isHoliday,
+                    'holiday_message' => $holidayMessage,
+                    'note'            => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
+                ],
+            ]);
+        }
+
+        return $this->calculateShippingFallback($validated);
+    }
+
+    /**
+     * Hitung ongkos kirim melalui API RajaOngkir.
+     */
+    protected function calculateViaRajaOngkir(array $validated): array
+    {
+        $result = $this->attemptRajaOngkir($validated);
+
+        if (! $result['success']) {
+            Log::warning('RajaOngkir: falling back to internal calculation', [
+                'origin_city' => $validated['origin_city'],
+                'destination_city' => $validated['destination_city'],
+                'courier' => $validated['courier'],
+                'error' => $result['error'] ?? null,
+            ]);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Hitung ongkos kirim melalui API RajaOngkir.
+     */
+    protected function attemptRajaOngkir(array $validated): array
+    {
+        if (! $this->rajaongkir->isConfigured()) {
+            return ['success' => false, 'error' => 'RajaOngkir not configured'];
+        }
+
+        $originId = $this->rajaongkir->findCityId($validated['origin_city']);
+        $destinationId = $this->rajaongkir->findCityId($validated['destination_city']);
+
+        if (! $originId || ! $destinationId) {
+            return [
+                'success' => false,
+                'error' => 'Unable to resolve city IDs via RajaOngkir.',
+            ];
+        }
+
+        return $this->rajaongkir->calculateCost([
+            'origin_city_id' => $originId,
+            'destination_city_id' => $destinationId,
+            'weight_gram' => $validated['weight_gram'],
+            'courier' => $validated['courier'],
+            'service' => $validated['service'],
+        ]);
+    }
+
+    /**
+     * Hitung ongkos kirim dengan rumus internal (fallback).
+     */
+    protected function calculateShippingFallback(array $validated): JsonResponse
+    {
         $weightKg = (int) $validated['weight_gram'] / 1000;
         $courier = $validated['courier'];
         $service = $validated['service'];

@@ -251,6 +251,7 @@ async function testCartDestroy() {
   console.log('Response:', JSON.stringify(data, null, 2));
   if (status === 200) {
     console.log('✅ Hapus item berhasil');
+    cartItemId = null;
   } else {
     console.log('❌ Hapus item gagal');
   }
