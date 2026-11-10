@@ -13,8 +13,8 @@ return new class extends Migration
             $table->foreignId('order_id')->constrained()->cascadeOnDelete();
             $table->foreignId('changed_by')->nullable()->constrained('users')->nullOnDelete();
             $table->enum('changed_by_type', ['pembeli', 'penjual', 'sistem']);
-            $table->enum('old_status', ['belum_bayar', 'dikemas', 'dikirim', 'selesai', 'dibatalkan'])->nullable();
-            $table->enum('new_status', ['belum_bayar', 'dikemas', 'dikirim', 'selesai', 'dibatalkan']);
+            $table->enum('old_status', ['belum_bayar', 'menunggu_verifikasi', 'paid', 'dikemas', 'dikirim', 'selesai', 'batal', 'dibatalkan'])->nullable();
+            $table->enum('new_status', ['belum_bayar', 'menunggu_verifikasi', 'paid', 'dikemas', 'dikirim', 'selesai', 'batal', 'dibatalkan']);
             $table->string('note', 255)->nullable();
             $table->timestamp('created_at')->nullable();
         });

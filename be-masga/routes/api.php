@@ -1,13 +1,14 @@
 <?php
 
 use App\Http\Controllers\AddressController;
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DesignFileController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
@@ -32,6 +33,14 @@ Route::get('home', [HomeController::class, 'index']);
 Route::get('categories', [ProductController::class, 'categories']);
 Route::get('products', [ProductController::class, 'index']);
 Route::get('products/{id}', [ProductController::class, 'show'])->whereNumber('id');
+
+/*
+|--------------------------------------------------------------------------
+| Payment Notification Routes (Midtrans Webhook - No Authentication Required)
+|--------------------------------------------------------------------------
+*/
+Route::post('payment/notification', [PaymentController::class, 'notification']);
+Route::get('payment/status/{orderNumber}', [PaymentController::class, 'status']);
 
 /*
 |--------------------------------------------------------------------------

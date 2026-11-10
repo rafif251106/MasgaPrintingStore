@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('order_number', 30)->unique();
             $table->foreignId('user_id')->constrained()->restrictOnDelete();
-            $table->enum('status', ['belum_bayar', 'dikemas', 'dikirim', 'selesai', 'dibatalkan'])->default('belum_bayar');
+            $table->enum('status', ['belum_bayar', 'menunggu_verifikasi', 'paid', 'dikemas', 'dikirim', 'selesai', 'batal', 'dibatalkan'])->default('belum_bayar');
             $table->boolean('is_processed')->default(false);
             $table->text('note')->nullable();
             $table->decimal('subtotal', 12, 2);

@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CalculateShippingRequest;
 use App\Http\Requests\StoreCheckoutRequest;
 use App\Http\Requests\UpdateOrderNoteRequest;
-use App\Models\Cart;
-use App\Models\CartItem;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\OrderStatusLog;
@@ -25,6 +23,7 @@ use Illuminate\Support\Str;
 class CheckoutController extends Controller
 {
     protected MidtransService $midtrans;
+
     protected RajaOngkirService $rajaongkir;
 
     public function __construct(MidtransService $midtrans, RajaOngkirService $rajaongkir)
@@ -46,7 +45,7 @@ class CheckoutController extends Controller
 
         if (! $cart || $cart->items()->count() === 0) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => 'Keranjang belanja kosong. Tambah item sebelum checkout.',
             ], 422);
         }
@@ -68,7 +67,7 @@ class CheckoutController extends Controller
         $autoCancelHours = $setting?->auto_cancel_hours ?? 24;
         $expiresAt = Carbon::now()->addHours($autoCancelHours);
 
-        $orderNumber = 'ORD-' . Carbon::now()->format('Ymd') . '-' . Str::upper(Str::random(6));
+        $orderNumber = 'ORD-'.Carbon::now()->format('Ymd').'-'.Str::upper(Str::random(6));
 
         $order = null;
         $paymentData = [];
@@ -80,50 +79,50 @@ class CheckoutController extends Controller
             $grandTotal, $orderNumber, $expiresAt, $totalWeight, &$order, &$paymentData, &$midtransResult, &$paymentMethod
         ) {
             $order = Order::create([
-                'order_number'  => $orderNumber,
-                'user_id'       => $user->id,
-                'status'        => 'belum_bayar',
-                'is_processed'  => false,
-                'note'          => $validated['note'] ?? null,
-                'subtotal'      => $subtotal,
-                'discount_total'=> 0,
+                'order_number' => $orderNumber,
+                'user_id' => $user->id,
+                'status' => 'belum_bayar',
+                'is_processed' => false,
+                'note' => $validated['note'] ?? null,
+                'subtotal' => $subtotal,
+                'discount_total' => 0,
                 'shipping_cost' => $shippingCost,
-                'grand_total'   => $grandTotal,
-                'expires_at'    => $expiresAt,
+                'grand_total' => $grandTotal,
+                'expires_at' => $expiresAt,
             ]);
 
             foreach ($cartItems as $cartItem) {
                 $variant = $cartItem->variant;
                 OrderItem::create([
-                    'order_id'           => $order->id,
-                    'variant_id'         => $variant->id,
-                    'product_name'       => $variant->product->name,
-                    'size_label'         => $variant->size_label,
-                    'design_type'        => $cartItem->design_type,
+                    'order_id' => $order->id,
+                    'variant_id' => $variant->id,
+                    'product_name' => $variant->product->name,
+                    'size_label' => $variant->size_label,
+                    'design_type' => $cartItem->design_type,
                     'design_template_id' => $cartItem->design_template_id,
-                    'design_file_id'     => $cartItem->design_file_id,
-                    'quantity'           => $cartItem->quantity,
-                    'unit_price'         => $variant->price,
-                    'unit_cost'          => $variant->cost_price,
-                    'discount_amount'    => 0,
-                    'subtotal'           => (float) $variant->price * (int) $cartItem->quantity,
+                    'design_file_id' => $cartItem->design_file_id,
+                    'quantity' => $cartItem->quantity,
+                    'unit_price' => $variant->price,
+                    'unit_cost' => $variant->cost_price,
+                    'discount_amount' => 0,
+                    'subtotal' => (float) $variant->price * (int) $cartItem->quantity,
                 ]);
             }
 
             Shipment::create([
-                'order_id'            => $order->id,
-                'recipient_name'      => $validated['recipient_name'],
-                'recipient_phone'     => $validated['recipient_phone'],
-                'shipping_address'    => $validated['shipping_address'],
-                'city'                => $validated['city'],
-                'province'            => $validated['province'],
-                'postal_code'         => $validated['postal_code'],
-                'courier'             => $validated['courier'],
-                'service'             => $validated['service'],
-                'total_weight_gram'   => $totalWeight,
-                'package_length_cm'   => 20,
-                'package_width_cm'    => 15,
-                'package_height_cm'   => 5,
+                'order_id' => $order->id,
+                'recipient_name' => $validated['recipient_name'],
+                'recipient_phone' => $validated['recipient_phone'],
+                'shipping_address' => $validated['shipping_address'],
+                'city' => $validated['city'],
+                'province' => $validated['province'],
+                'postal_code' => $validated['postal_code'],
+                'courier' => $validated['courier'],
+                'service' => $validated['service'],
+                'total_weight_gram' => $totalWeight,
+                'package_length_cm' => 20,
+                'package_width_cm' => 15,
+                'package_height_cm' => 5,
             ]);
 
             // Buat transaksi Midtrans Snap untuk qris atau va
@@ -156,13 +155,13 @@ class CheckoutController extends Controller
             }
 
             $paymentData = [
-                'order_id'      => $order->id,
-                'method'        => $paymentMethod,
-                'amount'        => $grandTotal,
-                'status'        => 'pending',
-                'gateway_ref'   => 'PAY-' . Str::upper(Str::random(10)),
-                'expires_at'    => $expiresAt,
-                'created_at'    => Carbon::now(),
+                'order_id' => $order->id,
+                'method' => $paymentMethod,
+                'amount' => $grandTotal,
+                'status' => 'pending',
+                'gateway_ref' => 'PAY-'.Str::upper(Str::random(10)),
+                'expires_at' => $expiresAt,
+                'created_at' => Carbon::now(),
             ];
 
             if ($midtransResult && $midtransResult['success']) {
@@ -173,42 +172,42 @@ class CheckoutController extends Controller
 
             if ($paymentMethod === 'va') {
                 $paymentData['bank'] = $validated['payment_bank'] ?? 'bca';
-                $paymentData['va_number'] = '812' . Str::random(8);
+                $paymentData['va_number'] = '812'.Str::random(8);
             } elseif ($paymentMethod === 'qris') {
-                $paymentData['qr_string'] = 'QRIS://' . Str::random(32);
+                $paymentData['qr_string'] = 'QRIS://'.Str::random(32);
             }
 
             Payment::create($paymentData);
 
             OrderStatusLog::create([
-                'order_id'        => $order->id,
-                'changed_by'      => $user->id,
+                'order_id' => $order->id,
+                'changed_by' => $user->id,
                 'changed_by_type' => 'pembeli',
-                'old_status'      => null,
-                'new_status'      => 'belum_bayar',
-                'note'            => 'Pesanan dibuat melalui checkout.',
-                'created_at'      => Carbon::now(),
+                'old_status' => null,
+                'new_status' => 'belum_bayar',
+                'note' => 'Pesanan dibuat melalui checkout.',
+                'created_at' => Carbon::now(),
             ]);
 
             $cart->items()->delete();
         });
 
         return response()->json([
-            'status'  => 'success',
+            'status' => 'success',
             'message' => 'Pesanan berhasil dibuat. Silakan lakukan pembayaran.',
-            'data'    => [
+            'data' => [
                 'order_number' => $orderNumber,
-                'order_id'     => $order->id,
-                'status'       => 'belum_bayar',
-                'grand_total'  => $grandTotal,
-                'expires_at'   => $expiresAt,
-                'payment'      => [
-                    'method'        => $paymentMethod,
-                    'amount'        => $grandTotal,
-                    'status'        => 'pending',
-                    'gateway_ref'   => $paymentData['gateway_ref'] ?? null,
-                    'snap_token'    => $paymentData['snap_token'] ?? null,
-                    'redirect_url'  => $paymentData['redirect_url'] ?? null,
+                'order_id' => $order->id,
+                'status' => 'belum_bayar',
+                'grand_total' => $grandTotal,
+                'expires_at' => $expiresAt,
+                'payment' => [
+                    'method' => $paymentMethod,
+                    'amount' => $grandTotal,
+                    'status' => 'pending',
+                    'gateway_ref' => $paymentData['gateway_ref'] ?? null,
+                    'snap_token' => $paymentData['snap_token'] ?? null,
+                    'redirect_url' => $paymentData['redirect_url'] ?? null,
                     'midtrans_order_id' => $paymentData['midtrans_order_id'] ?? null,
                 ],
             ],
@@ -226,9 +225,9 @@ class CheckoutController extends Controller
             ->get();
 
         return response()->json([
-            'status'  => 'success',
+            'status' => 'success',
             'message' => 'Daftar pesanan berhasil diambil.',
-            'data'    => $orders,
+            'data' => $orders,
         ]);
     }
 
@@ -244,15 +243,15 @@ class CheckoutController extends Controller
 
         if (! $order) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => 'Pesanan tidak ditemukan.',
             ], 404);
         }
 
         return response()->json([
-            'status'  => 'success',
+            'status' => 'success',
             'message' => 'Detail pesanan berhasil diambil.',
-            'data'    => $order,
+            'data' => $order,
         ]);
     }
 
@@ -277,19 +276,19 @@ class CheckoutController extends Controller
             }
 
             return response()->json([
-                'status'  => 'success',
+                'status' => 'success',
                 'message' => 'Estimasi ongkos kirim berhasil dihitung.',
-                'data'    => [
-                    'courier'         => $validated['courier'],
-                    'service'         => $rajaResult['service'] ?? $validated['service'],
-                    'origin_city'     => $validated['origin_city'],
-                    'destination_city'=> $validated['destination_city'],
-                    'weight_gram'     => $validated['weight_gram'],
-                    'estimated_cost'  => (float) $rajaResult['estimated_cost'],
-                    'estimated_days'  => $estimatedDays,
-                    'is_holiday'      => $isHoliday,
+                'data' => [
+                    'courier' => $validated['courier'],
+                    'service' => $rajaResult['service'] ?? $validated['service'],
+                    'origin_city' => $validated['origin_city'],
+                    'destination_city' => $validated['destination_city'],
+                    'weight_gram' => $validated['weight_gram'],
+                    'estimated_cost' => (float) $rajaResult['estimated_cost'],
+                    'estimated_days' => $estimatedDays,
+                    'is_holiday' => $isHoliday,
                     'holiday_message' => $holidayMessage,
-                    'note'            => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
+                    'note' => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
                 ],
             ]);
         }
@@ -355,11 +354,11 @@ class CheckoutController extends Controller
         $sameCity = strtolower($validated['origin_city']) === strtolower($validated['destination_city']);
 
         $baseRates = [
-            'jne'        => ['base' => 30000, 'per_kg' => 5000],
-            'pos'        => ['base' => 25000, 'per_kg' => 4000],
-            'anteraja'   => ['base' => 28000, 'per_kg' => 4500],
-            'sicepat'    => ['base' => 35000, 'per_kg' => 6000],
-            'jnt'        => ['base' => 27000, 'per_kg' => 4200],
+            'jne' => ['base' => 30000, 'per_kg' => 5000],
+            'pos' => ['base' => 25000, 'per_kg' => 4000],
+            'anteraja' => ['base' => 28000, 'per_kg' => 4500],
+            'sicepat' => ['base' => 35000, 'per_kg' => 6000],
+            'jnt' => ['base' => 27000, 'per_kg' => 4200],
         ];
 
         $rate = $baseRates[$courier] ?? $baseRates['jne'];
@@ -386,19 +385,19 @@ class CheckoutController extends Controller
         }
 
         return response()->json([
-            'status'  => 'success',
+            'status' => 'success',
             'message' => 'Estimasi ongkos kirim berhasil dihitung.',
-            'data'    => [
-                'courier'         => $courier,
-                'service'         => $service,
-                'origin_city'     => $validated['origin_city'],
-                'destination_city'=> $validated['destination_city'],
-                'weight_gram'     => $validated['weight_gram'],
-                'estimated_cost'  => (float) $estimatedCost,
-                'estimated_days'  => $deliveryDays,
-                'is_holiday'      => $isHoliday,
+            'data' => [
+                'courier' => $courier,
+                'service' => $service,
+                'origin_city' => $validated['origin_city'],
+                'destination_city' => $validated['destination_city'],
+                'weight_gram' => $validated['weight_gram'],
+                'estimated_cost' => (float) $estimatedCost,
+                'estimated_days' => $deliveryDays,
+                'is_holiday' => $isHoliday,
                 'holiday_message' => $holidayMessage,
-                'note'            => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
+                'note' => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
             ],
         ]);
     }
@@ -414,7 +413,7 @@ class CheckoutController extends Controller
 
         if (! $order) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => 'Pesanan tidak ditemukan.',
             ], 404);
         }
@@ -424,21 +423,21 @@ class CheckoutController extends Controller
         $order->update(['note' => $request->validated('note')]);
 
         OrderStatusLog::create([
-            'order_id'        => $order->id,
-            'changed_by'      => $user->id,
+            'order_id' => $order->id,
+            'changed_by' => $user->id,
             'changed_by_type' => 'pembeli',
-            'old_status'      => $order->status,
-            'new_status'      => $order->status,
-            'note'            => 'Catatan diperbarui: ' . ($oldNote ?? '(kosong)') . ' → ' . $request->validated('note'),
-            'created_at'      => now(),
+            'old_status' => $order->status,
+            'new_status' => $order->status,
+            'note' => 'Catatan diperbarui: '.($oldNote ?? '(kosong)').' → '.$request->validated('note'),
+            'created_at' => now(),
         ]);
 
         return response()->json([
-            'status'  => 'success',
+            'status' => 'success',
             'message' => 'Catatan pesanan berhasil diperbarui.',
-            'data'    => [
+            'data' => [
                 'order_id' => $order->id,
-                'note'     => $order->note,
+                'note' => $order->note,
             ],
         ]);
     }
@@ -455,22 +454,22 @@ class CheckoutController extends Controller
 
         if (! $order) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => 'Pesanan tidak ditemukan.',
             ], 404);
         }
 
         if (! $order->payment) {
             return response()->json([
-                'status'  => 'error',
+                'status' => 'error',
                 'message' => 'Data pembayaran tidak ditemukan.',
             ], 404);
         }
 
         return response()->json([
-            'status'  => 'success',
+            'status' => 'success',
             'message' => 'Detail pembayaran berhasil diambil.',
-            'data'    => $order->payment,
+            'data' => $order->payment,
         ]);
     }
 }
