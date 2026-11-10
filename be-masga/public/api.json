@@ -2900,6 +2900,19 @@
                                                             "is_in_stock": {
                                                                 "type": "boolean"
                                                             },
+                                                            "default_variant_id": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "default_template_id": {
+                                                                "type": [
+                                                                    "integer",
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
                                                             "variants_count": {
                                                                 "type": "integer",
                                                                 "minimum": 0
@@ -2946,6 +2959,28 @@
                                                                     ]
                                                                 }
                                                             },
+                                                            "design_templates": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "object",
+                                                                    "properties": {
+                                                                        "id": {
+                                                                            "type": "integer"
+                                                                        },
+                                                                        "name": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "image_url": {
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "id",
+                                                                        "name",
+                                                                        "image_url"
+                                                                    ]
+                                                                }
+                                                            },
                                                             "created_at": {
                                                                 "type": [
                                                                     "string",
@@ -2972,8 +3007,11 @@
                                                             "price_max",
                                                             "total_stock",
                                                             "is_in_stock",
+                                                            "default_variant_id",
+                                                            "default_template_id",
                                                             "variants_count",
                                                             "variants",
+                                                            "design_templates",
                                                             "created_at",
                                                             "updated_at"
                                                         ]
@@ -3065,6 +3103,19 @@
                                                             "is_in_stock": {
                                                                 "type": "boolean"
                                                             },
+                                                            "default_variant_id": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "default_template_id": {
+                                                                "type": [
+                                                                    "integer",
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
                                                             "variants_count": {
                                                                 "type": "integer",
                                                                 "minimum": 0
@@ -3111,6 +3162,28 @@
                                                                     ]
                                                                 }
                                                             },
+                                                            "design_templates": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "object",
+                                                                    "properties": {
+                                                                        "id": {
+                                                                            "type": "integer"
+                                                                        },
+                                                                        "name": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "image_url": {
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "id",
+                                                                        "name",
+                                                                        "image_url"
+                                                                    ]
+                                                                }
+                                                            },
                                                             "created_at": {
                                                                 "type": [
                                                                     "string",
@@ -3137,8 +3210,11 @@
                                                             "price_max",
                                                             "total_stock",
                                                             "is_in_stock",
+                                                            "default_variant_id",
+                                                            "default_template_id",
                                                             "variants_count",
                                                             "variants",
+                                                            "design_templates",
                                                             "created_at",
                                                             "updated_at"
                                                         ]
@@ -3732,6 +3808,19 @@
                                                     "is_in_stock": {
                                                         "type": "boolean"
                                                     },
+                                                    "default_variant_id": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "default_template_id": {
+                                                        "type": [
+                                                            "integer",
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
                                                     "variants_count": {
                                                         "type": "integer",
                                                         "minimum": 0
@@ -3778,6 +3867,28 @@
                                                             ]
                                                         }
                                                     },
+                                                    "design_templates": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "image_url": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "name",
+                                                                "image_url"
+                                                            ]
+                                                        }
+                                                    },
                                                     "created_at": {
                                                         "type": [
                                                             "string",
@@ -3804,8 +3915,11 @@
                                                     "price_max",
                                                     "total_stock",
                                                     "is_in_stock",
+                                                    "default_variant_id",
+                                                    "default_template_id",
                                                     "variants_count",
                                                     "variants",
+                                                    "design_templates",
                                                     "created_at",
                                                     "updated_at"
                                                 ]
@@ -4013,6 +4127,19 @@
                                                 "is_in_stock": {
                                                     "type": "boolean"
                                                 },
+                                                "default_variant_id": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "default_template_id": {
+                                                    "type": [
+                                                        "integer",
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
                                                 "variants_count": {
                                                     "type": "integer",
                                                     "minimum": 0
@@ -4059,6 +4186,28 @@
                                                         ]
                                                     }
                                                 },
+                                                "design_templates": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            },
+                                                            "image_url": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name",
+                                                            "image_url"
+                                                        ]
+                                                    }
+                                                },
                                                 "created_at": {
                                                     "type": [
                                                         "string",
@@ -4102,28 +4251,6 @@
                                                             "maxItems": 2
                                                         }
                                                     ]
-                                                },
-                                                "design_templates": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "object",
-                                                        "properties": {
-                                                            "id": {
-                                                                "type": "integer"
-                                                            },
-                                                            "name": {
-                                                                "type": "string"
-                                                            },
-                                                            "image_url": {
-                                                                "type": "string"
-                                                            }
-                                                        },
-                                                        "required": [
-                                                            "id",
-                                                            "name",
-                                                            "image_url"
-                                                        ]
-                                                    }
                                                 },
                                                 "design_upload": {
                                                     "type": "object",
@@ -4252,6 +4379,19 @@
                                                             "is_in_stock": {
                                                                 "type": "boolean"
                                                             },
+                                                            "default_variant_id": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "default_template_id": {
+                                                                "type": [
+                                                                    "integer",
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
                                                             "variants_count": {
                                                                 "type": "integer",
                                                                 "minimum": 0
@@ -4298,6 +4438,28 @@
                                                                     ]
                                                                 }
                                                             },
+                                                            "design_templates": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "object",
+                                                                    "properties": {
+                                                                        "id": {
+                                                                            "type": "integer"
+                                                                        },
+                                                                        "name": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "image_url": {
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "id",
+                                                                        "name",
+                                                                        "image_url"
+                                                                    ]
+                                                                }
+                                                            },
                                                             "created_at": {
                                                                 "type": [
                                                                     "string",
@@ -4324,8 +4486,11 @@
                                                             "price_max",
                                                             "total_stock",
                                                             "is_in_stock",
+                                                            "default_variant_id",
+                                                            "default_template_id",
                                                             "variants_count",
                                                             "variants",
+                                                            "design_templates",
                                                             "created_at",
                                                             "updated_at"
                                                         ]
@@ -4343,12 +4508,14 @@
                                                 "price_max",
                                                 "total_stock",
                                                 "is_in_stock",
+                                                "default_variant_id",
+                                                "default_template_id",
                                                 "variants_count",
                                                 "variants",
+                                                "design_templates",
                                                 "created_at",
                                                 "updated_at",
                                                 "design_types",
-                                                "design_templates",
                                                 "design_upload",
                                                 "related_products"
                                             ]
@@ -9397,6 +9564,12 @@
             "StoreCartItemRequest": {
                 "type": "object",
                 "properties": {
+                    "product_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
                     "variant_id": {
                         "type": "integer"
                     },

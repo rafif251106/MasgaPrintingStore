@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
@@ -14,9 +14,14 @@ export default function Navbar() {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const { totalCount } = useCart();
 
+  const [mounted, setMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Jangan render navbar publik di halaman auth terisolasi dan seluruh rute admin
   if (
@@ -52,20 +57,20 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#64748B]">
             <Link
               href="/"
-              className={`relative py-2 transition-colors hover:text-[#1677FF] ${
-                isHomeActive ? 'text-[#1677FF] font-semibold' : ''
+              className={`relative py-2 transition-colors hover:text-[#1183BA] ${
+                isHomeActive ? 'text-[#1183BA] font-semibold' : ''
               }`}
             >
               Beranda
               {isHomeActive && (
-                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1677FF] rounded-full" />
+                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1183BA] rounded-full" />
               )}
             </Link>
 
             <Link
               href="/#katalog"
-              className={`relative py-2 transition-colors hover:text-[#1677FF] ${
-                isKatalogActive ? 'text-[#1677FF] font-semibold' : ''
+              className={`relative py-2 transition-colors hover:text-[#1183BA] ${
+                isKatalogActive ? 'text-[#1183BA] font-semibold' : ''
               }`}
             >
               Katalog
@@ -73,7 +78,7 @@ export default function Navbar() {
 
             <a
               href="#cara-pesan"
-              className="py-2 transition-colors hover:text-[#1677FF]"
+              className="py-2 transition-colors hover:text-[#1183BA]"
             >
               Cara Pesan
             </a>
@@ -89,11 +94,11 @@ export default function Navbar() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari produk..."
-              className="w-full pl-4 pr-10 py-2.5 bg-[#F8FAFC] hover:bg-[#F1F5F9] focus:bg-white text-xs sm:text-sm text-[#0F172A] rounded-full border border-[#E2E8F0] focus:border-[#1677FF] focus:outline-hidden focus:ring-2 focus:ring-[#1677FF]/20 transition-all placeholder:text-[#94A3B8]"
+              className="w-full pl-4 pr-10 py-2.5 bg-[#F8FAFC] hover:bg-[#F1F5F9] focus:bg-white text-xs sm:text-sm text-[#0F172A] rounded-full border border-[#E2E8F0] focus:border-[#1183BA] focus:outline-hidden focus:ring-2 focus:ring-[#1183BA]/20 transition-all placeholder:text-[#94A3B8]"
             />
             <button
               type="submit"
-              className="absolute right-3 text-[#94A3B8] hover:text-[#1677FF] transition-colors cursor-pointer"
+              className="absolute right-3 text-[#94A3B8] hover:text-[#1183BA] transition-colors cursor-pointer"
               aria-label="Cari produk stiker"
             >
               <Search className="w-4 h-4" />
@@ -104,12 +109,12 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             {/* Cart Icon with Red Badge */}
             <Link
-              href={isAuthenticated ? '/keranjang' : '/login?redirect=/keranjang'}
-              className="relative p-2.5 text-[#0F172A] hover:text-[#1677FF] transition-colors rounded-full hover:bg-[#EAF4FF] cursor-pointer"
+              href="/keranjang"
+              className="relative p-2.5 text-[#0F172A] hover:text-[#1183BA] transition-colors rounded-full hover:bg-[#E7F8FF] cursor-pointer"
               aria-label="Keranjang belanja stiker"
             >
               <ShoppingCart className="w-5 h-5" />
-              {totalCount > 0 && (
+              {mounted && totalCount > 0 && (
                 <span className="absolute top-1 right-1 w-5 h-5 bg-[#EF4444] text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-xs">
                   {totalCount > 99 ? '99+' : totalCount}
                 </span>
@@ -117,14 +122,14 @@ export default function Navbar() {
             </Link>
 
             {/* Auth Button (Masuk or User Dropdown) */}
-            {isAuthenticated && user ? (
+            {mounted && isAuthenticated && user ? (
               <div className="relative">
                 <button
                   type="button"
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EAF4FF] hover:bg-[#C5E8FF]/60 border border-[#9ED9FF] text-[#1677FF] font-semibold text-xs transition-colors cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E7F8FF] hover:bg-[#C5E8FF]/60 border border-[#9ED9FF] text-[#1183BA] font-semibold text-xs transition-colors cursor-pointer"
                 >
-                  <div className="w-6 h-6 rounded-full bg-[#1677FF] text-white flex items-center justify-center text-xs font-bold">
+                  <div className="w-6 h-6 rounded-full bg-[#1183BA] text-white flex items-center justify-center text-xs font-bold">
                     {user.name.charAt(0).toUpperCase()}
                   </div>
                   <span className="max-w-[100px] truncate">{user.name}</span>
@@ -150,7 +155,7 @@ export default function Navbar() {
                       <Link
                         href="/officemsga"
                         onClick={() => setUserDropdownOpen(false)}
-                        className="flex items-center gap-2 px-4 py-2 text-xs text-[#1677FF] hover:bg-[#EAF4FF] font-medium"
+                        className="flex items-center gap-2 px-4 py-2 text-xs text-[#1183BA] hover:bg-[#E7F8FF] font-medium"
                       >
                         <Shield className="w-3.5 h-3.5" />
                         <span>Panel Admin</span>
@@ -183,7 +188,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="px-6 py-2.5 bg-[#1677FF] hover:bg-[#0F6AF0] text-white font-semibold text-sm rounded-full shadow-[0_4px_14px_rgba(22,119,255,0.3)] hover:shadow-[0_6px_20px_rgba(22,119,255,0.4)] transition-all"
+                className="px-6 py-2.5 bg-[#1183BA] hover:bg-[#0F73A5] text-white font-semibold text-sm rounded-full shadow-[0_4px_14px_rgba(17,131,186,0.3)] hover:shadow-[0_6px_20px_rgba(17,131,186,0.4)] transition-all"
               >
                 Masuk
               </Link>
@@ -222,33 +227,54 @@ export default function Navbar() {
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 text-[#1677FF] font-semibold"
+                className="py-1 text-[#1183BA] font-semibold"
               >
                 Beranda
               </Link>
               <Link
                 href="/#katalog"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 hover:text-[#1677FF]"
+                className="py-1 hover:text-[#1183BA]"
               >
                 Katalog
               </Link>
               <Link
-                href={isAuthenticated ? '/keranjang' : '/login?redirect=/keranjang'}
+                href="/keranjang"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 hover:text-[#1677FF] flex items-center justify-between"
+                className="py-1 hover:text-[#1183BA] flex items-center justify-between"
               >
                 <span>Keranjang Belanja</span>
-                {totalCount > 0 && (
+                {mounted && totalCount > 0 && (
                   <span className="px-2 py-0.5 text-[11px] font-bold bg-[#EF4444] text-white rounded-full">
                     {totalCount}
                   </span>
                 )}
               </Link>
+              {mounted && isAuthenticated && user && (
+                <>
+                  <Link
+                    href="/profil"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="py-1 hover:text-[#1183BA]"
+                  >
+                    Profil Saya ({user.name})
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      logout();
+                    }}
+                    className="py-1 text-left text-red-600 hover:text-red-700"
+                  >
+                    Keluar
+                  </button>
+                </>
+              )}
               <a
                 href="#cara-pesan"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 hover:text-[#1677FF]"
+                className="py-1 hover:text-[#1183BA]"
               >
                 Cara Pesan
               </a>

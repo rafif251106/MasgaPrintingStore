@@ -17,19 +17,22 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-export default async function ProductDetailPage({ params }: PageProps) {
+async function ProductDetailContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  return <ProductDetailClient id={id} />;
+}
 
+export default function ProductDetailPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
         <div className="min-h-[60vh] flex flex-col items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#1677FF] mb-2" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#1183BA] mb-2" />
           <p className="text-xs text-[#64748B]">Memuat detail stiker...</p>
         </div>
       }
     >
-      <ProductDetailClient id={id} />
+      <ProductDetailContent params={params} />
     </Suspense>
   );
 }

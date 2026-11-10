@@ -1,10 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { Product } from '@/types/product';
 import { useCart } from '@/context/CartContext';
-import { ShoppingCart, Star } from 'lucide-react';
+import { ShoppingCart, Star, Check, Loader2 } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -12,11 +12,30 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
+  const [isAdding, setIsAdding] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleCartClick = (e: React.MouseEvent) => {
+  const handleCartClick = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addToCart(product);
+
+    if (isAdding) return;
+
+    setIsAdding(true);
+    try {
+      const success = await addToCart(product, 1, {
+        variantId: product.defaultVariantId,
+        designType: 'template',
+        designTemplateId: product.defaultTemplateId,
+      });
+
+      if (success) {
+        setIsSuccess(true);
+        setTimeout(() => setIsSuccess(false), 1800);
+      }
+    } finally {
+      setIsAdding(false);
+    }
   };
 
   /**
@@ -275,15 +294,29 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
         </div>
 
-        {/* Cart Icon Button with subtle scale */}
+        {/* Cart Icon Button with dynamic status feedback */}
         <button
           type="button"
           onClick={handleCartClick}
-          className="w-10 h-10 rounded-full border border-[#1677FF]/30 bg-[#EAF4FF] text-[#1677FF] hover:bg-[#1677FF] hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
-          title="Tambah ke Keranjang"
+          disabled={isAdding}
+          className={`h-10 px-3.5 rounded-full border transition-all cursor-pointer shadow-xs active:scale-95 flex items-center justify-center gap-1.5 text-xs font-semibold ${
+            isSuccess
+              ? 'bg-emerald-600 text-white border-emerald-600'
+              : 'border-[#1183BA]/30 bg-[#E7F8FF] text-[#1183BA] hover:bg-[#1183BA] hover:text-white'
+          } ${isAdding ? 'opacity-80 cursor-wait' : ''}`}
+          title={isSuccess ? 'Berhasil Ditambahkan ke Keranjang' : 'Tambah ke Keranjang'}
           aria-label={`Tambah ${product.name} ke keranjang`}
         >
-          <ShoppingCart className="w-4 h-4" />
+          {isAdding ? (
+            <Loader2 className="w-4 h-4 animate-spin text-[#1183BA]" />
+          ) : isSuccess ? (
+            <>
+              <Check className="w-4 h-4 stroke-[3]" />
+              <span className="hidden sm:inline">Masuk</span>
+            </>
+          ) : (
+            <ShoppingCart className="w-4 h-4" />
+          )}
         </button>
       </div>
 

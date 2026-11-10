@@ -21,8 +21,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="h-full antialiased scroll-smooth">
-      <body className="min-h-full flex flex-col bg-[#EAF4FF] text-[#0F172A]">
+    <html lang="id" className="h-full antialiased scroll-smooth" suppressHydrationWarning>
+      <body
+        className="min-h-full flex flex-col bg-[#EAF4FF] text-[#0F172A]"
+        suppressHydrationWarning
+      >
         <AuthProvider>
           <CartProvider>
             <Suspense fallback={null}>

@@ -10,10 +10,12 @@ import {
   CheckCircle2,
   FileCheck,
   Info,
+  Loader2,
 } from 'lucide-react';
 import { DesignUploaderProps } from '../types';
 import { useDesignUpload } from '../hooks/useDesignUpload';
 import { useProductConfig } from '../hooks/useProductConfig';
+import { useAuth } from '@/context/AuthContext';
 
 export default function DesignUploader({
   config: customConfig,
@@ -22,6 +24,7 @@ export default function DesignUploader({
 }: DesignUploaderProps) {
   const { uploadedFile, setUploadedFile, removeUploadedFile, validationErrors } =
     useProductConfig();
+  const { token } = useAuth();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -38,6 +41,7 @@ export default function DesignUploader({
   } = useDesignUpload({
     config: customConfig,
     initialFile: uploadedFile,
+    token,
     onFileAccepted: (acceptedFile) => {
       setUploadedFile(acceptedFile);
       if (onFileChange) onFileChange(acceptedFile);
@@ -59,7 +63,7 @@ export default function DesignUploader({
     <div className={`space-y-3 ${className}`}>
       <div className="flex items-center justify-between">
         <label className="text-xs font-bold text-[#0F172A] uppercase tracking-wider flex items-center gap-1.5">
-          <UploadCloud className="w-3.5 h-3.5 text-[#1677FF]" />
+          <UploadCloud className="w-3.5 h-3.5 text-[#1183BA]" />
           <span>Unggah File Desain Custom</span>
           <span className="text-red-500">*</span>
         </label>
@@ -85,18 +89,18 @@ export default function DesignUploader({
           onClick={handleBrowseClick}
           className={`relative border-2 border-dashed rounded-3xl p-6 sm:p-8 text-center transition-all cursor-pointer select-none group ${
             isDragging
-              ? 'border-[#1677FF] bg-[#EAF4FF] scale-[1.01] shadow-md'
+              ? 'border-[#1183BA] bg-[#E7F8FF] scale-[1.01] shadow-md'
               : activeError
               ? 'border-red-400 bg-red-50/40 hover:bg-red-50/70'
-              : 'border-[#9ED9FF] hover:border-[#1677FF] bg-gradient-to-b from-[#F0F7FF] to-white hover:bg-[#EAF4FF]/40'
+              : 'border-[#9ED9FF] hover:border-[#1183BA] bg-gradient-to-b from-[#E7F8FF] to-white hover:bg-[#E7F8FF]/40'
           }`}
         >
           {/* Upload Graphic Icon */}
           <div
             className={`w-14 h-14 rounded-2xl mx-auto mb-3 flex items-center justify-center transition-transform duration-200 group-hover:scale-110 ${
               isDragging
-                ? 'bg-[#1677FF] text-white shadow-lg shadow-[#1677FF]/30'
-                : 'bg-white border border-[#C5E8FF] text-[#1677FF] shadow-xs'
+                ? 'bg-[#1183BA] text-white shadow-lg shadow-[#1183BA]/30'
+                : 'bg-white border border-[#C5E8FF] text-[#1183BA] shadow-xs'
             }`}
           >
             <UploadCloud className="w-7 h-7" />
@@ -104,11 +108,11 @@ export default function DesignUploader({
 
           <p className="text-xs sm:text-sm font-bold text-[#0F172A] mb-1">
             {isDragging ? (
-              <span className="text-[#1677FF]">Lepaskan file di sini...</span>
+              <span className="text-[#1183BA]">Lepaskan file di sini...</span>
             ) : (
               <span>
                 Tarik & letakkan file desain di sini, atau{' '}
-                <span className="text-[#1677FF] underline decoration-2 underline-offset-2 hover:text-[#0F6AF0]">
+                <span className="text-[#1183BA] underline decoration-2 underline-offset-2 hover:text-[#0F73A5]">
                   Pilih dari Komputer
                 </span>
               </span>
@@ -141,14 +145,14 @@ export default function DesignUploader({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <FileCheck className="w-7 h-7 text-[#1677FF]" />
+                <FileCheck className="w-7 h-7 text-[#1183BA]" />
               )}
             </div>
 
             {/* 2. File Info Details */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="px-1.5 py-0.5 rounded-md bg-[#EAF4FF] text-[#1677FF] text-[9px] font-black uppercase">
+                <span className="px-1.5 py-0.5 rounded-md bg-[#E7F8FF] text-[#1183BA] text-[9px] font-black uppercase">
                   {currentFile.extension}
                 </span>
                 <p className="text-xs font-bold text-[#0F172A] truncate" title={currentFile.name}>
@@ -161,8 +165,22 @@ export default function DesignUploader({
               </p>
 
               <div className="flex items-center gap-1 text-[11px] text-emerald-600 font-medium mt-1">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>File siap dicetak</span>
+                {currentFile.uploadStatus === 'uploading' ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1183BA]" />
+                    <span className="text-[#1183BA]">Mengunggah ke server...</span>
+                  </>
+                ) : currentFile.uploadStatus === 'error' ? (
+                  <>
+                    <AlertCircle className="w-3.5 h-3.5 text-red-500" />
+                    <span className="text-red-500">Gagal diunggah</span>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Tersimpan di server</span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -171,8 +189,9 @@ export default function DesignUploader({
               <button
                 type="button"
                 onClick={handleBrowseClick}
+                disabled={currentFile.uploadStatus === 'uploading'}
                 title="Ganti File"
-                className="p-2 rounded-xl border border-[#E2E8F0] hover:border-[#1677FF] text-[#64748B] hover:text-[#1677FF] bg-white hover:bg-[#F0F7FF] transition-all cursor-pointer shadow-2xs"
+                className="p-2 rounded-xl border border-[#E2E8F0] hover:border-[#1183BA] text-[#64748B] hover:text-[#1183BA] bg-white hover:bg-[#E7F8FF] transition-all cursor-pointer shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <RefreshCw className="w-4 h-4" />
               </button>
@@ -180,8 +199,9 @@ export default function DesignUploader({
               <button
                 type="button"
                 onClick={removeFile}
+                disabled={currentFile.uploadStatus === 'uploading'}
                 title="Hapus File"
-                className="p-2 rounded-xl border border-[#E2E8F0] hover:border-red-300 text-[#64748B] hover:text-red-500 bg-white hover:bg-red-50 transition-all cursor-pointer shadow-2xs"
+                className="p-2 rounded-xl border border-[#E2E8F0] hover:border-red-300 text-[#64748B] hover:text-red-500 bg-white hover:bg-red-50 transition-all cursor-pointer shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -203,7 +223,7 @@ export default function DesignUploader({
 
       {/* PRINT QUALITY SPECIFICATION TIP */}
       <div className="p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-2 text-[11px] text-[#64748B]">
-        <Info className="w-4 h-4 text-[#1677FF] shrink-0 mt-0.5" />
+        <Info className="w-4 h-4 text-[#1183BA] shrink-0 mt-0.5" />
         <p>
           <strong>Tips Hasil Cetak Tajam:</strong> Gunakan resolusi file minimal{' '}
           <strong className="text-[#0F172A]">300 DPI</strong> dalam format warna CMYK. Pastikan font

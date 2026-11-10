@@ -9,7 +9,10 @@ interface BackendProduct {
   category: { id: number; name: string; slug: string } | null;
   price_min: number | null;
   total_stock: number;
-  variants?: Array<{ price: number; stock: number; is_active: boolean }>;
+  default_variant_id?: number | null;
+  default_template_id?: number | null;
+  variants?: Array<{ id: number; size_label?: string; price: number; stock: number; is_active: boolean }>;
+  design_templates?: Array<{ id: number; name: string; image_url: string }>;
 }
 
 interface BackendProductList {
@@ -38,6 +41,9 @@ export interface GetProductsFilter {
 
 function toProduct(item: BackendProduct): Product {
   const price = Number(item.price_min ?? 0);
+  const firstActiveVariant = item.variants?.find((v) => v.is_active) ?? item.variants?.[0];
+  const firstTemplate = item.design_templates?.[0];
+
   return {
     id: item.id,
     name: item.name,
@@ -48,6 +54,8 @@ function toProduct(item: BackendProduct): Product {
     imageUrl: resolveApiAssetUrl(item.image_url),
     description: item.description || '',
     stock: Number(item.total_stock || 0),
+    defaultVariantId: item.default_variant_id ?? firstActiveVariant?.id,
+    defaultTemplateId: item.default_template_id ?? firstTemplate?.id,
   };
 }
 

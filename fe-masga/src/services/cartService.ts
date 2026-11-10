@@ -123,6 +123,34 @@ export const cartService = {
   },
 
   /**
+   * Menghapus file desain custom (dan gambar di Cloudinary) setelah item keranjang dihapus.
+   * DELETE /api/design-files/{id}
+   */
+  async deleteDesignFile(designFileId: number, token: string): Promise<ApiResponse<{ message: string }>> {
+    const response = await request<CartApiResponse<{ message: string }>>(
+      `/design-files/${designFileId}`,
+      {
+        method: 'DELETE',
+      },
+      token
+    );
+
+    if (response.success) {
+      return {
+        success: true,
+        data: response.data?.data || { message: 'File desain berhasil dihapus.' },
+        status: response.status,
+      };
+    }
+
+    return {
+      success: false,
+      error: response.error || 'Gagal menghapus file desain.',
+      status: response.status,
+    };
+  },
+
+  /**
    * Mengosongkan keranjang belanja
    * DELETE /api/cart
    */
