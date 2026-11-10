@@ -18,6 +18,8 @@ class UpdateProductRequest extends FormRequest
             'name' => ['sometimes', 'required', 'string', 'max:150'],
             'description' => ['sometimes', 'nullable', 'string', 'max:5000'],
             'image_url' => ['sometimes', 'nullable', 'string', 'max:2048'],
+            'gallery_images' => ['sometimes', 'nullable', 'array', 'max:20'],
+            'gallery_images.*' => ['required', 'string', 'max:2048'],
             'low_stock_threshold' => ['sometimes', 'integer', 'min:0', 'max:100000'],
             'is_active' => ['sometimes', 'boolean'],
 

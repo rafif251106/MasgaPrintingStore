@@ -50,12 +50,16 @@ class ProductPresenter
         $variants = $product->relationLoaded('variants') ? $product->variants : collect();
         $prices = $variants->map(fn (ProductVariant $variant) => (float) $variant->price);
         $totalStock = (int) $variants->sum('stock');
+        $galleryImages = is_array($product->gallery_images) && count($product->gallery_images) > 0
+            ? $product->gallery_images
+            : ($product->image_url ? [$product->image_url] : []);
 
         return [
             'id' => $product->id,
             'name' => $product->name,
             'description' => $product->description,
             'image_url' => $product->image_url,
+            'gallery_images' => $galleryImages,
             'category' => self::category(
                 $product->relationLoaded('category') ? $product->category : null
             ),

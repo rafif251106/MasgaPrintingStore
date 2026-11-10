@@ -18,6 +18,13 @@ interface BackendProductList {
   meta?: { last_page: number };
 }
 
+interface BackendCategory {
+  id: number;
+  name: string;
+  slug: string;
+  products_count?: number;
+}
+
 interface BackendProductDetail {
   status: string;
   data: BackendProduct;
@@ -45,6 +52,20 @@ function toProduct(item: BackendProduct): Product {
 }
 
 export const productService = {
+  async getCategories(): Promise<ApiResponse<BackendCategory[]>> {
+    const res = await request<{ status: string; data: BackendCategory[] }>('/categories', {
+      method: 'GET',
+    });
+    if (!res.success || !res.data) {
+      return {
+        success: false,
+        error: res.error || 'Gagal memuat daftar kategori.',
+        status: res.status,
+      };
+    }
+    return { success: true, data: res.data.data };
+  },
+
   async getProducts(filter: GetProductsFilter = {}): Promise<ApiResponse<Product[]>> {
     const params = new URLSearchParams({ per_page: '50', sort: 'latest' });
     if (filter.search?.trim()) params.set('q', filter.search.trim());
@@ -59,9 +80,10 @@ export const productService = {
 
     let products = res.data.data.map(toProduct);
     if (filter.category && filter.category !== 'Semua') {
-      products = filter.category === 'Lainnya'
-        ? products.filter((p) => !['Stiker Die Cut', 'Stiker Label', 'Stiker Vinyl', 'Label Kemasan', 'Stiker Hologram', 'Stiker Transparan'].includes(p.category))
-        : products.filter((p) => p.category === filter.category);
+      const targetCategory = filter.category.trim().toLowerCase();
+      products = products.filter(
+        (p) => p.category.trim().toLowerCase() === targetCategory
+      );
     }
     if (filter.sort === 'terpopuler') products.sort((a, b) => (b.soldCount || 0) - (a.soldCount || 0));
     return { success: true, data: products };

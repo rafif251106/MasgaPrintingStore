@@ -159,6 +159,7 @@ class ProductController extends Controller
                             ->where('category_id', $validated['category_id'])
                             ->whereNotNull('image_url')
                             ->value('image_url'),
+                    'gallery_images' => $validated['gallery_images'] ?? null,
                     'low_stock_threshold' => $validated['low_stock_threshold'] ?? 5,
                     'is_active' => $validated['is_active'] ?? true,
                 ]);
@@ -372,6 +373,118 @@ class ProductController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Gambar produk berhasil dihapus.',
+        ]);
+    }
+
+    /**
+     * POST /api/admin/products/{id}/gallery-images
+     * Mengunggah satu atau beberapa foto untuk galeri produk (maksimal 20 foto).
+     */
+    public function uploadGalleryImages(Request $request, int $id, ImageStorageService $images): JsonResponse
+    {
+        $product = Product::query()->find($id);
+
+        if (! $product) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Produk tidak ditemukan.',
+            ], 404);
+        }
+
+        $request->validate([
+            'images' => ['nullable', 'array', 'max:20'],
+            'images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
+        ]);
+
+        $files = $request->file('images', []);
+        if ($request->hasFile('image')) {
+            $files[] = $request->file('image');
+        }
+
+        if (empty($files)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Tidak ada file gambar yang diunggah.',
+            ], 422);
+        }
+
+        $existing = is_array($product->gallery_images) ? $product->gallery_images : [];
+        if ($product->image_url && ! in_array($product->image_url, $existing, true)) {
+            $existing[] = $product->image_url;
+        }
+
+        if (count($existing) + count($files) > 20) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Jumlah foto produk maksimal 20 foto.',
+            ], 422);
+        }
+
+        $uploadedUrls = [];
+        foreach ($files as $file) {
+            $stored = $images->upload($file, 'products');
+            $uploadedUrls[] = $stored['url'];
+            $existing[] = $stored['url'];
+        }
+
+        $uniqueImages = array_values(array_unique($existing));
+        $updateData = ['gallery_images' => $uniqueImages];
+        if (! $product->image_url && count($uniqueImages) > 0) {
+            $updateData['image_url'] = $uniqueImages[0];
+        }
+
+        $product->update($updateData);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => count($uploadedUrls) . ' gambar berhasil ditambahkan ke galeri produk.',
+            'data' => [
+                'id' => $product->id,
+                'image_url' => $product->image_url,
+                'gallery_images' => $product->gallery_images,
+            ],
+        ]);
+    }
+
+    /**
+     * PATCH /api/admin/products/{id}/set-catalog-image
+     * Menetapkan salah satu gambar sebagai gambar utama yang tampil di katalog.
+     */
+    public function setCatalogImage(Request $request, int $id): JsonResponse
+    {
+        $product = Product::query()->find($id);
+
+        if (! $product) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Produk tidak ditemukan.',
+            ], 404);
+        }
+
+        $validated = $request->validate([
+            'image_url' => ['required', 'string', 'max:2048'],
+        ]);
+
+        $targetUrl = $validated['image_url'];
+        $gallery = is_array($product->gallery_images) ? $product->gallery_images : [];
+        if (! in_array($targetUrl, $gallery, true)) {
+            $gallery[] = $targetUrl;
+        }
+
+        $product->update([
+            'image_url' => $targetUrl,
+            'gallery_images' => array_values(array_unique($gallery)),
+        ]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Foto katalog utama berhasil diperbarui.',
+            'data' => [
+                'id' => $product->id,
+                'image_url' => $product->image_url,
+                'gallery_images' => $product->gallery_images,
+            ],
         ]);
     }
 
@@ -710,6 +823,7 @@ class ProductController extends Controller
             'name',
             'description',
             'image_url',
+            'gallery_images',
             'low_stock_threshold',
             'is_active',
         ]);

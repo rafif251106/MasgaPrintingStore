@@ -209,39 +209,59 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
   }, [selectedVariant, quantity, designType, uploadedFile, selectedTemplate]);
 
   // 5. Eksekusi Tambah ke Keranjang Belanja
-  const handleAddToCart = useCallback((): boolean => {
+  const handleAddToCart = useCallback(async (): Promise<boolean> => {
     const isValid = validateConfig();
     if (!isValid) return false;
 
     setIsAddingToCart(true);
 
-    // Siapkan item cart dengan konfigurasi lengkap
-    const success = addToCart(
-      {
-        id: product.id,
-        name: product.name,
-        slug: product.slug,
-        category: product.category,
-        price: unitPrice,
-        priceFormatted: unitPriceFormatted,
-        imageUrl: product.imageUrl,
-        stock: selectedVariant?.stock,
-      },
-      quantity
-    );
+    try {
+      // Siapkan item cart dengan konfigurasi lengkap & integrasi API
+      const success = await addToCart(
+        {
+          id: product.id,
+          name: product.name,
+          slug: product.slug,
+          category: product.category,
+          price: unitPrice,
+          priceFormatted: unitPriceFormatted,
+          imageUrl: product.imageUrl,
+          stock: selectedVariant?.stock,
+        },
+        quantity,
+        {
+          variantId: selectedVariant?.id,
+          designType,
+          designTemplateId: designType === 'template' ? selectedTemplate?.id : null,
+          designFileId: designType === 'custom' ? (uploadedFile?.serverFileId ?? null) : null,
+          variant: selectedVariant,
+          designTemplate: selectedTemplate,
+          designFile: uploadedFile ? {
+            original_name: uploadedFile.name,
+            file_path: uploadedFile.previewUrl || uploadedFile.serverUrl || '',
+            file_type: uploadedFile.extension,
+            file_size_kb: Math.round(uploadedFile.sizeBytes / 1024),
+          } : null,
+        }
+      );
 
-    setIsAddingToCart(false);
+      setIsAddingToCart(false);
 
-    if (success) {
-      const summaryMsg = `Berhasil menambahkan ${quantity} pcs "${product.name}" (${selectedVariant?.size_label}) ke keranjang!`;
-      setSuccessNotification(summaryMsg);
-      // Auto clear toast setelah 4 detik
-      setTimeout(() => {
-        setSuccessNotification(null);
-      }, 4000);
+      if (success) {
+        const summaryMsg = `Berhasil menambahkan ${quantity} pcs "${product.name}" (${selectedVariant?.size_label}) ke keranjang!`;
+        setSuccessNotification(summaryMsg);
+        // Auto clear toast setelah 4 detik
+        setTimeout(() => {
+          setSuccessNotification(null);
+        }, 4000);
+      }
+
+      return success;
+    } catch (e) {
+      setIsAddingToCart(false);
+      console.error('Gagal menambahkan ke keranjang:', e);
+      return false;
     }
-
-    return success;
   }, [
     validateConfig,
     addToCart,
@@ -250,6 +270,9 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
     unitPrice,
     unitPriceFormatted,
     quantity,
+    designType,
+    selectedTemplate,
+    uploadedFile,
   ]);
 
   const clearSuccessNotification = useCallback(() => {

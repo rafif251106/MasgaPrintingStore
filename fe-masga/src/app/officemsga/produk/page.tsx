@@ -19,7 +19,6 @@ import {
   AlertTriangle,
   Edit2,
   Trash2,
-  Layers,
   Loader2,
   ArrowUpDown,
   Eye,
@@ -112,10 +111,17 @@ export default function AdminProductManagementPage() {
   }, [searchQuery, selectedCategory, statusFilter, sortBy]);
 
   useEffect(() => {
+    let active = true;
     if (isAuthenticated && isAdmin) {
-      loadInitialData();
-      fetchProducts();
+      void Promise.resolve().then(() => {
+        if (!active) return;
+        loadInitialData();
+        fetchProducts();
+      });
     }
+    return () => {
+      active = false;
+    };
   }, [isAuthenticated, isAdmin, loadInitialData, fetchProducts]);
 
   // Handle Quick Toggle Active
@@ -540,6 +546,12 @@ export default function AdminProductManagementPage() {
         }}
         editingProduct={editingProduct}
         categories={categories}
+        onCategoryCreated={(newCat) => {
+          setCategories((prev) => {
+            if (prev.some((c) => c.id === newCat.id)) return prev;
+            return [...prev, newCat];
+          });
+        }}
       />
 
       {/* Dialog Konfirmasi Hapus Produk */}

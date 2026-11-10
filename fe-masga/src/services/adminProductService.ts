@@ -87,6 +87,30 @@ export const adminProductService = {
       : failed(res.error || 'Gagal mengunggah gambar produk.', res.status);
   },
 
+  async uploadGalleryImages(id: number, files: File[]): Promise<ApiResponse<{ id: number; image_url: string; gallery_images: string[] }>> {
+    const body = new FormData();
+    files.forEach((file) => {
+      body.append('images[]', file);
+    });
+    const res = await request<{ status: string; data?: { id: number; image_url: string; gallery_images: string[] } }>(
+      `/admin/products/${id}/gallery-images`, { method: 'POST', body }, getStoredToken()
+    );
+    return res.success && res.data?.data
+      ? { success: true, data: res.data.data }
+      : failed(res.error || 'Gagal mengunggah foto galeri produk.', res.status);
+  },
+
+  async setCatalogImage(id: number, imageUrl: string): Promise<ApiResponse<{ id: number; image_url: string; gallery_images: string[] }>> {
+    const res = await request<{ status: string; data?: { id: number; image_url: string; gallery_images: string[] } }>(
+      `/admin/products/${id}/set-catalog-image`,
+      { method: 'PATCH', body: JSON.stringify({ image_url: imageUrl }) },
+      getStoredToken()
+    );
+    return res.success && res.data?.data
+      ? { success: true, data: res.data.data }
+      : failed(res.error || 'Gagal mengubah foto katalog produk.', res.status);
+  },
+
   async toggleActive(id: number): Promise<ApiResponse<{ id: number; is_active: boolean }>> {
     const res = await request<{ status: string; data?: { id: number; is_active: boolean } }>(
       `/admin/products/${id}/toggle-active`, { method: 'PATCH' }, getStoredToken()
@@ -106,5 +130,16 @@ export const adminProductService = {
     return res.success && res.data?.data
       ? { success: true, data: res.data.data }
       : failed(res.error || 'Gagal memuat kategori produk.', res.status);
+  },
+
+  async createCategory(payload: { name: string; slug?: string }): Promise<ApiResponse<AdminCategory>> {
+    const res = await request<{ status: string; data?: AdminCategory; message?: string }>(
+      '/admin/categories',
+      { method: 'POST', body: JSON.stringify(payload) },
+      getStoredToken()
+    );
+    return res.success && res.data?.data
+      ? { success: true, data: res.data.data }
+      : failed(res.error || 'Gagal menambahkan kategori.', res.status);
   },
 };

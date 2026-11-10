@@ -14,11 +14,13 @@ class Product extends Model
         'name',
         'description',
         'image_url',
+        'gallery_images',
         'low_stock_threshold',
         'is_active',
     ];
 
     protected $casts = [
+        'gallery_images' => 'array',
         'low_stock_threshold' => 'integer',
         'is_active' => 'boolean',
     ];

@@ -121,6 +121,8 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
 
     Route::post('products/{id}/image', [AdminProductController::class, 'uploadImage'])->whereNumber('id');
     Route::delete('products/{id}/image', [AdminProductController::class, 'deleteImage'])->whereNumber('id');
+    Route::post('products/{id}/gallery-images', [AdminProductController::class, 'uploadGalleryImages'])->whereNumber('id');
+    Route::patch('products/{id}/set-catalog-image', [AdminProductController::class, 'setCatalogImage'])->whereNumber('id');
 
     Route::post('products/{id}/variants', [AdminProductController::class, 'storeVariant'])->whereNumber('id');
     Route::put('products/{id}/variants/{variantId}', [AdminProductController::class, 'updateVariant'])

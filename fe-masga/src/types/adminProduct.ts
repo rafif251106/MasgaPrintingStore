@@ -45,6 +45,7 @@ export interface AdminProductSummary {
   name: string;
   description: string | null;
   image_url: string | null;
+  gallery_images?: string[];
   low_stock_threshold: number;
   is_active: boolean;
   price_min: number | null;
@@ -118,6 +119,7 @@ export interface CreateProductPayload {
   name: string;
   description?: string;
   image_url?: string;
+  gallery_images?: string[];
   low_stock_threshold?: number;
   is_active?: boolean;
   variants: Array<{
