@@ -18,3 +18,8 @@ https://www.figma.com/design/y1QgVQIvHCW8YnbwjsdDsM/Untitled?node-id=2-2&t=qK0Yc
 ## UI/UX Login Admin
 
 https://www.figma.com/design/y1QgVQIvHCW8YnbwjsdDsM/Untitled?node-id=2-2&t=qK0YceD4tJz5luVU-1
+
+## Mendesain UI/UX Keranjang Belanja
+
+
+https://www.figma.com/design/y1QgVQIvHCW8YnbwjsdDsM/Untitled?node-id=2-2&t=qK0YceD4tJz5luVU-1
