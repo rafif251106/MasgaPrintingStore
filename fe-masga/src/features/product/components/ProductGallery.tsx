@@ -32,12 +32,7 @@ export default function ProductGallery({
 
   const thumbnailContainerRef = useRef<HTMLDivElement>(null);
 
-  // Keep index within bounds if images change
-  useEffect(() => {
-    if (currentIndex >= allImages.length) {
-      setCurrentIndex(0);
-    }
-  }, [allImages, currentIndex]);
+  const safeIndex = currentIndex >= allImages.length ? 0 : currentIndex;
 
   const goToNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % allImages.length);
@@ -97,14 +92,14 @@ export default function ProductGallery({
   // Auto-scroll active thumbnail into view
   useEffect(() => {
     if (thumbnailContainerRef.current) {
-      const activeEl = thumbnailContainerRef.current.children[currentIndex] as HTMLElement | undefined;
+      const activeEl = thumbnailContainerRef.current.children[safeIndex] as HTMLElement | undefined;
       if (activeEl) {
         activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
     }
-  }, [currentIndex]);
+  }, [safeIndex]);
 
-  const currentImage = allImages[currentIndex] || allImages[0];
+  const currentImage = allImages[safeIndex] || allImages[0];
 
   return (
     <div className={`space-y-4 select-none ${className}`}>
@@ -134,7 +129,7 @@ export default function ProductGallery({
         <div className="absolute top-4 right-4 z-20 flex items-center gap-2 pointer-events-none">
           {allImages.length > 1 && (
             <span className="px-2.5 py-1 rounded-full bg-[#0F172A]/80 backdrop-blur-xs text-white text-[11px] font-bold shadow-xs">
-              {currentIndex + 1} / {allImages.length}
+              {safeIndex + 1} / {allImages.length}
             </span>
           )}
 
@@ -181,7 +176,7 @@ export default function ProductGallery({
             <img
               key={currentImage}
               src={currentImage}
-              alt={`${name} - foto ${currentIndex + 1}`}
+              alt={`${name} - foto ${safeIndex + 1}`}
               className="w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(22,119,255,0.2)] animate-fadeIn"
               draggable={false}
             />
@@ -212,7 +207,7 @@ export default function ProductGallery({
               type="button"
               onClick={() => setCurrentIndex(idx)}
               className={`relative w-16 h-16 sm:w-18 sm:h-18 rounded-2xl border-2 flex items-center justify-center p-1.5 transition-all shrink-0 bg-white cursor-pointer ${
-                currentIndex === idx
+                safeIndex === idx
                   ? 'border-[#1677FF] shadow-md ring-2 ring-[#9ED9FF] scale-102'
                   : 'border-[#E2E8F0] hover:border-[#9ED9FF] opacity-70 hover:opacity-100'
               }`}

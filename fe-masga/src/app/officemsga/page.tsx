@@ -14,7 +14,6 @@ import {
   ArrowRight,
   Loader2,
   CheckCircle2,
-  Plus,
 } from 'lucide-react';
 import Link from 'next/link';
 
