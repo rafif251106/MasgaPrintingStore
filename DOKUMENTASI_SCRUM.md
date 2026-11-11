@@ -308,13 +308,13 @@ Mengembangkan antarmuka pengguna halaman Kelola Produk Admin (`/officemsga/produ
 |---|---|---|---|---|---|---|---|---|
 | 41 | 1.3.1.1 | PPL-07-01 | Mendesain UI/UX Keranjang Belanja | Tinggi | 1 | 9 Nov 2026 | 9 Nov 2026 | Moh Nashrun Yasir |
 | 42 | 1.3.1.2 | PPL-07-02 | Mengembangkan Backend & API Keranjang Belanja | Tinggi | 1 | 9 Nov 2026 | 9 Nov 2026 | Saiful Rijal |
-| 43 | 1.3.1.3 | PPL-07-03 | Mengintegrasikan Database Keranjang Belanja | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
-| 44 | 1.3.1.4 | PPL-07-04 | Mengembangkan Frontend Keranjang Belanja | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Mohammad Jefri Yusuf |
+| 43 | 1.3.1.3 | PPL-07-03 | Mengembangkan Frontend Keranjang Belanja | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Mohammad Jefri Yusuf |
+| 44 | 1.3.1.4 | PPL-07-04 | Mengintegrasikan Database Keranjang Belanja | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
 | 45 | 1.3.1.5 | PPL-07-05 | Menguji Keranjang Belanja | Tinggi | 1 | 11 Nov 2026 | 11 Nov 2026 | M. Andhika Erdy Rabbani |
 | 46 | 1.3.2.1 | PPL-08-01 | Mendesain UI/UX Checkout, Catatan & Ongkos Kirim | Tinggi | 2 | 9 Nov 2026 | 10 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 47 | 1.3.2.2 | PPL-08-02 | Mengembangkan Backend & API Checkout, Catatan & Ongkos Kirim | Tinggi | 2 | 9 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
-| 48 | 1.3.2.3 | PPL-08-03 | Mengintegrasikan Database Checkout, Catatan & Ongkos Kirim | Tinggi | 1 | 11 Nov 2026 | 11 Nov 2026 | Saiful Rijal |
-| 49 | 1.3.2.4 | PPL-08-04 | Mengembangkan Frontend Checkout, Catatan & Ongkos Kirim | Tinggi | 2 | 11 Nov 2026 | 12 Nov 2026 | Mohammad Jefri Yusuf |
+| 48 | 1.3.2.3 | PPL-08-03 | Mengembangkan Frontend Checkout, Catatan & Ongkos Kirim | Tinggi | 2 | 11 Nov 2026 | 12 Nov 2026 | Mohammad Jefri Yusuf |
+| 49 | 1.3.2.4 | PPL-08-04 | Mengintegrasikan Database Checkout, Catatan & Ongkos Kirim | Tinggi | 1 | 11 Nov 2026 | 11 Nov 2026 | Saiful Rijal |
 | 50 | 1.3.2.5 | PPL-08-05 | Menguji Checkout, Catatan & Ongkos Kirim | Tinggi | 1 | 13 Nov 2026 | 13 Nov 2026 | Moh. Rafif Zaki |
 | 51 | 1.3.3.1 | PPL-09-01 | Mendesain UI/UX Pembayaran | Tinggi | 2 | 10 Nov 2026 | 11 Nov 2026 | Moh Nashrun Yasir |
 | 52 | 1.3.3.2 | PPL-09-02 | Mengembangkan Backend & API Pembayaran | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
@@ -332,6 +332,39 @@ Mengembangkan antarmuka pengguna halaman Kelola Produk Admin (`/officemsga/produ
 | 64 | 1.6.2.4 | PPL-18-04 | Mengembangkan Frontend Diskon Otomatis | Sedang | 2 | 13 Nov 2026 | 14 Nov 2026 | Moh Nashrun Yasir |
 | 65 | 1.6.2.5 | PPL-18-05 | Menguji Diskon Otomatis | Sedang | 1 | 15 Nov 2026 | 15 Nov 2026 | M. Andhika Erdy Rabbani |
 | 66 | – | PPL-00-11 | Code Review, Integrasi & Sprint Review Sprint 2 | – | 1 | 15 Nov 2026 | 15 Nov 2026 | Seluruh Tim |
+
+#### Rincian Pelaksanaan Task: PPL-08-03 — Mengembangkan Frontend Checkout, Catatan & Ongkos Kirim
+
+- **Kode & WBS:** PPL-08-03 / 1.3.2.3
+- **Modul:** Modul 3 — Keranjang, Checkout & Pembayaran
+- **User Story Induk:** PPL-08A (Catatan Pesanan, 2 SP) & PPL-08B (Ongkos Kirim Otomatis, 5 SP)
+- **PIC:** Mohammad Jefri Yusuf
+- **Jadwal Pelaksanaan:** 11 Nov 2026 – 12 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna halaman Checkout Pesanan (`/checkout`) pada platform e-commerce Masga Print Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Fitur mencakup pemilihan dan input alamat pengiriman pembeli, integrasi kalkulasi tarif ongkos kirim otomatis berdasarkan berat paket dan kurir ekspedisi (JNE, POS, Anteraja, SiCepat, J&T), kolom catatan pembeli untuk instruksi khusus percetakan stiker (laminasi, garis potong die-cut, packing), serta pemilihan metode pembayaran instan (QRIS & Virtual Account).
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Pengelolaan Alamat Pengiriman:** Mendukung pemilihan alamat tersimpan dari database pembeli (`GET /api/addresses`) dengan tombol ganti alamat via modal dialog, serta formulir input alamat baru secara manual dengan validasi format Indonesia (nomor telepon 08xx/+62xx, kode pos 5 digit angka). *(Status: Terpenuhi)*
+2. **Kalkulasi Ongkos Kirim Otomatis (PPL-08B):** Sistem menghitung tarif ongkir secara otomatis dari sentra workshop Masga Printing (Kota Bandung 40135) ke kota/kode pos tujuan berdasarkan akumulasi berat paket stiker (`POST /api/checkout/shipping-cost`). Dilengkapi opsi 5 kurir ekspedisi (JNE, POS, Anteraja, SiCepat, J&T) beserta pilihan layanan (REG, YES, EZ, SIUNT, dll), estimasi hari kerja pengiriman, badge diskon hemat sesama Kota Bandung, serta notifikasi hari libur toko. *(Status: Terpenuhi)*
+3. **Catatan Pesanan untuk Percetakan (PPL-08A):** Kolom teks catatan hingga 500 karakter dengan penghitung karakter live dan saran catatan cepat (laminasi glossy/doff, potong die-cut presisi garis putih 2mm, packing kardus kaku tebal) yang langsung diteruskan ke lembar kerja admin percetakan. *(Status: Terpenuhi)*
+4. **Rincian Item & Pilihan Pembayaran (PPL-09A):** Tinjauan ringkas seluruh produk stiker yang di-checkout dari keranjang, rincian biaya transparan (subtotal produk, tarif ongkir ekspedisi, gratis biaya penanganan), serta opsi bayar QRIS instan dan Transfer Virtual Account (BCA, BNI, Mandiri, BRI). *(Status: Terpenuhi)*
+5. **Modal Konfirmasi & Instruksi Bayar:** Menampilkan modal sukses dengan nomor pesanan (`order_number`), total tagihan, countdown batas waktu bayar 24 jam, tautan Midtrans Snap untuk QRIS, serta tombol salin nomor VA otomatis. *(Status: Terpenuhi)*
+6. **Proteksi Akses & Sinkronisasi Keranjang:** Pengguna belum login dialihkan ke `/login?redirect=/checkout`. Keranjang belanja otomatis disinkronkan dan dikosongkan setelah pesanan berhasil dibuat (`POST /api/checkout`). *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/checkout/page.tsx` — Halaman utama checkout pesanan pembeli.
+- `src/features/checkout/components/AddressSection.tsx` — Komponen alamat pengiriman & formulir alamat baru.
+- `src/features/checkout/components/AddressSelectionModal.tsx` — Modal pemilihan alamat tersimpan.
+- `src/features/checkout/components/ShippingSection.tsx` — Komponen kurir ekspedisi, pilihan layanan & kalkulasi ongkos kirim live.
+- `src/features/checkout/components/OrderNoteSection.tsx` — Komponen kolom catatan pembeli dengan saran cepat.
+- `src/features/checkout/components/PaymentMethodSection.tsx` — Komponen pemilihan metode pembayaran (QRIS & Virtual Account).
+- `src/features/checkout/components/CheckoutItemsReview.tsx` — Komponen pratinjau daftar produk stiker dan varian yang dibeli.
+- `src/features/checkout/components/CheckoutSummaryCard.tsx` — Kartu ringkasan tagihan pembayaran dan tombol aksi bayar.
+- `src/features/checkout/components/OrderSuccessModal.tsx` — Modal sukses checkout pesanan dan instruksi pembayaran.
+- `src/services/checkoutService.ts` — Lapisan service API checkout (`POST /checkout`, `POST /checkout/shipping-cost`, `POST /checkout/{id}/note`, dll).
+- `src/types/checkout.ts` — Definisi tipe data TypeScript modul checkout & pengiriman.
 
 ### Sprint 3 - Manajemen Pesanan: Pembeli & Penjual
 

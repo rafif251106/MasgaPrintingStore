@@ -258,24 +258,29 @@ export default function ProductDetail({ productId, initialData }: ProductDetailP
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (initialData) {
-      setData(initialData);
-      return;
-    }
+    if (initialData) return;
 
+    let active = true;
     async function loadData() {
       setLoading(true);
       const res = await productDetailService.getProductDetail(productId);
-      if (res.success && res.data) {
-        setData(res.data);
-      } else {
-        setError(res.error || 'Detail stiker tidak ditemukan.');
+      if (active) {
+        if (res.success && res.data) {
+          setData(res.data);
+        } else {
+          setError(res.error || 'Detail stiker tidak ditemukan.');
+        }
+        setLoading(false);
       }
-      setLoading(false);
     }
 
     loadData();
+    return () => {
+      active = false;
+    };
   }, [productId, initialData]);
+
+  const activeData = initialData ?? data;
 
   // Loading Skeleton State
   if (loading) {
@@ -291,7 +296,7 @@ export default function ProductDetail({ productId, initialData }: ProductDetailP
   }
 
   // Error State
-  if (error || !data) {
+  if (error || !activeData) {
     return (
       <div className="max-w-md mx-auto px-4 py-16 text-center">
         <div className="w-16 h-16 rounded-full bg-red-50 text-red-500 border border-red-200 flex items-center justify-center mx-auto mb-4">
@@ -312,7 +317,7 @@ export default function ProductDetail({ productId, initialData }: ProductDetailP
   }
 
   return (
-    <ProductConfigProvider product={data}>
+    <ProductConfigProvider product={activeData}>
       <ProductDetailInner />
     </ProductConfigProvider>
   );

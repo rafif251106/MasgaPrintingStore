@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useMemo, useCallback, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useMemo, useCallback, ReactNode } from 'react';
 import {
   ProductDetailData,
   ProductVariant,
@@ -61,12 +61,12 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
   const [isAddingToCart, setIsAddingToCart] = useState<boolean>(false);
   const [successNotification, setSuccessNotification] = useState<string | null>(null);
 
-  // Sync default jika product berubah
-  useEffect(() => {
-    if (defaultVariant && !selectedVariant) {
-      setSelectedVariantState(defaultVariant);
-    }
-  }, [defaultVariant, selectedVariant]);
+  // Sync default jika product berganti (React recommended pattern without effect)
+  const [prevProductId, setPrevProductId] = useState<string | number>(product.id);
+  if (prevProductId !== product.id) {
+    setPrevProductId(product.id);
+    setSelectedVariantState(defaultVariant);
+  }
 
   // 2. Kalkulasi Reaktif Real-Time
   const unitPrice = useMemo(() => {
