@@ -591,6 +591,7 @@ class ProductController extends Controller
      */
     public function updateVariantStock(
         UpdateVariantStockRequest $request,
+        StockAlertController $stockAlertController,
         int $id,
         int $variantId
     ): JsonResponse {
@@ -613,6 +614,8 @@ class ProductController extends Controller
         }
 
         $variant->update(['stock' => $request->validated()['stock']]);
+
+        $stockAlertController->generateIfNeeded($variant->fresh(), $product);
 
         return response()->json([
             'status' => 'success',

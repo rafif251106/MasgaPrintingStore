@@ -3,6 +3,7 @@
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\StockAlertController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -175,5 +176,14 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('categories', [AdminCategoryController::class, 'store']);
     Route::put('categories/{id}', [AdminCategoryController::class, 'update'])->whereNumber('id');
     Route::patch('categories/{id}', [AdminCategoryController::class, 'update'])->whereNumber('id');
-    Route::delete('categories/{id}', [AdminCategoryController::class, 'destroy'])->whereNumber('id');
+    Route::delete('categories/{id}', [AdminCategoryController::class, 'destroy']);
+
+    /*
+    |------------------------------------------------------------------
+    | Stock Alert Routes (Peringatan Stok Menipis)
+    |------------------------------------------------------------------
+    */
+    Route::get('stock-alerts', [StockAlertController::class, 'index']);
+    Route::patch('stock-alerts/{id}/read', [StockAlertController::class, 'markRead'])->whereNumber('id');
+    Route::patch('stock-alerts/read-all', [StockAlertController::class, 'markAllRead']);
 });
