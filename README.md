@@ -24,6 +24,10 @@ https://www.figma.com/design/y1QgVQIvHCW8YnbwjsdDsM/Untitled?node-id=2-2&t=qK0Yc
 
 https://www.figma.com/design/y1QgVQIvHCW8YnbwjsdDsM/Untitled?node-id=2-2&t=qK0YceD4tJz5luVU-1
 
+
+## mendesain uiux checkout catatan ongkos kirim
+
+https://www.figma.com/design/y1QgVQIvHCW8YnbwjsdDsM/Untitled?node-id=2-2&t=qK0YceD4tJz5luVU-1
 ## Mendesain UI/UX pembayaran
 
 
