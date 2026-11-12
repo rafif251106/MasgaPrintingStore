@@ -68,6 +68,7 @@ export default function CheckoutPage() {
 
   // Debounce ref for shipping calculation
   const calcTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const shippingRequestRef = useRef(0);
 
   // 1. Auth Guard & Initial User Information
   useEffect(() => {
@@ -145,14 +146,18 @@ export default function CheckoutPage() {
 
   // 5. Automatic Shipping Cost Calculation (PPL-08B)
   const calculateShipping = useCallback(async () => {
+    const requestId = ++shippingRequestRef.current;
     const { city, postal_code } = addressData;
     if (!city.trim() || postal_code.trim().length !== 5) {
       setCalculationResult(null);
+      setShippingError(null);
+      setIsCalculatingShipping(false);
       return;
     }
 
     setIsCalculatingShipping(true);
     setShippingError(null);
+    setCalculationResult(null);
 
     const safeWeight = Math.max(1, totalWeightGram || 100);
 
@@ -169,6 +174,7 @@ export default function CheckoutPage() {
       token
     );
 
+    if (requestId !== shippingRequestRef.current) return;
     setIsCalculatingShipping(false);
 
     if (res.success && res.data) {
@@ -228,6 +234,16 @@ export default function CheckoutPage() {
     return Object.keys(errors).length === 0;
   };
 
+  const quoteMatchesSelection = Boolean(
+    calculationResult
+      && calculationResult.courier === selectedCourier
+      && calculationResult.service.toLowerCase() === selectedService.toLowerCase()
+      && calculationResult.destination_city.toLowerCase() === addressData.city.trim().toLowerCase()
+      && calculationResult.destination_postal_code === addressData.postal_code.trim()
+      && calculationResult.weight_gram === Math.max(1, totalWeightGram || 100)
+  );
+  const currentCalculation = quoteMatchesSelection ? calculationResult : null;
+
   // 7. Order Submission
   const handleCreateOrder = async () => {
     if (!validateForm()) {
@@ -241,10 +257,13 @@ export default function CheckoutPage() {
       return;
     }
 
+    if (!quoteMatchesSelection) {
+      setSubmitError('Tunggu sampai ongkos kirim berhasil dihitung untuk alamat dan layanan yang dipilih.');
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError(null);
-
-    const shippingCost = calculationResult?.estimated_cost ?? 20000;
 
     const payload: StoreCheckoutPayload = {
       recipient_name: addressData.recipient_name.trim(),
@@ -255,7 +274,6 @@ export default function CheckoutPage() {
       postal_code: addressData.postal_code.trim(),
       courier: selectedCourier,
       service: selectedService,
-      shipping_cost: shippingCost,
       note: orderNote.trim() || null,
       payment_method: paymentMethod,
       payment_bank: paymentMethod === 'va' ? paymentBank : null,
@@ -306,7 +324,7 @@ export default function CheckoutPage() {
     );
   }
 
-  const shippingCost = calculationResult?.estimated_cost ?? (addressData.city ? 20000 : 0);
+  const shippingCost = currentCalculation?.estimated_cost ?? 0;
 
   return (
     <div className="min-h-screen bg-slate-50/70 pb-24 lg:pb-16 pt-6">
@@ -356,7 +374,7 @@ export default function CheckoutPage() {
               onSelectService={setSelectedService}
               weightGram={totalWeightGram}
               destinationCity={addressData.city}
-              calculationResult={calculationResult}
+              calculationResult={currentCalculation}
               isCalculating={isCalculatingShipping}
               error={shippingError}
             />
@@ -389,7 +407,7 @@ export default function CheckoutPage() {
               itemCount={items.length}
               isLoading={isSubmitting}
               onCheckout={handleCreateOrder}
-              disabled={isCalculatingShipping}
+              disabled={isCalculatingShipping || !quoteMatchesSelection}
             />
           </div>
         </div>
@@ -408,7 +426,7 @@ export default function CheckoutPage() {
           <button
             type="button"
             onClick={handleCreateOrder}
-            disabled={isSubmitting || isCalculatingShipping}
+            disabled={isSubmitting || isCalculatingShipping || !quoteMatchesSelection}
             className="flex-1 max-w-[200px] py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
           >
             {isSubmitting ? (

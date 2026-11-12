@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import ProductFormModal from '@/components/admin/ProductFormModal';
@@ -262,18 +263,26 @@ export default function AdminProductManagementPage() {
             <p className="text-[11px] text-[#64748B]">Tayang di katalog publik</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-1">
+          <Link
+            href="/officemsga/peringatan-stok"
+            className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-1 hover:border-amber-300 hover:shadow-xs transition block group"
+          >
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#64748B]">Peringatan Stok</span>
-              <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <span className="text-xs text-[#64748B] group-hover:text-amber-700 font-semibold transition">
+                Peringatan Stok
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-100 transition">
                 <AlertTriangle className="w-4 h-4" />
               </div>
             </div>
             <p className="text-2xl font-black text-amber-600">
               {stats?.low_stock_products ?? products.filter((p) => p.has_low_stock).length}
             </p>
-            <p className="text-[11px] text-amber-700 font-medium">Stok varian ≤ threshold</p>
-          </div>
+            <p className="text-[11px] text-amber-700 font-medium flex items-center justify-between">
+              <span>Stok varian ≤ threshold</span>
+              <span className="text-[10px] underline underline-offset-2">Kelola &rarr;</span>
+            </p>
+          </Link>
 
           <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-1">
             <div className="flex items-center justify-between">

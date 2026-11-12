@@ -52,16 +52,43 @@ class CheckoutController extends Controller
 
         $cartItems = $cart->items()->with(['variant'])->get();
 
-        $subtotal = 0;
+        $discountService = app(\App\Services\DiscountService::class);
+        $cartCalculation = $discountService->calculateCart($cart);
+        $subtotal = $cartCalculation['subtotal'];
+        $discountTotal = $cartCalculation['discount_total'];
+
         $totalWeight = 0;
         foreach ($cartItems as $item) {
             $variant = $item->variant;
-            $subtotal += (float) $variant->price * (int) $item->quantity;
             $totalWeight += (int) $variant->weight_gram * (int) $item->quantity;
         }
 
-        $shippingCost = (float) ($validated['shipping_cost'] ?? 0);
+        // Tarif dihitung ulang di server dari berat aktual keranjang. Jangan
+        // memakai nilai shipping_cost kiriman browser karena dapat diubah user.
+        $shippingQuote = $this->attemptRajaOngkir([
+            'origin_city' => 'Bandung',
+            'destination_city' => $validated['city'],
+            'weight_gram' => max(1, $totalWeight),
+            'courier' => $validated['courier'],
+            'service' => $validated['service'],
+        ]);
+
+        if ($shippingQuote['success']) {
+            $shippingCost = (float) $shippingQuote['estimated_cost'];
+            $validated['service'] = $shippingQuote['service'];
+        } else {
+            // Samakan fallback checkout dengan endpoint kalkulasi ongkir.
+            $rates = [
+                'jne' => [30000, 5000], 'pos' => [25000, 4000],
+                'anteraja' => [28000, 4500], 'sicepat' => [35000, 6000], 'jnt' => [27000, 4200],
+            ];
+            [$base, $perKg] = $rates[$validated['courier']] ?? $rates['jne'];
+            $shippingCost = ceil((($base + ($totalWeight / 1000 * $perKg)) *
+                (strtolower($validated['city']) === 'bandung' ? 0.8 : 1)) / 100) * 100;
+        }
         $grandTotal = $subtotal + $shippingCost;
+        $shippingCost = (float) ($validated['shipping_cost'] ?? 0);
+        $grandTotal = max(0, round($subtotal - $discountTotal + $shippingCost, 2));
 
         $setting = StoreSetting::first();
         $autoCancelHours = $setting?->auto_cancel_hours ?? 24;
@@ -75,7 +102,7 @@ class CheckoutController extends Controller
         $paymentMethod = $validated['payment_method'];
 
         DB::transaction(function () use (
-            $user, $validated, $cartItems, $cart, $subtotal, $shippingCost,
+            $user, $validated, $cartItems, $cartCalculation, $cart, $subtotal, $discountTotal, $shippingCost,
             $grandTotal, $orderNumber, $expiresAt, $totalWeight, &$order, &$paymentData, &$midtransResult, &$paymentMethod
         ) {
             $order = Order::create([
@@ -85,27 +112,28 @@ class CheckoutController extends Controller
                 'is_processed' => false,
                 'note' => $validated['note'] ?? null,
                 'subtotal' => $subtotal,
-                'discount_total' => 0,
+                'discount_total' => $discountTotal,
                 'shipping_cost' => $shippingCost,
                 'grand_total' => $grandTotal,
                 'expires_at' => $expiresAt,
             ]);
 
-            foreach ($cartItems as $cartItem) {
-                $variant = $cartItem->variant;
+            foreach ($cartCalculation['items'] as $itemData) {
+                $variant = $cartItems->firstWhere('id', $itemData['id'])->variant;
+                $pricing = $itemData['pricing'];
                 OrderItem::create([
                     'order_id' => $order->id,
                     'variant_id' => $variant->id,
                     'product_name' => $variant->product->name,
                     'size_label' => $variant->size_label,
-                    'design_type' => $cartItem->design_type,
-                    'design_template_id' => $cartItem->design_template_id,
-                    'design_file_id' => $cartItem->design_file_id,
-                    'quantity' => $cartItem->quantity,
+                    'design_type' => $itemData['design_type'],
+                    'design_template_id' => $itemData['design_template_id'],
+                    'design_file_id' => $itemData['design_file_id'],
+                    'quantity' => $itemData['quantity'],
                     'unit_price' => $variant->price,
                     'unit_cost' => $variant->cost_price,
-                    'discount_amount' => 0,
-                    'subtotal' => (float) $variant->price * (int) $cartItem->quantity,
+                    'discount_amount' => $pricing['discount_amount'],
+                    'subtotal' => $pricing['final_subtotal'],
                 ]);
             }
 
@@ -138,6 +166,11 @@ class CheckoutController extends Controller
                         'price' => (int) $item->variant->price,
                         'qty' => (int) $item->quantity,
                         'name' => $item->variant->product->name,
+                    ])->push([
+                        'id' => 'shipping',
+                        'price' => (int) $shippingCost,
+                        'qty' => 1,
+                        'name' => 'Ongkos kirim',
                     ])->toArray(),
                     'customer_details' => [
                         'first_name' => $validated['recipient_name'],
@@ -283,9 +316,11 @@ class CheckoutController extends Controller
                     'service' => $rajaResult['service'] ?? $validated['service'],
                     'origin_city' => $validated['origin_city'],
                     'destination_city' => $validated['destination_city'],
+                    'destination_postal_code' => $validated['destination_postal_code'],
                     'weight_gram' => $validated['weight_gram'],
                     'estimated_cost' => (float) $rajaResult['estimated_cost'],
                     'estimated_days' => $estimatedDays,
+                    'provider' => 'rajaongkir',
                     'is_holiday' => $isHoliday,
                     'holiday_message' => $holidayMessage,
                     'note' => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
@@ -307,6 +342,7 @@ class CheckoutController extends Controller
             Log::warning('RajaOngkir: falling back to internal calculation', [
                 'origin_city' => $validated['origin_city'],
                 'destination_city' => $validated['destination_city'],
+                'destination_postal_code' => $validated['destination_postal_code'],
                 'courier' => $validated['courier'],
                 'error' => $result['error'] ?? null,
             ]);
@@ -392,9 +428,11 @@ class CheckoutController extends Controller
                 'service' => $service,
                 'origin_city' => $validated['origin_city'],
                 'destination_city' => $validated['destination_city'],
+                'destination_postal_code' => $validated['destination_postal_code'],
                 'weight_gram' => $validated['weight_gram'],
                 'estimated_cost' => (float) $estimatedCost,
                 'estimated_days' => $deliveryDays,
+                'provider' => 'fallback',
                 'is_holiday' => $isHoliday,
                 'holiday_message' => $holidayMessage,
                 'note' => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,

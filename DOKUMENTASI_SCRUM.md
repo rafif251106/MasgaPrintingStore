@@ -318,13 +318,13 @@ Mengembangkan antarmuka pengguna halaman Kelola Produk Admin (`/officemsga/produ
 | 50 | 1.3.2.5 | PPL-08-05 | Menguji Checkout, Catatan & Ongkos Kirim | Tinggi | 1 | 13 Nov 2026 | 13 Nov 2026 | Moh. Rafif Zaki |
 | 51 | 1.3.3.1 | PPL-09-01 | Mendesain UI/UX Pembayaran | Tinggi | 2 | 10 Nov 2026 | 11 Nov 2026 | Moh Nashrun Yasir |
 | 52 | 1.3.3.2 | PPL-09-02 | Mengembangkan Backend & API Pembayaran | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
-| 53 | 1.3.3.3 | PPL-09-03 | Mengintegrasikan Database Pembayaran | Tinggi | 1 | 12 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
-| 54 | 1.3.3.4 | PPL-09-04 | Mengembangkan Frontend Pembayaran | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Moh Nashrun Yasir |
+| 53 | 1.3.3.3 | PPL-09-03 | Mengembangkan Frontend Pembayaran | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Mohammad Jefri Yusuf |
+| 54 | 1.3.3.4 | PPL-09-04 | Mengintegrasikan Database Pembayaran | Tinggi | 1 | 12 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
 | 55 | 1.3.3.5 | PPL-09-05 | Menguji Pembayaran | Tinggi | 1 | 14 Nov 2026 | 14 Nov 2026 | Moh. Rafif Zaki |
 | 56 | 1.6.1.1 | PPL-17-01 | Mendesain UI/UX Peringatan Stok Menipis | Tinggi | 1 | 11 Nov 2026 | 11 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 57 | 1.6.1.2 | PPL-17-02 | Mengembangkan Backend & API Peringatan Stok Menipis | Tinggi | 2 | 11 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
-| 58 | 1.6.1.3 | PPL-17-03 | Mengintegrasikan Database Peringatan Stok Menipis | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Saiful Rijal |
-| 59 | 1.6.1.4 | PPL-17-04 | Mengembangkan Frontend Peringatan Stok Menipis | Tinggi | 1 | 14 Nov 2026 | 14 Nov 2026 | Mohammad Jefri Yusuf |
+| 58 | 1.6.1.3 | PPL-17-03 | Mengembangkan Frontend Peringatan Stok Menipis | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Mohammad Jefri Yusuf |
+| 59 | 1.6.1.4 | PPL-17-04 | Mengintegrasikan Database Peringatan Stok Menipis | Tinggi | 1 | 14 Nov 2026 | 14 Nov 2026 | Saiful Rijal |
 | 60 | 1.6.1.5 | PPL-17-05 | Menguji Peringatan Stok Menipis | Tinggi | 1 | 15 Nov 2026 | 15 Nov 2026 | Moh. Rafif Zaki |
 | 61 | 1.6.2.1 | PPL-18-01 | Mendesain UI/UX Diskon Otomatis | Sedang | 1 | 11 Nov 2026 | 11 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 62 | 1.6.2.2 | PPL-18-02 | Mengembangkan Backend & API Diskon Otomatis | Sedang | 1 | 12 Nov 2026 | 12 Nov 2026 | Moh. Rafif Zaki |
@@ -365,6 +365,67 @@ Mengembangkan antarmuka pengguna halaman Checkout Pesanan (`/checkout`) pada pla
 - `src/features/checkout/components/OrderSuccessModal.tsx` — Modal sukses checkout pesanan dan instruksi pembayaran.
 - `src/services/checkoutService.ts` — Lapisan service API checkout (`POST /checkout`, `POST /checkout/shipping-cost`, `POST /checkout/{id}/note`, dll).
 - `src/types/checkout.ts` — Definisi tipe data TypeScript modul checkout & pengiriman.
+
+#### Rincian Pelaksanaan Task: PPL-17-03 — Mengembangkan Frontend Peringatan Stok Menipis
+
+- **Kode & WBS:** PPL-17-03 / 1.6.1.3
+- **Modul:** Modul 6 — Rule-Based System (Stok & Diskon)
+- **User Story Induk:** PPL-17A (Peringatan Stok Menipis, 5 SP)
+- **PIC:** Mohammad Jefri Yusuf
+- **Jadwal Pelaksanaan:** 12 Nov 2026 – 13 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna sistem peringatan stok menipis (`/officemsga/peringatan-stok`) pada panel admin penjual Masga Print Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Fitur mencakup pemantauan varian stiker yang berada di bawah ambang batas stok (`low_stock_threshold`), filter status (semua, belum dibaca, sudah dibaca), pencarian live berdasarkan nama produk stiker, aksi massal tandai dibaca, serta modal restok cepat (`PATCH /api/admin/products/{id}/variants/{variantId}/stock`) yang secara langsung menyinkronkan stok fisik bahan cetak.
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Daftar Peringatan Stok Menipis:** Mengambil dan menyajikan data dari `GET /api/admin/stock-alerts` dengan informasi lengkap: nama produk stiker, label varian ukuran, sisa stok tercatat, ambang batas minimum, tanggal peringatan, dan status dibaca. *(Status: Terpenuhi)*
+2. **Indikator Keparahan Stok (Severity Badges):** Menampilkan badge status kritis merah mencolok untuk varian dengan stok habis total (0 pcs) dan badge amber untuk stok menipis di bawah ambang batas. *(Status: Terpenuhi)*
+3. **Penyaringan & Pencarian Reaktif:** Filter tab status (Semua, Belum Dibaca, Sudah Dibaca), input pencarian teks live nama produk stiker, dan kontrol pagination jika data melebihi 25 item. *(Status: Terpenuhi)*
+4. **Tandai Telah Dibaca:** Mendukung penandaan satu peringatan (`PATCH /api/admin/stock-alerts/{id}/read`) dan penandaan seluruh peringatan belum dibaca secara massal (`PATCH /api/admin/stock-alerts/read-all`) dengan feedback notifikasi toast. *(Status: Terpenuhi)*
+5. **Modal Restok Cepat (Quick Restock):** Dialog interaktif modal untuk memperbarui stok varian (`PATCH /api/admin/products/{id}/variants/{variantId}/stock`) dilengkapi tombol pintasan preset (+25, +50, +100, +200 pcs) dan kalkulasi live stok akhir setelah ditambah. *(Status: Terpenuhi)*
+6. **Integrasi Sidebar & Dashboard Admin:** Menu navigasi baru "Peringatan Stok" pada `AdminSidebar.tsx` serta kartu ringkasan peringatan stok pada `AdminDashboardPage` (`/officemsga`) yang langsung menavigasikan admin ke halaman peringatan stok. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/officemsga/peringatan-stok/page.tsx` — Halaman utama manajemen peringatan stok menipis admin.
+- `src/components/admin/stock/StockAlertList.tsx` — Komponen daftar peringatan stok dengan pencarian dan filter status.
+- `src/components/admin/stock/StockAlertStats.tsx` — Komponen kartu metrik statistik peringatan stok (stok habis, menipis, belum dibaca, total).
+- `src/components/admin/stock/RestockModal.tsx` — Komponen modal dialog restok cepat varian produk stiker.
+- `src/services/stockAlertService.ts` — Lapisan service API peringatan stok (`GET /admin/stock-alerts`, `PATCH /admin/stock-alerts/{id}/read`, `PATCH /admin/stock-alerts/read-all`, `PATCH /admin/products/{id}/variants/{variantId}/stock`).
+- `src/types/stockAlert.ts` — Definisi tipe data TypeScript modul peringatan stok.
+- `src/components/admin/AdminSidebar.tsx` — Pembaruan navigasi menu sidebar admin untuk rute `/officemsga/peringatan-stok`.
+- `src/app/officemsga/page.tsx` — Integrasi tautan kartu dashboard ringkasan toko ke halaman peringatan stok.
+- `src/app/officemsga/produk/page.tsx` — Integrasi tautan kartu metrik produk stok menipis ke halaman peringatan stok.
+
+#### Rincian Pelaksanaan Task: PPL-09-03 — Mengembangkan Frontend Pembayaran
+
+- **Kode & WBS:** PPL-09-03 / 1.3.3.3
+- **Modul:** Modul 3 — Keranjang, Checkout & Pembayaran
+- **User Story Induk:** PPL-09A (Pembayaran QRIS & Virtual Account Sandbox, 8 SP)
+- **PIC (Penanggung Jawab):** Mohammad Jefri Yusuf (Frontend Developer)
+- **Jadwal Pelaksanaan:** 12 Nov 2026 – 13 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna halaman pembayaran pesanan (`/pembayaran/[orderId]`) pada aplikasi Masga Print Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Halaman ini menyediakan visualisasi status pembayaran dinamis (menunggu pembayaran, menunggu verifikasi, berhasil, batal/kadaluarsa), countdown timer real-time batas waktu pembayaran (24 jam), instruksi pembayaran QRIS lengkap dengan tautan Midtrans Snap redirect dan daftar e-wallet yang didukung, instruksi Virtual Account bank (BCA, BNI, Mandiri, BRI) dengan fitur salin nomor VA ke clipboard, ringkasan rincian pesanan dan ongkos kirim, serta tombol pengecekan status pembayaran manual secara reaktif melalui API backend (`GET /api/payment/status/{orderNumber}`).
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Banner Status Pembayaran & Countdown Timer:** Menampilkan banner status dengan kode warna dan ikon semantik (biru untuk menunggu pembayaran, kuning untuk verifikasi, hijau untuk berhasil, merah untuk batal). Menghitung sisa waktu pembayaran countdown timer (jam, menit, detik) secara presisi. *(Status: Terpenuhi)*
+2. **Instruksi Pembayaran QRIS:** Menampilkan panduan langkah pembayaran dompet digital (GoPay, OVO, DANA, ShopeePay, LinkAja) serta tombol interaktif untuk membuka jendela transaksi Midtrans Snap. *(Status: Terpenuhi)*
+3. **Instruksi Virtual Account Bank:** Menampilkan identitas bank tujuan (BCA, BNI, Mandiri, BRI), nomor VA yang jelas, tombol "Salin" nomor VA dengan umpan balik visual instan, serta panduan transfer via mobile banking. *(Status: Terpenuhi)*
+4. **Pengecekan Status Pembayaran (Reaktif):** Tombol "Cek Status Pembayaran" yang memanggil endpoint `GET /api/payment/status/{orderNumber}` secara langsung dan memperbarui status tampilan pesanan secara otomatis tanpa perlu me-reload halaman. *(Status: Terpenuhi)*
+5. **Ringkasan Pesanan & Pengiriman:** Menyajikan rincian item produk yang dipesan, penerima paket, alamat lengkap, kurir pilihan, subtotal, potongan diskon, dan total tagihan akhir. *(Status: Terpenuhi)*
+6. **Alur Checkout Terpadu:** Modal sukses pada halaman checkout (`/checkout`) langsung mengarahkan pembeli ke rute `/pembayaran/[orderId]` untuk mempermudah penyelesaian transaksi. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/pembayaran/[orderId]/page.tsx` — Halaman utama pembayaran pesanan pembeli dengan dynamic route parameter.
+- `src/features/payment/components/PaymentStatusBanner.tsx` — Komponen banner status pesanan & countdown timer pembayaran.
+- `src/features/payment/components/PaymentMethodCard.tsx` — Komponen kartu instruksi pembayaran QRIS dan Virtual Account per bank.
+- `src/features/payment/components/OrderSummaryCard.tsx` — Komponen kartu ringkasan produk pesanan, rincian biaya, dan data pengiriman.
+- `src/features/payment/components/CheckPaymentButton.tsx` — Komponen tombol pengecekan status transaksi pembayaran ke server.
+- `src/services/paymentService.ts` — Lapisan service API pembayaran (`GET /checkout/{id}`, `GET /payment/status/{orderNumber}`).
+- `src/types/payment.ts` — Definisi tipe data TypeScript modul pembayaran dan detail pesanan.
+- `src/features/checkout/components/OrderSuccessModal.tsx` — Pembaruan tautan tombol navigasi checkout langsung ke halaman pembayaran pesanan.
 
 ### Sprint 3 - Manajemen Pesanan: Pembeli & Penjual
 

@@ -124,18 +124,26 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Card 4: Peringatan Stok */}
-          <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-2">
+          <Link
+            href="/officemsga/peringatan-stok"
+            className="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-2 hover:border-red-300 hover:shadow-xs transition block group"
+          >
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#64748B]">Peringatan Stok</span>
-              <div className="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+              <span className="text-xs text-[#64748B] group-hover:text-red-700 font-semibold transition">
+                Peringatan Stok
+              </span>
+              <div className="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-100 transition">
                 <AlertTriangle className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl font-black text-[#0F172A]">
-              {productStats?.low_stock_products ?? 1} Bahan
+            <p className="text-2xl font-black text-[#0F172A] group-hover:text-red-600 transition">
+              {productStats?.low_stock_products ?? 0} Bahan
             </p>
-            <p className="text-[11px] text-red-600 font-medium">Stok bahan menipis</p>
-          </div>
+            <p className="text-[11px] text-red-600 font-medium flex items-center justify-between">
+              <span>Stok bahan menipis</span>
+              <span className="text-[10px] underline underline-offset-2">Buka Detail &rarr;</span>
+            </p>
+          </Link>
 
         </div>
 
