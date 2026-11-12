@@ -7,7 +7,6 @@ import {
   AlertCircle,
   CheckCircle2,
   Calendar,
-  Sparkles,
 } from 'lucide-react';
 import type { ShippingCourier, CourierOption, ShippingCalculationResult } from '@/types/checkout';
 
@@ -90,7 +89,6 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
   error,
 }) => {
   const currentCourierData = AVAILABLE_COURIERS.find((c) => c.code === selectedCourier) || AVAILABLE_COURIERS[0];
-  const isSameCity = destinationCity.trim().toLowerCase() === 'bandung';
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-md transition-shadow">
@@ -115,16 +113,6 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
           </span>
         </div>
       </div>
-
-      {/* Same City Discount Badge */}
-      {isSameCity && (
-        <div className="mb-4 bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center gap-2.5 text-emerald-800">
-          <Sparkles className="w-5 h-5 text-emerald-600 shrink-0" />
-          <p className="text-xs">
-            <span className="font-bold">Promo Pengiriman Sesama Bandung!</span> Anda mendapatkan potongan khusus ongkir hemat 20% langsung dari workshop.
-          </p>
-        </div>
-      )}
 
       {/* Holiday Warning Notice */}
       {calculationResult?.is_holiday && (
@@ -236,6 +224,9 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
                   <span className="text-[11px] text-slate-500 flex items-center sm:justify-end gap-1">
                     <Clock className="w-3 h-3 text-slate-400" />
                     Estimasi tiba: {calculationResult.estimated_days} hari kerja
+                  </span>
+                  <span className="text-[10px] text-slate-400 block sm:text-right mt-0.5">
+                    {calculationResult.provider === 'rajaongkir' ? 'Tarif dari RajaOngkir' : 'Estimasi tarif cadangan'}
                   </span>
                 </div>
               ) : error ? (

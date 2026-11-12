@@ -30,12 +30,14 @@ export interface ShippingCalculationResult {
   service: string;
   origin_city: string;
   destination_city: string;
+  destination_postal_code: string;
   weight_gram: number;
   estimated_cost: number;
   estimated_days: number;
   is_holiday: boolean;
   holiday_message?: string | null;
   note?: string | null;
+  provider: 'rajaongkir' | 'fallback';
 }
 
 export interface StoreCheckoutPayload {
@@ -47,7 +49,6 @@ export interface StoreCheckoutPayload {
   postal_code: string;
   courier: ShippingCourier;
   service: string;
-  shipping_cost?: number;
   note?: string | null;
   payment_method: PaymentMethod;
   payment_bank?: PaymentBank | null;

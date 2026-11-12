@@ -168,11 +168,10 @@ class RajaOngkirService
             }
 
             if (! $matched) {
-                $matched = $costs[0];
-                Log::warning('RajaOngkir: requested service not found, using first available', [
-                    'requested' => $requestedService,
-                    'used' => $matched['service'] ?? null,
-                ]);
+                return [
+                    'success' => false,
+                    'error' => 'Requested shipping service is not available for this route.',
+                ];
             }
 
             $costDetail = $matched['cost'][0] ?? null;
