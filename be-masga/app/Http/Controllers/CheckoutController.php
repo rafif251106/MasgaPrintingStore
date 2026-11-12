@@ -63,6 +63,30 @@ class CheckoutController extends Controller
             $totalWeight += (int) $variant->weight_gram * (int) $item->quantity;
         }
 
+        // Tarif dihitung ulang di server dari berat aktual keranjang. Jangan
+        // memakai nilai shipping_cost kiriman browser karena dapat diubah user.
+        $shippingQuote = $this->attemptRajaOngkir([
+            'origin_city' => 'Bandung',
+            'destination_city' => $validated['city'],
+            'weight_gram' => max(1, $totalWeight),
+            'courier' => $validated['courier'],
+            'service' => $validated['service'],
+        ]);
+
+        if ($shippingQuote['success']) {
+            $shippingCost = (float) $shippingQuote['estimated_cost'];
+            $validated['service'] = $shippingQuote['service'];
+        } else {
+            // Samakan fallback checkout dengan endpoint kalkulasi ongkir.
+            $rates = [
+                'jne' => [30000, 5000], 'pos' => [25000, 4000],
+                'anteraja' => [28000, 4500], 'sicepat' => [35000, 6000], 'jnt' => [27000, 4200],
+            ];
+            [$base, $perKg] = $rates[$validated['courier']] ?? $rates['jne'];
+            $shippingCost = ceil((($base + ($totalWeight / 1000 * $perKg)) *
+                (strtolower($validated['city']) === 'bandung' ? 0.8 : 1)) / 100) * 100;
+        }
+        $grandTotal = $subtotal + $shippingCost;
         $shippingCost = (float) ($validated['shipping_cost'] ?? 0);
         $grandTotal = max(0, round($subtotal - $discountTotal + $shippingCost, 2));
 
@@ -142,6 +166,11 @@ class CheckoutController extends Controller
                         'price' => (int) $item->variant->price,
                         'qty' => (int) $item->quantity,
                         'name' => $item->variant->product->name,
+                    ])->push([
+                        'id' => 'shipping',
+                        'price' => (int) $shippingCost,
+                        'qty' => 1,
+                        'name' => 'Ongkos kirim',
                     ])->toArray(),
                     'customer_details' => [
                         'first_name' => $validated['recipient_name'],
@@ -287,9 +316,11 @@ class CheckoutController extends Controller
                     'service' => $rajaResult['service'] ?? $validated['service'],
                     'origin_city' => $validated['origin_city'],
                     'destination_city' => $validated['destination_city'],
+                    'destination_postal_code' => $validated['destination_postal_code'],
                     'weight_gram' => $validated['weight_gram'],
                     'estimated_cost' => (float) $rajaResult['estimated_cost'],
                     'estimated_days' => $estimatedDays,
+                    'provider' => 'rajaongkir',
                     'is_holiday' => $isHoliday,
                     'holiday_message' => $holidayMessage,
                     'note' => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
@@ -311,6 +342,7 @@ class CheckoutController extends Controller
             Log::warning('RajaOngkir: falling back to internal calculation', [
                 'origin_city' => $validated['origin_city'],
                 'destination_city' => $validated['destination_city'],
+                'destination_postal_code' => $validated['destination_postal_code'],
                 'courier' => $validated['courier'],
                 'error' => $result['error'] ?? null,
             ]);
@@ -396,9 +428,11 @@ class CheckoutController extends Controller
                 'service' => $service,
                 'origin_city' => $validated['origin_city'],
                 'destination_city' => $validated['destination_city'],
+                'destination_postal_code' => $validated['destination_postal_code'],
                 'weight_gram' => $validated['weight_gram'],
                 'estimated_cost' => (float) $estimatedCost,
                 'estimated_days' => $deliveryDays,
+                'provider' => 'fallback',
                 'is_holiday' => $isHoliday,
                 'holiday_message' => $holidayMessage,
                 'note' => $isHoliday ? 'Estimasi pengiriman dapat mengalami keterlambatan karena libur.' : null,
