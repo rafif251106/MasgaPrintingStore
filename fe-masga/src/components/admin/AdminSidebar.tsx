@@ -17,6 +17,7 @@ import {
   X,
   Store,
   ChevronRight,
+  AlertTriangle,
 } from 'lucide-react';
 
 interface NavItem {
@@ -37,6 +38,11 @@ const NAV_ITEMS: NavItem[] = [
     name: 'Kelola Produk',
     href: '/officemsga/produk',
     icon: Package,
+  },
+  {
+    name: 'Peringatan Stok',
+    href: '/officemsga/peringatan-stok',
+    icon: AlertTriangle,
   },
   {
     name: 'Pesanan Masuk',
