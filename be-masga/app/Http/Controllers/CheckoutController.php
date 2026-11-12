@@ -52,11 +52,14 @@ class CheckoutController extends Controller
 
         $cartItems = $cart->items()->with(['variant'])->get();
 
-        $subtotal = 0;
+        $discountService = app(\App\Services\DiscountService::class);
+        $cartCalculation = $discountService->calculateCart($cart);
+        $subtotal = $cartCalculation['subtotal'];
+        $discountTotal = $cartCalculation['discount_total'];
+
         $totalWeight = 0;
         foreach ($cartItems as $item) {
             $variant = $item->variant;
-            $subtotal += (float) $variant->price * (int) $item->quantity;
             $totalWeight += (int) $variant->weight_gram * (int) $item->quantity;
         }
 
@@ -84,6 +87,8 @@ class CheckoutController extends Controller
                 (strtolower($validated['city']) === 'bandung' ? 0.8 : 1)) / 100) * 100;
         }
         $grandTotal = $subtotal + $shippingCost;
+        $shippingCost = (float) ($validated['shipping_cost'] ?? 0);
+        $grandTotal = max(0, round($subtotal - $discountTotal + $shippingCost, 2));
 
         $setting = StoreSetting::first();
         $autoCancelHours = $setting?->auto_cancel_hours ?? 24;
@@ -97,7 +102,7 @@ class CheckoutController extends Controller
         $paymentMethod = $validated['payment_method'];
 
         DB::transaction(function () use (
-            $user, $validated, $cartItems, $cart, $subtotal, $shippingCost,
+            $user, $validated, $cartItems, $cartCalculation, $cart, $subtotal, $discountTotal, $shippingCost,
             $grandTotal, $orderNumber, $expiresAt, $totalWeight, &$order, &$paymentData, &$midtransResult, &$paymentMethod
         ) {
             $order = Order::create([
@@ -107,27 +112,28 @@ class CheckoutController extends Controller
                 'is_processed' => false,
                 'note' => $validated['note'] ?? null,
                 'subtotal' => $subtotal,
-                'discount_total' => 0,
+                'discount_total' => $discountTotal,
                 'shipping_cost' => $shippingCost,
                 'grand_total' => $grandTotal,
                 'expires_at' => $expiresAt,
             ]);
 
-            foreach ($cartItems as $cartItem) {
-                $variant = $cartItem->variant;
+            foreach ($cartCalculation['items'] as $itemData) {
+                $variant = $cartItems->firstWhere('id', $itemData['id'])->variant;
+                $pricing = $itemData['pricing'];
                 OrderItem::create([
                     'order_id' => $order->id,
                     'variant_id' => $variant->id,
                     'product_name' => $variant->product->name,
                     'size_label' => $variant->size_label,
-                    'design_type' => $cartItem->design_type,
-                    'design_template_id' => $cartItem->design_template_id,
-                    'design_file_id' => $cartItem->design_file_id,
-                    'quantity' => $cartItem->quantity,
+                    'design_type' => $itemData['design_type'],
+                    'design_template_id' => $itemData['design_template_id'],
+                    'design_file_id' => $itemData['design_file_id'],
+                    'quantity' => $itemData['quantity'],
                     'unit_price' => $variant->price,
                     'unit_cost' => $variant->cost_price,
-                    'discount_amount' => 0,
-                    'subtotal' => (float) $variant->price * (int) $cartItem->quantity,
+                    'discount_amount' => $pricing['discount_amount'],
+                    'subtotal' => $pricing['final_subtotal'],
                 ]);
             }
 
