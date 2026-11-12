@@ -138,10 +138,10 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ orderResul
         {/* Navigation Links */}
         <div className="space-y-2">
           <Link
-            href="/account"
+            href={`/pembayaran/${orderResult.order_id}`}
             className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-all flex items-center justify-center gap-2"
           >
-            <span>Lihat Riwayat Pesanan Saya</span>
+            <span>Buka Halaman Pembayaran</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
 
