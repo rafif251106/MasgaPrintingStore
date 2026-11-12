@@ -92,7 +92,7 @@ export default function CheckoutPage() {
         if (addrs.length > 0) {
           const defaultAddr = addrs.find((a) => a.is_default) || addrs[0];
           setSelectedAddressId(defaultAddr.id);
-          setIsManualAddressMode(false);
+          setIsManualAddressMode(true);
           setAddressData({
             recipient_name: defaultAddr.recipient_name,
             recipient_phone: defaultAddr.phone,
