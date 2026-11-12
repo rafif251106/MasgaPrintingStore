@@ -318,8 +318,8 @@ Mengembangkan antarmuka pengguna halaman Kelola Produk Admin (`/officemsga/produ
 | 50 | 1.3.2.5 | PPL-08-05 | Menguji Checkout, Catatan & Ongkos Kirim | Tinggi | 1 | 13 Nov 2026 | 13 Nov 2026 | Moh. Rafif Zaki |
 | 51 | 1.3.3.1 | PPL-09-01 | Mendesain UI/UX Pembayaran | Tinggi | 2 | 10 Nov 2026 | 11 Nov 2026 | Moh Nashrun Yasir |
 | 52 | 1.3.3.2 | PPL-09-02 | Mengembangkan Backend & API Pembayaran | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
-| 53 | 1.3.3.3 | PPL-09-03 | Mengintegrasikan Database Pembayaran | Tinggi | 1 | 12 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
-| 54 | 1.3.3.4 | PPL-09-04 | Mengembangkan Frontend Pembayaran | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Moh Nashrun Yasir |
+| 53 | 1.3.3.3 | PPL-09-03 | Mengembangkan Frontend Pembayaran | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Mohammad Jefri Yusuf |
+| 54 | 1.3.3.4 | PPL-09-04 | Mengintegrasikan Database Pembayaran | Tinggi | 1 | 12 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
 | 55 | 1.3.3.5 | PPL-09-05 | Menguji Pembayaran | Tinggi | 1 | 14 Nov 2026 | 14 Nov 2026 | Moh. Rafif Zaki |
 | 56 | 1.6.1.1 | PPL-17-01 | Mendesain UI/UX Peringatan Stok Menipis | Tinggi | 1 | 11 Nov 2026 | 11 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 57 | 1.6.1.2 | PPL-17-02 | Mengembangkan Backend & API Peringatan Stok Menipis | Tinggi | 2 | 11 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
@@ -396,6 +396,36 @@ Mengembangkan antarmuka pengguna sistem peringatan stok menipis (`/officemsga/pe
 - `src/components/admin/AdminSidebar.tsx` — Pembaruan navigasi menu sidebar admin untuk rute `/officemsga/peringatan-stok`.
 - `src/app/officemsga/page.tsx` — Integrasi tautan kartu dashboard ringkasan toko ke halaman peringatan stok.
 - `src/app/officemsga/produk/page.tsx` — Integrasi tautan kartu metrik produk stok menipis ke halaman peringatan stok.
+
+#### Rincian Pelaksanaan Task: PPL-09-03 — Mengembangkan Frontend Pembayaran
+
+- **Kode & WBS:** PPL-09-03 / 1.3.3.3
+- **Modul:** Modul 3 — Keranjang, Checkout & Pembayaran
+- **User Story Induk:** PPL-09A (Pembayaran QRIS & Virtual Account Sandbox, 8 SP)
+- **PIC (Penanggung Jawab):** Mohammad Jefri Yusuf (Frontend Developer)
+- **Jadwal Pelaksanaan:** 12 Nov 2026 – 13 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna halaman pembayaran pesanan (`/pembayaran/[orderId]`) pada aplikasi Masga Print Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Halaman ini menyediakan visualisasi status pembayaran dinamis (menunggu pembayaran, menunggu verifikasi, berhasil, batal/kadaluarsa), countdown timer real-time batas waktu pembayaran (24 jam), instruksi pembayaran QRIS lengkap dengan tautan Midtrans Snap redirect dan daftar e-wallet yang didukung, instruksi Virtual Account bank (BCA, BNI, Mandiri, BRI) dengan fitur salin nomor VA ke clipboard, ringkasan rincian pesanan dan ongkos kirim, serta tombol pengecekan status pembayaran manual secara reaktif melalui API backend (`GET /api/payment/status/{orderNumber}`).
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Banner Status Pembayaran & Countdown Timer:** Menampilkan banner status dengan kode warna dan ikon semantik (biru untuk menunggu pembayaran, kuning untuk verifikasi, hijau untuk berhasil, merah untuk batal). Menghitung sisa waktu pembayaran countdown timer (jam, menit, detik) secara presisi. *(Status: Terpenuhi)*
+2. **Instruksi Pembayaran QRIS:** Menampilkan panduan langkah pembayaran dompet digital (GoPay, OVO, DANA, ShopeePay, LinkAja) serta tombol interaktif untuk membuka jendela transaksi Midtrans Snap. *(Status: Terpenuhi)*
+3. **Instruksi Virtual Account Bank:** Menampilkan identitas bank tujuan (BCA, BNI, Mandiri, BRI), nomor VA yang jelas, tombol "Salin" nomor VA dengan umpan balik visual instan, serta panduan transfer via mobile banking. *(Status: Terpenuhi)*
+4. **Pengecekan Status Pembayaran (Reaktif):** Tombol "Cek Status Pembayaran" yang memanggil endpoint `GET /api/payment/status/{orderNumber}` secara langsung dan memperbarui status tampilan pesanan secara otomatis tanpa perlu me-reload halaman. *(Status: Terpenuhi)*
+5. **Ringkasan Pesanan & Pengiriman:** Menyajikan rincian item produk yang dipesan, penerima paket, alamat lengkap, kurir pilihan, subtotal, potongan diskon, dan total tagihan akhir. *(Status: Terpenuhi)*
+6. **Alur Checkout Terpadu:** Modal sukses pada halaman checkout (`/checkout`) langsung mengarahkan pembeli ke rute `/pembayaran/[orderId]` untuk mempermudah penyelesaian transaksi. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/pembayaran/[orderId]/page.tsx` — Halaman utama pembayaran pesanan pembeli dengan dynamic route parameter.
+- `src/features/payment/components/PaymentStatusBanner.tsx` — Komponen banner status pesanan & countdown timer pembayaran.
+- `src/features/payment/components/PaymentMethodCard.tsx` — Komponen kartu instruksi pembayaran QRIS dan Virtual Account per bank.
+- `src/features/payment/components/OrderSummaryCard.tsx` — Komponen kartu ringkasan produk pesanan, rincian biaya, dan data pengiriman.
+- `src/features/payment/components/CheckPaymentButton.tsx` — Komponen tombol pengecekan status transaksi pembayaran ke server.
+- `src/services/paymentService.ts` — Lapisan service API pembayaran (`GET /checkout/{id}`, `GET /payment/status/{orderNumber}`).
+- `src/types/payment.ts` — Definisi tipe data TypeScript modul pembayaran dan detail pesanan.
+- `src/features/checkout/components/OrderSuccessModal.tsx` — Pembaruan tautan tombol navigasi checkout langsung ke halaman pembayaran pesanan.
 
 ### Sprint 3 - Manajemen Pesanan: Pembeli & Penjual
 
