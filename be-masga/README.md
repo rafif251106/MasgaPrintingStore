@@ -290,3 +290,68 @@ Semua endpoint memerlukan Bearer token pembeli melalui middleware `auth:sanctum`
 - **`tests/Feature/DesignFileTest.php`**: 9 skenario pengujian unggah PNG/PDF, validasi format dan ukuran, kepemilikan file, penghapusan, serta proteksi file yang dipakai keranjang.
 - **`tests/Feature/CatalogTest.php`**: Menambahkan pengujian harga varian dan aturan unggah desain custom pada detail produk.
 - **Hasil Pengujian**: 79 tests, 374 assertions, **0 errors, 0 failures (100% Passed)**.
+
+
+---
+
+## Spesifikasi Arsitektur: Automatic Discount Engine
+
+Dokumen spesifikasi teknis lengkap untuk **High-Throughput Automatic Discount Engine** tersedia di:
+- **Dokumen Desain Sistem:** [`docs/AUTOMATIC_DISCOUNT_ENGINE_SPEC.md`](../docs/AUTOMATIC_DISCOUNT_ENGINE_SPEC.md)
+
+### Ringkasan Endpoint API Engine Diskon
+
+#### 1. Modul Publik & Keranjang Belanja (Customer API)
+| Method | Endpoint | Auth | Deskripsi |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/v1/discounts/evaluate-cart` | Bearer Token | Evaluasi diskon terbaik (Best-Price) secara otomatis pada keranjang belanja |
+| `POST` | `/api/v1/discounts/validate-coupon` | Bearer Token | Cek validitas kupon spesifik terhadap keranjang belanja aktif |
+| `GET`  | `/api/v1/discounts/active-promotions`| Public / Optional | Menampilkan katalog promosi aktif yang sedang berlangsung |
+| `POST` | `/api/v1/discounts/reserve-quota` | Bearer Token | Mengunci kuota diskon (lease 15 menit) saat pembuatan checkout pesanan |
+
+#### 2. Modul Manajemen Promosi Admin (Admin API)
+| Method | Endpoint | Auth | Deskripsi |
+| :--- | :--- | :--- | :--- |
+| `GET`    | `/api/v1/admin/promotions` | Admin Bearer | Daftar seluruh promosi dengan filter status, tipe, dan pagination |
+| `POST`   | `/api/v1/admin/promotions` | Admin Bearer | Buat promosi baru beserta dynamic conditions dan tiering rules |
+| `GET`    | `/api/v1/admin/promotions/{id}` | Admin Bearer | Detail konfigurasi dan statistik promosi |
+| `PUT`    | `/api/v1/admin/promotions/{id}` | Admin Bearer | Update konfigurasi promosi dan sinkronisasi cache Redis |
+| `PATCH`  | `/api/v1/admin/promotions/{id}/toggle-status` | Admin Bearer | Toggle status aktif/non-aktif promosi instan |
+| `DELETE` | `/api/v1/admin/promotions/{id}` | Admin Bearer | Soft delete promosi dan evict dari in-memory cache |
+| `GET`    | `/api/v1/admin/promotions/{id}/usage-report` | Admin Bearer | Laporan analitik penggunaan, conversion, dan total subsidi promo |
+
+
+---
+
+## PPL-18-02: Mengembangkan Backend & API Diskon Otomatis
+
+Modul backend API untuk pengelolaan aturan diskon otomatis (*Discount Rules*) per produk oleh admin/penjual, serta kalkulasi otomatis diskon keranjang belanja dan checkout dengan prinsip *Best-Price Guarantee*.
+
+### Ringkasan Implementasi
+
+#### 1. Core Logic & Service Diskon Otomatis
+- **`app/Services/DiscountService.php`**:
+  - `calculateForVariant(ProductVariant $variant, int $quantity)`: Evaluasi otomatis seluruh aturan diskon aktif pada produk (`min_quantity` & `min_order_amount`), mendukung diskon bertipe persentase (`percentage`) dan potongan nominal tetap (`fixed`).
+  - **Prinsip Best-Price**: Jika terdapat lebih dari 1 aturan yang terpenuhi, sistem otomatis memilih aturan dengan nominal penghematan terbesar bagi pembeli.
+  - `calculateCart(Cart $cart)`: Menghitung rincian diskon per baris item serta kalkulasi agregat keranjang belanja (`subtotal`, `discount_total`, `grand_total`).
+
+#### 2. Integrasi Keranjang & Checkout
+- **`app/Http/Controllers/CartController.php`**:
+  - Endpoint `GET /api/cart` otomatis menyertakan kalkulasi diskon per item (`pricing`) dan ringkasan subtotal, potongan diskon, serta grand total keranjang belanja.
+- **`app/Http/Controllers/CheckoutController.php`**:
+  - Endpoint `POST /api/checkout` otomatis memotong nilai `discount_total` pada `orders` serta mencatat `discount_amount` pada masing-masing item di `order_items`.
+- **`app/Support/ProductPresenter.php` & `app/Http/Controllers/ProductController.php`**:
+  - Endpoint `GET /api/products/{id}` menyertakan daftar aturan diskon aktif produk (`discount_rules`) sehingga frontend dapat menampilkan harga coret dan badge promo otomatis.
+
+#### 3. Endpoint Manajemen Aturan Diskon Admin (`routes/api.php`)
+Memerlukan Bearer token admin (`auth:sanctum` + role `penjual`):
+- `GET /api/admin/products/{productId}/discount-rules` - Menampilkan daftar aturan diskon suatu produk.
+- `POST /api/admin/products/{productId}/discount-rules` - Membuat aturan diskon baru untuk produk.
+- `GET /api/admin/discount-rules/{id}` - Menampilkan detail satu aturan diskon.
+- `PUT/PATCH /api/admin/discount-rules/{id}` - Memperbarui nama, syarat kondisi, dan nilai diskon.
+- `DELETE /api/admin/discount-rules/{id}` - Menghapus aturan diskon.
+- `PATCH /api/admin/discount-rules/{id}/toggle-active` - Mengaktifkan/menonaktifkan aturan diskon.
+
+#### 4. Pengujian Otomatis (Testing)
+- **`tests/Feature/DiscountRuleTest.php`**: 8 skenario pengujian komprehensif (proteksi hak akses guest & buyer, validasi persentase > 100%, CRUD admin, toggle active, evaluasi kondisi kuantitas & nominal belanja, penentuan diskon terbaik / best-price, respons keranjang belanja dengan diskon otomatis, dan pemotongan total pada pesanan checkout).
+- **Hasil Pengujian Keseluruhan**: 154 tests, 646 assertions, **0 errors, 0 failures (100% Passed)**.

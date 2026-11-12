@@ -94,12 +94,28 @@ class ProductPresenter
             ? $product->designTemplates
             : collect();
 
+        $discountRules = $product->relationLoaded('discountRules')
+            ? $product->discountRules->where('is_active', true)
+            : collect();
+
         $data['design_types'] = $templates->isEmpty()
             ? ['custom']
             : ['template', 'custom'];
 
         $data['design_templates'] = $templates
             ->map(fn (DesignTemplate $template) => self::template($template))
+            ->values()
+            ->all();
+
+        $data['discount_rules'] = $discountRules
+            ->map(fn ($r) => [
+                'id'              => $r->id,
+                'name'            => $r->name,
+                'condition_type'  => $r->condition_type,
+                'condition_value' => (float) $r->condition_value,
+                'discount_type'   => $r->discount_type,
+                'discount_value'  => (float) $r->discount_value,
+            ])
             ->values()
             ->all();
 

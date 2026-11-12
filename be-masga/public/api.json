@@ -894,16 +894,37 @@
                                                     "const": "Item keranjang berhasil diambil."
                                                 },
                                                 "data": {
-                                                    "type": "array",
-                                                    "items": {
-                                                        "$ref": "#/components/schemas/CartItem"
-                                                    }
+                                                    "type": "string"
+                                                },
+                                                "summary": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "subtotal": {
+                                                            "type": "string"
+                                                        },
+                                                        "discount_total": {
+                                                            "type": "string"
+                                                        },
+                                                        "grand_total": {
+                                                            "type": "string"
+                                                        },
+                                                        "has_discount": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "subtotal",
+                                                        "discount_total",
+                                                        "grand_total",
+                                                        "has_discount"
+                                                    ]
                                                 }
                                             },
                                             "required": [
                                                 "status",
                                                 "message",
-                                                "data"
+                                                "data",
+                                                "summary"
                                             ]
                                         },
                                         {
@@ -924,12 +945,39 @@
                                                     },
                                                     "minItems": 0,
                                                     "maxItems": 0
+                                                },
+                                                "summary": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "subtotal": {
+                                                            "type": "number",
+                                                            "const": 0
+                                                        },
+                                                        "discount_total": {
+                                                            "type": "number",
+                                                            "const": 0
+                                                        },
+                                                        "grand_total": {
+                                                            "type": "number",
+                                                            "const": 0
+                                                        },
+                                                        "has_discount": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "subtotal",
+                                                        "discount_total",
+                                                        "grand_total",
+                                                        "has_discount"
+                                                    ]
                                                 }
                                             },
                                             "required": [
                                                 "status",
                                                 "message",
-                                                "data"
+                                                "data",
+                                                "summary"
                                             ]
                                         }
                                     ]
@@ -1812,9 +1860,7 @@
                                                     "type": "string",
                                                     "const": "belum_bayar"
                                                 },
-                                                "grand_total": {
-                                                    "type": "number"
-                                                },
+                                                "grand_total": {},
                                                 "expires_at": {
                                                     "type": "string"
                                                 },
@@ -1824,9 +1870,7 @@
                                                         "method": {
                                                             "type": "string"
                                                         },
-                                                        "amount": {
-                                                            "type": "number"
-                                                        },
+                                                        "amount": {},
                                                         "status": {
                                                             "type": "string",
                                                             "const": "pending"
@@ -2695,6 +2739,938 @@
                                         "message": {
                                             "type": "string",
                                             "const": "File desain tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/admin/products/{productId}/discount-rules": {
+            "get": {
+                "operationId": "discountRule.index",
+                "summary": "GET /api/admin/products/{productId}/discount-rules\nMenampilkan semua aturan diskon milik suatu produk",
+                "tags": [
+                    "DiscountRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Daftar aturan diskon produk berhasil diambil."
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "product_id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "condition_type": {
+                                                        "type": "string"
+                                                    },
+                                                    "condition_value": {
+                                                        "type": "number"
+                                                    },
+                                                    "discount_type": {
+                                                        "type": "string"
+                                                    },
+                                                    "discount_value": {
+                                                        "type": "number"
+                                                    },
+                                                    "is_active": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "created_at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "product": {
+                                                        "type": [
+                                                            "object",
+                                                            "null"
+                                                        ],
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "integer"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name"
+                                                        ]
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "product_id",
+                                                    "name",
+                                                    "condition_type",
+                                                    "condition_value",
+                                                    "discount_type",
+                                                    "discount_value",
+                                                    "is_active",
+                                                    "created_at",
+                                                    "product"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Produk tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "discountRule.store",
+                "summary": "POST /api/admin/products/{productId}/discount-rules\nMenambahkan aturan diskon baru untuk produk",
+                "tags": [
+                    "DiscountRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreDiscountRuleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon otomatis berhasil ditambahkan."
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "product_id": {
+                                                    "type": "integer"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "condition_type": {
+                                                    "type": "string"
+                                                },
+                                                "condition_value": {
+                                                    "type": "number"
+                                                },
+                                                "discount_type": {
+                                                    "type": "string"
+                                                },
+                                                "discount_value": {
+                                                    "type": "number"
+                                                },
+                                                "is_active": {
+                                                    "type": "boolean"
+                                                },
+                                                "created_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "product": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "name": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "name"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "product_id",
+                                                "name",
+                                                "condition_type",
+                                                "condition_value",
+                                                "discount_type",
+                                                "discount_value",
+                                                "is_active",
+                                                "created_at",
+                                                "product"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Produk tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/admin/discount-rules/{id}": {
+            "get": {
+                "operationId": "discountRule.show",
+                "summary": "GET /api/admin/discount-rules/{id}\nMenampilkan detail satu aturan diskon",
+                "tags": [
+                    "DiscountRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Detail aturan diskon berhasil diambil."
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "product_id": {
+                                                    "type": "integer"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "condition_type": {
+                                                    "type": "string"
+                                                },
+                                                "condition_value": {
+                                                    "type": "number"
+                                                },
+                                                "discount_type": {
+                                                    "type": "string"
+                                                },
+                                                "discount_value": {
+                                                    "type": "number"
+                                                },
+                                                "is_active": {
+                                                    "type": "boolean"
+                                                },
+                                                "created_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "product": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "name": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "name"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "product_id",
+                                                "name",
+                                                "condition_type",
+                                                "condition_value",
+                                                "discount_type",
+                                                "discount_value",
+                                                "is_active",
+                                                "created_at",
+                                                "product"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "admin.discountRule.update_71",
+                "summary": "PUT/PATCH /api/admin/discount-rules/{id}\nMemperbarui aturan diskon",
+                "tags": [
+                    "DiscountRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateDiscountRuleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon berhasil diperbarui."
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "product_id": {
+                                                    "type": "integer"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "condition_type": {
+                                                    "type": "string"
+                                                },
+                                                "condition_value": {
+                                                    "type": "number"
+                                                },
+                                                "discount_type": {
+                                                    "type": "string"
+                                                },
+                                                "discount_value": {
+                                                    "type": "number"
+                                                },
+                                                "is_active": {
+                                                    "type": "boolean"
+                                                },
+                                                "created_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "product": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "name": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "name"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "product_id",
+                                                "name",
+                                                "condition_type",
+                                                "condition_value",
+                                                "discount_type",
+                                                "discount_value",
+                                                "is_active",
+                                                "created_at",
+                                                "product"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "admin.discountRule.update_72",
+                "summary": "PUT/PATCH /api/admin/discount-rules/{id}\nMemperbarui aturan diskon",
+                "tags": [
+                    "DiscountRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateDiscountRuleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon berhasil diperbarui."
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "product_id": {
+                                                    "type": "integer"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "condition_type": {
+                                                    "type": "string"
+                                                },
+                                                "condition_value": {
+                                                    "type": "number"
+                                                },
+                                                "discount_type": {
+                                                    "type": "string"
+                                                },
+                                                "discount_value": {
+                                                    "type": "number"
+                                                },
+                                                "is_active": {
+                                                    "type": "boolean"
+                                                },
+                                                "created_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "product": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "name": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "name"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "product_id",
+                                                "name",
+                                                "condition_type",
+                                                "condition_value",
+                                                "discount_type",
+                                                "discount_value",
+                                                "is_active",
+                                                "created_at",
+                                                "product"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "discountRule.destroy",
+                "summary": "DELETE /api/admin/discount-rules/{id}\nMenghapus aturan diskon",
+                "tags": [
+                    "DiscountRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon berhasil dihapus."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/admin/discount-rules/{id}/toggle-active": {
+            "patch": {
+                "operationId": "discountRule.toggleActive",
+                "summary": "PATCH /api/admin/discount-rules/{id}/toggle-active\nMengaktifkan atau menonaktifkan aturan diskon",
+                "tags": [
+                    "DiscountRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Status aktif aturan diskon berhasil diubah."
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "product_id": {
+                                                    "type": "integer"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "condition_type": {
+                                                    "type": "string"
+                                                },
+                                                "condition_value": {
+                                                    "type": "number"
+                                                },
+                                                "discount_type": {
+                                                    "type": "string"
+                                                },
+                                                "discount_value": {
+                                                    "type": "number"
+                                                },
+                                                "is_active": {
+                                                    "type": "boolean"
+                                                },
+                                                "created_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "product": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "name": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "name"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "product_id",
+                                                "name",
+                                                "condition_type",
+                                                "condition_value",
+                                                "discount_type",
+                                                "discount_value",
+                                                "is_active",
+                                                "created_at",
+                                                "product"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon tidak ditemukan."
                                         }
                                     },
                                     "required": [
@@ -4252,6 +5228,78 @@
                                                         }
                                                     ]
                                                 },
+                                                "discount_rules": {
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "condition_type": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "condition_value": {
+                                                                        "type": "number"
+                                                                    },
+                                                                    "discount_type": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "discount_value": {
+                                                                        "type": "number"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "name",
+                                                                    "condition_type",
+                                                                    "condition_value",
+                                                                    "discount_type",
+                                                                    "discount_value"
+                                                                ]
+                                                            }
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "condition_type": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "condition_value": {
+                                                                        "type": "number"
+                                                                    },
+                                                                    "discount_type": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "discount_value": {
+                                                                        "type": "number"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "name",
+                                                                    "condition_type",
+                                                                    "condition_value",
+                                                                    "discount_type",
+                                                                    "discount_value"
+                                                                ]
+                                                            }
+                                                        }
+                                                    ]
+                                                },
                                                 "design_upload": {
                                                     "type": "object",
                                                     "properties": {
@@ -4516,6 +5564,7 @@
                                                 "created_at",
                                                 "updated_at",
                                                 "design_types",
+                                                "discount_rules",
                                                 "design_upload",
                                                 "related_products"
                                             ]
@@ -9572,12 +10621,6 @@
                     "district": {
                         "type": "string"
                     },
-                    "sub_district": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
                     "postal_code": {
                         "type": "string"
                     },
@@ -9598,6 +10641,12 @@
                     },
                     "is_default": {
                         "type": "boolean"
+                    },
+                    "sub_district": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
                     },
                     "created_at": {
                         "type": [
@@ -9623,12 +10672,12 @@
                     "province",
                     "city",
                     "district",
-                    "sub_district",
                     "postal_code",
                     "full_address",
                     "latitude",
                     "longitude",
                     "is_default",
+                    "sub_district",
                     "created_at",
                     "updated_at"
                 ],
@@ -10099,6 +11148,48 @@
                 ],
                 "title": "StoreDesignTemplateRequest"
             },
+            "StoreDiscountRuleRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "condition_type": {
+                        "type": "string",
+                        "enum": [
+                            "min_order_amount",
+                            "min_quantity"
+                        ]
+                    },
+                    "condition_value": {
+                        "type": "number",
+                        "minimum": 0.01
+                    },
+                    "discount_type": {
+                        "type": "string",
+                        "enum": [
+                            "percentage",
+                            "fixed"
+                        ]
+                    },
+                    "discount_value": {
+                        "type": "number",
+                        "minimum": 0.01
+                    },
+                    "is_active": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "name",
+                    "condition_type",
+                    "condition_value",
+                    "discount_type",
+                    "discount_value"
+                ],
+                "title": "StoreDiscountRuleRequest"
+            },
             "StoreProductRequest": {
                 "type": "object",
                 "properties": {
@@ -10402,6 +11493,41 @@
                 },
                 "title": "UpdateDesignTemplateRequest"
             },
+            "UpdateDiscountRuleRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "condition_type": {
+                        "type": "string",
+                        "enum": [
+                            "min_order_amount",
+                            "min_quantity"
+                        ]
+                    },
+                    "condition_value": {
+                        "type": "number",
+                        "minimum": 0.01
+                    },
+                    "discount_type": {
+                        "type": "string",
+                        "enum": [
+                            "percentage",
+                            "fixed"
+                        ]
+                    },
+                    "discount_value": {
+                        "type": "number",
+                        "minimum": 0.01
+                    },
+                    "is_active": {
+                        "type": "boolean"
+                    }
+                },
+                "title": "UpdateDiscountRuleRequest"
+            },
             "UpdateOrderNoteRequest": {
                 "type": "object",
                 "properties": {
@@ -10669,13 +11795,6 @@
                     "email": {
                         "type": "string"
                     },
-                    "email_verified_at": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "format": "date-time"
-                    },
                     "google_id": {
                         "type": [
                             "string",
@@ -10686,12 +11805,6 @@
                         "type": "string"
                     },
                     "phone": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "profile_photo_path": {
                         "type": [
                             "string",
                             "null"
@@ -10713,20 +11826,33 @@
                             "null"
                         ],
                         "format": "date-time"
+                    },
+                    "profile_photo_path": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "email_verified_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
                     }
                 },
                 "required": [
                     "id",
                     "name",
                     "email",
-                    "email_verified_at",
                     "google_id",
                     "auth_provider",
                     "phone",
-                    "profile_photo_path",
                     "role",
                     "created_at",
-                    "updated_at"
+                    "updated_at",
+                    "profile_photo_path",
+                    "email_verified_at"
                 ],
                 "title": "User"
             },

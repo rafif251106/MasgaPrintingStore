@@ -25,15 +25,28 @@ class CartController extends Controller
                 'status'  => 'success',
                 'message' => 'Keranjang belanja kosong.',
                 'data'    => [],
+                'summary' => [
+                    'subtotal'       => 0.0,
+                    'discount_total' => 0.0,
+                    'grand_total'    => 0.0,
+                    'has_discount'   => false,
+                ],
             ]);
         }
 
-        $items = $cart->items()->with(['variant.product', 'designTemplate', 'designFile'])->get();
+        $discountService = app(\App\Services\DiscountService::class);
+        $cartData = $discountService->calculateCart($cart);
 
         return response()->json([
             'status'  => 'success',
             'message' => 'Item keranjang berhasil diambil.',
-            'data'    => $items,
+            'data'    => $cartData['items'],
+            'summary' => [
+                'subtotal'       => $cartData['subtotal'],
+                'discount_total' => $cartData['discount_total'],
+                'grand_total'    => $cartData['grand_total'],
+                'has_discount'   => $cartData['has_discount'],
+            ],
         ]);
     }
 

@@ -105,6 +105,8 @@ class ProductController extends Controller
                 'designTemplates' => fn ($templates) => $templates
                     ->where('is_active', true)
                     ->orderBy('name'),
+                'discountRules' => fn ($rules) => $rules
+                    ->where('is_active', true),
             ])
             ->find($id);
 

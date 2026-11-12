@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\DiscountRuleController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\StockAlertController;
 use App\Http\Controllers\Auth\AuthController;
@@ -186,4 +187,17 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::get('stock-alerts', [StockAlertController::class, 'index']);
     Route::patch('stock-alerts/{id}/read', [StockAlertController::class, 'markRead'])->whereNumber('id');
     Route::patch('stock-alerts/read-all', [StockAlertController::class, 'markAllRead']);
+
+    /*
+    |------------------------------------------------------------------
+    | Automatic Discount Rules Routes (PPL-18: Diskon Otomatis)
+    |------------------------------------------------------------------
+    */
+    Route::get('products/{productId}/discount-rules', [DiscountRuleController::class, 'index'])->whereNumber('productId');
+    Route::post('products/{productId}/discount-rules', [DiscountRuleController::class, 'store'])->whereNumber('productId');
+    Route::get('discount-rules/{id}', [DiscountRuleController::class, 'show'])->whereNumber('id');
+    Route::put('discount-rules/{id}', [DiscountRuleController::class, 'update'])->whereNumber('id');
+    Route::patch('discount-rules/{id}', [DiscountRuleController::class, 'update'])->whereNumber('id');
+    Route::delete('discount-rules/{id}', [DiscountRuleController::class, 'destroy'])->whereNumber('id');
+    Route::patch('discount-rules/{id}/toggle-active', [DiscountRuleController::class, 'toggleActive'])->whereNumber('id');
 });
