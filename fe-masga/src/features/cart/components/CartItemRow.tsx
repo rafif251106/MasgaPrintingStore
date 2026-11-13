@@ -38,9 +38,24 @@ export default function CartItemRow({
   const availableStock = item.variant?.stock ?? 99;
 
   const unitPrice =
-    item.unit_price ??
-    (item.variant?.price !== undefined ? Number(item.variant.price) : 0);
-  const subtotal = unitPrice * item.quantity;
+  item.unit_price ??
+  (item.variant?.price !== undefined ? Number(item.variant.price) : 0);
+
+const originalUnitPrice =
+  item.pricing?.original_unit_price ?? unitPrice;
+
+const discountedUnitPrice =
+  item.pricing?.discounted_unit_price ?? unitPrice;
+
+const subtotal =
+  item.pricing?.final_subtotal ?? unitPrice * item.quantity;
+
+const originalSubtotal =
+  item.pricing?.original_subtotal ?? unitPrice * item.quantity;
+
+const hasDiscount = item.pricing?.has_discount ?? false;
+
+const discountPercentage = item.pricing?.discount_percentage ?? 0;
 
   // Determine thumbnail
   let displayImage = item.variant?.product?.image_url || item.product_image || '/images/products/astronaut.webp';
@@ -116,9 +131,25 @@ export default function CartItemRow({
             <span className="inline-block mt-1 text-[11px] font-semibold text-[#1677FF] bg-[#EAF4FF] px-2 py-0.5 rounded-full">
               {sizeLabel}
             </span>
-            <div className="mt-1 font-bold text-xs text-[#0F172A]">
-              {formatRupiah(unitPrice)}
-            </div>
+            <div className="mt-1">
+  {hasDiscount ? (
+    <div>
+      <p className="text-[10px] text-slate-400 line-through">
+        {formatRupiah(originalUnitPrice)}
+      </p>
+      <p className="font-bold text-xs text-emerald-600">
+        {formatRupiah(discountedUnitPrice)}
+      </p>
+      <span className="inline-block mt-1 text-[9px] font-bold text-white bg-red-500 px-1.5 py-0.5 rounded">
+        Diskon {discountPercentage}%
+      </span>
+    </div>
+  ) : (
+    <p className="font-bold text-xs text-[#0F172A]">
+      {formatRupiah(unitPrice)}
+    </p>
+  )}
+</div>
           </div>
         </div>
 
@@ -172,12 +203,27 @@ export default function CartItemRow({
         {/* 3. Unit Price & Quantity Stepper */}
         <div className="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-4 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#E2E8F0]">
           {/* Unit Price (Desktop) */}
-          <div className="hidden sm:block text-right">
-            <span className="text-[11px] text-[#64748B] block">Harga Satuan</span>
-            <span className="text-xs font-semibold text-[#0F172A]">
-              {formatRupiah(unitPrice)}
-            </span>
-          </div>
+<div className="hidden sm:block text-right">
+  <span className="text-[11px] text-[#64748B] block">Harga Satuan</span>
+
+  {hasDiscount ? (
+    <div>
+      <div className="text-[10px] text-slate-400 line-through">
+        {formatRupiah(originalUnitPrice)}
+      </div>
+      <div className="text-xs font-bold text-emerald-600">
+        {formatRupiah(discountedUnitPrice)}
+      </div>
+      <span className="text-[9px] font-bold text-red-500">
+        Diskon {discountPercentage}%
+      </span>
+    </div>
+  ) : (
+    <span className="text-xs font-semibold text-[#0F172A]">
+      {formatRupiah(unitPrice)}
+    </span>
+  )}
+</div>
 
           {/* Stepper */}
           <div className="flex items-center gap-2">
@@ -224,8 +270,8 @@ export default function CartItemRow({
           <div className="text-right min-w-[90px]">
             <span className="text-[10px] text-[#64748B] block sm:hidden">Total:</span>
             <span className="text-xs sm:text-sm font-extrabold text-[#1677FF]">
-              {formatRupiah(subtotal)}
-            </span>
+  {formatRupiah(subtotal)}
+</span>
           </div>
 
           {/* Remove Button */}

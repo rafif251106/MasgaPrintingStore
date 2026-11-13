@@ -326,6 +326,13 @@ export default function CheckoutPage() {
 
   const shippingCost = currentCalculation?.estimated_cost ?? 0;
 
+const checkoutSubtotal = items.every((item) => item.pricing)
+  ? items.reduce(
+      (total, item) => total + (item.pricing?.final_subtotal ?? 0),
+      0
+    )
+  : totalPrice;
+
   return (
     <div className="min-h-screen bg-slate-50/70 pb-24 lg:pb-16 pt-6">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -400,8 +407,8 @@ export default function CheckoutPage() {
 
           {/* Right Summary Column (Desktop) */}
           <div className="lg:col-span-4">
-            <CheckoutSummaryCard
-              subtotal={totalPrice}
+          <CheckoutSummaryCard
+  subtotal={checkoutSubtotal}
               shippingCost={shippingCost}
               totalWeightGram={totalWeightGram}
               itemCount={items.length}
@@ -419,7 +426,7 @@ export default function CheckoutPage() {
           <div>
             <span className="text-[11px] text-slate-500 block">Total Tagihan:</span>
             <span className="text-base font-black text-indigo-600 block">
-              Rp {(totalPrice + shippingCost).toLocaleString('id-ID')}
+            Rp {(checkoutSubtotal + shippingCost).toLocaleString('id-ID')}
             </span>
           </div>
 

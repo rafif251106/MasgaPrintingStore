@@ -1,10 +1,16 @@
 import { ApiResponse, request } from './apiClient';
-import { AddToCartPayload, CartItem, UpdateCartItemPayload } from '@/types/cart';
+import {
+  AddToCartPayload,
+  CartItem,
+  CartSummary,
+  UpdateCartItemPayload,
+} from '@/types/cart';
 
 interface CartApiResponse<T> {
   status: string;
   message?: string;
   data: T;
+  summary?: CartSummary;
 }
 
 export const cartService = {
@@ -12,13 +18,22 @@ export const cartService = {
    * Mengambil seluruh daftar item keranjang pengguna
    * GET /api/cart
    */
-  async getCart(token: string): Promise<ApiResponse<CartItem[]>> {
-    const response = await request<CartApiResponse<CartItem[]>>('/cart', { method: 'GET' }, token);
+  async getCart(
+    token: string
+  ): Promise<ApiResponse<CartItem[]> & { summary?: CartSummary }> {
+    const response = await request<CartApiResponse<CartItem[]>>(
+      '/cart',
+      { method: 'GET' },
+      token
+    );
 
     if (response.success && response.data) {
       return {
         success: true,
-        data: Array.isArray(response.data.data) ? response.data.data : [],
+        data: Array.isArray(response.data.data)
+          ? response.data.data
+          : [],
+        summary: response.data.summary,
         status: response.status,
       };
     }

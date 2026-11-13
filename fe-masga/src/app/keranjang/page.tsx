@@ -121,25 +121,59 @@ export default function KeranjangPage() {
     [selectedItems]
   );
 
+  // Total harga sebelum diskon
   const selectedSubtotal = useMemo(
     () =>
       selectedItems.reduce((acc, curr) => {
         const unitPrice =
           curr.unit_price ??
           (curr.variant?.price !== undefined ? Number(curr.variant.price) : 0);
-        return acc + unitPrice * (curr.quantity || 0);
+  
+        const originalSubtotal =
+          curr.pricing?.original_subtotal ??
+          unitPrice * (curr.quantity || 0);
+  
+        return acc + originalSubtotal;
       }, 0),
     [selectedItems]
   );
 
-  const totalWeightGram = useMemo(
-    () =>
-      selectedItems.reduce((acc, curr) => {
-        const weight = curr.variant?.weight_gram ? Number(curr.variant.weight_gram) : 2;
-        return acc + weight * (curr.quantity || 0);
-      }, 0),
-    [selectedItems]
-  );
+// Total potongan diskon
+const selectedDiscountTotal = useMemo(
+  () =>
+    selectedItems.reduce(
+      (acc, curr) => acc + (curr.pricing?.discount_amount ?? 0),
+      0
+    ),
+  [selectedItems]
+);
+
+// Total harga setelah diskon
+const selectedGrandTotal = useMemo(
+  () =>
+    selectedItems.reduce((acc, curr) => {
+      const unitPrice =
+        curr.unit_price ??
+        (curr.variant?.price !== undefined ? Number(curr.variant.price) : 0);
+
+      const finalSubtotal =
+        curr.pricing?.final_subtotal ?? unitPrice * (curr.quantity || 0);
+
+      return acc + finalSubtotal;
+    }, 0),
+  [selectedItems]
+);
+const totalWeightGram = useMemo(
+  () =>
+    selectedItems.reduce((acc, curr) => {
+      const weight = curr.variant?.weight_gram
+        ? Number(curr.variant.weight_gram)
+        : 2;
+
+      return acc + weight * (curr.quantity || 0);
+    }, 0),
+  [selectedItems]
+);
 
   const isCartEmpty = !cartLoading && items.length === 0;
 
@@ -236,13 +270,15 @@ export default function KeranjangPage() {
 
             {/* Right Column: Order Summary (Desktop) */}
             <div className="lg:col-span-4 hidden lg:block">
-              <CartSummaryCard
-                selectedCount={selectedCount}
-                selectedQuantity={selectedQuantity}
-                selectedSubtotal={selectedSubtotal}
-                totalWeightGram={totalWeightGram}
-                isLoading={cartLoading}
-              />
+            <CartSummaryCard
+  selectedCount={selectedCount}
+  selectedQuantity={selectedQuantity}
+  selectedSubtotal={selectedSubtotal}
+  selectedDiscountTotal={selectedDiscountTotal}
+  selectedGrandTotal={selectedGrandTotal}
+  totalWeightGram={totalWeightGram}
+  isLoading={cartLoading}
+/>
             </div>
           </div>
         )}
@@ -256,7 +292,7 @@ export default function KeranjangPage() {
                   Total ({selectedCount} item):
                 </span>
                 <span className="text-base sm:text-lg font-black text-[#1677FF]">
-                  {formatRupiah(selectedSubtotal)}
+                {formatRupiah(selectedGrandTotal)}
                 </span>
               </div>
 

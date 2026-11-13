@@ -3,7 +3,13 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from './AuthContext';
-import { CartItem, CartItemVariant, CartItemDesignTemplate, CartItemDesignFile } from '@/types/cart';
+import {
+  CartItem,
+  CartItemVariant,
+  CartItemDesignTemplate,
+  CartItemDesignFile,
+  CartSummary,
+} from '@/types/cart';
 import { Product } from '@/types/product';
 import { cartService } from '@/services/cartService';
 
@@ -19,6 +25,7 @@ export interface AddToCartOptions {
 
 interface CartContextType {
   items: CartItem[];
+  cartSummary: CartSummary;
   totalCount: number;
   totalPrice: number;
   totalWeightGram: number;
@@ -37,7 +44,13 @@ const LOCAL_STORAGE_KEY = 'masga_cart_items';
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+const [cartSummary, setCartSummary] = useState<CartSummary>({
+  subtotal: 0,
+  discount_total: 0,
+  grand_total: 0,
+  has_discount: false,
+});
+const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const { token, isAuthenticated } = useAuth();
@@ -46,6 +59,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // 1. Fetch Cart from Backend or LocalStorage
   const refreshCart = useCallback(async () => {
     if (!token) {
+      setCartSummary({
+        subtotal: 0,
+        discount_total: 0,
+        grand_total: 0,
+        has_discount: false,
+      });
       try {
         const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
         if (stored) {
@@ -65,6 +84,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const res = await cartService.getCart(token);
       if (res.success && res.data) {
         setItems(res.data);
+        setCartSummary(
+          res.summary ?? {
+            subtotal: 0,
+            discount_total: 0,
+            grand_total: 0,
+            has_discount: false,
+          }
+        );
         try {
           localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(res.data));
         } catch {
@@ -90,6 +117,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     async function loadData() {
       if (!token) {
+        setCartSummary({
+          subtotal: 0,
+          discount_total: 0,
+          grand_total: 0,
+          has_discount: false,
+        });
+      
         try {
           const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
           if (active) setItems(stored ? JSON.parse(stored) : []);
@@ -106,6 +140,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (!active) return;
         if (res.success && res.data) {
           setItems(res.data);
+          setCartSummary(
+            res.summary ?? {
+              subtotal: 0,
+              discount_total: 0,
+              grand_total: 0,
+              has_discount: false,
+            }
+          );
+        
           try {
             localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(res.data));
           } catch {
@@ -275,16 +318,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       if (token) {
         const res = await cartService.updateQuantity(itemId, { quantity }, token);
+      
         if (!res.success) {
           saveItemsLocally(prevItems);
           setError(res.error || 'Gagal memperbarui jumlah item.');
           return false;
         }
+      
+        await refreshCart();
       }
 
       return true;
     },
-    [items, token]
+    [items, token, refreshCart]
   );
 
   // 4. Remove Item from Cart
@@ -308,11 +354,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (itemToRemove?.design_type === 'custom' && itemToRemove.design_file_id) {
           await cartService.deleteDesignFile(itemToRemove.design_file_id, token);
         }
+        
+        await refreshCart();
       }
 
       return true;
     },
-    [items, token]
+    [items, token, refreshCart]
   );
 
   // 5. Clear Entire Cart
@@ -337,10 +385,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
           await cartService.deleteDesignFile(item.design_file_id, token);
         }
       }
+      
+      await refreshCart();
     }
 
     return true;
-  }, [items, token]);
+  }, [items, token, refreshCart]);
 
   // Derived Metrics
   const totalCount = items.reduce((acc, curr) => acc + (curr.quantity || 0), 0);
@@ -361,6 +411,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     <CartContext.Provider
       value={{
         items,
+        cartSummary,
         totalCount,
         totalPrice,
         totalWeightGram,
