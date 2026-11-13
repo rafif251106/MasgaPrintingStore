@@ -86,9 +86,10 @@ class CheckoutController extends Controller
             $shippingCost = ceil((($base + ($totalWeight / 1000 * $perKg)) *
                 (strtolower($validated['city']) === 'bandung' ? 0.8 : 1)) / 100) * 100;
         }
-        $grandTotal = $subtotal + $shippingCost;
-        $shippingCost = (float) ($validated['shipping_cost'] ?? 0);
-        $grandTotal = max(0, round($subtotal - $discountTotal + $shippingCost, 2));
+        $grandTotal = max(
+            0,
+            round($subtotal - $discountTotal + $shippingCost, 2)
+        );
 
         $setting = StoreSetting::first();
         $autoCancelHours = $setting?->auto_cancel_hours ?? 24;
@@ -161,17 +162,27 @@ class CheckoutController extends Controller
                         'order_id' => $orderNumber,
                         'gross_amount' => (int) $grandTotal,
                     ],
-                    'item_details' => $cartItems->map(fn ($item) => [
-                        'id' => $item->variant_id,
-                        'price' => (int) $item->variant->price,
-                        'qty' => (int) $item->quantity,
-                        'name' => $item->variant->product->name,
-                    ])->push([
-                        'id' => 'shipping',
-                        'price' => (int) $shippingCost,
-                        'qty' => 1,
-                        'name' => 'Ongkos kirim',
-                    ])->toArray(),
+                    'item_details' => collect($cartCalculation['items'])
+    ->map(function ($itemData) {
+        $quantity = (int) $itemData['quantity'];
+        $pricing = $itemData['pricing'];
+
+        return [
+            'id' => (string) $itemData['variant_id'],
+            'price' => (int) round(
+                $pricing['final_subtotal'] / max(1, $quantity)
+            ),
+            'qty' => $quantity,
+            'name' => $itemData['variant']['product']['name'] ?? 'Produk Stiker',
+        ];
+    })
+    ->push([
+        'id' => 'shipping',
+        'price' => (int) $shippingCost,
+        'qty' => 1,
+        'name' => 'Ongkos kirim',
+    ])
+    ->toArray(),
                     'customer_details' => [
                         'first_name' => $validated['recipient_name'],
                         'phone' => $validated['recipient_phone'],
