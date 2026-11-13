@@ -108,9 +108,9 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ orderResul
               </span>
               <div className="flex items-center justify-between mt-2 bg-white px-3 py-2 rounded-lg border border-blue-200">
                 <span className="text-base font-mono font-bold text-slate-900 tracking-wider">
-                  {payment.va_number || '812398471203'}
+                  {payment.va_number || 'Nomor VA tersedia di halaman pembayaran Midtrans'}
                 </span>
-                <button
+                {payment.va_number && <button
                   type="button"
                   onClick={handleCopyVa}
                   className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800"
@@ -126,12 +126,23 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ orderResul
                       <span>Salin</span>
                     </>
                   )}
-                </button>
+                </button>}
               </div>
               <p className="text-[11px] text-slate-500 mt-2">
                 Transfer dapat dilakukan melalui m-Banking, ATM, atau SMS Banking ke rekening VA di atas.
               </p>
             </div>
+            {payment.redirect_url && (
+              <a
+                href={payment.redirect_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+              >
+                <span>Buka Pembayaran VA</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            )}
           </div>
         )}
 

@@ -158,47 +158,24 @@ class CheckoutController extends Controller
                 $midtransResult = null;
                 if ($paymentMethod === 'qris' || $paymentMethod === 'va') {
                     $selectedBank = $validated['payment_bank'] ?? 'bca';
-                    $enabledPayments = $paymentMethod === 'qris'
-                        ? ['qris']
-                        : [match ($selectedBank) {
-                            'bni' => 'bni_va',
-                            'bri' => 'bri_va',
-                            'mandiri' => 'echannel',
-                            default => 'bca_va',
-                        }];
 
                     $midtransResult = $this->midtrans->createSnapTransaction([
                         'transaction_details' => [
                             'order_id' => $orderNumber,
                             'gross_amount' => (int) $grandTotal,
                         ],
-                        'item_details' => collect($cartCalculation['items'])
-                            ->map(function ($itemData) {
-                                $quantity = (int) $itemData['quantity'];
-                                $pricing = $itemData['pricing'];
-
-                                return [
-                                    'id' => (string) $itemData['variant_id'],
-                                    'price' => (int) round(
-                                        $pricing['final_subtotal'] / max(1, $quantity)
-                                    ),
-                                    'quantity' => $quantity,
-                                    'name' => $itemData['variant']['product']['name'] ?? 'Produk Stiker',
-                                ];
-                            })
-                            ->push([
-                                'id' => 'shipping',
-                                'price' => (int) $shippingCost,
-                                'qty' => 1,
-                                'name' => 'Ongkos kirim',
-                            ])
-                            ->toArray(),
+                        // Midtrans SDK recalculates gross_amount from item_details.
+                        // Send discounted line totals and make their sum exactly
+                        // match the order total to avoid gateway amount mismatch.
+                        'item_details' => $this->buildMidtransItemDetails(
+                            $cartCalculation['items'],
+                            $grandTotal,
+                            $shippingCost
+                        ),
                         'customer_details' => [
                             'first_name' => $validated['recipient_name'],
                             'phone' => $validated['recipient_phone'],
                     ],
-                        'enabled_payments' => $enabledPayments,
-                        'vtweb' => [],
                         'expiry' => [
                             'unit' => 'hour',
                             'duration' => $setting?->auto_cancel_hours ?? 24,
@@ -206,7 +183,7 @@ class CheckoutController extends Controller
                     ]);
 
                     if (! $midtransResult['success']) {
-                        throw new \RuntimeException('Midtrans gagal membuat transaksi pembayaran.');
+                        throw new \RuntimeException($midtransResult['error'] ?? 'Midtrans gagal membuat transaksi pembayaran.');
                     }
                 }
 
@@ -275,9 +252,47 @@ class CheckoutController extends Controller
                     'snap_token' => $paymentData['snap_token'] ?? null,
                     'redirect_url' => $paymentData['redirect_url'] ?? null,
                     'midtrans_order_id' => $paymentData['midtrans_order_id'] ?? null,
+                    'bank' => $paymentData['bank'] ?? null,
+                    'va_number' => $paymentData['va_number'] ?? null,
+                    'qr_string' => $paymentData['qr_string'] ?? null,
                 ],
             ],
         ], 201);
+    }
+
+    /** @param array<int, array<string, mixed>> $items */
+    protected function buildMidtransItemDetails(array $items, float $grandTotal, float $shippingCost): array
+    {
+        $productLines = collect($items)->map(function (array $itemData): array {
+            return [
+                'id' => (string) $itemData['variant_id'],
+                'price' => (int) round((float) $itemData['pricing']['final_subtotal']),
+                'quantity' => 1,
+                'name' => mb_substr(
+                    ($itemData['variant']['product']['name'] ?? 'Produk Stiker').' ('.$itemData['quantity'].' item)',
+                    0,
+                    50
+                ),
+            ];
+        });
+
+        $shippingTotal = (int) round($shippingCost);
+        $targetProductTotal = (int) round($grandTotal) - $shippingTotal;
+        if ($productLines->isNotEmpty()) {
+            $firstLine = $productLines->first();
+            $firstLine['price'] += $targetProductTotal - (int) $productLines->sum('price');
+            $productLines->put(0, $firstLine);
+        }
+
+        // Keep a shipping line even when rounding or discounts make it zero.
+        $productLines->push([
+            'id' => 'shipping',
+            'price' => $shippingTotal,
+            'quantity' => 1,
+            'name' => 'Ongkos kirim',
+        ]);
+
+        return $productLines->all();
     }
 
     /**
@@ -312,6 +327,13 @@ class CheckoutController extends Controller
                 'status' => 'error',
                 'message' => 'Pesanan tidak ditemukan.',
             ], 404);
+        }
+
+        if ($order->payment) {
+            $order->payment->setAttribute(
+                'is_sandbox',
+                ! (bool) config('services.midtrans.is_production', false)
+            );
         }
 
         return response()->json([

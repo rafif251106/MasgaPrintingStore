@@ -15,6 +15,41 @@ class MidtransService
         Config::$isProduction = (bool) config('services.midtrans.is_production', false);
         Config::$isSanitized = true;
         Config::$is3ds = true;
+
+        $caBundle = $this->resolveCaBundle();
+        if ($caBundle) {
+            // The SDK merges curl options and expects this header key to exist.
+            Config::$curlOptions[CURLOPT_HTTPHEADER] ??= [];
+            Config::$curlOptions[CURLOPT_CAINFO] = $caBundle;
+        }
+    }
+
+    /** Find a valid certificate bundle when PHP's configured path is stale. */
+    private function resolveCaBundle(): ?string
+    {
+        $configured = config('services.midtrans.ca_bundle');
+        if (is_string($configured) && is_file($configured)) {
+            return $configured;
+        }
+
+        $phpConfigured = ini_get('curl.cainfo');
+        if (is_string($phpConfigured) && is_file($phpConfigured)) {
+            return $phpConfigured;
+        }
+
+        $directory = dirname(PHP_BINARY);
+        while ($directory !== dirname($directory)) {
+            if (strtolower(basename($directory)) === 'laragon') {
+                $laragonBundle = $directory.DIRECTORY_SEPARATOR.'etc'.DIRECTORY_SEPARATOR.'ssl'.DIRECTORY_SEPARATOR.'cacert.pem';
+                if (is_file($laragonBundle)) {
+                    return $laragonBundle;
+                }
+            }
+
+            $directory = dirname($directory);
+        }
+
+        return null;
     }
 
     /**
@@ -45,14 +80,7 @@ class MidtransService
     public function handleNotification(array $notification): array
     {
         try {
-            $statusResponse = Transaction::status($notification['transaction_id']);
-            $transaction = json_decode(
-                json_encode($statusResponse, JSON_THROW_ON_ERROR),
-                true,
-                512,
-                JSON_THROW_ON_ERROR
-            );
-            /** @var array<string, mixed> $transaction */
+            $transaction = $this->fetchTransactionStatus($notification['transaction_id']);
 
             return [
                 'success' => true,
@@ -76,5 +104,40 @@ class MidtransService
                 'error' => $e->getMessage(),
             ];
         }
+    }
+
+    /** Look up a Snap transaction by transaction ID or merchant order ID. */
+    public function getTransactionStatus(string $id): array
+    {
+        try {
+            $transaction = $this->fetchTransactionStatus($id);
+
+            return [
+                'success' => true,
+                'transaction_status' => $transaction['transaction_status'] ?? null,
+                'payment_type' => $transaction['payment_type'] ?? null,
+                'transaction_id' => $transaction['transaction_id'] ?? null,
+                'qr_image_url' => data_get(
+                    collect($transaction['actions'] ?? [])->firstWhere('name', 'generate-qr-code'),
+                    'url'
+                ),
+            ];
+        } catch (\Throwable $e) {
+            return ['success' => false, 'error' => $e->getMessage()];
+        }
+    }
+
+    /** @return array<string, mixed> */
+    private function fetchTransactionStatus(string $id): array
+    {
+        $statusResponse = Transaction::status($id);
+        $transaction = json_decode(
+            json_encode($statusResponse, JSON_THROW_ON_ERROR),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+
+        return is_array($transaction) ? $transaction : [];
     }
 }

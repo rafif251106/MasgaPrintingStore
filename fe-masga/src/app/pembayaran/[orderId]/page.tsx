@@ -156,6 +156,12 @@ export default function PaymentPage({ params }: PaymentPageProps) {
           const { order_status, payment } = res.data;
           setCurrentOrderStatus(order_status);
           setCurrentPaymentStatus(payment?.status);
+          if (payment?.qr_image_url || payment?.qr_string) {
+            const qrImageUrl = payment.qr_image_url || payment.qr_string;
+            setOrder((current) => current?.payment
+              ? { ...current, payment: { ...current.payment, qr_string: qrImageUrl, is_sandbox: payment.is_sandbox } }
+              : current);
+          }
 
           if (order_status === 'paid' || payment?.status === 'paid') {
             setCheckStatusMsg('✅ Pembayaran Anda telah dikonfirmasi! Halaman akan diperbarui...');

@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 class PaymentController extends Controller
 {
@@ -65,9 +66,9 @@ class PaymentController extends Controller
             ], 400);
         }
 
-        $order = Order::where('order_number', $orderNumber)->first();
+        $orderExists = Order::where('order_number', $orderNumber)->exists();
 
-        if (! $order) {
+        if (! $orderExists) {
             Log::warning('Order not found for Midtrans notification', [
                 'order_number' => $orderNumber,
             ]);
@@ -78,54 +79,69 @@ class PaymentController extends Controller
             ], 404);
         }
 
-        $payment = $order->payment;
+        if (! is_numeric($grossAmount) || (int) round((float) $grossAmount) !== (int) round((float) Order::where('order_number', $orderNumber)->value('grand_total'))) {
+            Log::warning('Midtrans notification amount mismatch', ['order_number' => $orderNumber]);
 
-        if (! $payment) {
-            Log::warning('Payment not found for order', [
-                'order_id' => $order->id,
-                'order_number' => $orderNumber,
-            ]);
-
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Data pembayaran tidak ditemukan.',
-            ], 404);
+            return response()->json(['status' => 'error', 'message' => 'Nominal pembayaran tidak sesuai.'], 400);
         }
 
-        $oldOrderStatus = $order->status;
-        $oldPaymentStatus = $payment->status;
+        $updated = DB::transaction(function () use ($orderNumber, $transactionStatus, $fraudStatus, $paymentType, $transactionId, $result): ?array {
+            $order = Order::where('order_number', $orderNumber)->lockForUpdate()->first();
+            $payment = $order?->payment()->lockForUpdate()->first();
 
-        [$newOrderStatus, $newPaymentStatus, $paidAt] = $this->mapStatuses(
-            $transactionStatus,
-            $fraudStatus,
-            $paymentType
-        );
+            if (! $order || ! $payment) {
+                return null;
+            }
 
-        $order->update([
-            'status' => $newOrderStatus,
-            'paid_at' => $paidAt,
-        ]);
+            $oldOrderStatus = $order->status;
+            $oldPaymentStatus = $payment->status;
+            [$newOrderStatus, $newPaymentStatus, $paidAt] = $this->mapStatuses(
+                (string) $transactionStatus,
+                $fraudStatus,
+                $paymentType
+            );
 
-        $payment->update([
-            'status' => $newPaymentStatus,
-            'payment_type' => $paymentType,
-            'transaction_id' => $transactionId ?: $payment->transaction_id,
-            'transaction_status' => $transactionStatus,
-            'fraud_status' => $fraudStatus,
-            'va_number' => $result['va_number'] ?? $payment->va_number,
-            'qr_string' => $result['qr_string'] ?? $payment->qr_string,
-            'paid_at' => $paidAt ?: $payment->paid_at,
-        ]);
+            // A late pending/failed notification must never undo a confirmed payment.
+            if ($oldPaymentStatus === 'paid' && $newPaymentStatus !== 'paid') {
+                return ['order' => $order, 'old_order_status' => $oldOrderStatus, 'old_payment_status' => $oldPaymentStatus];
+            }
 
-        OrderStatusLog::create([
-            'order_id' => $order->id,
-            'changed_by' => null,
-            'changed_by_type' => 'sistem',
-            'old_status' => $oldOrderStatus,
-            'new_status' => $newOrderStatus,
-            'note' => 'Status diperbarui melalui notifikasi Midtrans ('.$transactionStatus.').',
-            'created_at' => Carbon::now(),
-        ]);
+            $order->update(['status' => $newOrderStatus, 'paid_at' => $paidAt ?: $order->paid_at]);
+            $payment->update([
+                'status' => $newPaymentStatus,
+                'payment_type' => $paymentType,
+                'transaction_id' => $transactionId ?: $payment->transaction_id,
+                'transaction_status' => $transactionStatus,
+                'fraud_status' => $fraudStatus,
+                'va_number' => $result['va_number'] ?? $payment->va_number,
+                'qr_string' => $result['qr_string'] ?? $payment->qr_string,
+                'paid_at' => $paidAt ?: $payment->paid_at,
+            ]);
+
+            if ($oldOrderStatus !== $newOrderStatus) {
+                OrderStatusLog::create([
+                    'order_id' => $order->id,
+                    'changed_by' => null,
+                    'changed_by_type' => 'sistem',
+                    'old_status' => $oldOrderStatus,
+                    'new_status' => $newOrderStatus,
+                    'note' => 'Status diperbarui melalui notifikasi Midtrans ('.$transactionStatus.').',
+                    'created_at' => Carbon::now(),
+                ]);
+            }
+
+            return ['order' => $order, 'old_order_status' => $oldOrderStatus, 'old_payment_status' => $oldPaymentStatus];
+        });
+
+        if (! $updated) {
+            return response()->json(['status' => 'error', 'message' => 'Data pembayaran tidak ditemukan.'], 404);
+        }
+
+        $order = $updated['order'];
+        $oldOrderStatus = $updated['old_order_status'];
+        $oldPaymentStatus = $updated['old_payment_status'];
+        $newOrderStatus = $order->status;
+        $newPaymentStatus = $order->payment()->value('status');
 
         Log::info('Order payment status updated via Midtrans notification', [
             'order_id' => $order->id,
@@ -191,6 +207,23 @@ class PaymentController extends Controller
             ], 404);
         }
 
+        $payment = $order->payment;
+        $isSandbox = ! (bool) config('services.midtrans.is_production', false);
+
+        // Snap only creates a QR after the customer chooses QRIS in its UI.
+        // In sandbox, retrieve the QR image URL so it can be pasted into the simulator.
+        if ($isSandbox && $payment && $payment->method === 'qris' && ! $payment->qr_string) {
+            $gatewayStatus = $this->midtrans->getTransactionStatus($order->order_number);
+            if ($gatewayStatus['success'] && ! empty($gatewayStatus['qr_image_url'])) {
+                $payment->update([
+                    'qr_string' => $gatewayStatus['qr_image_url'],
+                    'transaction_id' => $gatewayStatus['transaction_id'] ?: $payment->transaction_id,
+                    'transaction_status' => $gatewayStatus['transaction_status'] ?: $payment->transaction_status,
+                    'payment_type' => $gatewayStatus['payment_type'] ?: $payment->payment_type,
+                ]);
+            }
+        }
+
         return response()->json([
             'status' => 'success',
             'message' => 'Status pembayaran berhasil diambil.',
@@ -206,6 +239,8 @@ class PaymentController extends Controller
                     'fraud_status' => $order->payment->fraud_status,
                     'va_number' => $order->payment->va_number,
                     'qr_string' => $order->payment->qr_string,
+                    'qr_image_url' => $order->payment->qr_string,
+                    'is_sandbox' => $isSandbox,
                     'amount' => $order->payment->amount,
                     'expires_at' => $order->payment->expires_at,
                     'paid_at' => $order->payment->paid_at,

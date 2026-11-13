@@ -67,6 +67,7 @@ export interface OrderPayment {
   bank?: string | null;
   va_number?: string | null;
   qr_string?: string | null;
+  is_sandbox?: boolean;
   expires_at?: string | null;
   paid_at?: string | null;
   payment_type?: string | null;
@@ -106,6 +107,8 @@ export interface PaymentStatusResponse {
     fraud_status?: string | null;
     va_number?: string | null;
     qr_string?: string | null;
+    qr_image_url?: string | null;
+    is_sandbox?: boolean;
     amount: number;
     expires_at?: string | null;
     paid_at?: string | null;

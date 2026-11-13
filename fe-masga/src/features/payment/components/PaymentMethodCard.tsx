@@ -16,6 +16,15 @@ const BANK_DISPLAY: Record<string, { name: string; color: string }> = {
 };
 
 function QrisSection({ payment }: { payment: OrderPayment }) {
+  const [copiedQrUrl, setCopiedQrUrl] = useState(false);
+
+  const copyQrImageUrl = async () => {
+    if (!payment.qr_string) return;
+    await navigator.clipboard.writeText(payment.qr_string);
+    setCopiedQrUrl(true);
+    setTimeout(() => setCopiedQrUrl(false), 2500);
+  };
+
   return (
     <div className="space-y-4">
       {/* Header */}
@@ -49,6 +58,40 @@ function QrisSection({ payment }: { payment: OrderPayment }) {
           ))}
         </ol>
       </div>
+
+      {payment.is_sandbox && payment.qr_string && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-2">
+          <p className="text-xs font-bold text-amber-950">QR Code Image URL untuk Sandbox</p>
+          <p className="text-[11px] text-amber-900">
+            Salin URL ini dan tempel pada QRIS Simulator Midtrans untuk menyelesaikan uji pembayaran.
+          </p>
+          <a
+            href={payment.qr_string}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block break-all text-[11px] text-blue-700 underline"
+          >
+            {payment.qr_string}
+          </a>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={copyQrImageUrl}
+              className="rounded-lg bg-amber-200 px-3 py-2 text-xs font-semibold text-amber-950 hover:bg-amber-300"
+            >
+              {copiedQrUrl ? 'URL tersalin' : 'Salin QR Code Image URL'}
+            </button>
+            <a
+              href="https://simulator.sandbox.midtrans.com/openapi/qris/index"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-700"
+            >
+              Buka QRIS Simulator
+            </a>
+          </div>
+        </div>
+      )}
 
       {/* Supported Apps */}
       <div className="flex items-center gap-2 flex-wrap">
