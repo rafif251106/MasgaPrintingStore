@@ -11,13 +11,28 @@ use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Models\User;
 use App\Services\DiscountService;
+use App\Services\MidtransService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
+use Mockery;
 
 class DiscountRuleTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $midtrans = Mockery::mock(MidtransService::class);
+        $midtrans->shouldReceive('createSnapTransaction')->andReturn([
+            'success' => true,
+            'snap_token' => 'sandbox-snap-token',
+            'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/sandbox-snap-token',
+        ]);
+        $this->app->instance(MidtransService::class, $midtrans);
+    }
 
     private function admin(): User
     {
@@ -264,7 +279,7 @@ class DiscountRuleTest extends TestCase
             'quantity'    => 2,
         ]);
 
-        // Checkout: Subtotal 50.000, Discount 10.000 -> Grand Total 40.000
+        // Grand total includes shipping after applying the product discount.
         $response = $this->postJson('/api/checkout', [
             'recipient_name'   => 'Budi Pembeli',
             'recipient_phone'  => '081234567890',
@@ -283,7 +298,10 @@ class DiscountRuleTest extends TestCase
         $this->assertNotNull($order);
         $this->assertEquals(50000, (float) $order->subtotal);
         $this->assertEquals(10000, (float) $order->discount_total);
-        $this->assertEquals(40000, (float) $order->grand_total);
+        $this->assertEquals(
+            40000 + (float) $order->shipping_cost,
+            (float) $order->grand_total
+        );
 
         // Verify order item has item-level discount amount
         $orderItem = $order->items()->first();

@@ -112,6 +112,8 @@ class PaymentController extends Controller
             'transaction_id' => $transactionId ?: $payment->transaction_id,
             'transaction_status' => $transactionStatus,
             'fraud_status' => $fraudStatus,
+            'va_number' => $result['va_number'] ?? $payment->va_number,
+            'qr_string' => $result['qr_string'] ?? $payment->qr_string,
             'paid_at' => $paidAt ?: $payment->paid_at,
         ]);
 
