@@ -15,8 +15,10 @@ use App\Models\ProductVariant;
 use App\Models\Shipment;
 use App\Models\StoreSetting;
 use App\Models\User;
+use App\Services\MidtransService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use Mockery;
 
 class CheckoutTest extends TestCase
 {
@@ -31,6 +33,14 @@ class CheckoutTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        $midtrans = Mockery::mock(MidtransService::class);
+        $midtrans->shouldReceive('createSnapTransaction')->andReturn([
+            'success' => true,
+            'snap_token' => 'sandbox-snap-token',
+            'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/sandbox-snap-token',
+        ]);
+        $this->app->instance(MidtransService::class, $midtrans);
 
         $this->user = User::factory()->create([
             'email' => 'buyer@test.com',
