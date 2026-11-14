@@ -7,6 +7,7 @@ use App\Http\Requests\StoreDiscountRuleRequest;
 use App\Http\Requests\UpdateDiscountRuleRequest;
 use App\Models\DiscountRule;
 use App\Models\Product;
+use App\Services\DiscountService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -58,8 +59,15 @@ class DiscountRuleController extends Controller
             'discount_type'   => $request->validated('discount_type'),
             'discount_value'  => $request->validated('discount_value'),
             'is_active'       => $request->validated('is_active', true),
+            'starts_at'       => $request->validated('starts_at'),
+            'ends_at'         => $request->validated('ends_at'),
+            'max_uses'        => $request->validated('max_uses'),
+            'priority'        => $request->validated('priority', 10),
             'created_at'      => now(),
         ]);
+
+        // Invalidate cache
+        app(DiscountService::class)->invalidateCache($product->id);
 
         return response()->json([
             'status'  => 'success',
@@ -106,6 +114,7 @@ class DiscountRuleController extends Controller
         }
 
         $rule->update($request->validated());
+        app(DiscountService::class)->invalidateCache($rule->product_id);
 
         return response()->json([
             'status'  => 'success',
@@ -129,7 +138,9 @@ class DiscountRuleController extends Controller
             ], 404);
         }
 
+        $productId = $rule->product_id;
         $rule->delete();
+        app(DiscountService::class)->invalidateCache($productId);
 
         return response()->json([
             'status'  => 'success',
@@ -153,11 +164,39 @@ class DiscountRuleController extends Controller
         }
 
         $rule->update(['is_active' => ! $rule->is_active]);
+        app(DiscountService::class)->invalidateCache($rule->product_id);
 
         return response()->json([
             'status'  => 'success',
             'message' => 'Status aktif aturan diskon berhasil diubah.',
             'data'    => $this->formatRule($rule->fresh()),
+        ]);
+    }
+
+    /**
+     * GET /api/admin/discount-rules/{id}/usage-logs
+     * Menampilkan riwayat penggunaan diskon.
+     */
+    public function usageLogs(int $id): JsonResponse
+    {
+        $rule = DiscountRule::find($id);
+
+        if (! $rule) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Aturan diskon tidak ditemukan.',
+            ], 404);
+        }
+
+        $logs = $rule->usageLogs()
+            ->with(['order:id,order_number,created_at', 'user:id,name,email'])
+            ->orderBy('applied_at', 'desc')
+            ->paginate(20);
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Riwayat penggunaan diskon berhasil diambil.',
+            'data'    => $logs,
         ]);
     }
 
@@ -172,6 +211,11 @@ class DiscountRuleController extends Controller
             'discount_type'   => $rule->discount_type,
             'discount_value'  => (float) $rule->discount_value,
             'is_active'       => (bool) $rule->is_active,
+            'starts_at'       => $rule->starts_at?->toISOString(),
+            'ends_at'         => $rule->ends_at?->toISOString(),
+            'max_uses'        => $rule->max_uses,
+            'used_count'      => $rule->used_count,
+            'priority'        => $rule->priority,
             'created_at'      => $rule->created_at?->toISOString(),
             'product'         => $rule->relationLoaded('product') && $rule->product ? [
                 'id'   => $rule->product->id,

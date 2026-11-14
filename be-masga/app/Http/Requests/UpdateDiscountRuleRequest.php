@@ -31,6 +31,10 @@ class UpdateDiscountRuleRequest extends FormRequest
                 },
             ],
             'is_active'       => ['sometimes', 'boolean'],
+            'starts_at'       => ['nullable', 'date'],
+            'ends_at'         => ['nullable', 'date', 'after_or_equal:starts_at'],
+            'max_uses'        => ['nullable', 'integer', 'min:1'],
+            'priority'        => ['sometimes', 'integer', 'min:1', 'max:100'],
         ];
     }
 
@@ -49,6 +53,10 @@ class UpdateDiscountRuleRequest extends FormRequest
             'discount_value.required'  => 'Nilai potongan diskon wajib diisi.',
             'discount_value.numeric'   => 'Nilai potongan diskon harus berupa angka.',
             'discount_value.min'       => 'Nilai potongan diskon minimal 0.01.',
+            'ends_at.after_or_equal'   => 'Tanggal berakhir harus setelah atau sama dengan tanggal mulai.',
+            'max_uses.min'             => 'Batas penggunaan minimal 1.',
+            'priority.min'             => 'Prioritas minimal 1.',
+            'priority.max'             => 'Prioritas maksimal 100.',
         ];
     }
 }
