@@ -25,11 +25,35 @@ class StockAlertController extends Controller
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
+        // Reconcile existing alerts and backfill variants already below
+        // threshold when this module is connected to an existing database.
+        ProductVariant::query()
+            ->with('product:id,name,low_stock_threshold')
+            ->get()
+            ->each(function (ProductVariant $variant): void {
+                if (! $variant->product) {
+                    return;
+                }
+
+                if ((int) $variant->stock > (int) $variant->product->low_stock_threshold) {
+                    StockAlert::query()
+                        ->where('variant_id', $variant->id)
+                        ->unread()
+                        ->update(['is_read' => true]);
+                } elseif (! StockAlert::query()->where('variant_id', $variant->id)->exists()) {
+                    $this->generateIfNeeded($variant, $variant->product);
+                }
+            });
+
         $perPage = (int) ($validated['per_page'] ?? 15);
 
         $query = StockAlert::query()
             ->with(['variant.product:id,name,low_stock_threshold'])
-            ->orderByDesc('created_at');
+            ->whereHas('variant.product', fn (Builder $product) => $product->whereColumn(
+                'product_variants.stock', '<=', 'products.low_stock_threshold'
+            ))
+            ->orderBy('created_at', ($validated['sort'] ?? 'latest') === 'oldest' ? 'asc' : 'desc')
+            ->orderBy('id', ($validated['sort'] ?? 'latest') === 'oldest' ? 'asc' : 'desc');
 
         if ($request->has('is_read')) {
             $query->where('is_read', $request->boolean('is_read'));
@@ -112,6 +136,11 @@ class StockAlertController extends Controller
     public function generateIfNeeded(ProductVariant $variant, Product $product): void
     {
         if ((int) $variant->stock > (int) $product->low_stock_threshold) {
+            StockAlert::query()
+                ->where('variant_id', $variant->id)
+                ->unread()
+                ->update(['is_read' => true]);
+
             return;
         }
 
@@ -129,6 +158,7 @@ class StockAlertController extends Controller
             'stock_at_alert' => (int) $variant->stock,
             'threshold' => (int) $product->low_stock_threshold,
             'is_read' => false,
+            'created_at' => now(),
         ]);
     }
 

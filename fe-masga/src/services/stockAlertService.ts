@@ -110,13 +110,13 @@ export const stockAlertService = {
   },
 
   /**
-   * Memperbarui stok varian langsung dari peringatan stok (Restok Cepat)
-   * PATCH /api/admin/products/{id}/variants/{variantId}/stock
+   * Menambahkan stok varian berdasarkan stok aktual di database
+   * PATCH /api/admin/products/{id}/variants/{variantId}/restock
    */
-  async updateVariantStock(
+  async restockVariant(
     productId: number,
     variantId: number,
-    newStock: number,
+    quantity: number,
     tokenOverride?: string | null
   ): Promise<ApiResponse<{ stock: number; is_low_stock: boolean }>> {
     const token = tokenOverride ?? getStoredToken();
@@ -125,10 +125,10 @@ export const stockAlertService = {
       message: string;
       data: { stock: number; is_low_stock: boolean };
     }>(
-      `/admin/products/${productId}/variants/${variantId}/stock`,
+      `/admin/products/${productId}/variants/${variantId}/restock`,
       {
         method: 'PATCH',
-        body: JSON.stringify({ stock: newStock }),
+        body: JSON.stringify({ quantity }),
       },
       token
     );
@@ -141,7 +141,7 @@ export const stockAlertService = {
       };
     }
 
-    return failed(res.error || 'Gagal memperbarui jumlah stok varian.', res.status);
+    return failed(res.error || 'Gagal menambahkan jumlah stok varian.', res.status);
   },
 };
 

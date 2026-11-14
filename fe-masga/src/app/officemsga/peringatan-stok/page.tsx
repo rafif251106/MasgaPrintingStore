@@ -157,14 +157,14 @@ export default function PeringatanStokPage() {
   const handleConfirmRestock = async (
     productId: number,
     variantId: number,
-    newStock: number
+    quantity: number
   ): Promise<boolean> => {
-    const res = await stockAlertService.updateVariantStock(productId, variantId, newStock, token);
+    const res = await stockAlertService.restockVariant(productId, variantId, quantity, token);
 
-    if (res.success) {
+    if (res.success && res.data) {
       showToast(
         'success',
-        `Stok bahan cetak berhasil diperbarui menjadi ${newStock} pcs!`
+        `Berhasil menambahkan ${quantity} pcs. Stok sekarang ${res.data.stock} pcs.`
       );
       // Auto-refresh list to update the stock status
       handleRefresh();
