@@ -1508,7 +1508,7 @@
         },
         "/admin/categories/{id}": {
             "put": {
-                "operationId": "admin.category.update_62",
+                "operationId": "admin.category.update_63",
                 "summary": "PUT/PATCH /api/admin/categories/{id}",
                 "tags": [
                     "Category"
@@ -1614,7 +1614,7 @@
                 }
             },
             "patch": {
-                "operationId": "admin.category.update_63",
+                "operationId": "admin.category.update_64",
                 "summary": "PUT/PATCH /api/admin/categories/{id}",
                 "tags": [
                     "Category"
@@ -1854,7 +1854,7 @@
                                                     "type": "string"
                                                 },
                                                 "order_id": {
-                                                    "type": "string"
+                                                    "type": "integer"
                                                 },
                                                 "status": {
                                                     "type": "string",
@@ -1898,6 +1898,24 @@
                                                                 "string",
                                                                 "null"
                                                             ]
+                                                        },
+                                                        "bank": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "va_number": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "qr_string": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
                                                         }
                                                     },
                                                     "required": [
@@ -1907,7 +1925,10 @@
                                                         "gateway_ref",
                                                         "snap_token",
                                                         "redirect_url",
-                                                        "midtrans_order_id"
+                                                        "midtrans_order_id",
+                                                        "bank",
+                                                        "va_number",
+                                                        "qr_string"
                                                     ]
                                                 }
                                             },
@@ -1925,6 +1946,30 @@
                                         "status",
                                         "message",
                                         "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "502": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Pembayaran belum dapat dibuat. Silakan coba kembali."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
                                     ]
                                 }
                             }
@@ -2111,6 +2156,9 @@
                                                         "destination_city": {
                                                             "type": "string"
                                                         },
+                                                        "destination_postal_code": {
+                                                            "type": "string"
+                                                        },
                                                         "weight_gram": {
                                                             "type": "string"
                                                         },
@@ -2118,6 +2166,10 @@
                                                             "type": "number"
                                                         },
                                                         "estimated_days": {},
+                                                        "provider": {
+                                                            "type": "string",
+                                                            "const": "fallback"
+                                                        },
                                                         "is_holiday": {
                                                             "type": "boolean"
                                                         },
@@ -2143,9 +2195,11 @@
                                                         "service",
                                                         "origin_city",
                                                         "destination_city",
+                                                        "destination_postal_code",
                                                         "weight_gram",
                                                         "estimated_cost",
                                                         "estimated_days",
+                                                        "provider",
                                                         "is_holiday",
                                                         "holiday_message",
                                                         "note"
@@ -2184,6 +2238,9 @@
                                                         "destination_city": {
                                                             "type": "string"
                                                         },
+                                                        "destination_postal_code": {
+                                                            "type": "string"
+                                                        },
                                                         "weight_gram": {
                                                             "type": "string"
                                                         },
@@ -2195,6 +2252,10 @@
                                                                 "string",
                                                                 "integer"
                                                             ]
+                                                        },
+                                                        "provider": {
+                                                            "type": "string",
+                                                            "const": "rajaongkir"
                                                         },
                                                         "is_holiday": {
                                                             "type": "boolean"
@@ -2221,9 +2282,11 @@
                                                         "service",
                                                         "origin_city",
                                                         "destination_city",
+                                                        "destination_postal_code",
                                                         "weight_gram",
                                                         "estimated_cost",
                                                         "estimated_days",
+                                                        "provider",
                                                         "is_holiday",
                                                         "holiday_message",
                                                         "note"
@@ -2817,6 +2880,30 @@
                                                     "is_active": {
                                                         "type": "boolean"
                                                     },
+                                                    "starts_at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "ends_at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "max_uses": {
+                                                        "type": [
+                                                            "integer",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "used_count": {
+                                                        "type": "integer"
+                                                    },
+                                                    "priority": {
+                                                        "type": "integer"
+                                                    },
                                                     "created_at": {
                                                         "type": [
                                                             "string",
@@ -2851,6 +2938,11 @@
                                                     "discount_type",
                                                     "discount_value",
                                                     "is_active",
+                                                    "starts_at",
+                                                    "ends_at",
+                                                    "max_uses",
+                                                    "used_count",
+                                                    "priority",
                                                     "created_at",
                                                     "product"
                                                 ]
@@ -2964,6 +3056,30 @@
                                                 "is_active": {
                                                     "type": "boolean"
                                                 },
+                                                "starts_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "ends_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "max_uses": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "used_count": {
+                                                    "type": "integer"
+                                                },
+                                                "priority": {
+                                                    "type": "integer"
+                                                },
                                                 "created_at": {
                                                     "type": [
                                                         "string",
@@ -2998,6 +3114,11 @@
                                                 "discount_type",
                                                 "discount_value",
                                                 "is_active",
+                                                "starts_at",
+                                                "ends_at",
+                                                "max_uses",
+                                                "used_count",
+                                                "priority",
                                                 "created_at",
                                                 "product"
                                             ]
@@ -3105,6 +3226,30 @@
                                                 "is_active": {
                                                     "type": "boolean"
                                                 },
+                                                "starts_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "ends_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "max_uses": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "used_count": {
+                                                    "type": "integer"
+                                                },
+                                                "priority": {
+                                                    "type": "integer"
+                                                },
                                                 "created_at": {
                                                     "type": [
                                                         "string",
@@ -3139,6 +3284,11 @@
                                                 "discount_type",
                                                 "discount_value",
                                                 "is_active",
+                                                "starts_at",
+                                                "ends_at",
+                                                "max_uses",
+                                                "used_count",
+                                                "priority",
                                                 "created_at",
                                                 "product"
                                             ]
@@ -3183,154 +3333,6 @@
                 }
             },
             "put": {
-                "operationId": "admin.discountRule.update_71",
-                "summary": "PUT/PATCH /api/admin/discount-rules/{id}\nMemperbarui aturan diskon",
-                "tags": [
-                    "DiscountRule"
-                ],
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
-                        }
-                    }
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/UpdateDiscountRuleRequest"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "status": {
-                                            "type": "string",
-                                            "const": "success"
-                                        },
-                                        "message": {
-                                            "type": "string",
-                                            "const": "Aturan diskon berhasil diperbarui."
-                                        },
-                                        "data": {
-                                            "type": "object",
-                                            "properties": {
-                                                "id": {
-                                                    "type": "integer"
-                                                },
-                                                "product_id": {
-                                                    "type": "integer"
-                                                },
-                                                "name": {
-                                                    "type": "string"
-                                                },
-                                                "condition_type": {
-                                                    "type": "string"
-                                                },
-                                                "condition_value": {
-                                                    "type": "number"
-                                                },
-                                                "discount_type": {
-                                                    "type": "string"
-                                                },
-                                                "discount_value": {
-                                                    "type": "number"
-                                                },
-                                                "is_active": {
-                                                    "type": "boolean"
-                                                },
-                                                "created_at": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
-                                                    ]
-                                                },
-                                                "product": {
-                                                    "type": [
-                                                        "object",
-                                                        "null"
-                                                    ],
-                                                    "properties": {
-                                                        "id": {
-                                                            "type": "integer"
-                                                        },
-                                                        "name": {
-                                                            "type": "string"
-                                                        }
-                                                    },
-                                                    "required": [
-                                                        "id",
-                                                        "name"
-                                                    ]
-                                                }
-                                            },
-                                            "required": [
-                                                "id",
-                                                "product_id",
-                                                "name",
-                                                "condition_type",
-                                                "condition_value",
-                                                "discount_type",
-                                                "discount_value",
-                                                "is_active",
-                                                "created_at",
-                                                "product"
-                                            ]
-                                        }
-                                    },
-                                    "required": [
-                                        "status",
-                                        "message",
-                                        "data"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "status": {
-                                            "type": "string",
-                                            "const": "error"
-                                        },
-                                        "message": {
-                                            "type": "string",
-                                            "const": "Aturan diskon tidak ditemukan."
-                                        }
-                                    },
-                                    "required": [
-                                        "status",
-                                        "message"
-                                    ]
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "$ref": "#/components/responses/AuthenticationException"
-                    },
-                    "422": {
-                        "$ref": "#/components/responses/ValidationException"
-                    }
-                }
-            },
-            "patch": {
                 "operationId": "admin.discountRule.update_72",
                 "summary": "PUT/PATCH /api/admin/discount-rules/{id}\nMemperbarui aturan diskon",
                 "tags": [
@@ -3398,6 +3400,30 @@
                                                 "is_active": {
                                                     "type": "boolean"
                                                 },
+                                                "starts_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "ends_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "max_uses": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "used_count": {
+                                                    "type": "integer"
+                                                },
+                                                "priority": {
+                                                    "type": "integer"
+                                                },
                                                 "created_at": {
                                                     "type": [
                                                         "string",
@@ -3432,6 +3458,188 @@
                                                 "discount_type",
                                                 "discount_value",
                                                 "is_active",
+                                                "starts_at",
+                                                "ends_at",
+                                                "max_uses",
+                                                "used_count",
+                                                "priority",
+                                                "created_at",
+                                                "product"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "admin.discountRule.update_73",
+                "summary": "PUT/PATCH /api/admin/discount-rules/{id}\nMemperbarui aturan diskon",
+                "tags": [
+                    "DiscountRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateDiscountRuleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon berhasil diperbarui."
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "product_id": {
+                                                    "type": "integer"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "condition_type": {
+                                                    "type": "string"
+                                                },
+                                                "condition_value": {
+                                                    "type": "number"
+                                                },
+                                                "discount_type": {
+                                                    "type": "string"
+                                                },
+                                                "discount_value": {
+                                                    "type": "number"
+                                                },
+                                                "is_active": {
+                                                    "type": "boolean"
+                                                },
+                                                "starts_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "ends_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "max_uses": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "used_count": {
+                                                    "type": "integer"
+                                                },
+                                                "priority": {
+                                                    "type": "integer"
+                                                },
+                                                "created_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "product": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "name": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "name"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "product_id",
+                                                "name",
+                                                "condition_type",
+                                                "condition_value",
+                                                "discount_type",
+                                                "discount_value",
+                                                "is_active",
+                                                "starts_at",
+                                                "ends_at",
+                                                "max_uses",
+                                                "used_count",
+                                                "priority",
                                                 "created_at",
                                                 "product"
                                             ]
@@ -3609,6 +3817,30 @@
                                                 "is_active": {
                                                     "type": "boolean"
                                                 },
+                                                "starts_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "ends_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "max_uses": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "used_count": {
+                                                    "type": "integer"
+                                                },
+                                                "priority": {
+                                                    "type": "integer"
+                                                },
                                                 "created_at": {
                                                     "type": [
                                                         "string",
@@ -3643,8 +3875,202 @@
                                                 "discount_type",
                                                 "discount_value",
                                                 "is_active",
+                                                "starts_at",
+                                                "ends_at",
+                                                "max_uses",
+                                                "used_count",
+                                                "priority",
                                                 "created_at",
                                                 "product"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Aturan diskon tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/admin/discount-rules/{id}/usage-logs": {
+            "get": {
+                "operationId": "discountRule.usageLogs",
+                "summary": "GET /api/admin/discount-rules/{id}/usage-logs\nMenampilkan riwayat penggunaan diskon",
+                "tags": [
+                    "DiscountRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Riwayat penggunaan diskon berhasil diambil."
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/DiscountUsageLog"
+                                                    }
+                                                },
+                                                "first_page_url": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "from": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
+                                                    "minimum": 1
+                                                },
+                                                "last_page_url": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "last_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "links": {
+                                                    "type": "array",
+                                                    "description": "Generated paginator links.",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "url": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            },
+                                                            "active": {
+                                                                "type": "boolean"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "url",
+                                                            "label",
+                                                            "active"
+                                                        ]
+                                                    }
+                                                },
+                                                "next_page_url": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "path": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "description": "Base path for paginator generated URLs."
+                                                },
+                                                "per_page": {
+                                                    "type": "integer",
+                                                    "description": "Number of items shown per page.",
+                                                    "minimum": 0
+                                                },
+                                                "prev_page_url": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "to": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
+                                                    "description": "Number of the last item in the slice.",
+                                                    "minimum": 1
+                                                },
+                                                "total": {
+                                                    "type": "integer",
+                                                    "description": "Total number of items being paginated.",
+                                                    "minimum": 0
+                                                }
+                                            },
+                                            "required": [
+                                                "current_page",
+                                                "data",
+                                                "first_page_url",
+                                                "from",
+                                                "last_page_url",
+                                                "last_page",
+                                                "links",
+                                                "next_page_url",
+                                                "path",
+                                                "per_page",
+                                                "prev_page_url",
+                                                "to",
+                                                "total"
                                             ]
                                         }
                                     },
@@ -4311,6 +4737,23 @@
                                                 },
                                                 "message": {
                                                     "type": "string",
+                                                    "const": "Nominal pembayaran tidak sesuai."
+                                                }
+                                            },
+                                            "required": [
+                                                "status",
+                                                "message"
+                                            ]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "status": {
+                                                    "type": "string",
+                                                    "const": "error"
+                                                },
+                                                "message": {
+                                                    "type": "string",
                                                     "const": "Order ID tidak ditemukan dalam notifikasi."
                                                 }
                                             },
@@ -4435,6 +4878,15 @@
                                                                 "null"
                                                             ]
                                                         },
+                                                        "qr_image_url": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "is_sandbox": {
+                                                            "type": "boolean"
+                                                        },
                                                         "amount": {
                                                             "type": "string"
                                                         },
@@ -4462,6 +4914,8 @@
                                                         "fraud_status",
                                                         "va_number",
                                                         "qr_string",
+                                                        "qr_image_url",
+                                                        "is_sandbox",
                                                         "amount",
                                                         "expires_at",
                                                         "paid_at"
@@ -6775,7 +7229,7 @@
                 }
             },
             "put": {
-                "operationId": "admin.product.update_43",
+                "operationId": "admin.product.update_44",
                 "summary": "PUT/PATCH /api/admin/products/{id}\nMemperbarui produk. Bila field variants/design_templates dikirim,\ndaftar tersebut disinkronkan dengan data yang sudah ada",
                 "tags": [
                     "Product"
@@ -7131,7 +7585,7 @@
                 }
             },
             "patch": {
-                "operationId": "admin.product.update_44",
+                "operationId": "admin.product.update_45",
                 "summary": "PUT/PATCH /api/admin/products/{id}\nMemperbarui produk. Bila field variants/design_templates dikirim,\ndaftar tersebut disinkronkan dengan data yang sudah ada",
                 "tags": [
                     "Product"
@@ -8546,7 +9000,7 @@
         },
         "/admin/products/{id}/variants/{variantId}": {
             "put": {
-                "operationId": "admin.product.updateVariant_52",
+                "operationId": "admin.product.updateVariant_53",
                 "summary": "PUT/PATCH /api/admin/products/{id}/variants/{variantId}",
                 "tags": [
                     "Product"
@@ -8713,7 +9167,7 @@
                 }
             },
             "patch": {
-                "operationId": "admin.product.updateVariant_53",
+                "operationId": "admin.product.updateVariant_54",
                 "summary": "PUT/PATCH /api/admin/products/{id}/variants/{variantId}",
                 "tags": [
                     "Product"
@@ -9288,7 +9742,7 @@
         },
         "/admin/products/{id}/design-templates/{templateId}": {
             "put": {
-                "operationId": "admin.product.updateTemplate_57",
+                "operationId": "admin.product.updateTemplate_58",
                 "summary": "PUT/PATCH /api/admin/products/{id}/design-templates/{templateId}",
                 "tags": [
                     "Product"
@@ -9427,7 +9881,7 @@
                 }
             },
             "patch": {
-                "operationId": "admin.product.updateTemplate_58",
+                "operationId": "admin.product.updateTemplate_59",
                 "summary": "PUT/PATCH /api/admin/products/{id}/design-templates/{templateId}",
                 "tags": [
                     "Product"
@@ -10219,6 +10673,869 @@
                 }
             }
         },
+        "/promo-codes/validate": {
+            "post": {
+                "operationId": "promoCode.validate",
+                "summary": "POST /api/promo-codes/validate\nValidasi kode promo dan hitung potongan harga",
+                "tags": [
+                    "PromoCode"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "maxLength": 50
+                                    },
+                                    "cart_total": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "code",
+                                    "cart_total"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo valid dan berhasil diterapkan."
+                                        },
+                                        "data": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "success": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "promo_code_id": {
+                                                            "type": "integer"
+                                                        },
+                                                        "promo_code": {
+                                                            "type": "string"
+                                                        },
+                                                        "discount_amount": {
+                                                            "type": "number"
+                                                        },
+                                                        "final_total": {},
+                                                        "applied_rule": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "discount_type": {
+                                                                    "type": "string"
+                                                                },
+                                                                "discount_value": {
+                                                                    "type": "number"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "name",
+                                                                "discount_type",
+                                                                "discount_value"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "success",
+                                                        "promo_code_id",
+                                                        "promo_code",
+                                                        "discount_amount",
+                                                        "final_total",
+                                                        "applied_rule"
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "success": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "message": {
+                                                            "type": "string",
+                                                            "const": "Syarat penggunaan kode promo belum terpenuhi."
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "success",
+                                                        "message"
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "success": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "message": {
+                                                            "type": "string",
+                                                            "const": "Kuota kode promo sudah habis."
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "success",
+                                                        "message"
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "success": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "message": {
+                                                            "type": "string",
+                                                            "const": "Kode promo sudah tidak aktif."
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "success",
+                                                        "message"
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "success": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "message": {
+                                                            "type": "string",
+                                                            "const": "Kode promo tidak ditemukan."
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "success",
+                                                        "message"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/admin/promo-codes": {
+            "get": {
+                "operationId": "promoCode.index",
+                "summary": "GET /api/admin/promo-codes",
+                "tags": [
+                    "PromoCode"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/PromoCode"
+                                                    }
+                                                },
+                                                "first_page_url": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "from": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
+                                                    "minimum": 1
+                                                },
+                                                "last_page_url": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "last_page": {
+                                                    "type": "integer",
+                                                    "minimum": 1
+                                                },
+                                                "links": {
+                                                    "type": "array",
+                                                    "description": "Generated paginator links.",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "url": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            },
+                                                            "active": {
+                                                                "type": "boolean"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "url",
+                                                            "label",
+                                                            "active"
+                                                        ]
+                                                    }
+                                                },
+                                                "next_page_url": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "path": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "description": "Base path for paginator generated URLs."
+                                                },
+                                                "per_page": {
+                                                    "type": "integer",
+                                                    "description": "Number of items shown per page.",
+                                                    "minimum": 0
+                                                },
+                                                "prev_page_url": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "to": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
+                                                    "description": "Number of the last item in the slice.",
+                                                    "minimum": 1
+                                                },
+                                                "total": {
+                                                    "type": "integer",
+                                                    "description": "Total number of items being paginated.",
+                                                    "minimum": 0
+                                                }
+                                            },
+                                            "required": [
+                                                "current_page",
+                                                "data",
+                                                "first_page_url",
+                                                "from",
+                                                "last_page_url",
+                                                "last_page",
+                                                "links",
+                                                "next_page_url",
+                                                "path",
+                                                "per_page",
+                                                "prev_page_url",
+                                                "to",
+                                                "total"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "promoCode.store",
+                "summary": "POST /api/admin/promo-codes",
+                "tags": [
+                    "PromoCode"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "discount_rule_id": {
+                                        "type": "integer"
+                                    },
+                                    "code": {
+                                        "type": "string",
+                                        "maxLength": 50
+                                    },
+                                    "max_uses": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ],
+                                        "minimum": 1
+                                    },
+                                    "is_active": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "discount_rule_id",
+                                    "code"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo berhasil dibuat."
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/PromoCode"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/admin/promo-codes/{id}": {
+            "get": {
+                "operationId": "promoCode.show",
+                "summary": "GET /api/admin/promo-codes/{id}",
+                "tags": [
+                    "PromoCode"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "data": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PromoCode"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "admin.promoCode.update_80",
+                "summary": "PUT/PATCH /api/admin/promo-codes/{id}",
+                "tags": [
+                    "PromoCode"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "maxLength": 50
+                                    },
+                                    "max_uses": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ],
+                                        "minimum": 1
+                                    },
+                                    "is_active": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo berhasil diperbarui."
+                                        },
+                                        "data": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PromoCode"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "admin.promoCode.update_81",
+                "summary": "PUT/PATCH /api/admin/promo-codes/{id}",
+                "tags": [
+                    "PromoCode"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "maxLength": 50
+                                    },
+                                    "max_uses": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ],
+                                        "minimum": 1
+                                    },
+                                    "is_active": {
+                                        "type": "boolean"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo berhasil diperbarui."
+                                        },
+                                        "data": {
+                                            "anyOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PromoCode"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "promoCode.destroy",
+                "summary": "DELETE /api/admin/promo-codes/{id}",
+                "tags": [
+                    "PromoCode"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo berhasil dihapus."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/admin/promo-codes/{id}/toggle-active": {
+            "patch": {
+                "operationId": "promoCode.toggleActive",
+                "summary": "PATCH /api/admin/promo-codes/{id}/toggle-active",
+                "tags": [
+                    "PromoCode"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Status kode promo berhasil diubah."
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "is_active": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "is_active"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Kode promo tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/admin/stock-alerts": {
             "get": {
                 "operationId": "stockAlert.index",
@@ -10785,6 +12102,39 @@
                 ],
                 "title": "CartItem"
             },
+            "DiscountUsageLog": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "discount_rule_id": {
+                        "type": "integer"
+                    },
+                    "order_id": {
+                        "type": "integer"
+                    },
+                    "user_id": {
+                        "type": "integer"
+                    },
+                    "discount_amount": {
+                        "type": "string"
+                    },
+                    "applied_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "id",
+                    "discount_rule_id",
+                    "order_id",
+                    "user_id",
+                    "discount_amount",
+                    "applied_at"
+                ],
+                "title": "DiscountUsageLog"
+            },
             "Order": {
                 "type": "object",
                 "properties": {
@@ -10898,6 +12248,49 @@
                     "updated_at"
                 ],
                 "title": "Order"
+            },
+            "PromoCode": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "discount_rule_id": {
+                        "type": "integer"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "max_uses": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "used_count": {
+                        "type": "integer"
+                    },
+                    "is_active": {
+                        "type": "boolean"
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "id",
+                    "discount_rule_id",
+                    "code",
+                    "max_uses",
+                    "used_count",
+                    "is_active",
+                    "created_at"
+                ],
+                "title": "PromoCode"
             },
             "StoreAddressRequest": {
                 "type": "object",
@@ -11179,6 +12572,32 @@
                     },
                     "is_active": {
                         "type": "boolean"
+                    },
+                    "starts_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "ends_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "max_uses": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1
+                    },
+                    "priority": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
                     }
                 },
                 "required": [
@@ -11524,6 +12943,32 @@
                     },
                     "is_active": {
                         "type": "boolean"
+                    },
+                    "starts_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "ends_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "max_uses": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1
+                    },
+                    "priority": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
                     }
                 },
                 "title": "UpdateDiscountRuleRequest"

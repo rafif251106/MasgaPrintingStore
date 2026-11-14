@@ -235,6 +235,20 @@ class CheckoutController extends Controller
             ], 502);
         }
 
+        // Catat penggunaan diskon untuk setiap item yang mendapat diskon
+        $discountService = app(DiscountService::class);
+        foreach ($cartCalculation['items'] as $itemData) {
+            $pricing = $itemData['pricing'];
+            if ($pricing['has_discount'] && isset($pricing['applied_rule'])) {
+                $discountService->recordUsage(
+                    discountRuleId: $pricing['applied_rule']['id'],
+                    orderId:        $order->id,
+                    userId:         $user->id,
+                    discountAmount: $pricing['discount_amount'],
+                );
+            }
+        }
+
         return response()->json([
             'status' => 'success',
             'message' => 'Pesanan berhasil dibuat. Silakan lakukan pembayaran.',

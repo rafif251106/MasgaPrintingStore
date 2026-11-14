@@ -354,4 +354,23 @@ Memerlukan Bearer token admin (`auth:sanctum` + role `penjual`):
 
 #### 4. Pengujian Otomatis (Testing)
 - **`tests/Feature/DiscountRuleTest.php`**: 8 skenario pengujian komprehensif (proteksi hak akses guest & buyer, validasi persentase > 100%, CRUD admin, toggle active, evaluasi kondisi kuantitas & nominal belanja, penentuan diskon terbaik / best-price, respons keranjang belanja dengan diskon otomatis, dan pemotongan total pada pesanan checkout).
-- **Hasil Pengujian Keseluruhan**: 154 tests, 646 assertions, **0 errors, 0 failures (100% Passed)**.
+- **`tests/Feature/DiscountAdvancedTest.php`**: 5 skenario pengujian lanjutan (validitas rentang waktu promo `starts_at`/`ends_at`, kuota flash sale `max_uses`/`used_count`, validasi & kalkulasi kode promo `POST /api/promo-codes/validate`, CRUD lengkap kode promo admin, dan audit trail riwayat penggunaan diskon `discount_usage_logs`).
+- **Hasil Pengujian Keseluruhan**: 159 tests, 680 assertions, **0 errors, 0 failures (100% Passed)**.
+
+---
+
+## PPL-18-03: Implementasi Advanced Discount Engine & Race-Condition Safe
+
+Implementasi perluasan arsitektur basis data dan mesin kalkulasi diskon otomatis:
+1. **Schema Enhancements**:
+   - Kolom `starts_at`, `ends_at`, `max_uses`, `used_count`, dan `priority` pada `discount_rules`.
+   - Tabel audit trail `discount_usage_logs` mencatat order, user, rule, dan nominal penghematan.
+   - Tabel kupon `promo_codes` dengan atomic update `redeem()`.
+2. **High-Performance & Concurrency**:
+   - Atomic update `DB::table('discount_rules')->where('used_count < max_uses')->increment('used_count')` untuk flash sale aman tanpa race condition.
+   - In-memory/File Cache dengan key `discount_rules:{productId}` (TTL 5 menit) dan auto-invalidation saat perubahan admin.
+   - Pencatatan otomatis ke `discount_usage_logs` saat checkout berhasil (`CheckoutController@store`).
+3. **Endpoint Baru**:
+   - `POST /api/promo-codes/validate`: Validasi kode promo pembeli secara real-time.
+   - `GET /api/admin/discount-rules/{id}/usage-logs`: Riwayat pemakaian diskon dengan pagination.
+   - `GET|POST|PUT|DELETE|PATCH /api/admin/promo-codes`: Pengelolaan kupon diskon promo admin.

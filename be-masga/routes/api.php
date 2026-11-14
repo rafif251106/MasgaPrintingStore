@@ -121,6 +121,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/{id}', [DesignFileController::class, 'show'])->whereNumber('id');
         Route::delete('/{id}', [DesignFileController::class, 'destroy'])->whereNumber('id');
     });
+
+    // Promo Code Validation (authenticated user)
+    Route::post('promo-codes/validate', [\App\Http\Controllers\PromoCodeController::class, 'validate']);
 });
 
 /*
@@ -202,4 +205,16 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::patch('discount-rules/{id}', [DiscountRuleController::class, 'update'])->whereNumber('id');
     Route::delete('discount-rules/{id}', [DiscountRuleController::class, 'destroy'])->whereNumber('id');
     Route::patch('discount-rules/{id}/toggle-active', [DiscountRuleController::class, 'toggleActive'])->whereNumber('id');
+
+    // Discount Rule Usage Logs
+    Route::get('discount-rules/{id}/usage-logs', [\App\Http\Controllers\Admin\DiscountRuleController::class, 'usageLogs'])->whereNumber('id');
+
+    // Promo Code Management
+    Route::get('promo-codes', [\App\Http\Controllers\Admin\PromoCodeController::class, 'index']);
+    Route::post('promo-codes', [\App\Http\Controllers\Admin\PromoCodeController::class, 'store']);
+    Route::get('promo-codes/{id}', [\App\Http\Controllers\Admin\PromoCodeController::class, 'show'])->whereNumber('id');
+    Route::put('promo-codes/{id}', [\App\Http\Controllers\Admin\PromoCodeController::class, 'update'])->whereNumber('id');
+    Route::patch('promo-codes/{id}', [\App\Http\Controllers\Admin\PromoCodeController::class, 'update'])->whereNumber('id');
+    Route::delete('promo-codes/{id}', [\App\Http\Controllers\Admin\PromoCodeController::class, 'destroy'])->whereNumber('id');
+    Route::patch('promo-codes/{id}/toggle-active', [\App\Http\Controllers\Admin\PromoCodeController::class, 'toggleActive'])->whereNumber('id');
 });
