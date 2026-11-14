@@ -40,7 +40,7 @@ export default function RestockModal({
     const success = await onConfirmRestock(
       alertItem.product_id,
       alertItem.variant_id,
-      targetStock
+      addedStock
     );
 
     setSubmitting(false);
@@ -147,7 +147,7 @@ export default function RestockModal({
           <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
             <div className="flex items-center gap-2 text-emerald-800">
               <ArrowUpRight className="w-4 h-4 text-emerald-600" />
-              <span className="text-xs font-medium">Stok Baru Setelah Restok:</span>
+              <span className="text-xs font-medium">Perkiraan Stok Setelah Restok:</span>
             </div>
             <span className="text-base font-black text-emerald-700">
               {targetStock} pcs

@@ -506,6 +506,8 @@ class ProductController extends Controller
             $this->variantAttributes($request->validated())
         );
 
+        app(StockAlertController::class)->generateIfNeeded($variant, $product);
+
         return response()->json([
             'status' => 'success',
             'message' => 'Varian produk berhasil ditambahkan.',
@@ -540,6 +542,8 @@ class ProductController extends Controller
         }
 
         $variant->update($this->variantAttributes($request->validated(), false));
+
+        app(StockAlertController::class)->generateIfNeeded($variant->fresh(), $product);
 
         return response()->json([
             'status' => 'success',
@@ -621,6 +625,57 @@ class ProductController extends Controller
             'status' => 'success',
             'message' => 'Stok varian berhasil diperbarui.',
             'data' => AdminProductPresenter::variant($variant->fresh(), (int) $product->low_stock_threshold),
+        ]);
+    }
+
+    /**
+     * PATCH /api/admin/products/{id}/variants/{variantId}/restock
+     * Tambahkan jumlah stok ke stok aktual secara atomik.
+     */
+    public function restockVariant(
+        Request $request,
+        StockAlertController $stockAlertController,
+        int $id,
+        int $variantId
+    ): JsonResponse {
+        $validated = $request->validate([
+            'quantity' => ['required', 'integer', 'min:1', 'max:1000000'],
+        ]);
+
+        $product = Product::query()->find($id);
+
+        if (! $product) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Produk tidak ditemukan.',
+            ], 404);
+        }
+
+        $variant = DB::transaction(function () use ($product, $variantId, $validated): ?ProductVariant {
+            $variant = $product->variants()->whereKey($variantId)->lockForUpdate()->first();
+
+            if (! $variant) {
+                return null;
+            }
+
+            $variant->increment('stock', (int) $validated['quantity']);
+
+            return $variant->fresh();
+        });
+
+        if (! $variant) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Varian produk tidak ditemukan.',
+            ], 404);
+        }
+
+        $stockAlertController->generateIfNeeded($variant, $product);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Stok varian berhasil ditambahkan.',
+            'data' => AdminProductPresenter::variant($variant, (int) $product->low_stock_threshold),
         ]);
     }
 

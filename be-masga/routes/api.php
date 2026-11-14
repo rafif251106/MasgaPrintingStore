@@ -159,6 +159,8 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
         ->whereNumber(['id', 'variantId']);
     Route::patch('products/{id}/variants/{variantId}/stock', [AdminProductController::class, 'updateVariantStock'])
         ->whereNumber(['id', 'variantId']);
+    Route::patch('products/{id}/variants/{variantId}/restock', [AdminProductController::class, 'restockVariant'])
+        ->whereNumber(['id', 'variantId']);
 
     Route::post('products/{id}/design-templates', [AdminProductController::class, 'storeTemplate'])->whereNumber('id');
     Route::put('products/{id}/design-templates/{templateId}', [AdminProductController::class, 'updateTemplate'])
