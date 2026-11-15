@@ -101,139 +101,130 @@ class CheckoutController extends Controller
         $paymentData = [];
         $paymentMethod = $validated['payment_method'];
 
-        try {
-            $order = DB::transaction(function () use (
-                $user, $validated, $cartItems, $cartCalculation, $cart, $subtotal, $discountTotal, $shippingCost,
-                $grandTotal, $orderNumber, $expiresAt, $totalWeight, &$paymentData, $paymentMethod
-            ): Order {
-                $order = Order::create([
-                    'order_number' => $orderNumber,
-                    'user_id' => $user->id,
-                    'status' => 'belum_bayar',
-                    'is_processed' => false,
-                    'note' => $validated['note'] ?? null,
-                    'subtotal' => $subtotal,
-                    'discount_total' => $discountTotal,
-                    'shipping_cost' => $shippingCost,
-                    'grand_total' => $grandTotal,
-                    'expires_at' => $expiresAt,
-                ]);
-
-                foreach ($cartCalculation['items'] as $itemData) {
-                    $variant = $cartItems->firstWhere('id', $itemData['id'])->variant;
-                    $pricing = $itemData['pricing'];
-                    OrderItem::create([
-                        'order_id' => $order->id,
-                        'variant_id' => $variant->id,
-                        'product_name' => $variant->product->name,
-                        'size_label' => $variant->size_label,
-                        'design_type' => $itemData['design_type'],
-                        'design_template_id' => $itemData['design_template_id'],
-                        'design_file_id' => $itemData['design_file_id'],
-                        'quantity' => $itemData['quantity'],
-                        'unit_price' => $variant->price,
-                        'unit_cost' => $variant->cost_price,
-                        'discount_amount' => $pricing['discount_amount'],
-                        'subtotal' => $pricing['final_subtotal'],
-                    ]);
-                }
-
-                Shipment::create([
-                    'order_id' => $order->id,
-                    'recipient_name' => $validated['recipient_name'],
-                    'recipient_phone' => $validated['recipient_phone'],
-                    'shipping_address' => $validated['shipping_address'],
-                    'city' => $validated['city'],
-                    'province' => $validated['province'],
-                    'postal_code' => $validated['postal_code'],
-                    'courier' => $validated['courier'],
-                    'service' => $validated['service'],
-                    'total_weight_gram' => $totalWeight,
-                    'package_length_cm' => 20,
-                    'package_width_cm' => 15,
-                    'package_height_cm' => 5,
-                ]);
-
-                // Buat transaksi Midtrans Snap untuk qris atau va
-                $midtransResult = null;
-                if ($paymentMethod === 'qris' || $paymentMethod === 'va') {
-                    $selectedBank = $validated['payment_bank'] ?? 'bca';
-
-                    $midtransResult = $this->midtrans->createSnapTransaction([
-                        'transaction_details' => [
-                            'order_id' => $orderNumber,
-                            'gross_amount' => (int) $grandTotal,
-                        ],
-                        // Midtrans SDK recalculates gross_amount from item_details.
-                        // Send discounted line totals and make their sum exactly
-                        // match the order total to avoid gateway amount mismatch.
-                        'item_details' => $this->buildMidtransItemDetails(
-                            $cartCalculation['items'],
-                            $grandTotal,
-                            $shippingCost
-                        ),
-                        'customer_details' => [
-                            'first_name' => $validated['recipient_name'],
-                            'phone' => $validated['recipient_phone'],
-                    ],
-                        'expiry' => [
-                            'unit' => 'hour',
-                            'duration' => $setting?->auto_cancel_hours ?? 24,
-                    ],
-                    ]);
-
-                    if (! $midtransResult['success']) {
-                        throw new \RuntimeException($midtransResult['error'] ?? 'Midtrans gagal membuat transaksi pembayaran.');
-                    }
-                }
-
-                $paymentData = [
-                    'order_id' => $order->id,
-                    'method' => $paymentMethod,
-                    'amount' => $grandTotal,
-                    'status' => 'pending',
-                    'gateway_ref' => 'PAY-'.Str::upper(Str::random(10)),
-                    'expires_at' => $expiresAt,
-                    'created_at' => Carbon::now(),
-                ];
-
-                if ($midtransResult && $midtransResult['success']) {
-                    $paymentData['snap_token'] = $midtransResult['snap_token'];
-                    $paymentData['redirect_url'] = $midtransResult['redirect_url'];
-                    $paymentData['midtrans_order_id'] = $orderNumber;
-                }
-
-                if ($paymentMethod === 'va') {
-                    $paymentData['bank'] = $selectedBank;
-                }
-
-                Payment::create($paymentData);
-
-                OrderStatusLog::create([
-                    'order_id' => $order->id,
-                    'changed_by' => $user->id,
-                    'changed_by_type' => 'pembeli',
-                    'old_status' => null,
-                    'new_status' => 'belum_bayar',
-                    'note' => 'Pesanan dibuat melalui checkout.',
-                    'created_at' => Carbon::now(),
-                ]);
-
-                $cart->items()->delete();
-
-                return $order;
-            });
-        } catch (\RuntimeException $e) {
-            Log::warning('Midtrans transaction creation failed during checkout', [
+        $order = DB::transaction(function () use (
+            $user, $validated, $cartItems, $cartCalculation, $cart, $subtotal, $discountTotal, $shippingCost,
+            $grandTotal, $orderNumber, $expiresAt, $totalWeight, &$paymentData, $paymentMethod
+        ): Order {
+            $order = Order::create([
                 'order_number' => $orderNumber,
-                'error' => $e->getMessage(),
+                'user_id' => $user->id,
+                'status' => 'belum_bayar',
+                'is_processed' => false,
+                'note' => $validated['note'] ?? null,
+                'subtotal' => $subtotal,
+                'discount_total' => $discountTotal,
+                'shipping_cost' => $shippingCost,
+                'grand_total' => $grandTotal,
+                'expires_at' => $expiresAt,
             ]);
 
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Pembayaran belum dapat dibuat. Silakan coba kembali.',
-            ], 502);
-        }
+            foreach ($cartCalculation['items'] as $itemData) {
+                $variant = $cartItems->firstWhere('id', $itemData['id'])->variant;
+                $pricing = $itemData['pricing'];
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'variant_id' => $variant->id,
+                    'product_name' => $variant->product->name,
+                    'size_label' => $variant->size_label,
+                    'design_type' => $itemData['design_type'],
+                    'design_template_id' => $itemData['design_template_id'],
+                    'design_file_id' => $itemData['design_file_id'],
+                    'quantity' => $itemData['quantity'],
+                    'unit_price' => $variant->price,
+                    'unit_cost' => $variant->cost_price,
+                    'discount_amount' => $pricing['discount_amount'],
+                    'subtotal' => $pricing['final_subtotal'],
+                ]);
+            }
+
+            Shipment::create([
+                'order_id' => $order->id,
+                'recipient_name' => $validated['recipient_name'],
+                'recipient_phone' => $validated['recipient_phone'],
+                'shipping_address' => $validated['shipping_address'],
+                'city' => $validated['city'],
+                'province' => $validated['province'],
+                'postal_code' => $validated['postal_code'],
+                'courier' => $validated['courier'],
+                'service' => $validated['service'],
+                'total_weight_gram' => $totalWeight,
+                'package_length_cm' => 20,
+                'package_width_cm' => 15,
+                'package_height_cm' => 5,
+            ]);
+
+            // Buat transaksi Midtrans Snap untuk qris atau va
+            $midtransResult = null;
+            if ($paymentMethod === 'qris' || $paymentMethod === 'va') {
+                $selectedBank = $validated['payment_bank'] ?? 'bca';
+
+                $midtransResult = $this->midtrans->createSnapTransaction([
+                    'transaction_details' => [
+                        'order_id' => $orderNumber,
+                        'gross_amount' => (int) $grandTotal,
+                    ],
+                    // Midtrans SDK recalculates gross_amount from item_details.
+                    // Send discounted line totals and make their sum exactly
+                    // match the order total to avoid gateway amount mismatch.
+                    'item_details' => $this->buildMidtransItemDetails(
+                        $cartCalculation['items'],
+                        $grandTotal,
+                        $shippingCost
+                    ),
+                    'customer_details' => [
+                        'first_name' => $validated['recipient_name'],
+                        'phone' => $validated['recipient_phone'],
+                    ],
+                    'expiry' => [
+                        'unit' => 'hour',
+                        'duration' => $setting?->auto_cancel_hours ?? 24,
+                    ],
+                ]);
+
+                if (! $midtransResult['success']) {
+                    Log::warning('Midtrans transaction creation failed during checkout', [
+                        'order_number' => $orderNumber,
+                        'error' => $midtransResult['error'] ?? 'Unknown error',
+                    ]);
+                }
+            }
+
+            $paymentData = [
+                'order_id' => $order->id,
+                'method' => $paymentMethod,
+                'amount' => $grandTotal,
+                'status' => 'pending',
+                'gateway_ref' => 'PAY-'.Str::upper(Str::random(10)),
+                'expires_at' => $expiresAt,
+                'created_at' => Carbon::now(),
+            ];
+
+            if ($midtransResult && $midtransResult['success']) {
+                $paymentData['snap_token'] = $midtransResult['snap_token'];
+                $paymentData['redirect_url'] = $midtransResult['redirect_url'];
+                $paymentData['midtrans_order_id'] = $orderNumber;
+            }
+
+            if ($paymentMethod === 'va') {
+                $paymentData['bank'] = $selectedBank;
+            }
+
+            Payment::create($paymentData);
+
+            OrderStatusLog::create([
+                'order_id' => $order->id,
+                'changed_by' => $user->id,
+                'changed_by_type' => 'pembeli',
+                'old_status' => null,
+                'new_status' => 'belum_bayar',
+                'note' => 'Pesanan dibuat melalui checkout.',
+                'created_at' => Carbon::now(),
+            ]);
+
+            $cart->items()->delete();
+
+            return $order;
+        });
 
         // Catat penggunaan diskon untuk setiap item yang mendapat diskon
         $discountService = app(DiscountService::class);

@@ -1508,7 +1508,7 @@
         },
         "/admin/categories/{id}": {
             "put": {
-                "operationId": "admin.category.update_63",
+                "operationId": "admin.category.update_64",
                 "summary": "PUT/PATCH /api/admin/categories/{id}",
                 "tags": [
                     "Category"
@@ -1614,7 +1614,7 @@
                 }
             },
             "patch": {
-                "operationId": "admin.category.update_64",
+                "operationId": "admin.category.update_65",
                 "summary": "PUT/PATCH /api/admin/categories/{id}",
                 "tags": [
                     "Category"
@@ -3333,7 +3333,7 @@
                 }
             },
             "put": {
-                "operationId": "admin.discountRule.update_72",
+                "operationId": "admin.discountRule.update_73",
                 "summary": "PUT/PATCH /api/admin/discount-rules/{id}\nMemperbarui aturan diskon",
                 "tags": [
                     "DiscountRule"
@@ -3510,7 +3510,7 @@
                 }
             },
             "patch": {
-                "operationId": "admin.discountRule.update_73",
+                "operationId": "admin.discountRule.update_74",
                 "summary": "PUT/PATCH /api/admin/discount-rules/{id}\nMemperbarui aturan diskon",
                 "tags": [
                     "DiscountRule"
@@ -9627,6 +9627,186 @@
                 }
             }
         },
+        "/admin/products/{id}/variants/{variantId}/restock": {
+            "patch": {
+                "operationId": "product.restockVariant",
+                "summary": "PATCH /api/admin/products/{id}/variants/{variantId}/restock\nTambahkan jumlah stok ke stok aktual secara atomik",
+                "tags": [
+                    "Product"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "variantId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "quantity": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 1000000
+                                    }
+                                },
+                                "required": [
+                                    "quantity"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "const": "Stok varian berhasil ditambahkan."
+                                        },
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "product_id": {
+                                                    "type": "integer"
+                                                },
+                                                "size_label": {
+                                                    "type": "string"
+                                                },
+                                                "width_mm": {
+                                                    "type": "integer"
+                                                },
+                                                "height_mm": {
+                                                    "type": "integer"
+                                                },
+                                                "weight_gram": {
+                                                    "type": "integer"
+                                                },
+                                                "price": {
+                                                    "type": "number"
+                                                },
+                                                "cost_price": {
+                                                    "type": "number"
+                                                },
+                                                "margin": {
+                                                    "type": "number"
+                                                },
+                                                "stock": {
+                                                    "type": "integer"
+                                                },
+                                                "is_active": {
+                                                    "type": "boolean"
+                                                },
+                                                "is_low_stock": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "product_id",
+                                                "size_label",
+                                                "width_mm",
+                                                "height_mm",
+                                                "weight_gram",
+                                                "price",
+                                                "cost_price",
+                                                "margin",
+                                                "stock",
+                                                "is_active",
+                                                "is_low_stock"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "message",
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "status": {
+                                                    "type": "string",
+                                                    "const": "error"
+                                                },
+                                                "message": {
+                                                    "type": "string",
+                                                    "const": "Varian produk tidak ditemukan."
+                                                }
+                                            },
+                                            "required": [
+                                                "status",
+                                                "message"
+                                            ]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "status": {
+                                                    "type": "string",
+                                                    "const": "error"
+                                                },
+                                                "message": {
+                                                    "type": "string",
+                                                    "const": "Produk tidak ditemukan."
+                                                }
+                                            },
+                                            "required": [
+                                                "status",
+                                                "message"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/admin/products/{id}/design-templates": {
             "post": {
                 "operationId": "product.storeTemplate",
@@ -9742,7 +9922,7 @@
         },
         "/admin/products/{id}/design-templates/{templateId}": {
             "put": {
-                "operationId": "admin.product.updateTemplate_58",
+                "operationId": "admin.product.updateTemplate_59",
                 "summary": "PUT/PATCH /api/admin/products/{id}/design-templates/{templateId}",
                 "tags": [
                     "Product"
@@ -9881,7 +10061,7 @@
                 }
             },
             "patch": {
-                "operationId": "admin.product.updateTemplate_59",
+                "operationId": "admin.product.updateTemplate_60",
                 "summary": "PUT/PATCH /api/admin/products/{id}/design-templates/{templateId}",
                 "tags": [
                     "Product"
@@ -11160,7 +11340,7 @@
                 }
             },
             "put": {
-                "operationId": "admin.promoCode.update_80",
+                "operationId": "admin.promoCode.update_81",
                 "summary": "PUT/PATCH /api/admin/promo-codes/{id}",
                 "tags": [
                     "PromoCode"
@@ -11269,7 +11449,7 @@
                 }
             },
             "patch": {
-                "operationId": "admin.promoCode.update_81",
+                "operationId": "admin.promoCode.update_82",
                 "summary": "PUT/PATCH /api/admin/promo-codes/{id}",
                 "tags": [
                     "PromoCode"
@@ -11938,6 +12118,12 @@
                     "district": {
                         "type": "string"
                     },
+                    "sub_district": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
                     "postal_code": {
                         "type": "string"
                     },
@@ -11958,12 +12144,6 @@
                     },
                     "is_default": {
                         "type": "boolean"
-                    },
-                    "sub_district": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
                     },
                     "created_at": {
                         "type": [
@@ -11989,12 +12169,12 @@
                     "province",
                     "city",
                     "district",
+                    "sub_district",
                     "postal_code",
                     "full_address",
                     "latitude",
                     "longitude",
                     "is_default",
-                    "sub_district",
                     "created_at",
                     "updated_at"
                 ],
@@ -13240,6 +13420,13 @@
                     "email": {
                         "type": "string"
                     },
+                    "email_verified_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
                     "google_id": {
                         "type": [
                             "string",
@@ -13250,6 +13437,12 @@
                         "type": "string"
                     },
                     "phone": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "profile_photo_path": {
                         "type": [
                             "string",
                             "null"
@@ -13271,33 +13464,20 @@
                             "null"
                         ],
                         "format": "date-time"
-                    },
-                    "profile_photo_path": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "email_verified_at": {
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "format": "date-time"
                     }
                 },
                 "required": [
                     "id",
                     "name",
                     "email",
+                    "email_verified_at",
                     "google_id",
                     "auth_provider",
                     "phone",
+                    "profile_photo_path",
                     "role",
                     "created_at",
-                    "updated_at",
-                    "profile_photo_path",
-                    "email_verified_at"
+                    "updated_at"
                 ],
                 "title": "User"
             },

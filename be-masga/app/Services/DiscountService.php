@@ -203,35 +203,22 @@ class DiscountService
     }
 
     /**
-     * Ambil active rules per product dari cache (atau DB jika cache miss).
+     * Ambil active rules per product langsung dari database (clean Eloquent).
+     * Tidak disimpan ke cache eksternal agar bebas dari masalah PHP serialization/unserialize incomplete object.
      */
     private function getActiveRulesForProduct(int $productId)
     {
-        $query = fn () => DiscountRule::where('product_id', $productId)
+        return DiscountRule::where('product_id', $productId)
             ->where('is_active', true)
             ->where(fn ($q) => $q->whereNull('starts_at')->orWhere('starts_at', '<=', now()))
             ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>=', now()))
             ->where(fn ($q) => $q->whereNull('max_uses')->orWhereRaw('used_count < max_uses'))
             ->orderBy('priority')
             ->get();
-
-        // Skip cache in testing environment to avoid Eloquent Collection serialization issues.
-        if (app()->environment('testing')) {
-            return $query();
-        }
-
-        try {
-            return Cache::remember("discount_rules:{$productId}", 300, $query);
-        } catch (\Throwable $e) {
-            // Cache deserialization failed; fall back to a fresh DB query.
-            Cache::forget("discount_rules:{$productId}");
-            return $query();
-        }
     }
 
     /**
      * Invalidate cache aturan diskon untuk suatu produk.
-     * Dipanggil oleh controller ketika admin mengubah/toggle aturan diskon.
      */
     public function invalidateCache(int $productId): void
     {
