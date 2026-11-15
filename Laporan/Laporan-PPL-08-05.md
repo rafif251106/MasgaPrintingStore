@@ -32,15 +32,15 @@ Pengujian dilakukan untuk memverifikasi tiga komponen utama pada alur checkout:
 ## 3. Bukti Pengujian (Screenshots)
 
 ### B01 - Alamat Pengiriman Masih Berupa Input Teks Manual
-![B01](../docs/PPL-08-05/B01.png)
+![B01](docs/PPL-08-05/B01.png)
 > **Catatan QA:** Disarankan diubah menjadi dropdown yang mengambil daftar alamat dari profil pembeli agar lebih efisien dan meminimalkan kesalahan pengetikan.
 
 ### B02 - Form Catatan Pesanan Cetak Berjalan Normal
-![B02](../docs/PPL-08-05/B02.png)
+![B02](docs/PPL-08-05/B02.png)
 > **Catatan QA:** Fitur catatan khusus produksi, counter teks, dan saran template cepat berfungsi dengan sangat baik.
 
 ### B03 - Ringkasan Belanja & Total Tagihan Akurat
-![B03](../docs/PPL-08-05/B03.png)
+![B03](docs/PPL-08-05/B03.png)
 > **Catatan QA:** Perhitungan matematis antara subtotal pesanan dan ongkos kirim telah sesuai dan presisi.
 
 ---
