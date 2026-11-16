@@ -125,6 +125,18 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Promo Code Validation (authenticated user)
     Route::post('promo-codes/validate', [\App\Http\Controllers\PromoCodeController::class, 'validate']);
+
+    /*
+    |------------------------------------------------------------------
+    | Customer Notification Routes
+    |------------------------------------------------------------------
+    */
+    Route::prefix('notifications')->group(function () {
+        Route::get('/', [\App\Http\Controllers\NotificationController::class, 'index']);
+        Route::get('/unread-count', [\App\Http\Controllers\NotificationController::class, 'unreadCount']);
+        Route::patch('/{id}/read', [\App\Http\Controllers\NotificationController::class, 'markAsRead'])->whereNumber('id');
+        Route::patch('/read-all', [\App\Http\Controllers\NotificationController::class, 'markAllAsRead']);
+    });
 });
 
 /*
@@ -231,4 +243,15 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('orders/{id}/cancel', [\App\Http\Controllers\Admin\OrderController::class, 'cancel'])->whereNumber('id');
     Route::get('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'getAutoCancelSetting']);
     Route::put('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'updateAutoCancelSetting']);
+
+    /*
+    |------------------------------------------------------------------
+    | Admin Notification & Email Dispatch Routes
+    |------------------------------------------------------------------
+    */
+    Route::prefix('notifications')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\NotificationController::class, 'index']);
+        Route::get('/stats', [\App\Http\Controllers\Admin\NotificationController::class, 'stats']);
+        Route::post('/{id}/resend', [\App\Http\Controllers\Admin\NotificationController::class, 'resend'])->whereNumber('id');
+    });
 });

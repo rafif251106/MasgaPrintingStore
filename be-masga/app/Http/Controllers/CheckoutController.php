@@ -240,6 +240,16 @@ class CheckoutController extends Controller
             }
         }
 
+        // Kirim notifikasi email & in-app pembuatan pesanan baru (Asynchronous Queue Job)
+        try {
+            app(\App\Services\OrderNotificationService::class)->sendOrderCreated($order);
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mendaftarkan notifikasi email order created', [
+                'order_id' => $order->id,
+                'error'    => $e->getMessage(),
+            ]);
+        }
+
         return response()->json([
             'status' => 'success',
             'message' => 'Pesanan berhasil dibuat. Silakan lakukan pembayaran.',

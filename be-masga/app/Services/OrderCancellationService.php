@@ -122,7 +122,7 @@ class OrderCancellationService
         string $note,
         ?int $changedById = null
     ): bool {
-        return DB::transaction(function () use ($order, $cancelledBy, $note, $changedById) {
+        $cancelled = DB::transaction(function () use ($order, $cancelledBy, $note, $changedById) {
             // Pessimistic locking baris order untuk mencegah konflik konkurensi dengan webhook pembayaran
             $lockedOrder = Order::where('id', $order->id)->lockForUpdate()->first();
 
@@ -175,5 +175,18 @@ class OrderCancellationService
 
             return true;
         });
+
+        if ($cancelled) {
+            try {
+                app(\App\Services\OrderNotificationService::class)->sendOrderCancelled($order, $cancelledBy, $note);
+            } catch (\Throwable $e) {
+                Log::warning('Gagal mengirimkan notifikasi email order cancelled', [
+                    'order_id' => $order->id,
+                    'error'    => $e->getMessage(),
+                ]);
+            }
+        }
+
+        return $cancelled;
     }
 }
