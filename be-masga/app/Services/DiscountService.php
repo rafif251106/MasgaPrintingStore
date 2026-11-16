@@ -203,6 +203,32 @@ class DiscountService
     }
 
     /**
+     * Kembalikan kuota penggunaan diskon jika pesanan dibatalkan (auto-cancel / manual cancel).
+     */
+    public function revertUsage(int $orderId): void
+    {
+        DB::transaction(function () use ($orderId) {
+            $logs = DiscountUsageLog::where('order_id', $orderId)->get();
+
+            foreach ($logs as $log) {
+                // Decrement used_count pada aturan diskon
+                DB::table('discount_rules')
+                    ->where('id', $log->discount_rule_id)
+                    ->where('used_count', '>', 0)
+                    ->decrement('used_count');
+
+                $rule = DiscountRule::find($log->discount_rule_id);
+                if ($rule) {
+                    $this->invalidateCache($rule->product_id);
+                }
+            }
+
+            // Hapus log penggunaan diskon
+            DiscountUsageLog::where('order_id', $orderId)->delete();
+        });
+    }
+
+    /**
      * Ambil active rules per product langsung dari database (clean Eloquent).
      * Tidak disimpan ke cache eksternal agar bebas dari masalah PHP serialization/unserialize incomplete object.
      */
