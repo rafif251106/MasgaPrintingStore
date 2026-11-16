@@ -75,6 +75,26 @@ class MidtransService
     }
 
     /**
+     * Membatalkan transaksi Snap di sisi Midtrans.
+     */
+    public function cancelTransaction(string $orderId): array
+    {
+        try {
+            $response = Transaction::cancel($orderId);
+
+            return [
+                'success' => true,
+                'response' => $response,
+            ];
+        } catch (\Throwable $e) {
+            return [
+                'success' => false,
+                'error' => $e->getMessage(),
+            ];
+        }
+    }
+
+    /**
      * Transaksi notification handler untuk webhook Midtrans.
      */
     public function handleNotification(array $notification): array

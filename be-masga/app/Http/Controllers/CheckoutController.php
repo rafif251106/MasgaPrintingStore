@@ -304,11 +304,20 @@ class CheckoutController extends Controller
      * GET /api/checkout
      * Mengambil daftar pesanan milik pengguna yang sedang login.
      */
-    public function index(Request $request): JsonResponse
+    public function index(Request $request, \App\Services\OrderCancellationService $cancellationService): JsonResponse
     {
         $orders = $request->user()->orders()
             ->with(['items.variant', 'shipment', 'payment'])
+            ->orderByDesc('id')
             ->get();
+
+        // Evaluasi pesanan kedaluwarsa secara on-the-fly (lazy evaluation)
+        foreach ($orders as $order) {
+            if ($order->status === 'belum_bayar' && $order->expires_at && $order->expires_at->lte(\Illuminate\Support\Carbon::now())) {
+                $cancellationService->cancelIfExpired($order);
+                $order->refresh();
+            }
+        }
 
         return response()->json([
             'status' => 'success',
@@ -321,7 +330,7 @@ class CheckoutController extends Controller
      * GET /api/checkout/{id}
      * Mengambil detail satu pesanan berdasarkan ID.
      */
-    public function show(Request $request, int $id): JsonResponse
+    public function show(Request $request, int $id, \App\Services\OrderCancellationService $cancellationService): JsonResponse
     {
         $order = $request->user()->orders()
             ->with(['items.variant', 'shipment', 'payment', 'statusLogs'])
@@ -332,6 +341,13 @@ class CheckoutController extends Controller
                 'status' => 'error',
                 'message' => 'Pesanan tidak ditemukan.',
             ], 404);
+        }
+
+        // Evaluasi pesanan kedaluwarsa secara on-the-fly (lazy evaluation)
+        if ($order->status === 'belum_bayar' && $order->expires_at && $order->expires_at->lte(\Illuminate\Support\Carbon::now())) {
+            $cancellationService->cancelIfExpired($order);
+            $order->refresh();
+            $order->load(['payment', 'statusLogs']);
         }
 
         if ($order->payment) {
@@ -346,6 +362,45 @@ class CheckoutController extends Controller
             'message' => 'Detail pesanan berhasil diambil.',
             'data' => $order,
         ]);
+    }
+
+    /**
+     * POST /api/checkout/{id}/cancel
+     * Pembatalan pesanan secara mandiri oleh pembeli sebelum pembayaran.
+     */
+    public function cancel(Request $request, int $id, \App\Services\OrderCancellationService $service): JsonResponse
+    {
+        $order = $request->user()->orders()->find($id);
+
+        if (! $order) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pesanan tidak ditemukan.',
+            ], 404);
+        }
+
+        try {
+            $reason = $request->input('reason');
+            $success = $service->cancelByBuyer($order, $reason);
+
+            if (! $success) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Pesanan tidak dapat dibatalkan.',
+                ], 422);
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Pesanan berhasil dibatalkan.',
+                'data' => $order->fresh(['payment', 'statusLogs']),
+            ]);
+        } catch (\DomainException $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 422);
+        }
     }
 
     /**

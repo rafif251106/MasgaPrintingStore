@@ -109,6 +109,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/shipping-cost', [CheckoutController::class, 'shippingCost']);
         Route::post('/{id}/note', [CheckoutController::class, 'addNote'])->whereNumber('id');
         Route::get('/{id}/payment', [CheckoutController::class, 'payment'])->whereNumber('id');
+        Route::post('/{id}/cancel', [CheckoutController::class, 'cancel'])->whereNumber('id');
     });
 
     /*
@@ -217,4 +218,17 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::patch('promo-codes/{id}', [\App\Http\Controllers\Admin\PromoCodeController::class, 'update'])->whereNumber('id');
     Route::delete('promo-codes/{id}', [\App\Http\Controllers\Admin\PromoCodeController::class, 'destroy'])->whereNumber('id');
     Route::patch('promo-codes/{id}/toggle-active', [\App\Http\Controllers\Admin\PromoCodeController::class, 'toggleActive'])->whereNumber('id');
+
+    /*
+    |------------------------------------------------------------------
+    | Order Management & Auto-Cancel Routes
+    |------------------------------------------------------------------
+    */
+    Route::get('orders', [\App\Http\Controllers\Admin\OrderController::class, 'index']);
+    Route::get('orders/auto-cancel-stats', [\App\Http\Controllers\Admin\OrderController::class, 'autoCancelStats']);
+    Route::post('orders/cancel-expired', [\App\Http\Controllers\Admin\OrderController::class, 'cancelExpired']);
+    Route::get('orders/{id}', [\App\Http\Controllers\Admin\OrderController::class, 'show'])->whereNumber('id');
+    Route::post('orders/{id}/cancel', [\App\Http\Controllers\Admin\OrderController::class, 'cancel'])->whereNumber('id');
+    Route::get('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'getAutoCancelSetting']);
+    Route::put('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'updateAutoCancelSetting']);
 });

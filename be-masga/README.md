@@ -374,3 +374,32 @@ Implementasi perluasan arsitektur basis data dan mesin kalkulasi diskon otomatis
    - `POST /api/promo-codes/validate`: Validasi kode promo pembeli secara real-time.
    - `GET /api/admin/discount-rules/{id}/usage-logs`: Riwayat pemakaian diskon dengan pagination.
    - `GET|POST|PUT|DELETE|PATCH /api/admin/promo-codes`: Pengelolaan kupon diskon promo admin.
+
+---
+
+## PPL-19-01: Backend & API Auto-Cancel Pesanan (Automated Order Cancellation)
+
+Implementasi komprehensif sistem pembatalan otomatis (*Auto-Cancel Engine*) pada platform e-commerce Masga Printing Store:
+
+1. **Order Cancellation Service (`app/Services/OrderCancellationService.php`)**:
+   - `cancelIfExpired(Order $order)`: Evaluasi on-the-fly untuk pesanan berstatus `belum_bayar` yang melewati batas waktu (`expires_at <= now()`).
+   - `cancelExpiredOrders(int $limit)`: Eksekusi batch pembatalan pesanan massal.
+   - `cancelByBuyer(Order $order, ?string $reason)`: Pembatalan mandiri oleh pembeli (`cancelled_by = 'pembeli'`).
+   - `cancelByAdmin(Order $order, string $reason, ?int $adminId)`: Pembatalan manual oleh admin toko (`cancelled_by = 'penjual'`).
+   - Transaksi database atomik dengan *pessimistic row locking* (`lockForUpdate`), pembaruan status payment menjadi `expired`, pencatatan audit log `order_status_logs`, pemulihan kuota diskon/promo via `DiscountService@revertUsage`, dan pembatalan transaksi Midtrans.
+2. **Scheduler & Artisan CLI (`app/Console/Commands/CancelExpiredOrdersCommand.php`)**:
+   - Command: `php artisan orders:cancel-expired {--limit=100}`
+   - Terintegrasi di `routes/console.php` dijalankan setiap menit (`everyMinute()`) secara background tanpa tumpang tindih (`withoutOverlapping()`).
+3. **Lazy / Real-Time Evaluation on Read**:
+   - `GET /api/checkout` & `GET /api/checkout/{id}` otomatis membatalkan pesanan kedaluwarsa saat dibaca sehingga data selalu up-to-date.
+4. **API Endpoints Baru (`routes/api.php`)**:
+   - `POST /api/checkout/{id}/cancel` (Buyer: Batalkan pesanan unpaid).
+   - `GET /api/admin/orders` (Admin: Daftar pesanan dengan filter status & search).
+   - `GET /api/admin/orders/{id}` (Admin: Detail pesanan lengkap).
+   - `POST /api/admin/orders/cancel-expired` (Admin: Sweep manual pesanan kedaluwarsa).
+   - `GET /api/admin/orders/auto-cancel-stats` (Admin: Statistik pesanan unpaid & auto-cancel).
+   - `POST /api/admin/orders/{id}/cancel` (Admin: Batalkan pesanan unpaid dengan alasan).
+   - `GET|PUT /api/admin/store-settings/auto-cancel` (Admin: Kelola durasi batas waktu pembayaran 1–168 jam).
+5. **Testing**:
+   - `tests/Feature/AutoCancelOrderTest.php`: 14 skenario pengujian unit & integrasi lengkap (**100% Passed**).
+   - Dokumen arsitektur lengkap: [`docs/AUTO_CANCEL_ORDER_SPEC.md`](../docs/AUTO_CANCEL_ORDER_SPEC.md).
