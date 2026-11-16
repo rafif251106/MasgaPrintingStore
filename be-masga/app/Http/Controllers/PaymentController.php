@@ -152,6 +152,40 @@ class PaymentController extends Controller
             'new_payment_status' => $newPaymentStatus,
         ]);
 
+        // Kirim notifikasi email perubahan status pembayaran
+        if ($oldOrderStatus !== $newOrderStatus) {
+            try {
+                $notificationService = app(\App\Services\OrderNotificationService::class);
+                if ($newOrderStatus === 'paid') {
+                    $notificationService->sendPaymentConfirmed($order);
+                } elseif ($newOrderStatus === 'batal') {
+                    $notificationService->sendOrderCancelled($order, 'sistem', 'Pembayaran tidak berhasil / kedaluwarsa.');
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Gagal mengirimkan notifikasi dari webhook Midtrans', [
+                    'order_id' => $order->id,
+                    'error'    => $e->getMessage(),
+                ]);
+            }
+        }
+
+        // Kirim notifikasi email perubahan status pembayaran
+        if ($oldOrderStatus !== $newOrderStatus) {
+            try {
+                $notificationService = app(\App\Services\OrderNotificationService::class);
+                if ($newOrderStatus === 'paid') {
+                    $notificationService->sendPaymentConfirmed($order);
+                } elseif ($newOrderStatus === 'batal') {
+                    $notificationService->sendOrderCancelled($order, 'sistem', 'Pembayaran tidak berhasil / kedaluwarsa.');
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Gagal mengirimkan notifikasi dari webhook Midtrans', [
+                    'order_id' => $order->id,
+                    'error'    => $e->getMessage(),
+                ]);
+            }
+        }
+
         return response()->json([
             'status' => 'success',
             'message' => 'Notifikasi pembayaran diproses.',
