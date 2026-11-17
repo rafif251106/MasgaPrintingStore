@@ -10,6 +10,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DesignFileController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OrderHistoryController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -50,6 +51,9 @@ Route::get('payment/status/{orderNumber}', [PaymentController::class, 'status'])
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth:sanctum')->group(function () {
+
+    // Customer order history (paginated, filterable by status and order number).
+    Route::get('orders', [OrderHistoryController::class, 'index']);
 
     // Auth
     Route::post('logout', [AuthController::class, 'logout']);
