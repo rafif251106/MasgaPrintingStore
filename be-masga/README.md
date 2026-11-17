@@ -397,7 +397,7 @@ Implementasi komprehensif sistem pembatalan otomatis (*Auto-Cancel Engine*) pada
    - Pengujian fitur endpoint ini tersedia di `tests/Feature/OrderHistoryTest.php`.
 4. **API Endpoints Baru (`routes/api.php`)**:
    - `POST /api/checkout/{id}/cancel` (Buyer: Batalkan pesanan unpaid).
-   - `GET /api/admin/orders` (Admin: Daftar pesanan dengan filter status & search).
+   - `GET /api/admin/orders` (Admin: Daftar pesanan dengan filter status & search, pagination, timeline status, serta jumlah pesanan tiap status pada `meta.status_counts` untuk tab).
    - `GET /api/admin/orders/{id}` (Admin: Detail pesanan lengkap).
    - `POST /api/admin/orders/cancel-expired` (Admin: Sweep manual pesanan kedaluwarsa).
    - `GET /api/admin/orders/auto-cancel-stats` (Admin: Statistik pesanan unpaid & auto-cancel).
