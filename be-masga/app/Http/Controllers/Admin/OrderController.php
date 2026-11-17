@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\OrderStatusLog;
 use App\Models\StoreSetting;
 use App\Services\OrderCancellationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
 
 class OrderController extends Controller
@@ -18,15 +20,24 @@ class OrderController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Order::with(['user:id,name,email', 'items.variant', 'shipment', 'payment'])
+        $filters = $request->validate([
+            'status' => ['sometimes', 'nullable', 'string', 'in:belum_bayar,menunggu_verifikasi,paid,dikemas,dikirim,selesai,batal,dibatalkan'],
+            'search' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'cancelled_by' => ['sometimes', 'nullable', 'string', 'in:pembeli,penjual,sistem'],
+            'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+        ]);
+
+        $query = Order::with(['user:id,name,email', 'items.variant', 'shipment', 'payment', 'statusLogs'])
+            ->orderByDesc('created_at')
             ->orderByDesc('id');
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->query('status'));
+        if (! empty($filters['status'])) {
+            $query->where('status', $filters['status']);
         }
 
-        if ($request->filled('search')) {
-            $search = trim($request->query('search'));
+        if (! empty($filters['search'])) {
+            $search = trim($filters['search']);
             $query->where(function ($q) use ($search) {
                 $q->where('order_number', 'like', "%{$search}%")
                   ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%"))
@@ -34,17 +45,30 @@ class OrderController extends Controller
             });
         }
 
-        if ($request->filled('cancelled_by')) {
-            $query->where('cancelled_by', $request->query('cancelled_by'));
+        if (! empty($filters['cancelled_by'])) {
+            $query->where('cancelled_by', $filters['cancelled_by']);
         }
 
-        $perPage = min(100, max(5, (int) $request->query('per_page', 20)));
-        $orders = $query->paginate($perPage);
+        $statuses = ['belum_bayar', 'menunggu_verifikasi', 'paid', 'dikemas', 'dikirim', 'selesai', 'batal', 'dibatalkan'];
+        $statusCounts = array_fill_keys($statuses, 0);
+        foreach (Order::query()
+            ->selectRaw('status, COUNT(*) AS aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status') as $status => $count) {
+            $statusCounts[$status] = (int) $count;
+        }
+        $statusCounts['semua'] = array_sum($statusCounts);
+
+        $orders = $query->paginate($filters['per_page'] ?? 20)->withQueryString();
 
         return response()->json([
             'status' => 'success',
             'message' => 'Daftar pesanan admin berhasil diambil.',
             'data' => $orders,
+            'meta' => [
+                'status_counts' => $statusCounts,
+                'active_status' => $filters['status'] ?? 'semua',
+            ],
         ]);
     }
 
@@ -68,6 +92,69 @@ class OrderController extends Controller
             'status' => 'success',
             'message' => 'Detail pesanan berhasil diambil.',
             'data' => $order,
+        ]);
+    }
+
+    /**
+     * PATCH /api/admin/orders/{id}/status
+     * Memperbarui tahap pengerjaan dan menyimpan audit trail ke order_status_logs.
+     */
+    public function updateStatus(Request $request, int $id): JsonResponse
+    {
+        $validated = $request->validate([
+            'status' => ['required', 'string', 'in:dikemas,dikirim,selesai'],
+            'note' => ['sometimes', 'nullable', 'string', 'max:255'],
+        ]);
+
+        $allowedTransitions = [
+            'paid' => 'dikemas',
+            'dikemas' => 'dikirim',
+            'dikirim' => 'selesai',
+        ];
+
+        $order = DB::transaction(function () use ($request, $id, $validated, $allowedTransitions) {
+            $order = Order::whereKey($id)->lockForUpdate()->first();
+
+            if (! $order || ($allowedTransitions[$order->status] ?? null) !== $validated['status']) {
+                return null;
+            }
+
+            $oldStatus = $order->status;
+            $now = now();
+            $changes = ['status' => $validated['status']];
+
+            if ($validated['status'] === 'dikirim') {
+                $changes['shipped_at'] = $now;
+            } elseif ($validated['status'] === 'selesai') {
+                $changes['completed_at'] = $now;
+            }
+
+            $order->update($changes);
+
+            OrderStatusLog::create([
+                'order_id' => $order->id,
+                'changed_by' => $request->user()->id,
+                'changed_by_type' => 'penjual',
+                'old_status' => $oldStatus,
+                'new_status' => $validated['status'],
+                'note' => $validated['note'] ?? 'Status pesanan diperbarui oleh admin.',
+                'created_at' => $now,
+            ]);
+
+            return $order;
+        });
+
+        if (! $order) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pesanan tidak ditemukan atau transisi status tidak valid.',
+            ], 422);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Status pesanan berhasil diperbarui dan dicatat dalam riwayat.',
+            'data' => $order->fresh(['statusLogs']),
         ]);
     }
 

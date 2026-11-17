@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import HeroCarousel from '@/components/catalog/HeroCarousel';
 import CategoryChips from '@/components/catalog/CategoryChips';
 import ProductCard from '@/components/catalog/ProductCard';
+import OrderHistorySection from '@/features/orders/components/OrderHistorySection';
 import { productService } from '@/services/productService';
 import { Product, ProductCategory, SortOption, CategoryOption } from '@/types/product';
 import { useSearchParams } from 'next/navigation';
@@ -396,6 +397,9 @@ export default function HomePage() {
 
         </div>
       </section>
+
+      {/* 4. Riwayat pesanan terhubung dengan data akun di backend */}
+      <OrderHistorySection />
 
     </div>
   );
