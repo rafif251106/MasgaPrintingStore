@@ -60,8 +60,9 @@ class OrderNotificationService
         );
 
         // 3. Notifikasi Email untuk Admin Toko Percetakan
-        $adminEmail = env('ADMIN_EMAIL', 'admin@masgaprinting.test');
-        $adminUser = User::where('role', 'penjual')->first();
+        $adminEmail = config('admin.email', 'admin@masgaprinting.test');
+        $adminUser = User::where('role', 'penjual')->where('email', $adminEmail)->first()
+            ?? User::where('role', 'penjual')->first();
         if ($adminUser) {
             $adminEmailNotif = Notification::create([
                 'user_id'    => $adminUser->id,

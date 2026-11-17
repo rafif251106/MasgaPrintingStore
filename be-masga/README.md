@@ -392,6 +392,9 @@ Implementasi komprehensif sistem pembatalan otomatis (*Auto-Cancel Engine*) pada
    - Terintegrasi di `routes/console.php` dijalankan setiap menit (`everyMinute()`) secara background tanpa tumpang tindih (`withoutOverlapping()`).
 3. **Lazy / Real-Time Evaluation on Read**:
    - `GET /api/checkout` & `GET /api/checkout/{id}` otomatis membatalkan pesanan kedaluwarsa saat dibaca sehingga data selalu up-to-date.
+   - `GET /api/orders` menyediakan riwayat pesanan pelanggan dengan pagination (`page`, `per_page`, maksimum 100), filter `status`, dan pencarian nomor pesanan melalui `search`. Respons `data` berisi objek paginator Laravel (`data`, `current_page`, `last_page`, `per_page`, `total`, dan tautan halaman).
+   - Contoh: `GET /api/orders?status=dikirim&search=ORD-2026&per_page=10&page=1` (wajib autentikasi Sanctum). Status yang didukung: `belum_bayar`, `menunggu_verifikasi`, `paid`, `dikemas`, `dikirim`, `selesai`, `batal`, dan `dibatalkan`.
+   - Pengujian fitur endpoint ini tersedia di `tests/Feature/OrderHistoryTest.php`.
 4. **API Endpoints Baru (`routes/api.php`)**:
    - `POST /api/checkout/{id}/cancel` (Buyer: Batalkan pesanan unpaid).
    - `GET /api/admin/orders` (Admin: Daftar pesanan dengan filter status & search).

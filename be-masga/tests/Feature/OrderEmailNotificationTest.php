@@ -42,6 +42,7 @@ class OrderEmailNotificationTest extends TestCase
             'email' => 'admin@masgaprinting.com',
             'name'  => 'Store Owner',
         ]);
+        config(['admin.email' => $this->admin->email]);
 
         $category = Category::firstOrCreate(['slug' => 'brosur'], [
             'name' => 'Brosur',
@@ -74,7 +75,7 @@ class OrderEmailNotificationTest extends TestCase
         return Order::create(array_merge([
             'order_number' => 'ORD-' . strtoupper(Str::random(8)),
             'user_id'      => $this->customer->id,
-            'status'       => 'menunggu_pembayaran',
+            'status'       => 'belum_bayar',
             'subtotal'     => 140000,
             'shipping_cost'=> 10000,
             'grand_total'  => 150000,
@@ -116,7 +117,7 @@ class OrderEmailNotificationTest extends TestCase
     {
         Mail::fake();
 
-        $order = $this->createDummyOrder(['status' => 'diproses']);
+        $order = $this->createDummyOrder(['status' => 'paid']);
 
         $service = app(OrderNotificationService::class);
         $service->sendPaymentConfirmed($order);
