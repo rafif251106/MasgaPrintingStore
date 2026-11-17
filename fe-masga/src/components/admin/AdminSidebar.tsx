@@ -48,8 +48,6 @@ const NAV_ITEMS: NavItem[] = [
     name: 'Pesanan Masuk',
     href: '/officemsga/pesanan',
     icon: ShoppingBag,
-    badge: 'Segera Hadir',
-    isUpcoming: true,
   },
   {
     name: 'Laporan Penjualan',
