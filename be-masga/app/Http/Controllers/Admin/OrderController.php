@@ -20,15 +20,24 @@ class OrderController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Order::with(['user:id,name,email', 'items.variant', 'shipment', 'payment'])
+        $filters = $request->validate([
+            'status' => ['sometimes', 'nullable', 'string', 'in:belum_bayar,menunggu_verifikasi,paid,dikemas,dikirim,selesai,batal,dibatalkan'],
+            'search' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'cancelled_by' => ['sometimes', 'nullable', 'string', 'in:pembeli,penjual,sistem'],
+            'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
+            'page' => ['sometimes', 'integer', 'min:1'],
+        ]);
+
+        $query = Order::with(['user:id,name,email', 'items.variant', 'shipment', 'payment', 'statusLogs'])
+            ->orderByDesc('created_at')
             ->orderByDesc('id');
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->query('status'));
+        if (! empty($filters['status'])) {
+            $query->where('status', $filters['status']);
         }
 
-        if ($request->filled('search')) {
-            $search = trim($request->query('search'));
+        if (! empty($filters['search'])) {
+            $search = trim($filters['search']);
             $query->where(function ($q) use ($search) {
                 $q->where('order_number', 'like', "%{$search}%")
                   ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%"))
@@ -36,17 +45,30 @@ class OrderController extends Controller
             });
         }
 
-        if ($request->filled('cancelled_by')) {
-            $query->where('cancelled_by', $request->query('cancelled_by'));
+        if (! empty($filters['cancelled_by'])) {
+            $query->where('cancelled_by', $filters['cancelled_by']);
         }
 
-        $perPage = min(100, max(5, (int) $request->query('per_page', 20)));
-        $orders = $query->paginate($perPage);
+        $statuses = ['belum_bayar', 'menunggu_verifikasi', 'paid', 'dikemas', 'dikirim', 'selesai', 'batal', 'dibatalkan'];
+        $statusCounts = array_fill_keys($statuses, 0);
+        foreach (Order::query()
+            ->selectRaw('status, COUNT(*) AS aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status') as $status => $count) {
+            $statusCounts[$status] = (int) $count;
+        }
+        $statusCounts['semua'] = array_sum($statusCounts);
+
+        $orders = $query->paginate($filters['per_page'] ?? 20)->withQueryString();
 
         return response()->json([
             'status' => 'success',
             'message' => 'Daftar pesanan admin berhasil diambil.',
             'data' => $orders,
+            'meta' => [
+                'status_counts' => $statusCounts,
+                'active_status' => $filters['status'] ?? 'semua',
+            ],
         ]);
     }
 
