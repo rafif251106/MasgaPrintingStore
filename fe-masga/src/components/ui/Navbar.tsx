@@ -253,6 +253,13 @@ export default function Navbar() {
               {mounted && isAuthenticated && user && (
                 <>
                   <Link
+                    href="/#riwayat"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="py-1 hover:text-[#1183BA]"
+                  >
+                    Riwayat Pesanan
+                  </Link>
+                  <Link
                     href="/profil"
                     onClick={() => setMobileMenuOpen(false)}
                     className="py-1 hover:text-[#1183BA]"

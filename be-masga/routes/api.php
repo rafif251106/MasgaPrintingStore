@@ -244,6 +244,7 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::get('orders/auto-cancel-stats', [\App\Http\Controllers\Admin\OrderController::class, 'autoCancelStats']);
     Route::post('orders/cancel-expired', [\App\Http\Controllers\Admin\OrderController::class, 'cancelExpired']);
     Route::get('orders/{id}', [\App\Http\Controllers\Admin\OrderController::class, 'show'])->whereNumber('id');
+    Route::patch('orders/{id}/status', [\App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->whereNumber('id');
     Route::post('orders/{id}/cancel', [\App\Http\Controllers\Admin\OrderController::class, 'cancel'])->whereNumber('id');
     Route::get('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'getAutoCancelSetting']);
     Route::put('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'updateAutoCancelSetting']);

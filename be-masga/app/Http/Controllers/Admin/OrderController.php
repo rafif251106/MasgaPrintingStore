@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\OrderStatusLog;
 use App\Models\StoreSetting;
 use App\Services\OrderCancellationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
 
 class OrderController extends Controller
@@ -68,6 +70,69 @@ class OrderController extends Controller
             'status' => 'success',
             'message' => 'Detail pesanan berhasil diambil.',
             'data' => $order,
+        ]);
+    }
+
+    /**
+     * PATCH /api/admin/orders/{id}/status
+     * Memperbarui tahap pengerjaan dan menyimpan audit trail ke order_status_logs.
+     */
+    public function updateStatus(Request $request, int $id): JsonResponse
+    {
+        $validated = $request->validate([
+            'status' => ['required', 'string', 'in:dikemas,dikirim,selesai'],
+            'note' => ['sometimes', 'nullable', 'string', 'max:255'],
+        ]);
+
+        $allowedTransitions = [
+            'paid' => 'dikemas',
+            'dikemas' => 'dikirim',
+            'dikirim' => 'selesai',
+        ];
+
+        $order = DB::transaction(function () use ($request, $id, $validated, $allowedTransitions) {
+            $order = Order::whereKey($id)->lockForUpdate()->first();
+
+            if (! $order || ($allowedTransitions[$order->status] ?? null) !== $validated['status']) {
+                return null;
+            }
+
+            $oldStatus = $order->status;
+            $now = now();
+            $changes = ['status' => $validated['status']];
+
+            if ($validated['status'] === 'dikirim') {
+                $changes['shipped_at'] = $now;
+            } elseif ($validated['status'] === 'selesai') {
+                $changes['completed_at'] = $now;
+            }
+
+            $order->update($changes);
+
+            OrderStatusLog::create([
+                'order_id' => $order->id,
+                'changed_by' => $request->user()->id,
+                'changed_by_type' => 'penjual',
+                'old_status' => $oldStatus,
+                'new_status' => $validated['status'],
+                'note' => $validated['note'] ?? 'Status pesanan diperbarui oleh admin.',
+                'created_at' => $now,
+            ]);
+
+            return $order;
+        });
+
+        if (! $order) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pesanan tidak ditemukan atau transisi status tidak valid.',
+            ], 422);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Status pesanan berhasil diperbarui dan dicatat dalam riwayat.',
+            'data' => $order->fresh(['statusLogs']),
         ]);
     }
 
