@@ -50,9 +50,6 @@ const discountedUnitPrice =
 const subtotal =
   item.pricing?.final_subtotal ?? unitPrice * item.quantity;
 
-const originalSubtotal =
-  item.pricing?.original_subtotal ?? unitPrice * item.quantity;
-
 const hasDiscount = item.pricing?.has_discount ?? false;
 
 const discountPercentage = item.pricing?.discount_percentage ?? 0;
