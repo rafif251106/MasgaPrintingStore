@@ -1,5 +1,5 @@
 import { request, type ApiResponse } from '@/services/apiClient';
-import type { OrderHistoryPage, OrderStatus } from '@/types/orderHistory';
+import type { OrderHistoryOrder, OrderHistoryPage, OrderStatus } from '@/types/orderHistory';
 
 interface ApiEnvelope<T> {
   status: string;
@@ -87,6 +87,35 @@ export const orderHistoryService = {
     return {
       success: false,
       error: response.error || 'Gagal memperbarui status pesanan.',
+      status: response.status,
+    };
+  },
+
+  /**
+   * Pembeli membatalkan pesanan (hanya bisa saat status 'belum_bayar')
+   * POST /api/checkout/{id}/cancel
+   */
+  async cancelOrder(
+    orderId: number,
+    token: string,
+    reason?: string
+  ): Promise<ApiResponse<OrderHistoryOrder>> {
+    const response = await request<ApiEnvelope<OrderHistoryOrder>>(
+      `/checkout/${orderId}/cancel`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ reason }),
+      },
+      token
+    );
+
+    if (response.success && response.data) {
+      return { success: true, data: response.data.data, status: response.status };
+    }
+
+    return {
+      success: false,
+      error: response.error || 'Gagal membatalkan pesanan.',
       status: response.status,
     };
   },

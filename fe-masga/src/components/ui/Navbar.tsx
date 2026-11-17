@@ -163,7 +163,7 @@ export default function Navbar() {
                     )}
 
                     <Link
-                      href="/#riwayat"
+                      href="/pesanan"
                       onClick={() => setUserDropdownOpen(false)}
                       className="flex items-center gap-2 px-4 py-2 text-xs text-[#0F172A] hover:bg-[#F8FAFC]"
                     >
@@ -253,7 +253,7 @@ export default function Navbar() {
               {mounted && isAuthenticated && user && (
                 <>
                   <Link
-                    href="/#riwayat"
+                    href="/pesanan"
                     onClick={() => setMobileMenuOpen(false)}
                     className="py-1 hover:text-[#1183BA]"
                   >

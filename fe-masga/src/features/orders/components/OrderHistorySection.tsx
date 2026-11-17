@@ -183,8 +183,6 @@ export default function OrderHistorySection() {
 
   const loadOrders = useCallback(async () => {
     if (!token) return;
-    setLoading(true);
-    setError(null);
     const response = await orderHistoryService.list({
       page: pageNumber,
       per_page: 5,
@@ -197,8 +195,35 @@ export default function OrderHistorySection() {
   }, [pageNumber, search, status, token]);
 
   useEffect(() => {
-    if (!authLoading && isAuthenticated) void loadOrders();
-  }, [authLoading, isAuthenticated, loadOrders]);
+    if (authLoading || !isAuthenticated || !token) return;
+    let active = true;
+
+    orderHistoryService
+      .list(
+        {
+          page: pageNumber,
+          per_page: 5,
+          status: status || undefined,
+          search,
+        },
+        token
+      )
+      .then((response) => {
+        if (!active) return;
+        if (response.success && response.data) setPage(response.data);
+        else setError(response.error || 'Riwayat pesanan gagal dimuat.');
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setError('Riwayat pesanan gagal dimuat.');
+        setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [authLoading, isAuthenticated, pageNumber, search, status, token]);
 
   const applySearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

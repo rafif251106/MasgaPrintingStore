@@ -45,15 +45,34 @@ export default function AdminOrdersPage() {
 
   const loadOrders = useCallback(async () => {
     if (!token) return;
-    setLoading(true);
-    setError(null);
     const response = await orderHistoryService.listAdmin({ page: pageNumber, per_page: 10, search }, token);
     if (response.success && response.data) setOrders(response.data);
     else setError(response.error || 'Daftar pesanan tidak dapat dimuat.');
     setLoading(false);
   }, [pageNumber, search, token]);
 
-  useEffect(() => { void loadOrders(); }, [loadOrders]);
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+
+    orderHistoryService
+      .listAdmin({ page: pageNumber, per_page: 10, search }, token)
+      .then((response) => {
+        if (!active) return;
+        if (response.success && response.data) setOrders(response.data);
+        else setError(response.error || 'Daftar pesanan tidak dapat dimuat.');
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setError('Daftar pesanan tidak dapat dimuat.');
+        setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [pageNumber, search, token]);
 
   const updateStatus = async (order: OrderHistoryOrder) => {
     if (!token) return;

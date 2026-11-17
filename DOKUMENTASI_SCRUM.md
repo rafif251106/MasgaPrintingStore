@@ -437,8 +437,8 @@ Mengembangkan antarmuka pengguna halaman pembayaran pesanan (`/pembayaran/[order
 |---|---|---|---|---|---|---|---|---|
 | 67 | 1.4.1.1 | PPL-10-01 | Mendesain UI/UX Riwayat Pesanan | Tinggi | 1 | 16 Nov 2026 | 16 Nov 2026 | Moh Nashrun Yasir |
 | 68 | 1.4.1.2 | PPL-10-02 | Mengembangkan Backend & API Riwayat Pesanan | Tinggi | 1 | 16 Nov 2026 | 16 Nov 2026 | Saiful Rijal |
-| 69 | 1.4.1.3 | PPL-10-03 | Mengintegrasikan Database Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Saiful Rijal |
-| 70 | 1.4.1.4 | PPL-10-04 | Mengembangkan Frontend Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Mohammad Jefri Yusuf |
+| 69 | 1.4.1.3 | PPL-10-03 | Mengembangkan Frontend Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Mohammad Jefri Yusuf |
+| 70 | 1.4.1.4 | PPL-10-04 | Mengintegrasikan Database Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Saiful Rijal |
 | 71 | 1.4.1.5 | PPL-10-05 | Menguji Riwayat Pesanan | Tinggi | 1 | 18 Nov 2026 | 18 Nov 2026 | M. Andhika Erdy Rabbani |
 | 72 | 1.4.2.1 | PPL-11-01 | Mendesain UI/UX Detail Pesanan Pembeli | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Moh Nashrun Yasir |
 | 73 | 1.4.2.2 | PPL-11-02 | Mengembangkan Backend & API Detail Pesanan Pembeli | Tinggi | 2 | 19 Nov 2026 | 20 Nov 2026 | Saiful Rijal |
@@ -465,6 +465,39 @@ Mengembangkan antarmuka pengguna halaman pembayaran pesanan (`/pembayaran/[order
 | 94 | 1.5.4.2 | PPL-16-02 | Mengintegrasikan Database Auto-Cancel Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Moh. Rafif Zaki |
 | 95 | 1.5.4.3 | PPL-16-03 | Menguji Auto-Cancel Pesanan | Tinggi | 1 | 18 Nov 2026 | 18 Nov 2026 | M. Andhika Erdy Rabbani |
 | 96 | – | PPL-00-12 | Code Review, Integrasi & Sprint Review Sprint 3 | – | 1 | 22 Nov 2026 | 22 Nov 2026 | Seluruh Tim |
+
+#### Rincian Pelaksanaan Task: PPL-10-03 — Mengembangkan Frontend Riwayat Pesanan
+
+- **Kode & WBS:** PPL-10-03 / 1.4.1.3
+- **Modul:** Modul 4 — Manajemen Pesanan (Pembeli)
+- **User Story Induk:** PPL-10A (Pemantauan Status Riwayat Pesanan Pembeli, 3 SP)
+- **PIC (Penanggung Jawab):** Mohammad Jefri Yusuf (Frontend Developer)
+- **Jadwal Pelaksanaan:** 17 Nov 2026 – 17 Nov 2026 (Durasi: 1 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna Screen Riwayat Pesanan (`/pesanan`) pada aplikasi Masga Printing Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Fitur ini memungkinkan pelanggan melihat riwayat pesanan yang telah dibuat, memantau tahapan proses cetak (Belum Bayar, Dikemas, Dikirim, Selesai, Dibatalkan), melakukan penyaringan pesanan berdasarkan status dan pencarian nomor pesanan, melihat rincian item produk cetak beserta ukuran dan subtotal, melihat kurir ekspedisi dan nomor resi pengiriman, mengakses tautan pembayaran langsung (`/pembayaran/[orderId]`), serta melakukan aksi mandiri pembatalan pesanan yang belum dibayar (`POST /api/checkout/{id}/cancel`).
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Navigasi Tab 5 Tahapan Status (PPL-10A):** Tab filter status yang interaktif mencakup tab "Semua", "Belum Bayar" (belum bayar & menunggu verifikasi), "Dikemas" (pesanan dibayar & diproses percetakan), "Dikirim" (dalam perjalanan logistik ekspedisi), "Selesai" (pesanan sukses sampai), dan "Dibatalkan". *(Status: Terpenuhi)*
+2. **Pencarian Reaktif & Debounced:** Input form pencarian nomor pesanan (`order_number`) dilengkapi tombol reset dan submit cepat yang otomatis mengembalikan pagination ke halaman 1. *(Status: Terpenuhi)*
+3. **Kartu Pesanan Interaktif (Order Card):** Menampilkan nomor pesanan (dengan fitur salin ke clipboard), tanggal pemesanan berformat bahasa Indonesia, badge status semantik berwarna, rincian produk stiker (nama, varian ukuran, kuantitas, harga satuan, jenis desain), kurir ekspedisi pengiriman, nomor resi (dengan fitur salin), dan grand total biaya. *(Status: Terpenuhi)*
+4. **Riwayat Perjalanan Pesanan (Status Timeline Accordion):** Accordion collapsible yang menyajikan urutan histori status pesanan (`status_logs`) beserta waktu perubahan dan catatan sistem/admin percetakan. *(Status: Terpenuhi)*
+5. **Aksi Cepat Pembeli:** Tombol "Bayar Sekarang" yang mengarahkan pembeli langsung ke halaman detail instruksi pembayaran (`/pembayaran/[orderId]`), serta tombol konfirmasi modal "Batalkan Pesanan" dengan pilihan alasan pembatalan jika pesanan belum dibayar. *(Status: Terpenuhi)*
+6. **Penanganan State Kosong & Loading Skeleton:** Komponen `OrderHistorySkeleton` saat data sedang dimuat dan `OrderHistoryEmpty` saat tidak ada data atau hasil pencarian nihil dengan CTA belanja kembali ke beranda. *(Status: Terpenuhi)*
+7. **Integrasi Navigasi Global:** Tautan menu navbar pembeli ("Riwayat Pesanan") telah diarahkan ke rute `/pesanan`. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/pesanan/page.tsx` — Halaman utama riwayat pesanan pembeli dengan route guard, pagination, filter tab, dan pencarian.
+- `src/features/order-history/components/OrderTabs.tsx` — Komponen baris navigasi tab status pesanan (Semua, Belum Bayar, Dikemas, Dikirim, Selesai, Dibatalkan).
+- `src/features/order-history/components/OrderSearchBar.tsx` — Komponen input pencarian nomor pesanan dengan tombol cari dan reset.
+- `src/features/order-history/components/OrderCard.tsx` — Komponen kartu pesanan komprehensif (header status, item produk, ekspedisi/resi, timeline status log, footer grand total & aksi).
+- `src/features/order-history/components/CancelOrderModal.tsx` — Komponen modal dialog konfirmasi pembatalan pesanan mandiri sebelum dibayar.
+- `src/features/order-history/components/OrderHistorySkeleton.tsx` — Komponen placeholder animasi loading kartu pesanan.
+- `src/features/order-history/components/OrderHistoryEmpty.tsx` — Komponen empty state riwayat pesanan dengan tombol CTA belanja.
+- `src/services/orderHistoryService.ts` — Pembaruan lapisan service API untuk mendukung pembatalan pesanan pembeli (`POST /api/checkout/{id}/cancel`).
+- `src/types/orderHistory.ts` — Perluasan definisi tipe data TypeScript modul riwayat pesanan (pembayaran, catatan, status logs).
+- `src/components/ui/Navbar.tsx` — Pembaruan tautan navigasi dropdown pengguna dan mobile menu ke `/pesanan`.
 
 ### Sprint 4 - Dashboard, Penyempurnaan & Luaran Proyek
 

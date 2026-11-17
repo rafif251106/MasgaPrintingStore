@@ -40,10 +40,23 @@ export interface OrderHistoryShipment {
   tracking_url?: string | null;
 }
 
+export interface OrderHistoryPayment {
+  id?: number;
+  method?: string;
+  status?: string;
+  bank?: string | null;
+  va_number?: string | null;
+  qr_string?: string | null;
+  snap_token?: string | null;
+  redirect_url?: string | null;
+  amount?: number | string;
+}
+
 export interface OrderHistoryOrder {
   id: number;
   order_number: string;
   status: OrderStatus;
+  note?: string | null;
   subtotal: number | string;
   discount_total: number | string;
   shipping_cost: number | string;
@@ -53,9 +66,13 @@ export interface OrderHistoryOrder {
   paid_at?: string | null;
   shipped_at?: string | null;
   completed_at?: string | null;
+  cancelled_at?: string | null;
+  cancelled_by?: string | null;
   items: OrderHistoryItem[];
   shipment?: OrderHistoryShipment | null;
-  status_logs: OrderStatusLog[];
+  payment?: OrderHistoryPayment | null;
+  status_logs?: OrderStatusLog[];
+  statusLogs?: OrderStatusLog[];
   user?: { id: number; name: string; email: string };
 }
 
