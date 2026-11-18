@@ -181,6 +181,67 @@ class OrderNotificationService
     }
 
     /**
+     * Kirim notifikasi saat admin memperbarui status pesanan (dikemas / dikirim / selesai).
+     * Dipanggil dari Admin\OrderController::updateStatus() setelah transaksi DB berhasil.
+     */
+    public function sendOrderStatusChanged(Order $order, string $newStatus): void
+    {
+        $order->loadMissing(['user']);
+
+        if (! $order->user) {
+            return;
+        }
+
+        $titleMap = [
+            'dikemas' => 'Pesanan Sedang Dikemas',
+            'dikirim' => 'Pesanan Telah Dikirim',
+            'selesai' => 'Pesanan Selesai',
+        ];
+
+        $messageMap = [
+            'dikemas' => "Pesanan {$order->order_number} sedang dikemas oleh tim percetakan.",
+            'dikirim' => "Pesanan {$order->order_number} telah dikirim. Silakan pantau nomor resi di detail pesanan.",
+            'selesai' => "Pesanan {$order->order_number} telah selesai. Terima kasih telah berbelanja di Masga Printing!",
+        ];
+
+        $title   = $titleMap[$newStatus]   ?? "Status Pesanan Diperbarui: {$order->order_number}";
+        $message = $messageMap[$newStatus] ?? "Status pesanan {$order->order_number} telah berubah menjadi {$newStatus}.";
+
+        // 1. Notifikasi In-App untuk Pembeli
+        Notification::create([
+            'user_id'    => $order->user_id,
+            'order_id'   => $order->id,
+            'type'       => 'order_status',
+            'channel'    => 'in_app',
+            'title'      => $title,
+            'message'    => $message,
+            'status'     => 'sent',
+            'is_read'    => false,
+            'sent_at'    => Carbon::now(),
+            'created_at' => Carbon::now(),
+        ]);
+
+        // 2. Notifikasi Email untuk Pembeli (Asynchronous Queue Job)
+        $emailNotif = Notification::create([
+            'user_id'    => $order->user_id,
+            'order_id'   => $order->id,
+            'type'       => 'order_status',
+            'channel'    => 'email',
+            'title'      => $title,
+            'message'    => $message,
+            'status'     => 'pending',
+            'is_read'    => false,
+            'created_at' => Carbon::now(),
+        ]);
+
+        SendOrderEmailJob::dispatch(
+            recipientEmail: $order->user->email,
+            mailable: new PaymentConfirmedMail($order),
+            notificationId: $emailNotif->id
+        );
+    }
+
+    /**
      * Kirim ulang notifikasi email yang gagal atau tertunda (Admin Retry Mechanism).
      */
     public function resendNotification(Notification $notification): bool

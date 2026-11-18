@@ -16,9 +16,10 @@ class NotificationController extends Controller
     {
         $user = $request->user();
 
-        $query = $user->hasMany(Notification::class, 'user_id')
-            ->with('order:id,order_number,status,grand_total')
-            ->orderByDesc('id');
+        // Gunakan relasi notifications() dari User model yang sudah memanfaatkan
+        // indeks komposit idx_notif_user_read_created untuk performa optimal
+        $query = $user->notifications()
+            ->with('order:id,order_number,status,grand_total');
 
         if ($request->filled('channel')) {
             $query->where('channel', $request->query('channel'));
@@ -28,7 +29,7 @@ class NotificationController extends Controller
             $query->where('is_read', false);
         }
 
-        $perPage = min(50, max(5, (int) $request->query('per_page', 15)));
+        $perPage       = min(50, max(5, (int) $request->query('per_page', 15)));
         $notifications = $query->paginate($perPage);
 
         return response()->json([
@@ -44,9 +45,8 @@ class NotificationController extends Controller
      */
     public function unreadCount(Request $request): JsonResponse
     {
-        $count = $request->user()->hasMany(Notification::class, 'user_id')
-            ->where('is_read', false)
-            ->count();
+        // Memanfaatkan idx_notif_user_read_created: WHERE user_id = ? AND is_read = 0
+        $count = $request->user()->notifications()->where('is_read', false)->count();
 
         return response()->json([
             'status' => 'success',
@@ -62,7 +62,7 @@ class NotificationController extends Controller
      */
     public function markAsRead(Request $request, int $id): JsonResponse
     {
-        $notification = $request->user()->hasMany(Notification::class, 'user_id')->find($id);
+        $notification = $request->user()->notifications()->find($id);
 
         if (! $notification) {
             return response()->json([
@@ -86,7 +86,7 @@ class NotificationController extends Controller
      */
     public function markAllAsRead(Request $request): JsonResponse
     {
-        $updated = $request->user()->hasMany(Notification::class, 'user_id')
+        $updated = $request->user()->notifications()
             ->where('is_read', false)
             ->update(['is_read' => true]);
 
