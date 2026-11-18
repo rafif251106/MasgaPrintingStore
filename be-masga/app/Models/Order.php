@@ -52,4 +52,13 @@ class Order extends Model
     {
         return $this->hasMany(OrderStatusLog::class)->orderByDesc('created_at');
     }
+
+    /**
+     * Relasi ke seluruh notifikasi yang terkait dengan pesanan ini.
+     * Memanfaatkan idx_notif_order_type untuk lookup cepat per pesanan.
+     */
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(Notification::class)->orderByDesc('created_at');
+    }
 }

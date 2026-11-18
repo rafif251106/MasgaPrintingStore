@@ -83,6 +83,15 @@ class User extends Authenticatable
     }
 
     /**
+     * Relationship: User has many notifications (in-app & email).
+     * Memanfaatkan idx_notif_user_read_created untuk badge counter dan feed.
+     */
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(Notification::class)->orderByDesc('created_at');
+    }
+
+    /**
      * Get the user's default address.
      */
     public function defaultAddress()

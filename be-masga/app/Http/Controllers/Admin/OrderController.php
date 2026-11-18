@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\OrderStatusLog;
 use App\Models\StoreSetting;
 use App\Services\OrderCancellationService;
+use App\Services\OrderNotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -146,15 +147,26 @@ class OrderController extends Controller
 
         if (! $order) {
             return response()->json([
-                'status' => 'error',
+                'status'  => 'error',
                 'message' => 'Pesanan tidak ditemukan atau transisi status tidak valid.',
             ], 422);
         }
 
+        // Kirim notifikasi email & in-app ke pembeli setelah status berhasil diperbarui
+        try {
+            app(OrderNotificationService::class)->sendOrderStatusChanged($order, $order->status);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Gagal mengirimkan notifikasi perubahan status pesanan', [
+                'order_id' => $order->id,
+                'status'   => $order->status,
+                'error'    => $e->getMessage(),
+            ]);
+        }
+
         return response()->json([
-            'status' => 'success',
+            'status'  => 'success',
             'message' => 'Status pesanan berhasil diperbarui dan dicatat dalam riwayat.',
-            'data' => $order->fresh(['statusLogs']),
+            'data'    => $order->fresh(['statusLogs']),
         ]);
     }
 
