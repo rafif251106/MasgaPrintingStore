@@ -450,8 +450,8 @@ Mengembangkan antarmuka pengguna halaman pembayaran pesanan (`/pembayaran/[order
 | 79 | 1.4.3.3 | PPL-12-03 | Menguji Notifikasi Email Pesanan | Sedang | 1 | 19 Nov 2026 | 19 Nov 2026 | M. Andhika Erdy Rabbani |
 | 80 | 1.5.1.1 | PPL-13-01 | Mendesain UI/UX Daftar Pesanan (Tab Status) | Tinggi | 2 | 16 Nov 2026 | 17 Nov 2026 | Moh Nashrun Yasir |
 | 81 | 1.5.1.2 | PPL-13-02 | Mengembangkan Backend & API Daftar Pesanan (Tab Status) | Tinggi | 2 | 17 Nov 2026 | 18 Nov 2026 | Saiful Rijal |
-| 82 | 1.5.1.3 | PPL-13-03 | Mengintegrasikan Database Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Saiful Rijal |
-| 83 | 1.5.1.4 | PPL-13-04 | Mengembangkan Frontend Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Mohammad Jefri Yusuf |
+| 82 | 1.5.1.3 | PPL-13-03 | Mengembangkan Frontend Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Mohammad Jefri Yusuf |
+| 83 | 1.5.1.4 | PPL-13-04 | Mengintegrasikan Database Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Saiful Rijal |
 | 84 | 1.5.1.5 | PPL-13-05 | Menguji Daftar Pesanan (Tab Status) | Tinggi | 1 | 20 Nov 2026 | 20 Nov 2026 | M. Andhika Erdy Rabbani |
 | 85 | 1.5.2.1 | PPL-14-01 | Mendesain UI/UX Fitur Toko Libur | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 86 | 1.5.2.2 | PPL-14-02 | Mengembangkan Backend & API Fitur Toko Libur | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Moh. Rafif Zaki |
@@ -498,6 +498,33 @@ Mengembangkan antarmuka pengguna Screen Riwayat Pesanan (`/pesanan`) pada aplika
 - `src/services/orderHistoryService.ts` — Pembaruan lapisan service API untuk mendukung pembatalan pesanan pembeli (`POST /api/checkout/{id}/cancel`).
 - `src/types/orderHistory.ts` — Perluasan definisi tipe data TypeScript modul riwayat pesanan (pembayaran, catatan, status logs).
 - `src/components/ui/Navbar.tsx` — Pembaruan tautan navigasi dropdown pengguna dan mobile menu ke `/pesanan`.
+
+#### Rincian Pelaksanaan Task: PPL-13-03 — Mengembangkan Frontend Daftar Pesanan (Tab Status)
+
+- **Kode & WBS:** PPL-13-03 / 1.5.1.3
+- **Modul:** Modul 5 — Manajemen Pesanan (Penjual)
+- **User Story Induk:** PPL-13A (Pemantauan & Pengelolaan Daftar Pesanan Toko, 3 SP)
+- **PIC (Penanggung Jawab):** Mohammad Jefri Yusuf (Frontend Developer)
+- **Jadwal Pelaksanaan:** 18 Nov 2026 – 19 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka admin pengelolaan daftar pesanan toko (`/officemsga/pesanan`) pada aplikasi Masga Printing Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Fitur ini memungkinkan penjual/admin melihat seluruh pesanan yang masuk dari pembeli, memfilter pesanan berdasarkan tab status (Semua, Belum Bayar, Menunggu Verifikasi, Dibayar / Perlu Diproses, Dikemas, Dikirim, Selesai, Dibatalkan) lengkap dengan badge jumlah pesanan per status, melakukan pencarian berdasarkan nomor pesanan/nama/email pembeli, memperbarui tahapan status pesanan secara berurutan (Dibayar → Dikemas → Dikirim → Selesai) dengan modal catatan progres pengerjaan, membatalkan pesanan dari sisi admin dengan modal alasan pembatalan wajib beserta opsi alasan cepat, melihat informasi pengiriman dan resi (dengan fitur salin resi), melihat riwayat log tahapan status (`status_logs`), serta navigasi pagination.
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Navigasi Tab 8 Status Pesanan (PPL-13A):** Tab filter status yang interaktif mencakup tab "Semua", "Belum Bayar", "Verifikasi", "Perlu Diproses" (pesanan dibayar yang menunggu dikemas), "Dikemas" (dalam pengerjaan cetak), "Dikirim" (dalam perjalanan ekspedisi), "Selesai" (pesanan selesai), dan "Dibatalkan", masing-masing menampilkan pill badge jumlah pesanan dinamis dari metadata API. *(Status: Terpenuhi)*
+2. **Ringkasan KPI Operasional Toko:** Kartu metrik cepat di bagian atas halaman yang merangkum Total Pesanan, Perlu Diproses, Dalam Pengiriman, dan Pesanan Selesai untuk pemantauan cepat penjual. *(Status: Terpenuhi)*
+3. **Pencarian Pesanan Admin:** Input form pencarian berdasarkan nomor pesanan, nama pembeli, atau email pembeli dengan tombol cari, tombol reset cepat, dan indikator status pencarian aktif yang otomatis mereset pagination ke halaman 1. *(Status: Terpenuhi)*
+4. **Kartu Pesanan Admin (Order Card):** Menampilkan nomor pesanan (dengan fitur salin ke clipboard), badge status semantik berwarna, data pembeli (nama & email), tanggal pemesanan berformat bahasa Indonesia, rincian produk stiker (nama, varian ukuran, kuantitas, harga satuan, subtotal, jenis desain), informasi alamat pengiriman, kurir ekspedisi, nomor resi (dengan tombol salin resi), catatan pembeli, dan grand total biaya. *(Status: Terpenuhi)*
+5. **Riwayat Perjalanan Pesanan (Audit Trail Status Log Accordion):** Accordion collapsible yang menyajikan histori tahapan pesanan (`status_logs`) beserta waktu perubahan, aktor pengubah (`penjual`, `pembeli`, `sistem`), dan catatan progres cetak. *(Status: Terpenuhi)*
+6. **Aksi Update Status Progresif Admin:** Tombol aksi dinamis ("Mulai Dikemas", "Tandai Dikirim", "Selesaikan Pesanan") yang membuka modal konfirmasi pembaruan status dengan opsi penambahan catatan progres pengerjaan melalui API `PATCH /api/admin/orders/{id}/status`. *(Status: Terpenuhi)*
+7. **Pembatalan Pesanan oleh Admin:** Modal dialog pembatalan pesanan admin dengan input alasan pembatalan wajib, pill alasan cepat siap pilih, serta integrasi API `POST /api/admin/orders/{id}/cancel` untuk pesanan yang belum selesai atau belum dibatalkan. *(Status: Terpenuhi)*
+8. **Pagination & Responsivitas:** Navigasi halaman sebelumnya/berikutnya lengkap dengan informasi halaman aktif dan total pesanan, tata letak kartu yang responsif di desktop maupun mobile. *(Status: Terpenuhi)*
+9. **Penanganan State Kosong & Loading Skeleton:** Komponen animated pulse loading skeleton saat data dimuat dan empty state kontekstual untuk setiap tab status dengan tombol reset pencarian jika relevan. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/officemsga/pesanan/page.tsx` — Halaman komprehensif daftar pesanan admin dengan navigasi tab status, widget KPI ringkasan, pencarian, kartu pesanan lengkap, modal pembaruan status dengan catatan, modal pembatalan pesanan admin, accordion log status, dan pagination.
+- `src/services/orderHistoryService.ts` — Penambahan method `listAdminWithCounts` (dengan ekstraksi `meta.status_counts`), method `adminCancelOrder` (`POST /api/admin/orders/{id}/cancel`), serta interface `AdminOrdersResponse` dan `AdminOrdersMeta`.
 
 ### Sprint 4 - Dashboard, Penyempurnaan & Luaran Proyek
 
