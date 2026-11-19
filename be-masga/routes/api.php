@@ -256,6 +256,10 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     |------------------------------------------------------------------
     */
     Route::prefix('notifications')->group(function () {
+        Route::get('/incoming-orders', [\App\Http\Controllers\Admin\NotificationController::class, 'incomingOrders']);
+        Route::get('/incoming-orders/unread-count', [\App\Http\Controllers\Admin\NotificationController::class, 'incomingUnreadCount']);
+        Route::patch('/incoming-orders/read-all', [\App\Http\Controllers\Admin\NotificationController::class, 'markAllIncomingAsRead']);
+        Route::patch('/incoming-orders/{id}/read', [\App\Http\Controllers\Admin\NotificationController::class, 'markIncomingAsRead'])->whereNumber('id');
         Route::get('/', [\App\Http\Controllers\Admin\NotificationController::class, 'index']);
         Route::get('/stats', [\App\Http\Controllers\Admin\NotificationController::class, 'stats']);
         Route::post('/{id}/resend', [\App\Http\Controllers\Admin\NotificationController::class, 'resend'])->whereNumber('id');

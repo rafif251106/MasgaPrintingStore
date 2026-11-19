@@ -127,6 +127,37 @@ class OrderNotificationService
             mailable: new PaymentConfirmedMail($order),
             notificationId: $emailNotif->id
         );
+
+        $this->sendIncomingOrderToSellers($order);
+    }
+
+    /**
+     * Beri tahu penjual bahwa pembayaran telah terverifikasi dan pesanan siap diproses.
+     */
+    public function sendIncomingOrderToSellers(Order $order): void
+    {
+        $order->loadMissing('user:id,name');
+
+        if (! $order->user) {
+            return;
+        }
+
+        $now = Carbon::now();
+
+        User::query()->where('role', 'penjual')->each(function (User $seller) use ($order, $now): void {
+            Notification::create([
+                'user_id' => $seller->id,
+                'order_id' => $order->id,
+                'type' => 'new_order',
+                'channel' => 'in_app',
+                'title' => "Pesanan Baru Siap Diproses: {$order->order_number}",
+                'message' => "Pembayaran pesanan dari {$order->user->name} telah terverifikasi. Pesanan siap dikemas.",
+                'status' => 'sent',
+                'is_read' => false,
+                'sent_at' => $now,
+                'created_at' => $now,
+            ]);
+        });
     }
 
     /**

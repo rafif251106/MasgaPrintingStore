@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Services\OrderNotificationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -311,5 +312,62 @@ class OrderEmailNotificationTest extends TestCase
             ->assertJsonPath('status', 'success');
 
         Mail::assertSent(OrderCreatedMail::class);
+    }
+
+    public function test_payment_confirmation_creates_incoming_order_notification_for_seller(): void
+    {
+        Queue::fake();
+        $order = $this->createDummyOrder(['status' => 'paid']);
+
+        app(OrderNotificationService::class)->sendPaymentConfirmed($order);
+
+        $this->assertDatabaseHas('notifications', [
+            'user_id' => $this->admin->id,
+            'order_id' => $order->id,
+            'type' => 'new_order',
+            'channel' => 'in_app',
+            'status' => 'sent',
+            'is_read' => false,
+        ]);
+    }
+
+    public function test_seller_can_list_and_mark_incoming_order_notifications_read(): void
+    {
+        $order = $this->createDummyOrder(['status' => 'paid']);
+        $notification = Notification::create([
+            'user_id' => $this->admin->id,
+            'order_id' => $order->id,
+            'type' => 'new_order',
+            'channel' => 'in_app',
+            'title' => 'Pesanan baru',
+            'message' => 'Siap diproses',
+            'status' => 'sent',
+            'is_read' => false,
+        ]);
+
+        $this->actingAs($this->admin, 'sanctum')
+            ->getJson('/api/admin/notifications/incoming-orders')
+            ->assertOk()
+            ->assertJsonPath('data.total', 1)
+            ->assertJsonPath('data.data.0.order.order_number', $order->order_number);
+
+        $this->actingAs($this->admin, 'sanctum')
+            ->getJson('/api/admin/notifications/incoming-orders/unread-count')
+            ->assertOk()
+            ->assertJsonPath('data.unread_count', 1);
+
+        $this->actingAs($this->admin, 'sanctum')
+            ->patchJson("/api/admin/notifications/incoming-orders/{$notification->id}/read")
+            ->assertOk()
+            ->assertJsonPath('data.is_read', true);
+
+        $this->assertTrue($notification->fresh()->is_read);
+    }
+
+    public function test_buyer_cannot_access_incoming_order_notifications_api(): void
+    {
+        $this->actingAs($this->customer, 'sanctum')
+            ->getJson('/api/admin/notifications/incoming-orders')
+            ->assertForbidden();
     }
 }
