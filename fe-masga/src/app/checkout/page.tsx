@@ -40,6 +40,7 @@ export default function CheckoutPage() {
     shipping_address: '',
     city: '',
     province: '',
+    district: '',
     postal_code: '',
   });
   const [addressErrors, setAddressErrors] = useState<Partial<Record<keyof AddressFormData, string>>>({});
@@ -99,6 +100,7 @@ export default function CheckoutPage() {
             shipping_address: defaultAddr.full_address,
             city: defaultAddr.city,
             province: defaultAddr.province,
+            district: defaultAddr.district,
             postal_code: defaultAddr.postal_code,
           });
         } else if (user) {
@@ -131,6 +133,7 @@ export default function CheckoutPage() {
       shipping_address: addr.full_address,
       city: addr.city,
       province: addr.province,
+      district: addr.district,
       postal_code: addr.postal_code,
     });
     setAddressErrors({});

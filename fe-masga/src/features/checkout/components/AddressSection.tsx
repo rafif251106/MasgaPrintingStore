@@ -4,6 +4,7 @@ import React from 'react';
 import { MapPin, Phone, User, Building, Navigation } from 'lucide-react';
 import type { CustomerAddress } from '@/features/account/types/account';
 import { AddressSelectionModal } from './AddressSelectionModal';
+import { indonesiaRegionService, type RegionOption } from '../services/indonesiaRegionService';
 
 export interface AddressFormData {
   recipient_name: string;
@@ -11,6 +12,7 @@ export interface AddressFormData {
   shipping_address: string;
   city: string;
   province: string;
+  district: string;
   postal_code: string;
 }
 
@@ -36,8 +38,103 @@ export const AddressSection: React.FC<AddressSectionProps> = ({
   onSetManualMode,
 }) => {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
+  const [provinces, setProvinces] = React.useState<RegionOption[]>([]);
+  const [regencies, setRegencies] = React.useState<RegionOption[]>([]);
+  const [districts, setDistricts] = React.useState<RegionOption[]>([]);
+  const [postalCodes, setPostalCodes] = React.useState<string[]>([]);
+  const [selectedProvinceId, setSelectedProvinceId] = React.useState('');
+  const [selectedRegencyId, setSelectedRegencyId] = React.useState('');
+  const [selectedDistrictId, setSelectedDistrictId] = React.useState('');
+  const [loadingRegions, setLoadingRegions] = React.useState(false);
+  const [regionError, setRegionError] = React.useState<string | null>(null);
 
   const activeSavedAddress = savedAddresses.find((a) => a.id === selectedSavedAddressId);
+
+  const normalizeRegionName = (name: string) => name.toLocaleLowerCase('id-ID')
+    .replace(/^(kabupaten administrasi|kabupaten|kota administrasi|kota)\s+/i, '')
+    .trim();
+
+  React.useEffect(() => {
+    let active = true;
+    setLoadingRegions(true);
+    indonesiaRegionService.getProvinces()
+      .then((items) => { if (active) setProvinces(items); })
+      .catch(() => { if (active) setRegionError('Data provinsi gagal dimuat. Periksa koneksi lalu muat ulang halaman.'); })
+      .finally(() => { if (active) setLoadingRegions(false); });
+    return () => { active = false; };
+  }, []);
+
+  React.useEffect(() => {
+    if (!provinces.length) return;
+    const province = provinces.find((item) => normalizeRegionName(item.name) === normalizeRegionName(addressData.province));
+    setSelectedProvinceId(province?.id ?? (addressData.province ? 'saved' : ''));
+  }, [provinces, addressData.province]);
+
+  React.useEffect(() => {
+    if (!selectedProvinceId || selectedProvinceId === 'saved') {
+      setRegencies([]);
+      setSelectedRegencyId(addressData.city ? 'saved' : '');
+      return;
+    }
+    let active = true;
+    setLoadingRegions(true);
+    indonesiaRegionService.getRegencies(selectedProvinceId)
+      .then((items) => {
+        if (!active) return;
+        setRegencies(items);
+        const selected = items.find((item) => normalizeRegionName(item.name) === normalizeRegionName(addressData.city));
+        setSelectedRegencyId(selected?.id ?? (addressData.city ? 'saved' : ''));
+      })
+      .catch(() => { if (active) setRegionError('Data kota/kabupaten gagal dimuat.'); })
+      .finally(() => { if (active) setLoadingRegions(false); });
+    return () => { active = false; };
+  }, [selectedProvinceId, addressData.city]);
+
+  React.useEffect(() => {
+    if (!selectedRegencyId || selectedRegencyId === 'saved') {
+      setDistricts([]);
+      setSelectedDistrictId(addressData.district ? 'saved' : '');
+      return;
+    }
+    let active = true;
+    setLoadingRegions(true);
+    indonesiaRegionService.getDistricts(selectedRegencyId)
+      .then((items) => {
+        if (!active) return;
+        setDistricts(items);
+        const selected = items.find((item) => item.name.toLocaleLowerCase('id-ID') === addressData.district.toLocaleLowerCase('id-ID'));
+        setSelectedDistrictId(selected?.id ?? (addressData.district ? 'saved' : ''));
+      })
+      .catch(() => { if (active) setRegionError('Data kecamatan gagal dimuat.'); })
+      .finally(() => { if (active) setLoadingRegions(false); });
+    return () => { active = false; };
+  }, [selectedRegencyId, addressData.district]);
+
+  React.useEffect(() => {
+    if (!selectedDistrictId || selectedDistrictId === 'saved') {
+      setPostalCodes(addressData.postal_code ? [addressData.postal_code] : []);
+      return;
+    }
+    let active = true;
+    setLoadingRegions(true);
+    indonesiaRegionService.getPostalCodes(selectedDistrictId)
+      .then((codes) => {
+        if (!active) return;
+        setPostalCodes(addressData.postal_code && !codes.includes(addressData.postal_code)
+          ? [...codes, addressData.postal_code].sort()
+          : codes);
+      })
+      .catch(() => { if (active) setRegionError('Data kode pos gagal dimuat.'); })
+      .finally(() => { if (active) setLoadingRegions(false); });
+    return () => { active = false; };
+  }, [selectedDistrictId, addressData.postal_code]);
+
+  const selectClass = (hasError: boolean, hasIcon = false) =>
+    `w-full ${hasIcon ? 'pl-9' : 'pl-3.5'} pr-3.5 py-2 text-sm rounded-xl border bg-white focus:outline-none focus:ring-2 transition ${
+      hasError
+        ? 'border-red-300 focus:ring-red-200 bg-red-50/20'
+        : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
+    }`;
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-md transition-shadow">
@@ -157,8 +254,9 @@ export const AddressSection: React.FC<AddressSectionProps> = ({
             </label>
             <div className="relative">
               <textarea
-                rows={2}
-                placeholder="Nama jalan, nomor rumah, RT/RW, patokan lokasi..."
+                rows={3}
+                maxLength={500}
+                placeholder="Contoh: Jl. Merdeka No. 10, RT 02/RW 05, Kelurahan Sukamaju, rumah pagar putih di samping minimarket."
                 value={addressData.shipping_address}
                 onChange={(e) => onChange('shipping_address', e.target.value)}
                 className={`w-full p-3 text-sm rounded-xl border focus:outline-none focus:ring-2 transition resize-none ${
@@ -171,30 +269,47 @@ export const AddressSection: React.FC<AddressSectionProps> = ({
             {errors.shipping_address && (
               <p className="text-[11px] text-red-600 mt-1">{errors.shipping_address}</p>
             )}
+            {!errors.shipping_address && (
+              <div className="mt-2 rounded-xl border border-indigo-100 bg-indigo-50/60 px-3.5 py-3 text-[11px] text-slate-600">
+                <p className="font-semibold text-indigo-900">Biar kurir mudah menemukan alamatmu</p>
+                <p className="mt-1 leading-relaxed">
+                  Tulis nama jalan, nomor rumah, RT/RW, blok atau lantai, lalu tambahkan patokan terdekat.
+                  Hindari hanya menulis nama perumahan atau nama gedung.
+                </p>
+              </div>
+            )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Provinsi <span className="text-red-500">*</span>
               </label>
               <div className="relative">
                 <Building className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Contoh: Jawa Barat"
-                  value={addressData.province}
-                  onChange={(e) => onChange('province', e.target.value)}
-                  className={`w-full pl-9 pr-3.5 py-2 text-sm rounded-xl border focus:outline-none focus:ring-2 transition ${
-                    errors.province
-                      ? 'border-red-300 focus:ring-red-200 bg-red-50/20'
-                      : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
-                  }`}
-                />
+                <select
+                  value={selectedProvinceId}
+                  onChange={(event) => {
+                    const province = provinces.find((item) => item.id === event.target.value);
+                    setSelectedProvinceId(event.target.value);
+                    setSelectedRegencyId('');
+                    setSelectedDistrictId('');
+                    setPostalCodes([]);
+                    setRegionError(null);
+                    onChange('province', province?.name ?? '');
+                    onChange('city', '');
+                    onChange('district', '');
+                    onChange('postal_code', '');
+                  }}
+                  className={selectClass(!!errors.province, true)}
+                  disabled={loadingRegions && provinces.length === 0}
+                >
+                  <option value="">Pilih provinsi</option>
+                  {selectedProvinceId === 'saved' && <option value="saved">{addressData.province}</option>}
+                  {provinces.map((province) => <option key={province.id} value={province.id}>{province.name}</option>)}
+                </select>
               </div>
-              {errors.province && (
-                <p className="text-[11px] text-red-600 mt-1">{errors.province}</p>
-              )}
+              {errors.province && <p className="text-[11px] text-red-600 mt-1">{errors.province}</p>}
             </div>
 
             <div>
@@ -203,44 +318,69 @@ export const AddressSection: React.FC<AddressSectionProps> = ({
               </label>
               <div className="relative">
                 <Navigation className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Contoh: Bandung"
-                  value={addressData.city}
-                  onChange={(e) => onChange('city', e.target.value)}
-                  className={`w-full pl-9 pr-3.5 py-2 text-sm rounded-xl border focus:outline-none focus:ring-2 transition ${
-                    errors.city
-                      ? 'border-red-300 focus:ring-red-200 bg-red-50/20'
-                      : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
-                  }`}
-                />
+                <select
+                  value={selectedRegencyId}
+                  onChange={(event) => {
+                    const regency = regencies.find((item) => item.id === event.target.value);
+                    setSelectedRegencyId(event.target.value);
+                    setSelectedDistrictId('');
+                    setPostalCodes([]);
+                    setRegionError(null);
+                    onChange('city', regency?.name ?? '');
+                    onChange('district', '');
+                    onChange('postal_code', '');
+                  }}
+                  className={selectClass(!!errors.city, true)}
+                  disabled={!selectedProvinceId || selectedProvinceId === 'saved' || loadingRegions}
+                >
+                  <option value="">{selectedProvinceId ? 'Pilih kota/kabupaten' : 'Pilih provinsi dahulu'}</option>
+                  {selectedRegencyId === 'saved' && <option value="saved">{addressData.city}</option>}
+                  {regencies.map((regency) => <option key={regency.id} value={regency.id}>{regency.name}</option>)}
+                </select>
               </div>
-              {errors.city && (
-                <p className="text-[11px] text-red-600 mt-1">{errors.city}</p>
-              )}
+              {errors.city && <p className="text-[11px] text-red-600 mt-1">{errors.city}</p>}
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Kecamatan <span className="text-red-500">*</span>
+              </label>
+              <select
+                value={selectedDistrictId}
+                onChange={(event) => {
+                  const district = districts.find((item) => item.id === event.target.value);
+                  setSelectedDistrictId(event.target.value);
+                  setPostalCodes([]);
+                  setRegionError(null);
+                  onChange('district', district?.name ?? '');
+                  onChange('postal_code', '');
+                }}
+                className={selectClass(false)}
+                disabled={!selectedRegencyId || selectedRegencyId === 'saved' || loadingRegions}
+              >
+                <option value="">{selectedRegencyId ? 'Pilih kecamatan' : 'Pilih kota/kabupaten dahulu'}</option>
+                {selectedDistrictId === 'saved' && <option value="saved">{addressData.district}</option>}
+                {districts.map((district) => <option key={district.id} value={district.id}>{district.name}</option>)}
+              </select>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Kode Pos (5 Digit) <span className="text-red-500">*</span>
               </label>
-              <input
-                type="text"
-                maxLength={5}
-                placeholder="40135"
+              <select
                 value={addressData.postal_code}
-                onChange={(e) => onChange('postal_code', e.target.value.replace(/\D/g, ''))}
-                className={`w-full px-3.5 py-2 text-sm rounded-xl border focus:outline-none focus:ring-2 transition ${
-                  errors.postal_code
-                    ? 'border-red-300 focus:ring-red-200 bg-red-50/20'
-                    : 'border-slate-200 focus:border-indigo-500 focus:ring-indigo-100'
-                }`}
-              />
-              {errors.postal_code && (
-                <p className="text-[11px] text-red-600 mt-1">{errors.postal_code}</p>
-              )}
+                onChange={(event) => onChange('postal_code', event.target.value)}
+                className={selectClass(!!errors.postal_code)}
+                disabled={!selectedDistrictId || selectedDistrictId === 'saved' || loadingRegions}
+              >
+                <option value="">{selectedDistrictId ? 'Pilih kode pos' : 'Pilih kecamatan dahulu'}</option>
+                {postalCodes.map((postalCode) => <option key={postalCode} value={postalCode}>{postalCode}</option>)}
+              </select>
+              {errors.postal_code && <p className="text-[11px] text-red-600 mt-1">{errors.postal_code}</p>}
             </div>
           </div>
+          {regionError && <p className="text-[11px] text-amber-700">{regionError}</p>}
         </div>
       )}
 
