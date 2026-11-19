@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Order;
 use App\Models\User;
+use App\Services\OrderNotificationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -69,6 +70,52 @@ class OrderStatusHistoryTest extends TestCase
 
         $this->assertDatabaseCount('order_status_logs', 0);
         $this->assertDatabaseHas('orders', ['id' => $order->id, 'status' => 'paid']);
+    }
+
+    public function test_buyer_can_confirm_a_shipped_order_as_complete(): void
+    {
+        $buyer = User::factory()->create(['role' => 'pembeli']);
+        Sanctum::actingAs($buyer);
+        $order = $this->createOrder($buyer, 'dikirim');
+
+        $notifications = $this->mock(OrderNotificationService::class);
+        $notifications->shouldReceive('sendOrderStatusChanged')->once()
+            ->withArgs(fn (Order $updatedOrder, string $status) => $updatedOrder->id === $order->id && $status === 'selesai');
+
+        $this->postJson("/api/checkout/{$order->id}/complete")
+            ->assertOk()
+            ->assertJsonPath('data.status', 'selesai')
+            ->assertJsonPath('data.status_logs.0.old_status', 'dikirim')
+            ->assertJsonPath('data.status_logs.0.new_status', 'selesai');
+
+        $this->assertDatabaseHas('orders', [
+            'id' => $order->id,
+            'status' => 'selesai',
+        ]);
+        $this->assertNotNull($order->fresh()->completed_at);
+        $this->assertDatabaseHas('order_status_logs', [
+            'order_id' => $order->id,
+            'changed_by' => $buyer->id,
+            'changed_by_type' => 'pembeli',
+            'old_status' => 'dikirim',
+            'new_status' => 'selesai',
+        ]);
+    }
+
+    public function test_buyer_cannot_confirm_another_buyers_order_or_an_order_not_shipped(): void
+    {
+        $buyer = User::factory()->create(['role' => 'pembeli']);
+        $otherBuyer = User::factory()->create(['role' => 'pembeli']);
+        Sanctum::actingAs($buyer);
+        $otherBuyersOrder = $this->createOrder($otherBuyer, 'dikirim');
+        $unshippedOrder = $this->createOrder($buyer, 'dikemas');
+
+        $this->postJson("/api/checkout/{$otherBuyersOrder->id}/complete")->assertStatus(422);
+        $this->postJson("/api/checkout/{$unshippedOrder->id}/complete")->assertStatus(422);
+
+        $this->assertDatabaseHas('orders', ['id' => $otherBuyersOrder->id, 'status' => 'dikirim']);
+        $this->assertDatabaseHas('orders', ['id' => $unshippedOrder->id, 'status' => 'dikemas']);
+        $this->assertDatabaseCount('order_status_logs', 0);
     }
 
     private function createOrder(User $buyer, string $status): Order

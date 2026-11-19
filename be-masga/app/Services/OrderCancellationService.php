@@ -136,6 +136,7 @@ class OrderCancellationService
             $lockedOrder->update([
                 'status' => 'batal',
                 'cancelled_by' => $cancelledBy,
+                'cancellation_reason' => $note,
                 'cancelled_at' => $now,
             ]);
 
