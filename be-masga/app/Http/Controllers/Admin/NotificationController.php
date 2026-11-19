@@ -11,6 +11,82 @@ use Illuminate\Http\Request;
 class NotificationController extends Controller
 {
     /**
+     * GET /api/admin/notifications/incoming-orders
+     * Daftar notifikasi pesanan masuk untuk akun penjual yang sedang login.
+     */
+    public function incomingOrders(Request $request): JsonResponse
+    {
+        $perPage = min(50, max(5, (int) $request->query('per_page', 15)));
+        $notifications = $request->user()->notifications()
+            ->where('type', 'new_order')
+            ->where('channel', 'in_app')
+            ->with(['order:id,order_number,status,grand_total,user_id', 'order.user:id,name'])
+            ->orderByDesc('id')
+            ->paginate($perPage);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Notifikasi pesanan masuk berhasil diambil.',
+            'data' => $notifications,
+        ]);
+    }
+
+    /** GET /api/admin/notifications/incoming-orders/unread-count */
+    public function incomingUnreadCount(Request $request): JsonResponse
+    {
+        $count = $request->user()->notifications()
+            ->where('type', 'new_order')
+            ->where('channel', 'in_app')
+            ->where('is_read', false)
+            ->count();
+
+        return response()->json([
+            'status' => 'success',
+            'data' => ['unread_count' => $count],
+        ]);
+    }
+
+    /** PATCH /api/admin/notifications/incoming-orders/{id}/read */
+    public function markIncomingAsRead(Request $request, int $id): JsonResponse
+    {
+        $notification = $request->user()->notifications()
+            ->where('type', 'new_order')
+            ->where('channel', 'in_app')
+            ->find($id);
+
+        if (! $notification) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Notifikasi pesanan masuk tidak ditemukan.',
+            ], 404);
+        }
+
+        $notification->markAsRead();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Notifikasi pesanan masuk ditandai telah dibaca.',
+            'data' => $notification->fresh(),
+        ]);
+    }
+
+    /** PATCH /api/admin/notifications/incoming-orders/read-all */
+    public function markAllIncomingAsRead(Request $request): JsonResponse
+    {
+        $updated = $request->user()->notifications()
+            ->where('type', 'new_order')
+            ->where('channel', 'in_app')
+            ->where('is_read', false)
+            ->update(['is_read' => true]);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "{$updated} notifikasi pesanan masuk ditandai telah dibaca.",
+            'data' => ['updated_count' => $updated],
+        ]);
+    }
+
+    /**
      * GET /api/admin/notifications
      * Daftar seluruh log notifikasi sistem dengan filter channel, status, dan tipe.
      */
