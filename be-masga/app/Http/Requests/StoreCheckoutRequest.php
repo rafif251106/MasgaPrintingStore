@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCheckoutRequest extends FormRequest
@@ -14,6 +15,7 @@ class StoreCheckoutRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'address_id' => ['required', 'integer', Rule::exists('addresses', 'id')->where('user_id', $this->user()->id)],
             'recipient_name' => ['required', 'string', 'max:100'],
             'recipient_phone' => ['required', 'string', 'max:20',
                 'regex:/^(\+62|62|0)8[1-9][0-9]{6,11}$/'],
@@ -36,6 +38,8 @@ class StoreCheckoutRequest extends FormRequest
     {
         return [
             'recipient_name.required' => 'Nama penerima wajib diisi.',
+            'address_id.required' => 'Alamat pengiriman dari profil wajib dipilih.',
+            'address_id.exists' => 'Alamat pengiriman tidak valid atau bukan milik akun Anda.',
             'recipient_phone.required' => 'Nomor telepon penerima wajib diisi.',
             'recipient_phone.regex' => 'Format nomor telepon tidak valid. Gunakan format Indonesia (08xx, +62xx).',
             'shipping_address.required' => 'Alamat pengiriman wajib diisi.',

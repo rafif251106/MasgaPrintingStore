@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import {
   Check,
   CheckCircle2,
@@ -17,6 +17,8 @@ import type {
   CustomerAddress,
 } from '../types/account';
 import { validateAddress } from '../validation';
+import { indonesiaRegionService, type RegionOption } from '@/features/checkout/services/indonesiaRegionService';
+import AddressLocationPicker, { type ResolvedMapAddress } from './AddressLocationPicker';
 
 interface AddressManagerProps {
   addresses: CustomerAddress[];
@@ -122,11 +124,187 @@ function AddressForm({
     initialAddress ? addressToInput(initialAddress) : { ...EMPTY_ADDRESS },
   );
   const [errors, setErrors] = useState<AddressFieldErrors>({});
+  const [provinces, setProvinces] = useState<RegionOption[]>([]);
+  const [cities, setCities] = useState<RegionOption[]>([]);
+  const [districts, setDistricts] = useState<RegionOption[]>([]);
+  const [postalCodes, setPostalCodes] = useState<string[]>([]);
+  const [provinceId, setProvinceId] = useState('');
+  const [cityId, setCityId] = useState('');
+  const [districtId, setDistrictId] = useState('');
+  const [regionLoading, setRegionLoading] = useState(false);
+  const [regionError, setRegionError] = useState('');
+  const normalizeRegion = (name: string) => {
+    const normalized = name.toLocaleLowerCase('id-ID')
+      .replace(/,\s*(indonesia|indonesian archipelago).*$/i, '')
+      .replace(/^(special region of|special capital region of|province of)\s+/i, '')
+      .replace(/\s+province$/i, '')
+      .replace(/^daerah khusus ibukota\s+/i, '')
+      .replace(/^dki\s+/i, '')
+      .replace(/^(kabupaten administrasi|kabupaten|kota administrasi|kota|provinsi)\s+/i, '')
+      .replace(/[.,_-]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const aliases: Record<string, string> = {
+      'west java': 'jawa barat',
+      'central java': 'jawa tengah',
+      'east java': 'jawa timur',
+      'special region of yogyakarta': 'daerah istimewa yogyakarta',
+      'yogyakarta special region': 'daerah istimewa yogyakarta',
+      yogyakarta: 'daerah istimewa yogyakarta',
+      'di yogyakarta': 'daerah istimewa yogyakarta',
+      'north sumatra': 'sumatera utara',
+      'west sumatra': 'sumatera barat',
+      'south sumatra': 'sumatera selatan',
+      'bangka belitung islands': 'kepulauan bangka belitung',
+      'bangka-belitung islands': 'kepulauan bangka belitung',
+      'riau islands': 'kepulauan riau',
+      'west kalimantan': 'kalimantan barat',
+      'central kalimantan': 'kalimantan tengah',
+      'south kalimantan': 'kalimantan selatan',
+      'east kalimantan': 'kalimantan timur',
+      'north kalimantan': 'kalimantan utara',
+      'west nusa tenggara': 'nusa tenggara barat',
+      'east nusa tenggara': 'nusa tenggara timur',
+      'north sulawesi': 'sulawesi utara',
+      'central sulawesi': 'sulawesi tengah',
+      'south sulawesi': 'sulawesi selatan',
+      'southeast sulawesi': 'sulawesi tenggara',
+      'west sulawesi': 'sulawesi barat',
+      'north maluku': 'maluku utara',
+      'west papua': 'papua barat',
+      'southwest papua': 'papua barat daya',
+      'central papua': 'papua tengah',
+      'highland papua': 'papua pegunungan',
+      'south papua': 'papua selatan',
+    };
+
+    return aliases[normalized] ?? normalized;
+  };
+
+  const matchRegion = (options: RegionOption[], candidates: string[]) => {
+    const normalizedCandidates = candidates.map(normalizeRegion).filter(Boolean);
+    return options.find((item) => normalizedCandidates.includes(normalizeRegion(item.name)))
+      ?? options.find((item) => normalizedCandidates.some((name) => (
+        name.length > 4 && (normalizeRegion(item.name).includes(name) || name.includes(normalizeRegion(item.name)))
+      )));
+  };
+
+  useEffect(() => {
+    let active = true;
+    const loadInitialRegions = async () => {
+      setRegionLoading(true);
+      try {
+        const provinceOptions = await indonesiaRegionService.getProvinces();
+        if (!active) return;
+        setProvinces(provinceOptions);
+        const province = provinceOptions.find((item) => normalizeRegion(item.name) === normalizeRegion(values.province));
+        if (!province) return;
+        setProvinceId(province.id);
+
+        const cityOptions = await indonesiaRegionService.getRegencies(province.id);
+        if (!active) return;
+        setCities(cityOptions);
+        const city = cityOptions.find((item) => normalizeRegion(item.name) === normalizeRegion(values.city));
+        if (!city) return;
+        setCityId(city.id);
+
+        const districtOptions = await indonesiaRegionService.getDistricts(city.id);
+        if (!active) return;
+        setDistricts(districtOptions);
+        const district = districtOptions.find((item) => normalizeRegion(item.name) === normalizeRegion(values.district));
+        if (!district) return;
+        setDistrictId(district.id);
+        const codes = await indonesiaRegionService.getPostalCodes(district.id);
+        if (active) setPostalCodes(values.postal_code && !codes.includes(values.postal_code)
+          ? [...codes, values.postal_code].sort()
+          : codes);
+      } catch {
+        if (active) setRegionError('Data wilayah tidak dapat dimuat. Periksa koneksi lalu coba lagi.');
+      } finally {
+        if (active) setRegionLoading(false);
+      }
+    };
+    void loadInitialRegions();
+    return () => { active = false; };
+    // Initial values are used once to hydrate cascading selections for edit mode.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const updateField = (name: Exclude<keyof AddressInput, 'is_default'>, value: string) => {
     setValues((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
   };
+
+  const applyResolvedAddress = async (resolved: ResolvedMapAddress) => {
+    setValues((current) => ({
+      ...current,
+      latitude: resolved.latitude,
+      longitude: resolved.longitude,
+      full_address: resolved.full_address || current.full_address,
+      province: resolved.province || current.province,
+      city: resolved.city || current.city,
+      district: resolved.district || current.district,
+      sub_district: resolved.sub_district || current.sub_district,
+      postal_code: resolved.postal_code,
+    }));
+    setErrors((current) => ({ ...current, latitude: undefined, longitude: undefined, full_address: undefined }));
+
+    setRegionLoading(true);
+    setRegionError('');
+    try {
+      const provinceOptions = provinces.length ? provinces : await indonesiaRegionService.getProvinces();
+      setProvinces(provinceOptions);
+      const province = matchRegion(provinceOptions, [resolved.province]);
+      setProvinceId(province?.id ?? (resolved.province ? `map:${resolved.province}` : ''));
+      if (!province) {
+        if (resolved.province) setProvinces([...provinceOptions, { id: `map:${resolved.province}`, name: resolved.province }]);
+        setCityId(''); setDistrictId(''); setCities([]); setDistricts([]); setPostalCodes([]);
+        if (resolved.province) setRegionError('Wilayah sudah terisi dari peta. Pilih provinsi yang cocok dari dropdown untuk melengkapi kode pos.');
+        return;
+      }
+      setValues((current) => ({ ...current, province: province.name }));
+
+      const cityOptions = await indonesiaRegionService.getRegencies(province.id);
+      setCities(cityOptions);
+      const city = matchRegion(cityOptions, resolved.city_candidates.length ? resolved.city_candidates : [resolved.city]);
+      setCityId(city?.id ?? (resolved.city ? `map:${resolved.city}` : ''));
+      if (!city) {
+        if (resolved.city) setCities([...cityOptions, { id: `map:${resolved.city}`, name: resolved.city }]);
+        setDistrictId(''); setDistricts([]); setPostalCodes([]);
+        if (resolved.city) setRegionError('Kota dari peta belum cocok dengan daftar wilayah. Pilih kota/kabupaten dari dropdown.');
+        return;
+      }
+      setValues((current) => ({ ...current, city: city.name }));
+
+      const districtOptions = await indonesiaRegionService.getDistricts(city.id);
+      setDistricts(districtOptions);
+      const district = matchRegion(districtOptions, resolved.district_candidates.length ? resolved.district_candidates : [resolved.district]);
+      setDistrictId(district?.id ?? (resolved.district ? `map:${resolved.district}` : ''));
+      if (!district) {
+        if (resolved.district) setDistricts([...districtOptions, { id: `map:${resolved.district}`, name: resolved.district }]);
+        setPostalCodes([]);
+        if (resolved.district) setRegionError('Kecamatan dari peta belum cocok dengan daftar wilayah. Pilih kecamatan dari dropdown.');
+        return;
+      }
+      setValues((current) => ({ ...current, district: district.name }));
+
+      const codes = await indonesiaRegionService.getPostalCodes(district.id);
+      const postalCode = resolved.postal_code || (codes.length === 1 ? codes[0] : '');
+      if (postalCode && postalCode !== resolved.postal_code) {
+        setValues((current) => ({ ...current, postal_code: postalCode }));
+      }
+      setPostalCodes(postalCode && !codes.includes(postalCode)
+        ? [...codes, postalCode].sort()
+        : codes);
+    } catch {
+      setRegionError('Alamat dari peta terisi, tetapi daftar wilayah gagal dimuat. Pilih ulang wilayah melalui dropdown.');
+    } finally {
+      setRegionLoading(false);
+    }
+  };
+
+  const selectClass = `${fieldClassName} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400`;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -185,12 +363,65 @@ function AddressForm({
             <AddressField name="label" label="Label alamat" value={values.label} error={errors.label} required maxLength={50} placeholder="Rumah, kantor..." onChange={updateField} />
             <AddressField name="recipient_name" label="Nama penerima" value={values.recipient_name} error={errors.recipient_name} required maxLength={100} placeholder="Nama lengkap penerima" onChange={updateField} />
             <AddressField name="phone" label="Nomor telepon penerima" value={values.phone} error={errors.phone} required type="tel" maxLength={20} placeholder="081234567890" onChange={updateField} />
-            <AddressField name="province" label="Provinsi" value={values.province} error={errors.province} required maxLength={80} placeholder="Jawa Barat" onChange={updateField} />
-            <AddressField name="city" label="Kota / Kabupaten" value={values.city} error={errors.city} required maxLength={80} placeholder="Bandung" onChange={updateField} />
-            <AddressField name="district" label="Kecamatan" value={values.district} error={errors.district} required maxLength={80} placeholder="Coblong" onChange={updateField} />
+            <div>
+              <label htmlFor="address-province" className="mb-1.5 block text-sm font-semibold text-slate-700">Provinsi<span className="ml-1 text-red-500">*</span></label>
+              <select id="address-province" value={provinceId} required disabled={regionLoading || provinces.length === 0} className={selectClass} onChange={async (event) => {
+                const selected = provinces.find((item) => item.id === event.target.value);
+                setProvinceId(event.target.value); setCityId(''); setDistrictId(''); setCities([]); setDistricts([]); setPostalCodes([]); setRegionError('');
+                updateField('province', selected?.name ?? ''); updateField('city', ''); updateField('district', ''); updateField('postal_code', '');
+                if (!selected) return;
+                setRegionLoading(true);
+                try { setCities(await indonesiaRegionService.getRegencies(selected.id)); }
+                catch { setRegionError('Daftar kota/kabupaten gagal dimuat.'); }
+                finally { setRegionLoading(false); }
+              }}>
+                <option value="">Pilih provinsi</option>{provinces.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+              </select>
+              {errors.province && <p className="mt-1.5 text-xs text-red-600">{errors.province}</p>}
+            </div>
+            <div>
+              <label htmlFor="address-city" className="mb-1.5 block text-sm font-semibold text-slate-700">Kota / Kabupaten<span className="ml-1 text-red-500">*</span></label>
+              <select id="address-city" value={cityId} required disabled={!provinceId || regionLoading} className={selectClass} onChange={async (event) => {
+                const selected = cities.find((item) => item.id === event.target.value);
+                setCityId(event.target.value); setDistrictId(''); setDistricts([]); setPostalCodes([]); setRegionError('');
+                updateField('city', selected?.name ?? ''); updateField('district', ''); updateField('postal_code', '');
+                if (!selected) return;
+                setRegionLoading(true);
+                try { setDistricts(await indonesiaRegionService.getDistricts(selected.id)); }
+                catch { setRegionError('Daftar kecamatan gagal dimuat.'); }
+                finally { setRegionLoading(false); }
+              }}>
+                <option value="">{provinceId ? 'Pilih kota/kabupaten' : 'Pilih provinsi dahulu'}</option>{cities.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+              </select>
+              {errors.city && <p className="mt-1.5 text-xs text-red-600">{errors.city}</p>}
+            </div>
+            <div>
+              <label htmlFor="address-district" className="mb-1.5 block text-sm font-semibold text-slate-700">Kecamatan<span className="ml-1 text-red-500">*</span></label>
+              <select id="address-district" value={districtId} required disabled={!cityId || regionLoading} className={selectClass} onChange={async (event) => {
+                const selected = districts.find((item) => item.id === event.target.value);
+                setDistrictId(event.target.value); setPostalCodes([]); setRegionError('');
+                updateField('district', selected?.name ?? ''); updateField('postal_code', '');
+                if (!selected) return;
+                setRegionLoading(true);
+                try { setPostalCodes(await indonesiaRegionService.getPostalCodes(selected.id)); }
+                catch { setRegionError('Daftar kode pos gagal dimuat.'); }
+                finally { setRegionLoading(false); }
+              }}>
+                <option value="">{cityId ? 'Pilih kecamatan' : 'Pilih kota/kabupaten dahulu'}</option>{districts.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+              </select>
+              {errors.district && <p className="mt-1.5 text-xs text-red-600">{errors.district}</p>}
+            </div>
             <AddressField name="sub_district" label="Kelurahan (opsional)" value={values.sub_district} error={errors.sub_district} maxLength={80} placeholder="Dago" onChange={updateField} />
-            <AddressField name="postal_code" label="Kode pos" value={values.postal_code} error={errors.postal_code} required type="text" maxLength={5} placeholder="40135" onChange={updateField} />
+            <div>
+              <label htmlFor="address-postal" className="mb-1.5 block text-sm font-semibold text-slate-700">Kode pos<span className="ml-1 text-red-500">*</span></label>
+              <select id="address-postal" value={values.postal_code} required disabled={!districtId || regionLoading} className={selectClass} onChange={(event) => updateField('postal_code', event.target.value)}>
+                <option value="">{districtId ? 'Pilih kode pos' : 'Pilih kecamatan dahulu'}</option>{postalCodes.map((code) => <option key={code} value={code}>{code}</option>)}
+              </select>
+              {errors.postal_code && <p className="mt-1.5 text-xs text-red-600">{errors.postal_code}</p>}
+            </div>
           </div>
+
+          {regionError && <p role="alert" className="text-xs text-amber-700">{regionError}</p>}
 
           <div>
             <label htmlFor="address-full_address" className="mb-1.5 block text-sm font-semibold text-slate-700">
@@ -219,11 +450,18 @@ function AddressForm({
 
           <details className="rounded-2xl border border-slate-200 px-4 py-3">
             <summary className="cursor-pointer text-sm font-semibold text-slate-700">
-              Koordinat peta <span className="font-normal text-slate-400">(opsional)</span>
+              Gunakan peta untuk mengisi alamat <span className="font-normal text-slate-400">(opsional)</span>
             </summary>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="mt-4 space-y-4">
+              <AddressLocationPicker
+                latitude={values.latitude}
+                longitude={values.longitude}
+                onResolved={(address) => { void applyResolvedAddress(address); }}
+              />
+              <div className="grid gap-4 sm:grid-cols-2">
               <AddressField name="latitude" label="Latitude" value={values.latitude} error={errors.latitude} type="number" placeholder="-6.8915" onChange={updateField} />
               <AddressField name="longitude" label="Longitude" value={values.longitude} error={errors.longitude} type="number" placeholder="107.6107" onChange={updateField} />
+              </div>
             </div>
           </details>
 

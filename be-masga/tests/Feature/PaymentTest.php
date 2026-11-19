@@ -98,6 +98,56 @@ class PaymentTest extends TestCase
         ]);
     }
 
+    public function test_status_poll_reconciles_paid_transaction_from_midtrans(): void
+    {
+        $mock = Mockery::mock(MidtransService::class);
+        $mock->shouldReceive('getTransactionStatus')->once()
+            ->with('ORD-20261110-TEST01')
+            ->andReturn([
+                'success' => true,
+                'transaction_status' => 'settlement',
+                'payment_type' => 'qris',
+                'transaction_id' => 'TRX-STATUS-PAID',
+                'gross_amount' => '50000.00',
+                'fraud_status' => null,
+                'qr_image_url' => null,
+            ]);
+        $this->app->instance(MidtransService::class, $mock);
+
+        $this->getJson('/api/payment/status/ORD-20261110-TEST01')
+            ->assertOk()
+            ->assertJsonPath('data.order_status', 'paid')
+            ->assertJsonPath('data.payment.status', 'paid')
+            ->assertJsonPath('data.payment.transaction_status', 'settlement');
+
+        $this->assertSame('paid', $this->order->refresh()->status);
+        $this->assertSame('paid', $this->payment->refresh()->status);
+        $this->assertSame('TRX-STATUS-PAID', $this->payment->transaction_id);
+        $this->assertNotNull($this->payment->paid_at);
+    }
+
+    public function test_status_poll_does_not_reconcile_when_midtrans_amount_does_not_match(): void
+    {
+        $mock = Mockery::mock(MidtransService::class);
+        $mock->shouldReceive('getTransactionStatus')->once()
+            ->andReturn([
+                'success' => true,
+                'transaction_status' => 'settlement',
+                'payment_type' => 'qris',
+                'transaction_id' => 'TRX-WRONG-AMOUNT',
+                'gross_amount' => '1.00',
+            ]);
+        $this->app->instance(MidtransService::class, $mock);
+
+        $this->getJson('/api/payment/status/ORD-20261110-TEST01')
+            ->assertOk()
+            ->assertJsonPath('data.order_status', 'belum_bayar')
+            ->assertJsonPath('data.payment.status', 'pending');
+
+        $this->assertSame('belum_bayar', $this->order->refresh()->status);
+        $this->assertSame('pending', $this->payment->refresh()->status);
+    }
+
     public function test_midtrans_notification_capture_updates_order_to_paid(): void
     {
         $this->mockMidtrans([

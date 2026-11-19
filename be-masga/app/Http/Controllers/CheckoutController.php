@@ -42,6 +42,16 @@ class CheckoutController extends Controller
         $user = $request->user();
         $validated = $request->validated();
 
+        // Address ownership is validated by StoreCheckoutRequest. Use the
+        // persisted profile values as the source of truth for the shipment.
+        $address = $user->addresses()->findOrFail($validated['address_id']);
+        $validated['recipient_name'] = $address->recipient_name;
+        $validated['recipient_phone'] = $address->phone;
+        $validated['shipping_address'] = $address->full_address;
+        $validated['city'] = $address->city;
+        $validated['province'] = $address->province;
+        $validated['postal_code'] = $address->postal_code;
+
         $cart = $user->cart;
 
         if (! $cart || $cart->items()->count() === 0) {
@@ -157,6 +167,14 @@ class CheckoutController extends Controller
             $midtransResult = null;
             if ($paymentMethod === 'qris' || $paymentMethod === 'va') {
                 $selectedBank = $validated['payment_bank'] ?? 'bca';
+                $enabledPayments = $paymentMethod === 'qris'
+                    ? ['other_qris']
+                    : [[
+                        'bca' => 'bca_va',
+                        'bni' => 'bni_va',
+                        'mandiri' => 'echannel',
+                        'bri' => 'bri_va',
+                    ][$selectedBank]];
 
                 $midtransResult = $this->midtrans->createSnapTransaction([
                     'transaction_details' => [
@@ -175,6 +193,7 @@ class CheckoutController extends Controller
                         'first_name' => $validated['recipient_name'],
                         'phone' => $validated['recipient_phone'],
                     ],
+                    'enabled_payments' => $enabledPayments,
                     'expiry' => [
                         'unit' => 'hour',
                         'duration' => $setting?->auto_cancel_hours ?? 24,

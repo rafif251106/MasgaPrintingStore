@@ -137,6 +137,11 @@ class MidtransService
                 'transaction_status' => $transaction['transaction_status'] ?? null,
                 'payment_type' => $transaction['payment_type'] ?? null,
                 'transaction_id' => $transaction['transaction_id'] ?? null,
+                'gross_amount' => $transaction['gross_amount'] ?? null,
+                'fraud_status' => $transaction['fraud_status'] ?? null,
+                'va_number' => $transaction['va_numbers'][0]['va_number']
+                    ?? $transaction['payment_code']
+                    ?? null,
                 'qr_image_url' => data_get(
                     collect($transaction['actions'] ?? [])->firstWhere('name', 'generate-qr-code'),
                     'url'

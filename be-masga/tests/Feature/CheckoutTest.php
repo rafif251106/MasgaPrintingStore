@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Cart;
 use App\Models\CartItem;
+use App\Models\Address;
 use App\Models\Category;
 use App\Models\DesignTemplate;
 use App\Models\DesignFile;
@@ -27,19 +28,25 @@ class CheckoutTest extends TestCase
     private User $user;
     private string $token;
     private ProductVariant $variant;
+    private Address $address;
     private DesignTemplate $template;
     private DesignFile $designFile;
+    private array $snapParams = [];
 
     protected function setUp(): void
     {
         parent::setUp();
 
         $midtrans = Mockery::mock(MidtransService::class);
-        $midtrans->shouldReceive('createSnapTransaction')->andReturn([
-            'success' => true,
-            'snap_token' => 'sandbox-snap-token',
-            'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/sandbox-snap-token',
-        ]);
+        $midtrans->shouldReceive('createSnapTransaction')->andReturnUsing(function (array $params): array {
+            $this->snapParams = $params;
+
+            return [
+                'success' => true,
+                'snap_token' => 'sandbox-snap-token',
+                'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/sandbox-snap-token',
+            ];
+        });
         $this->app->instance(MidtransService::class, $midtrans);
 
         $this->user = User::factory()->create([
@@ -48,6 +55,19 @@ class CheckoutTest extends TestCase
         ]);
 
         $this->token = $this->user->createToken('test-token')->plainTextToken;
+        $this->address = Address::create([
+            'user_id' => $this->user->id,
+            'label' => 'Rumah',
+            'recipient_name' => 'Budi Santoso',
+            'phone' => '081234567890',
+            'province' => 'DKI Jakarta',
+            'city' => 'Jakarta',
+            'district' => 'Gambir',
+            'sub_district' => 'Gambir',
+            'postal_code' => '10110',
+            'full_address' => 'Jl. Contoh No. 123',
+            'is_default' => true,
+        ]);
 
         $category = Category::firstOrCreate(['slug' => 'stiker-die-cut'], [
             'name' => 'Stiker Die Cut',
@@ -169,6 +189,7 @@ class CheckoutTest extends TestCase
         ]);
 
         $response = $this->withToken($this->token)->postJson('/api/checkout', [
+            'address_id'         => $this->address->id,
             'recipient_name'     => 'Budi Santoso',
             'recipient_phone'    => '081234567890',
             'shipping_address'   => 'Jl. Contoh No. 123',
@@ -189,6 +210,8 @@ class CheckoutTest extends TestCase
                     'expires_at', 'payment',
                 ],
             ]);
+
+        $this->assertSame(['other_qris'], $this->snapParams['enabled_payments']);
 
         $this->assertDatabaseHas('orders', [
             'user_id'    => $this->user->id,
@@ -218,9 +241,44 @@ class CheckoutTest extends TestCase
         $this->assertDatabaseMissing('cart_items', ['cart_id' => $cart->id]);
     }
 
+    public function test_virtual_account_checkout_limits_midtrans_to_the_selected_bank(): void
+    {
+        $cart = Cart::create(['user_id' => $this->user->id]);
+        CartItem::create([
+            'cart_id' => $cart->id,
+            'variant_id' => $this->variant->id,
+            'design_type' => 'template',
+            'design_template_id' => $this->template->id,
+            'design_file_id' => null,
+            'quantity' => 1,
+            'created_at' => now(),
+        ]);
+
+        $this->withToken($this->token)->postJson('/api/checkout', [
+            'address_id' => $this->address->id,
+            'recipient_name' => 'Budi Santoso',
+            'recipient_phone' => '081234567890',
+            'shipping_address' => 'Jl. Contoh No. 123',
+            'city' => 'Jakarta',
+            'province' => 'DKI Jakarta',
+            'postal_code' => '10110',
+            'courier' => 'jne',
+            'service' => 'REG',
+            'payment_method' => 'va',
+            'payment_bank' => 'mandiri',
+        ])->assertCreated();
+
+        $this->assertSame(['echannel'], $this->snapParams['enabled_payments']);
+        $this->assertDatabaseHas('payments', [
+            'method' => 'va',
+            'bank' => 'mandiri',
+        ]);
+    }
+
     public function test_checkout_requires_non_empty_cart(): void
     {
         $response = $this->withToken($this->token)->postJson('/api/checkout', [
+            'address_id'         => $this->address->id,
             'recipient_name'     => 'Budi Santoso',
             'recipient_phone'    => '081234567890',
             'shipping_address'   => 'Jl. Contoh No. 123',
@@ -254,10 +312,20 @@ class CheckoutTest extends TestCase
             ->postJson('/api/checkout', [])
             ->assertStatus(422)
             ->assertJsonValidationErrors([
-                'recipient_name', 'recipient_phone', 'shipping_address',
+                'address_id', 'recipient_name', 'recipient_phone', 'shipping_address',
                 'city', 'province', 'postal_code', 'courier', 'service',
                 'payment_method',
             ]);
+    }
+
+    public function test_checkout_rejects_address_owned_by_another_user(): void
+    {
+        $otherAddress = Address::factory()->create();
+
+        $this->withToken($this->token)
+            ->postJson('/api/checkout', ['address_id' => $otherAddress->id])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['address_id']);
     }
 
     public function test_checkout_validates_phone_format(): void
@@ -276,6 +344,7 @@ class CheckoutTest extends TestCase
 
         $this->withToken($this->token)
             ->postJson('/api/checkout', [
+                'address_id'         => $this->address->id,
                 'recipient_name'     => 'Budi Santoso',
                 'recipient_phone'    => 'invalid',
                 'shipping_address'   => 'Jl. Contoh No. 123',
@@ -306,6 +375,7 @@ class CheckoutTest extends TestCase
 
         $this->withToken($this->token)
             ->postJson('/api/checkout', [
+                'address_id'         => $this->address->id,
                 'recipient_name'     => 'Budi Santoso',
                 'recipient_phone'    => '081234567890',
                 'shipping_address'   => 'Jl. Contoh No. 123',
@@ -336,6 +406,7 @@ class CheckoutTest extends TestCase
 
         $this->withToken($this->token)
             ->postJson('/api/checkout', [
+                'address_id'         => $this->address->id,
                 'recipient_name'     => 'Budi Santoso',
                 'recipient_phone'    => '081234567890',
                 'shipping_address'   => 'Jl. Contoh No. 123',

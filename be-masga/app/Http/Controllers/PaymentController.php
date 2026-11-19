@@ -243,12 +243,76 @@ class PaymentController extends Controller
 
         $payment = $order->payment;
         $isSandbox = ! (bool) config('services.midtrans.is_production', false);
+        $gatewayStatus = null;
+
+        // Webhook delivery is asynchronous and can be delayed. Reconcile against
+        // Midtrans whenever the buyer polls this endpoint so a confirmed payment
+        // is reflected even when the notification has not reached this server.
+        if ($payment && $payment->status !== 'paid') {
+            $gatewayStatus = $this->midtrans->getTransactionStatus($order->order_number);
+            $gatewayAmount = $gatewayStatus['gross_amount'] ?? null;
+
+            if (
+                ($gatewayStatus['success'] ?? false)
+                && ! empty($gatewayStatus['transaction_status'])
+                && is_numeric($gatewayAmount)
+                && (int) round((float) $gatewayAmount) === (int) round((float) $order->grand_total)
+            ) {
+                $transactionStatus = (string) $gatewayStatus['transaction_status'];
+                $fraudStatus = $gatewayStatus['fraud_status'] ?? null;
+                $paymentType = $gatewayStatus['payment_type'] ?? null;
+                [$newOrderStatus, $newPaymentStatus, $paidAt] = $this->mapStatuses(
+                    $transactionStatus,
+                    $fraudStatus,
+                    $paymentType
+                );
+
+                DB::transaction(function () use ($order, $payment, $gatewayStatus, $transactionStatus, $fraudStatus, $paymentType, $newOrderStatus, $newPaymentStatus, $paidAt): void {
+                    $lockedOrder = Order::whereKey($order->id)->lockForUpdate()->first();
+                    $lockedPayment = $lockedOrder?->payment()->lockForUpdate()->first();
+                    if (! $lockedOrder || ! $lockedPayment || $lockedPayment->status === 'paid') {
+                        return;
+                    }
+
+                    $oldStatus = $lockedOrder->status;
+                    $lockedOrder->update([
+                        'status' => $newOrderStatus,
+                        'paid_at' => $paidAt ?: $lockedOrder->paid_at,
+                    ]);
+                    $lockedPayment->update([
+                        'status' => $newPaymentStatus,
+                        'payment_type' => $paymentType ?: $lockedPayment->payment_type,
+                        'transaction_id' => $gatewayStatus['transaction_id'] ?? $lockedPayment->transaction_id,
+                        'transaction_status' => $transactionStatus,
+                        'fraud_status' => $fraudStatus,
+                        'va_number' => $gatewayStatus['va_number'] ?? $lockedPayment->va_number,
+                        'qr_string' => $gatewayStatus['qr_image_url'] ?? $lockedPayment->qr_string,
+                        'paid_at' => $paidAt ?: $lockedPayment->paid_at,
+                    ]);
+
+                    if ($oldStatus !== $newOrderStatus) {
+                        OrderStatusLog::create([
+                            'order_id' => $lockedOrder->id,
+                            'changed_by' => null,
+                            'changed_by_type' => 'sistem',
+                            'old_status' => $oldStatus,
+                            'new_status' => $newOrderStatus,
+                            'note' => 'Status diperbarui melalui pemeriksaan status Midtrans ('.$transactionStatus.').',
+                            'created_at' => Carbon::now(),
+                        ]);
+                    }
+                });
+
+                $order->refresh();
+                $payment = $order->payment;
+            }
+        }
 
         // Snap only creates a QR after the customer chooses QRIS in its UI.
         // In sandbox, retrieve the QR image URL so it can be pasted into the simulator.
         if ($isSandbox && $payment && $payment->method === 'qris' && ! $payment->qr_string) {
-            $gatewayStatus = $this->midtrans->getTransactionStatus($order->order_number);
-            if ($gatewayStatus['success'] && ! empty($gatewayStatus['qr_image_url'])) {
+            $gatewayStatus ??= $this->midtrans->getTransactionStatus($order->order_number);
+            if (($gatewayStatus['success'] ?? false) && ! empty($gatewayStatus['qr_image_url'])) {
                 $payment->update([
                     'qr_string' => $gatewayStatus['qr_image_url'],
                     'transaction_id' => $gatewayStatus['transaction_id'] ?: $payment->transaction_id,

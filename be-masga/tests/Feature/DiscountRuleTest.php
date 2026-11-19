@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Cart;
 use App\Models\CartItem;
+use App\Models\Address;
 use App\Models\Category;
 use App\Models\DiscountRule;
 use App\Models\Order;
@@ -257,6 +258,19 @@ class DiscountRuleTest extends TestCase
     {
         $buyer = $this->buyer();
         Sanctum::actingAs($buyer);
+        $address = Address::create([
+            'user_id' => $buyer->id,
+            'label' => 'Rumah',
+            'recipient_name' => 'Budi Pembeli',
+            'phone' => '081234567890',
+            'province' => 'Jawa Barat',
+            'city' => 'Bandung',
+            'district' => 'Coblong',
+            'sub_district' => 'Dago',
+            'postal_code' => '40115',
+            'full_address' => 'Jl. Merdeka No. 10',
+            'is_default' => true,
+        ]);
 
         $product = $this->product();
         $variant = $this->variant($product, ['price' => 25000, 'weight_gram' => 100]);
@@ -281,6 +295,7 @@ class DiscountRuleTest extends TestCase
 
         // Grand total includes shipping after applying the product discount.
         $response = $this->postJson('/api/checkout', [
+            'address_id'       => $address->id,
             'recipient_name'   => 'Budi Pembeli',
             'recipient_phone'  => '081234567890',
             'shipping_address' => 'Jl. Merdeka No. 10',

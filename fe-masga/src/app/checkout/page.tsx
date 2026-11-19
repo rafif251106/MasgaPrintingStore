@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, ShoppingBag, ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
+import { ArrowLeft, ShoppingBag, ShieldCheck, AlertCircle, Loader2, MapPin } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { addressService } from '@/features/account/services/addressService';
@@ -17,7 +17,7 @@ import type {
   CheckoutOrderResult,
   StoreCheckoutPayload,
 } from '@/types/checkout';
-import { AddressSection, AddressFormData } from '@/features/checkout/components/AddressSection';
+import { AddressSection } from '@/features/checkout/components/AddressSection';
 import { ShippingSection } from '@/features/checkout/components/ShippingSection';
 import { OrderNoteSection } from '@/features/checkout/components/OrderNoteSection';
 import { PaymentMethodSection } from '@/features/checkout/components/PaymentMethodSection';
@@ -28,13 +28,23 @@ import { OrderSuccessModal } from '@/features/checkout/components/OrderSuccessMo
 const ORIGIN_CITY = 'Bandung';
 const ORIGIN_POSTAL_CODE = '40135';
 
+interface CheckoutAddressData {
+  recipient_name: string;
+  recipient_phone: string;
+  shipping_address: string;
+  city: string;
+  province: string;
+  district: string;
+  postal_code: string;
+}
+
 export default function CheckoutPage() {
   const router = useRouter();
-  const { user, token, isAuthenticated, isLoading: authLoading } = useAuth();
+  const { token, isAuthenticated, isLoading: authLoading } = useAuth();
   const { items, totalPrice, totalWeightGram, refreshCart, isLoading: cartLoading } = useCart();
 
   // Address State
-  const [addressData, setAddressData] = useState<AddressFormData>({
+  const [addressData, setAddressData] = useState<CheckoutAddressData>({
     recipient_name: '',
     recipient_phone: '',
     shipping_address: '',
@@ -43,10 +53,10 @@ export default function CheckoutPage() {
     district: '',
     postal_code: '',
   });
-  const [addressErrors, setAddressErrors] = useState<Partial<Record<keyof AddressFormData, string>>>({});
   const [savedAddresses, setSavedAddresses] = useState<CustomerAddress[]>([]);
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
-  const [isManualAddressMode, setIsManualAddressMode] = useState<boolean>(false);
+  const [isAddressLoading, setIsAddressLoading] = useState(true);
+  const [addressLoadError, setAddressLoadError] = useState(false);
 
   // Shipping & Courier State
   const [selectedCourier, setSelectedCourier] = useState<ShippingCourier>('jne');
@@ -83,6 +93,7 @@ export default function CheckoutPage() {
     if (!token) return;
 
     let mounted = true;
+    setIsAddressLoading(true);
     addressService
       .list(token)
       .then((addrs) => {
@@ -93,7 +104,6 @@ export default function CheckoutPage() {
         if (addrs.length > 0) {
           const defaultAddr = addrs.find((a) => a.is_default) || addrs[0];
           setSelectedAddressId(defaultAddr.id);
-          setIsManualAddressMode(true);
           setAddressData({
             recipient_name: defaultAddr.recipient_name,
             recipient_phone: defaultAddr.phone,
@@ -103,30 +113,25 @@ export default function CheckoutPage() {
             district: defaultAddr.district,
             postal_code: defaultAddr.postal_code,
           });
-        } else if (user) {
-          // Pre-populate recipient name and phone from profile if no address saved
-          setAddressData((prev) => ({
-            ...prev,
-            recipient_name: user.name || prev.recipient_name,
-            recipient_phone: user.phone || prev.recipient_phone,
-          }));
-          setIsManualAddressMode(true);
         }
+        setAddressLoadError(false);
       })
       .catch((err) => {
         console.warn('Gagal memuat alamat:', err);
-        setIsManualAddressMode(true);
+        if (mounted) setAddressLoadError(true);
+      })
+      .finally(() => {
+        if (mounted) setIsAddressLoading(false);
       });
 
     return () => {
       mounted = false;
     };
-  }, [token, user]);
+  }, [token]);
 
   // 3. Handle Saved Address Selection
   const handleSelectSavedAddress = (addr: CustomerAddress) => {
     setSelectedAddressId(addr.id);
-    setIsManualAddressMode(false);
     setAddressData({
       recipient_name: addr.recipient_name,
       recipient_phone: addr.phone,
@@ -136,15 +141,6 @@ export default function CheckoutPage() {
       district: addr.district,
       postal_code: addr.postal_code,
     });
-    setAddressErrors({});
-  };
-
-  // 4. Handle Address Field Change
-  const handleAddressChange = (field: keyof AddressFormData, value: string) => {
-    setAddressData((prev) => ({ ...prev, [field]: value }));
-    if (addressErrors[field]) {
-      setAddressErrors((prev) => ({ ...prev, [field]: undefined }));
-    }
   };
 
   // 5. Automatic Shipping Cost Calculation (PPL-08B)
@@ -204,39 +200,6 @@ export default function CheckoutPage() {
     };
   }, [calculateShipping]);
 
-  // 6. Address Validation Function
-  const validateForm = (): boolean => {
-    const errors: Partial<Record<keyof AddressFormData, string>> = {};
-    const phoneRegex = /^(\+62|62|0)8[1-9][0-9]{6,11}$/;
-    const postalRegex = /^[0-9]{5}$/;
-
-    if (!addressData.recipient_name.trim()) {
-      errors.recipient_name = 'Nama penerima wajib diisi.';
-    }
-    if (!addressData.recipient_phone.trim()) {
-      errors.recipient_phone = 'Nomor telepon penerima wajib diisi.';
-    } else if (!phoneRegex.test(addressData.recipient_phone.trim())) {
-      errors.recipient_phone = 'Format nomor HP tidak valid (gunakan 08xx atau +628xx).';
-    }
-    if (!addressData.shipping_address.trim()) {
-      errors.shipping_address = 'Alamat lengkap pengiriman wajib diisi.';
-    }
-    if (!addressData.province.trim()) {
-      errors.province = 'Provinsi wajib diisi.';
-    }
-    if (!addressData.city.trim()) {
-      errors.city = 'Kota tujuan pengiriman wajib diisi.';
-    }
-    if (!addressData.postal_code.trim()) {
-      errors.postal_code = 'Kode pos wajib diisi.';
-    } else if (!postalRegex.test(addressData.postal_code.trim())) {
-      errors.postal_code = 'Kode pos harus 5 digit angka.';
-    }
-
-    setAddressErrors(errors);
-    return Object.keys(errors).length === 0;
-  };
-
   const quoteMatchesSelection = Boolean(
     calculationResult
       && calculationResult.courier === selectedCourier
@@ -249,8 +212,8 @@ export default function CheckoutPage() {
 
   // 7. Order Submission
   const handleCreateOrder = async () => {
-    if (!validateForm()) {
-      setSubmitError('Mohon lengkapi seluruh kolom alamat pengiriman yang wajib diisi.');
+    if (!selectedAddressId || !savedAddresses.some((address) => address.id === selectedAddressId)) {
+      setSubmitError('Pilih alamat pengiriman yang tersimpan di profil Anda terlebih dahulu.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -269,6 +232,7 @@ export default function CheckoutPage() {
     setSubmitError(null);
 
     const payload: StoreCheckoutPayload = {
+      address_id: selectedAddressId,
       recipient_name: addressData.recipient_name.trim(),
       recipient_phone: addressData.recipient_phone.trim(),
       shipping_address: addressData.shipping_address.trim(),
@@ -301,6 +265,33 @@ export default function CheckoutPage() {
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
         <Loader2 className="w-10 h-10 animate-spin text-indigo-600 mb-3" />
         <p className="text-sm font-medium text-slate-600">Menyiapkan halaman checkout pesanan...</p>
+      </div>
+    );
+  }
+
+  if (isAddressLoading) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
+        <Loader2 className="w-10 h-10 animate-spin text-indigo-600 mb-3" />
+        <p className="text-sm font-medium text-slate-600">Memuat alamat pengiriman...</p>
+      </div>
+    );
+  }
+
+  if (addressLoadError || savedAddresses.length === 0) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center max-w-lg mx-auto">
+        <div className="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 mb-4"><MapPin className="w-8 h-8" /></div>
+        <h2 className="text-xl font-bold text-slate-900">{addressLoadError ? 'Alamat belum dapat dimuat' : 'Tambahkan alamat pengiriman dulu'}</h2>
+        <p className="text-sm text-slate-500 mt-2 mb-6">
+          {addressLoadError
+            ? 'Kami belum bisa mengambil alamat dari profil Anda. Coba lagi atau buka profil untuk memeriksa alamat.'
+            : 'Checkout menggunakan alamat tersimpan agar Anda tidak perlu mengisi alamat berulang kali. Tambahkan alamat dan atur alamat utama di profil terlebih dahulu.'}
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/profil" className="inline-flex items-center gap-2 py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md transition">Buka Profil & Alamat</Link>
+          {addressLoadError && <button type="button" onClick={() => window.location.reload()} className="py-3 px-5 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm">Coba lagi</button>}
+        </div>
       </div>
     );
   }
@@ -366,14 +357,9 @@ const checkoutSubtotal = items.every((item) => item.pricing)
           <div className="lg:col-span-8 space-y-6">
             {/* 1. Alamat Pengiriman */}
             <AddressSection
-              addressData={addressData}
-              onChange={handleAddressChange}
-              errors={addressErrors}
-              savedAddresses={savedAddresses}
-              selectedSavedAddressId={selectedAddressId}
-              onSelectSavedAddress={handleSelectSavedAddress}
-              isManualMode={isManualAddressMode}
-              onSetManualMode={setIsManualAddressMode}
+              addresses={savedAddresses}
+              selectedAddressId={selectedAddressId}
+              onSelectAddress={handleSelectSavedAddress}
             />
 
             {/* 2. Opsi & Ongkos Kirim (PPL-08B) */}
@@ -403,6 +389,7 @@ const checkoutSubtotal = items.every((item) => item.pricing)
             <PaymentMethodSection
               method={paymentMethod}
               bank={paymentBank}
+              amount={checkoutSubtotal + shippingCost}
               onSelectMethod={setPaymentMethod}
               onSelectBank={setPaymentBank}
             />
@@ -417,7 +404,7 @@ const checkoutSubtotal = items.every((item) => item.pricing)
               itemCount={items.length}
               isLoading={isSubmitting}
               onCheckout={handleCreateOrder}
-              disabled={isCalculatingShipping || !quoteMatchesSelection}
+              disabled={isCalculatingShipping || !quoteMatchesSelection || !selectedAddressId}
             />
           </div>
         </div>
@@ -436,7 +423,7 @@ const checkoutSubtotal = items.every((item) => item.pricing)
           <button
             type="button"
             onClick={handleCreateOrder}
-            disabled={isSubmitting || isCalculatingShipping || !quoteMatchesSelection}
+            disabled={isSubmitting || isCalculatingShipping || !quoteMatchesSelection || !selectedAddressId}
             className="flex-1 max-w-[200px] py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
