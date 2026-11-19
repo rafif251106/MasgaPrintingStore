@@ -29,7 +29,15 @@ class OrderController extends Controller
             'page' => ['sometimes', 'integer', 'min:1'],
         ]);
 
-        $query = Order::with(['user:id,name,email', 'items.variant', 'shipment', 'payment', 'statusLogs'])
+        $query = Order::with([
+            'user:id,name,email',
+            'items.variant',
+            'items.designFile:id,original_name,file_path,file_type,file_size_kb',
+            'items.designTemplate:id,name,image_url',
+            'shipment',
+            'payment',
+            'statusLogs',
+        ])
             ->orderByDesc('created_at')
             ->orderByDesc('id');
 
@@ -79,7 +87,15 @@ class OrderController extends Controller
      */
     public function show(int $id): JsonResponse
     {
-        $order = Order::with(['user:id,name,email,phone', 'items.variant.product', 'shipment', 'payment', 'statusLogs'])
+        $order = Order::with([
+            'user:id,name,email,phone',
+            'items.variant.product',
+            'items.designFile:id,original_name,file_path,file_type,file_size_kb',
+            'items.designTemplate:id,name,image_url',
+            'shipment',
+            'payment',
+            'statusLogs',
+        ])
             ->find($id);
 
         if (! $order) {

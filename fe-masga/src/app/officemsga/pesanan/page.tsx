@@ -12,6 +12,7 @@ import {
   Clock,
   Copy,
   CreditCard,
+  ExternalLink,
   Layers,
   LoaderCircle,
   MapPin,
@@ -26,6 +27,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { orderHistoryService } from '@/services/orderHistoryService';
+import { resolveApiAssetUrl } from '@/services/apiClient';
 import type { OrderHistoryOrder, OrderHistoryPage, OrderStatus } from '@/types/orderHistory';
 
 export type AdminTabKey =
@@ -639,6 +641,22 @@ export default function AdminOrdersPage() {
                                   </span>
                                 )}
                               </p>
+                              {item.design_file && (
+                                <a
+                                  href={resolveApiAssetUrl(item.design_file.file_path)}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#1677FF] hover:underline"
+                                >
+                                  <ExternalLink className="h-3 w-3" />
+                                  File desain: {item.design_file.original_name}
+                                </a>
+                              )}
+                              {item.design_template && (
+                                <p className="mt-1 text-[11px] text-[#64748B]">
+                                  Template desain: <span className="font-semibold text-[#334155]">{item.design_template.name}</span>
+                                </p>
+                              )}
                             </div>
                           </div>
 

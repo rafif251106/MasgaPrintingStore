@@ -25,6 +25,18 @@ export interface OrderHistoryItem {
   quantity: number;
   unit_price: number | string;
   subtotal: number | string;
+  design_file?: {
+    id: number;
+    original_name: string;
+    file_path: string;
+    file_type: string;
+    file_size_kb?: number;
+  } | null;
+  design_template?: {
+    id: number;
+    name: string;
+    image_url?: string | null;
+  } | null;
 }
 
 export interface OrderHistoryShipment {
@@ -56,6 +68,7 @@ export interface OrderHistoryOrder {
   id: number;
   order_number: string;
   status: OrderStatus;
+  is_processed?: boolean;
   note?: string | null;
   subtotal: number | string;
   discount_total: number | string;
