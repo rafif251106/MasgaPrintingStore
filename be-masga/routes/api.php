@@ -114,6 +114,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/{id}/note', [CheckoutController::class, 'addNote'])->whereNumber('id');
         Route::get('/{id}/payment', [CheckoutController::class, 'payment'])->whereNumber('id');
         Route::post('/{id}/cancel', [CheckoutController::class, 'cancel'])->whereNumber('id');
+        Route::post('/{id}/complete', [CheckoutController::class, 'complete'])->whereNumber('id');
     });
 
     /*

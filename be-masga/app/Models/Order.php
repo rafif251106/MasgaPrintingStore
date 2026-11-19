@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -12,7 +13,7 @@ class Order extends Model
     protected $fillable = [
         'order_number', 'user_id', 'status', 'is_processed', 'note',
         'subtotal', 'discount_total', 'shipping_cost', 'grand_total',
-        'cancelled_by', 'expires_at', 'paid_at', 'shipped_at', 'completed_at', 'cancelled_at',
+        'cancelled_by', 'cancellation_reason', 'expires_at', 'paid_at', 'shipped_at', 'completed_at', 'cancelled_at',
     ];
 
     protected $casts = [
@@ -60,5 +61,53 @@ class Order extends Model
     public function notifications(): HasMany
     {
         return $this->hasMany(Notification::class)->orderByDesc('created_at');
+    }
+
+    public function scopeExpiredUnpaid(Builder $query): Builder
+    {
+        return $query->where('status', 'belum_bayar')
+            ->whereNotNull('expires_at')
+            ->where('expires_at', '<=', now());
+    }
+
+    public function scopeActiveUnpaid(Builder $query): Builder
+    {
+        return $query->where('status', 'belum_bayar')
+            ->whereNotNull('expires_at')
+            ->where('expires_at', '>', now());
+    }
+
+    public function scopeCancelled(Builder $query): Builder
+    {
+        return $query->whereIn('status', ['batal', 'dibatalkan']);
+    }
+
+    public function scopeCancelledBy(Builder $query, string $cancelledBy): Builder
+    {
+        return $query->cancelled()->where('cancelled_by', $cancelledBy);
+    }
+
+    public function isUnpaid(): bool
+    {
+        return $this->status === 'belum_bayar';
+    }
+
+    public function isExpired(): bool
+    {
+        return $this->isUnpaid() && $this->expires_at !== null && $this->expires_at->lte(now());
+    }
+
+    public function canBeCancelled(): bool
+    {
+        return $this->isUnpaid() && ! $this->isExpired();
+    }
+
+    public function getRemainingSecondsAttribute(): int
+    {
+        if (! $this->isUnpaid() || ! $this->expires_at) {
+            return 0;
+        }
+
+        return max(0, (int) now()->diffInSeconds($this->expires_at, false));
     }
 }

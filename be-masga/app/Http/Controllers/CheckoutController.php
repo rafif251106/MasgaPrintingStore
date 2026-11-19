@@ -414,6 +414,62 @@ class CheckoutController extends Controller
     }
 
     /**
+     * POST /api/checkout/{id}/complete
+     * Konfirmasi pesanan telah diterima oleh pembeli.
+     */
+    public function complete(Request $request, int $id): JsonResponse
+    {
+        $order = DB::transaction(function () use ($request, $id) {
+            $order = $request->user()->orders()->whereKey($id)->lockForUpdate()->first();
+
+            if (! $order || $order->status !== 'dikirim') {
+                return null;
+            }
+
+            $now = now();
+            $oldStatus = $order->status;
+            $order->update([
+                'status' => 'selesai',
+                'completed_at' => $now,
+            ]);
+
+            \App\Models\OrderStatusLog::create([
+                'order_id' => $order->id,
+                'changed_by' => $request->user()->id,
+                'changed_by_type' => 'pembeli',
+                'old_status' => $oldStatus,
+                'new_status' => 'selesai',
+                'note' => 'Pesanan dikonfirmasi selesai oleh pembeli.',
+                'created_at' => $now,
+            ]);
+
+            return $order;
+        });
+
+        if (! $order) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pesanan tidak ditemukan atau belum dapat dikonfirmasi selesai.',
+            ], 422);
+        }
+
+        try {
+            app(\App\Services\OrderNotificationService::class)->sendOrderStatusChanged($order, 'selesai');
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mengirimkan notifikasi konfirmasi pesanan selesai', [
+                'order_id' => $order->id,
+                'error' => $e->getMessage(),
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Pesanan berhasil dikonfirmasi selesai.',
+            'data' => $order->fresh(['items.variant', 'shipment', 'payment', 'statusLogs']),
+        ]);
+    }
+
+    /**
      * POST /api/checkout/shipping-cost
      * Menghitung estimasi ongkos kirim berdasarkan berat dan tujuan.
      */
