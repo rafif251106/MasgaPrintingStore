@@ -404,5 +404,73 @@ Implementasi komprehensif sistem pembatalan otomatis (*Auto-Cancel Engine*) pada
    - `POST /api/admin/orders/{id}/cancel` (Admin: Batalkan pesanan unpaid dengan alasan).
    - `PATCH /api/admin/orders/{id}/status` (Admin: Catat transisi proses `paid` → `dikemas` → `dikirim` → `selesai` pada `orders` dan `order_status_logs`; tahap hanya bisa maju satu langkah).
    - `GET|PUT /api/admin/store-settings/auto-cancel` (Admin: Kelola durasi batas waktu pembayaran 1–168 jam).
-"5. **Testing**:\n   - `tests/Feature/AutoCancelOrderTest.php`: 14 skenario pengujian unit & integrasi lengkap (**100% Passed**).\n   - Dokumen arsitektur lengkap: [`docs/AUTO_CANCEL_ORDER_SPEC.md`](../docs/AUTO_CANCEL_ORDER_SPEC.md).\n\n---\n\n## PPL-20-01: Backend & API Notifikasi Email Pesanan (Distributed Queue & Mailer)\n\nImplementasi arsitektur terdistribusi untuk pengiriman notifikasi email transaksional dan in-app berbasis antrean (*asynchronous message queue*):\n\n1. **Distributed Queue Worker & Resilience**:\n   - Queue Job: `app/Jobs/SendOrderEmailJob.php` (`ShouldQueue`, `$tries = 3`, `$backoff = [10, 60, 300]`).\n   - Eksekusi pengiriman email di latar belakang (*non-blocking I/O*) tanpa membebani thread HTTP request pengguna.\n   - Failure handler otomatis memperbarui status notifikasi menjadi `failed` untuk audit trail dan recovery.\n2. **Responsive HTML Email Templates & Mailables**:\n   - `OrderCreatedMail` (`resources/views/emails/order-created.blade.php`): Konfirmasi checkout pembeli dengan timer batas pembayaran dan tombol bayar.\n   - `PaymentConfirmedMail` (`resources/views/emails/payment-confirmed.blade.php`): Invoice lunas dan estimasi pengerjaan cetak.\n   - `OrderCancelledMail` (`resources/views/emails/order-cancelled.blade.php`): Pemberitahuan pesanan kedaluwarsa atau dibatalkan.\n   - `AdminNewOrderMail` (`resources/views/emails/admin-new-order.blade.php`): Alert pesanan baru untuk operator percetakan mempersiapkan bahan cetak.\n3. **Core Notification Service (`app/Services/OrderNotificationService.php`)**:\n   - `sendOrderCreated(Order $order)`: Terhubung pada hook `CheckoutController@store`.\n   - `sendPaymentConfirmed(Order $order)`: Terhubung pada webhook pembayaran `PaymentController@handleNotification`.\n   - `sendOrderCancelled(Order $order, string $by, ?string $reason)`: Terhubung pada hook `OrderCancellationService`.\n   - `resendNotification(Notification $notification)`: Mekanisme pengiriman ulang email yang gagal atau pending.\n4. **API Endpoints Baru (`routes/api.php`)**:\
-<truncated 1086 bytes>
+5. **Testing**:
+   - 	ests/Feature/AutoCancelOrderTest.php: 14 skenario pengujian unit & integrasi lengkap (**100% Passed**).
+   - Dokumen arsitektur lengkap: [docs/AUTO_CANCEL_ORDER_SPEC.md](../docs/AUTO_CANCEL_ORDER_SPEC.md).
+
+---
+
+## PPL-15: Backend & API Notifikasi Pesanan Masuk & Email Transaksional (Distributed Queue & Mailer)
+
+Implementasi arsitektur terdistribusi untuk pengiriman notifikasi email transaksional dan in-app berbasis antrean (*asynchronous message queue*):
+
+1. **Distributed Queue Worker & Resilience**:
+   - Queue Job: pp/Jobs/SendOrderEmailJob.php (ShouldQueue, $tries = 3, $backoff = [10, 60, 300]).
+   - Eksekusi pengiriman email di latar belakang (*non-blocking I/O*) tanpa membebani thread HTTP request pengguna.
+   - Failure handler otomatis memperbarui status notifikasi menjadi ailed untuk audit trail dan recovery.
+2. **Responsive HTML Email Templates & Mailables**:
+   - OrderCreatedMail (
+esources/views/emails/order-created.blade.php): Konfirmasi checkout pembeli dengan timer batas pembayaran dan tombol bayar.
+   - PaymentConfirmedMail (
+esources/views/emails/payment-confirmed.blade.php): Invoice lunas dan estimasi pengerjaan cetak.
+   - OrderCancelledMail (
+esources/views/emails/order-cancelled.blade.php): Pemberitahuan pesanan kedaluwarsa atau dibatalkan.
+   - AdminNewOrderMail (
+esources/views/emails/admin-new-order.blade.php): Alert pesanan baru untuk operator percetakan mempersiapkan bahan cetak.
+3. **Core Notification Service (pp/Services/OrderNotificationService.php)**:
+   - sendOrderCreated(Order ): Terhubung pada hook CheckoutController@store.
+   - sendPaymentConfirmed(Order ): Terhubung pada webhook pembayaran PaymentController@handleNotification.
+   - sendOrderCancelled(Order , string , ?string ): Terhubung pada hook OrderCancellationService.
+   - 
+esendNotification(Notification ): Mekanisme pengiriman ulang email yang gagal atau pending.
+4. **API Endpoints (
+outes/api.php)**:
+   - GET /api/notifications: Daftar notifikasi pembeli (mendukung unread_only=true, pagination).
+   - GET /api/notifications/unread-count: Badge counter notifikasi belum dibaca.
+   - PATCH /api/notifications/{id}/read: Tandai notifikasi telah dibaca.
+   - PATCH /api/notifications/read-all: Tandai seluruh notifikasi telah dibaca.
+   - GET /api/admin/notifications/incoming-orders: Daftar pesanan masuk untuk penjual.
+   - GET /api/admin/notifications/incoming-orders/unread-count: Counter pesanan masuk belum dibaca.
+   - PATCH /api/admin/notifications/incoming-orders/read-all: Tandai seluruh pesanan masuk dibaca.
+   - PATCH /api/admin/notifications/incoming-orders/{id}/read: Tandai satu pesanan masuk dibaca.
+   - GET /api/admin/notifications: Daftar seluruh log notifikasi email & in-app toko.
+   - GET /api/admin/notifications/stats: Metrik agregasi statistik pengiriman email (success, failed, pending).
+   - POST /api/admin/notifications/{id}/resend: Pengiriman ulang manual email notifikasi.
+
+---
+
+## PPL-14: Backend & API Fitur Toko Libur (Store Vacation Mode & Operation Guard)
+
+Implementasi arsitektur enterprise e-commerce untuk pengelolaan mode libur toko (*Store Vacation Mode* / *Holiday Mode*), perlindungan transaksi pesanan masuk (*Checkout Protection Guard*), dan transparansi operasional toko:
+
+1. **Arsitektur Caching Berperforma Tinggi (Cache-Aside Pattern)**:
+   - Status libur toko di-cache menggunakan key store:holiday_status dengan TTL 3600 detik (1 jam) untuk memastikan latensi minimal pada endpoint beranda, katalog, dan checkout bertrafik tinggi.
+   - Mekanisme *automatic cache invalidation* saat admin memperbarui status atau melakukan toggle libur, menjamin konsistensi data secara instan (*zero stale data*).
+2. **Proteksi Pembuatan Pesanan (Fail-Fast Middleware & Controller Defense)**:
+   - Middleware EnsureStoreIsOpen ('store.open'): Terpasang pada POST /api/checkout untuk menolak request sebelum parsing payload berat atau eksekusi query database jika toko sedang libur.
+   - Return status HTTP 422 Unprocessable Entity dengan error code baku STORE_ON_HOLIDAY, pesan informatif kustom dari penjual, serta memastikan tidak ada pesanan (Order) yang terbentuk dan isi keranjang belanja (CartItem) pembeli tetap aman/tersimpan.
+3. **Penjadwalan Libur Terpadu (Scheduled Vacation Window)**:
+   - Mendukung penutupan toko terjadwal (holiday_start dan holiday_end) selain toggle instan (on/off).
+   - Domain logic StoreSetting::isCurrentlyHoliday() mengevaluasi jendela waktu aktif secara otomatis tanpa memerlukan intervensi manual cron saat libur berakhir.
+4. **Transparansi Estimasi Pengiriman & Beranda**:
+   - POST /api/checkout/shipping-cost: Menyertakan flag is_holiday, holiday_message, serta penambahan buffer +2 hari kerja pada estimasi pengiriman pesanan cetak saat toko libur.
+   - GET /api/home: Menyajikan objek metadata toko (store) secara terintegrasi dengan field is_holiday, is_open, can_checkout, dan holiday_message.
+5. **Daftar Endpoint API Fitur Toko Libur**:
+   - GET /api/store/status: Endpoint publik (tanpa autentikasi) untuk memeriksa status operasional toko, status checkout, pesan libur, dan jadwal libur (dilengkapi header Cache-Control: public, max-age=60).
+   - GET /api/store-settings/holiday: Alias publik untuk integrasi frontend.
+   - GET /api/admin/store-settings/holiday: Endpoint admin (wajib uth:sanctum & role penjual) untuk melihat konfigurasi toko libur beserta ringkasan pesanan aktif (ctive_orders_summary: unpaid, needs processing, packing, shipping).
+   - PUT /api/admin/store-settings/holiday: Endpoint admin untuk memperbarui status libur (is_holiday), pesan kustom (holiday_message, max 255 karakter), serta jadwal rentang tanggal (holiday_start, holiday_end).
+   - POST /api/admin/store-settings/holiday/toggle: Endpoint admin untuk toggle cepat status buka/libur dalam satu klik.
+6. **Pengujian Otomatis (Test Suite)**:
+   - 	ests/Feature/StoreHolidayTest.php: 13 skenario pengujian unit & fitur komprehensif (**100% Passed, 42 Assertions**).
+   - 	ests/Feature/CheckoutTest.php: 23 skenario pengujian transaksi checkout (**100% Passed, 90 Assertions**).

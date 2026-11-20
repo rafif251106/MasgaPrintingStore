@@ -565,6 +565,39 @@ Mengembangkan antarmuka admin pengelolaan daftar pesanan toko (`/officemsga/pesa
 - `src/app/officemsga/pesanan/page.tsx` — Halaman komprehensif daftar pesanan admin dengan navigasi tab status, widget KPI ringkasan, pencarian, kartu pesanan lengkap, modal pembaruan status dengan catatan, modal pembatalan pesanan admin, accordion log status, dan pagination.
 - `src/services/orderHistoryService.ts` — Penambahan method `listAdminWithCounts` (dengan ekstraksi `meta.status_counts`), method `adminCancelOrder` (`POST /api/admin/orders/{id}/cancel`), serta interface `AdminOrdersResponse` dan `AdminOrdersMeta`.
 
+#### Rincian Pelaksanaan Task: PPL-14-02 — Mengembangkan Backend & API Fitur Toko Libur
+
+- **Kode & WBS:** PPL-14-02 / 1.5.2.2
+- **Modul:** Modul 5 — Manajemen Pesanan (Penjual)
+- **User Story Induk:** PPL-14A (Pengaturan Status Toko Libur & Proteksi Pesanan Baru, 2 SP)
+- **PIC (Penanggung Jawab):** Moh. Rafif Zaki (Senior Backend Architect / Backend Developer)
+- **Jadwal Pelaksanaan:** 20 Nov 2026 – 20 Nov 2026 (Durasi: 1 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan infrastruktur backend dan RESTful API terstandarisasi untuk Fitur Toko Libur (*Store Vacation Mode / Holiday Mode*) pada platform e-commerce Masga Printing Store berbasis Laravel 11. Arsitektur ini dirancang untuk menangani beban konkurensi tinggi dengan strategi *Cache-Aside* (Redis/In-Memory Cache) guna meminimalkan query database saat pengecekan status toko di halaman beranda, katalog produk, keranjang belanja, dan tahapan checkout. Sistem menyediakan mekanisme proteksi transaksi pesanan masuk secara *fail-fast* melalui middleware `EnsureStoreIsOpen`, sehingga pembeli tidak dapat membuat pesanan (`POST /api/checkout`) ketika workshop percetakan sedang libur, menjaga isi keranjang belanja tetap aman, mengembalikan respon terstandarisasi dengan kode error `STORE_ON_HOLIDAY`, serta menyediakan API manajemen bagi penjual/admin untuk mengubah status libur, menyetel pesan pengumuman kustom, menjadwalkan rentang tanggal libur, dan melihat ringkasan pesanan aktif yang sedang diproses.
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Endpoint Status Toko Publik & Caching (PPL-14A):** Menyediakan endpoint publik `GET /api/store/status` dan alias `GET /api/store-settings/holiday` dengan header `Cache-Control: public, max-age=60` yang mengembalikan flag `is_holiday`, `is_open`, `can_checkout`, `holiday_message`, `holiday_start`, `holiday_end`, dan pesan notifikasi operasional toko. Dilengkapi strategi *automatic cache invalidation* saat ada perubahan data. *(Status: Terpenuhi)*
+2. **Proteksi Checkout Toko Libur (Fail-Fast Guard):** Request pembuatan pesanan baru `POST /api/checkout` dilindungi oleh middleware `EnsureStoreIsOpen` (`'store.open'`) dan controller defense. Jika toko sedang libur, transaksi langsung ditolak dengan status HTTP 422 Unprocessable Entity, kode error `STORE_ON_HOLIDAY`, dan pesan kustom libur. Pesanan tidak terbentuk di database dan item keranjang belanja pembeli tidak terhapus. *(Status: Terpenuhi)*
+3. **API Manajemen Admin (Otentikasi & Otorisasi RBAC):** Endpoint `GET /api/admin/store-settings/holiday`, `PUT /api/admin/store-settings/holiday`, dan `POST /api/admin/store-settings/holiday/toggle` terproteksi middleware Sanctum dan `EnsureUserIsAdmin` (role `penjual`). Akses tanpa token ditolak (401), dan akses customer ditolak (403). *(Status: Terpenuhi)*
+4. **Ringkasan Pesanan Aktif untuk Penjual:** Respon GET admin menyertakan objek `active_orders_summary` (jumlah pesanan `unpaid`, `needs_processing`, `packaging`, dan `shipping`) agar penjual mengetahui beban kerja pengerjaan cetak sebelum mengaktifkan mode libur. *(Status: Terpenuhi)*
+5. **Toggle Cepat Status Toko:** Endpoint `POST /api/admin/store-settings/holiday/toggle` memungkinkan admin mengaktifkan atau menonaktifkan status libur toko secara instan hanya dengan satu klik pada dashboard pengelola toko. *(Status: Terpenuhi)*
+6. **Penjadwalan Tanggal Libur Terpadu:** Mendukung pengaturan jadwal mulai (`holiday_start`) dan akhir (`holiday_end`) dengan validasi tanggal konsisten (`holiday_end >= holiday_start`). Logika domain model `StoreSetting::isCurrentlyHoliday()` secara otomatis mengevaluasi jendela libur aktif. *(Status: Terpenuhi)*
+7. **Integrasi Estimasi Pengiriman & Beranda:** Endpoint kalkulasi ongkir (`POST /api/checkout/shipping-cost`) dan beranda (`GET /api/home`) terintegrasi penuh dengan `StoreHolidayService`, menyertakan flag `is_holiday` serta buffer penyesuaian estimasi pengiriman (+2 hari kerja). *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Backend & API
+- `app/Services/StoreHolidayService.php` — Core service layer untuk pengelolaan status libur, caching, toggle, ringkasan pesanan aktif, dan invalidasi cache.
+- `app/Http/Middleware/EnsureStoreIsOpen.php` — Fail-fast middleware pelindung rute checkout dari pesanan masuk saat toko libur.
+- `app/Http/Requests/Admin/UpdateHolidaySettingRequest.php` — Form request validasi pembaruan konfigurasi toko libur berbahasa Indonesia.
+- `app/Http/Controllers/StoreHolidayController.php` — RESTful controller publik untuk penyajian status operasional toko (`GET /api/store/status`).
+- `app/Http/Controllers/Admin/StoreHolidayController.php` — RESTful controller admin untuk konfigurasi, update, dan toggle status toko libur.
+- `app/Models/StoreSetting.php` — Eloquent model dengan metode domain `isCurrentlyHoliday()`, `canAcceptOrders()`, dan `getEffectiveHolidayMessage()`.
+- `database/migrations/2026_11_20_000001_add_holiday_schedule_to_store_settings_table.php` — Migrasi database penambahan kolom `holiday_start` dan `holiday_end`.
+- `routes/api.php` — Registrasi rute API publik dan admin, serta penambahan middleware `store.open` pada `POST /api/checkout`.
+- `bootstrap/app.php` — Registrasi alias middleware `'store.open' => EnsureStoreIsOpen::class`.
+- `tests/Feature/StoreHolidayTest.php` — Test suite komprehensif 13 skenario pengujian unit & fitur komprehensif (**100% Passed, 42 Assertions**).
+
 ### Sprint 4 - Dashboard, Penyempurnaan & Luaran Proyek
 
 - **Periode:** 23 Nov 2026 – 30 Nov 2026

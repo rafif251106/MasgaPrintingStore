@@ -17,6 +17,8 @@ class HomeController extends Controller
      */
     public function index(): JsonResponse
     {
+        $holidayService = app(\App\Services\StoreHolidayService::class);
+        $holidayStatus = $holidayService->getHolidayStatus();
         $store = StoreSetting::query()->orderByDesc('updated_at')->first();
 
         $categories = Category::query()
@@ -61,9 +63,12 @@ class HomeController extends Controller
             'message' => 'Data beranda berhasil diambil.',
             'data' => [
                 'store' => [
-                    'is_holiday' => (bool) ($store?->is_holiday ?? false),
-                    'is_open' => ! (bool) ($store?->is_holiday ?? false),
-                    'holiday_message' => $store?->holiday_message,
+                    'is_holiday' => (bool) ($holidayStatus['is_holiday'] ?? false),
+                    'is_open' => (bool) ($holidayStatus['is_open'] ?? true),
+                    'can_checkout' => (bool) ($holidayStatus['can_checkout'] ?? true),
+                    'holiday_message' => $holidayStatus['holiday_message'],
+                    'holiday_start' => $holidayStatus['holiday_start'] ?? null,
+                    'holiday_end' => $holidayStatus['holiday_end'] ?? null,
                     'auto_cancel_hours' => (int) ($store?->auto_cancel_hours ?? 24),
                     'updated_at' => $store?->updated_at,
                 ],
