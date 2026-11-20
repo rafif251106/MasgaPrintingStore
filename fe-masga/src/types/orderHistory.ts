@@ -24,6 +24,7 @@ export interface OrderHistoryItem {
   design_type: string;
   quantity: number;
   unit_price: number | string;
+  discount_amount?: number | string;
   subtotal: number | string;
   design_file?: {
     id: number;
@@ -81,6 +82,7 @@ export interface OrderHistoryOrder {
   completed_at?: string | null;
   cancelled_at?: string | null;
   cancelled_by?: string | null;
+  cancellation_reason?: string | null;
   items: OrderHistoryItem[];
   shipment?: OrderHistoryShipment | null;
   payment?: OrderHistoryPayment | null;

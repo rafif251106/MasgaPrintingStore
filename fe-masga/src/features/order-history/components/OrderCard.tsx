@@ -139,9 +139,13 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onOpenCancelModal }
       <div className="px-5 sm:px-6 py-4 bg-[#F8FAFC]/80 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs font-mono font-bold text-[#0F172A] bg-white px-2.5 py-1 rounded-lg border border-[#E2E8F0]">
+            <Link
+              href={`/pesanan/${order.id}`}
+              className="text-xs font-mono font-bold text-[#0F172A] bg-white px-2.5 py-1 rounded-lg border border-[#E2E8F0] hover:border-[#1677FF] hover:text-[#1677FF] transition-colors"
+              title="Buka detail pesanan"
+            >
               {order.order_number}
-            </span>
+            </Link>
             <button
               type="button"
               onClick={handleCopyOrderNumber}
@@ -303,6 +307,12 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onOpenCancelModal }
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href={`/pesanan/${order.id}`}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#CBD5E1] text-[#0F172A] hover:bg-[#F8FAFC] text-xs font-bold transition-colors cursor-pointer"
+          >
+            <span>Lihat Detail</span>
+          </Link>
           {isUnpaid ? (
             <>
               {canCancel && (

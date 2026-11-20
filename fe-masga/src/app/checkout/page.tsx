@@ -93,7 +93,6 @@ export default function CheckoutPage() {
     if (!token) return;
 
     let mounted = true;
-    setIsAddressLoading(true);
     addressService
       .list(token)
       .then((addrs) => {
