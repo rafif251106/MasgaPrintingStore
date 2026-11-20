@@ -37,6 +37,10 @@ Route::get('categories', [ProductController::class, 'categories']);
 Route::get('products', [ProductController::class, 'index']);
 Route::get('products/{id}', [ProductController::class, 'show'])->whereNumber('id');
 
+// Status Toko Publik (Fitur Toko Libur PPL-14)
+Route::get('store/status', [\App\Http\Controllers\StoreHolidayController::class, 'status']);
+Route::get('store-settings/holiday', [\App\Http\Controllers\StoreHolidayController::class, 'status']);
+
 /*
 |--------------------------------------------------------------------------
 | Payment Notification Routes (Midtrans Webhook - No Authentication Required)
@@ -107,7 +111,7 @@ Route::middleware('auth:sanctum')->group(function () {
     |------------------------------------------------------------------
     */
     Route::prefix('checkout')->group(function () {
-        Route::post('/', [CheckoutController::class, 'store']);
+        Route::post('/', [CheckoutController::class, 'store'])->middleware('store.open');
         Route::get('/', [CheckoutController::class, 'index']);
         Route::get('/{id}', [CheckoutController::class, 'show'])->whereNumber('id');
         Route::post('/shipping-cost', [CheckoutController::class, 'shippingCost']);
@@ -249,6 +253,18 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('orders/{id}/cancel', [\App\Http\Controllers\Admin\OrderController::class, 'cancel'])->whereNumber('id');
     Route::get('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'getAutoCancelSetting']);
     Route::put('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'updateAutoCancelSetting']);
+
+    /*
+    |------------------------------------------------------------------
+    | Store Holiday Management Routes (Fitur Toko Libur PPL-14)
+    |------------------------------------------------------------------
+    */
+    Route::prefix('store-settings/holiday')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\StoreHolidayController::class, 'show']);
+        Route::put('/', [\App\Http\Controllers\Admin\StoreHolidayController::class, 'update']);
+        Route::patch('/', [\App\Http\Controllers\Admin\StoreHolidayController::class, 'update']);
+        Route::post('/toggle', [\App\Http\Controllers\Admin\StoreHolidayController::class, 'toggle']);
+    });
 
     /*
     |------------------------------------------------------------------

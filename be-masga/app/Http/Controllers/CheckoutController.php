@@ -39,6 +39,24 @@ class CheckoutController extends Controller
      */
     public function store(StoreCheckoutRequest $request): JsonResponse
     {
+        // Proteksi Toko Libur: Jangan izinkan pembuatan pesanan saat toko libur
+        $holidayService = app(\App\Services\StoreHolidayService::class);
+        $holidayStatus = $holidayService->getHolidayStatus();
+
+        if ($holidayStatus['is_holiday']) {
+            return response()->json([
+                'status'     => 'error',
+                'error_code' => 'STORE_ON_HOLIDAY',
+                'message'    => $holidayStatus['effective_message'] ?? 'Toko sedang libur sementara dan tidak menerima pesanan baru.',
+                'data'       => [
+                    'is_holiday'      => true,
+                    'holiday_message' => $holidayStatus['holiday_message'],
+                    'holiday_start'   => $holidayStatus['holiday_start'],
+                    'holiday_end'     => $holidayStatus['holiday_end'],
+                ],
+            ], 422);
+        }
+
         $user = $request->user();
         $validated = $request->validated();
 
@@ -499,9 +517,10 @@ class CheckoutController extends Controller
         $rajaResult = $this->calculateViaRajaOngkir($validated);
 
         if ($rajaResult['success']) {
-            $setting = StoreSetting::first();
-            $isHoliday = $setting?->is_holiday ?? false;
-            $holidayMessage = $setting?->holiday_message;
+            $holidayService = app(\App\Services\StoreHolidayService::class);
+            $holidayStatus = $holidayService->getHolidayStatus();
+            $isHoliday = (bool) $holidayStatus['is_holiday'];
+            $holidayMessage = $holidayStatus['holiday_message'];
             $estimatedDays = $rajaResult['estimated_days'] ?? 3;
 
             if ($isHoliday) {
@@ -612,9 +631,10 @@ class CheckoutController extends Controller
             $deliveryDays = max(1, $deliveryDays - 1);
         }
 
-        $setting = StoreSetting::first();
-        $isHoliday = $setting?->is_holiday ?? false;
-        $holidayMessage = $setting?->holiday_message;
+        $holidayService = app(\App\Services\StoreHolidayService::class);
+        $holidayStatus = $holidayService->getHolidayStatus();
+        $isHoliday = (bool) $holidayStatus['is_holiday'];
+        $holidayMessage = $holidayStatus['holiday_message'];
 
         if ($isHoliday) {
             $deliveryDays += 2;
