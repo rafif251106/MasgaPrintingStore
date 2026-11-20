@@ -96,6 +96,7 @@ const discountPercentage = item.pricing?.discount_percentage ?? 0;
                 width={96}
                 height={96}
                 className="w-full h-full object-contain rounded-xl transition-transform duration-200 hover:scale-105"
+                unoptimized
                 onError={() => setImgError(true)}
               />
             ) : (
