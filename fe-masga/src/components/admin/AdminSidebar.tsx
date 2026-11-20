@@ -18,7 +18,11 @@ import {
   Store,
   ChevronRight,
   AlertTriangle,
+  Bell,
+  Check,
+  LoaderCircle,
 } from 'lucide-react';
+import { incomingOrderNotificationService, type IncomingOrderNotification } from '@/services/incomingOrderNotificationService';
 
 interface NavItem {
   name: string;
@@ -61,8 +65,76 @@ const NAV_ITEMS: NavItem[] = [
 export default function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, logout } = useAuth();
+  const { user, token, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [incomingNotificationsOpen, setIncomingNotificationsOpen] = useState(false);
+  const [incomingNotifications, setIncomingNotifications] = useState<IncomingOrderNotification[]>([]);
+  const [unreadIncomingCount, setUnreadIncomingCount] = useState(0);
+  const [loadingIncomingNotifications, setLoadingIncomingNotifications] = useState(false);
+  const [updatingNotificationId, setUpdatingNotificationId] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+
+    const refreshUnreadCount = async () => {
+      const response = await incomingOrderNotificationService.unreadCount(token);
+      if (active && response.success && response.data !== undefined) {
+        setUnreadIncomingCount(response.data);
+      }
+    };
+
+    void refreshUnreadCount();
+    const intervalId = window.setInterval(refreshUnreadCount, 60_000);
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+    };
+  }, [token]);
+
+  const loadIncomingNotifications = async () => {
+    if (!token) return;
+    setLoadingIncomingNotifications(true);
+    const [listResponse, countResponse] = await Promise.all([
+      incomingOrderNotificationService.list(token),
+      incomingOrderNotificationService.unreadCount(token),
+    ]);
+    if (listResponse.success && listResponse.data) setIncomingNotifications(listResponse.data);
+    if (countResponse.success && countResponse.data !== undefined) setUnreadIncomingCount(countResponse.data);
+    setLoadingIncomingNotifications(false);
+  };
+
+  const toggleIncomingNotifications = () => {
+    const nextOpen = !incomingNotificationsOpen;
+    setIncomingNotificationsOpen(nextOpen);
+    if (nextOpen) void loadIncomingNotifications();
+  };
+
+  const openIncomingOrder = async (notification: IncomingOrderNotification) => {
+    if (token && !notification.is_read) {
+      setUpdatingNotificationId(notification.id);
+      const response = await incomingOrderNotificationService.markAsRead(notification.id, token);
+      if (response.success) {
+        setIncomingNotifications((current) => current.map((item) => item.id === notification.id ? { ...item, is_read: true } : item));
+        setUnreadIncomingCount((count) => Math.max(0, count - 1));
+      }
+      setUpdatingNotificationId(null);
+    }
+    setIncomingNotificationsOpen(false);
+    setMobileOpen(false);
+    router.push('/officemsga/pesanan');
+  };
+
+  const markAllIncomingAsRead = async () => {
+    if (!token || unreadIncomingCount === 0) return;
+    setUpdatingNotificationId(-1);
+    const response = await incomingOrderNotificationService.markAllAsRead(token);
+    if (response.success) {
+      setIncomingNotifications((current) => current.map((item) => ({ ...item, is_read: true })));
+      setUnreadIncomingCount(0);
+    }
+    setUpdatingNotificationId(null);
+  };
 
   // Kunci scroll body saat sidebar mobile terbuka
   useEffect(() => {
@@ -228,6 +300,82 @@ export default function AdminSidebar() {
               </Link>
             );
           })}
+
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={toggleIncomingNotifications}
+              aria-expanded={incomingNotificationsOpen}
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-bold transition-all ${incomingNotificationsOpen ? 'bg-[#EAF4FF] text-[#1677FF]' : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'}`}
+            >
+              <span className="flex items-center gap-3">
+                <Bell className="w-4 h-4" />
+                <span>Notifikasi Pesanan</span>
+              </span>
+              {unreadIncomingCount > 0 && (
+                <span className="min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-black flex items-center justify-center">
+                  {unreadIncomingCount > 99 ? '99+' : unreadIncomingCount}
+                </span>
+              )}
+            </button>
+
+            {incomingNotificationsOpen && (
+              <div className="mt-2 rounded-2xl border border-[#E2E8F0] bg-white shadow-sm overflow-hidden">
+                <div className="flex items-center justify-between px-3 py-2 border-b border-[#F1F5F9]">
+                  <span className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Pesanan Terbaru</span>
+                  <button
+                    type="button"
+                    onClick={markAllIncomingAsRead}
+                    disabled={unreadIncomingCount === 0 || updatingNotificationId !== null}
+                    className="text-[10px] font-semibold text-[#1677FF] hover:underline disabled:text-[#94A3B8] disabled:no-underline"
+                  >
+                    Tandai semua dibaca
+                  </button>
+                </div>
+                {loadingIncomingNotifications ? (
+                  <div className="flex items-center justify-center gap-2 p-5 text-xs text-[#64748B]">
+                    <LoaderCircle className="w-4 h-4 animate-spin" /> Memuat notifikasi...
+                  </div>
+                ) : incomingNotifications.length === 0 ? (
+                  <p className="p-4 text-center text-xs text-[#64748B]">Belum ada notifikasi pesanan masuk.</p>
+                ) : (
+                  <div className="max-h-72 overflow-y-auto divide-y divide-[#F1F5F9]">
+                    {incomingNotifications.map((notification) => (
+                      <button
+                        key={notification.id}
+                        type="button"
+                        onClick={() => void openIncomingOrder(notification)}
+                        disabled={updatingNotificationId === notification.id}
+                        className={`w-full text-left px-3 py-3 hover:bg-[#F8FAFC] disabled:opacity-60 ${notification.is_read ? 'bg-white' : 'bg-[#F0F7FF]'}`}
+                      >
+                        <span className="flex items-start gap-2">
+                          <span className={`mt-0.5 w-2 h-2 rounded-full shrink-0 ${notification.is_read ? 'bg-transparent border border-[#CBD5E1]' : 'bg-[#1677FF]'}`} />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[11px] font-bold text-[#0F172A] truncate">
+                              {notification.order?.order_number || notification.title}
+                            </span>
+                            <span className="mt-0.5 block text-[10px] leading-relaxed text-[#64748B] line-clamp-2">
+                              {notification.message}
+                            </span>
+                            {notification.created_at && (
+                              <span className="mt-1 block text-[9px] text-[#94A3B8]">
+                                {new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(notification.created_at))}
+                              </span>
+                            )}
+                          </span>
+                          {updatingNotificationId === notification.id ? (
+                            <LoaderCircle className="w-3.5 h-3.5 animate-spin text-[#1677FF]" />
+                          ) : notification.is_read ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-500" />
+                          ) : null}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
 
           {/* Shortcut Toko Publik */}
           <div className="pt-4 mt-4 border-t border-[#F1F5F9] space-y-1">
