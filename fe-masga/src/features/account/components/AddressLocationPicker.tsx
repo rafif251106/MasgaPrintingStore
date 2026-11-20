@@ -74,11 +74,13 @@ export default function AddressLocationPicker({ latitude, longitude, onResolved 
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
+  const [prevCoords, setPrevCoords] = useState({ latitude, longitude });
+  if (latitude !== prevCoords.latitude || longitude !== prevCoords.longitude) {
+    setPrevCoords({ latitude, longitude });
     if (latitude && longitude) {
       setPoint({ latitude: Number(latitude), longitude: Number(longitude) });
     }
-  }, [latitude, longitude]);
+  }
 
   const tiles = useMemo(() => {
     const center = toWorldPixel(point.latitude, point.longitude, zoom);
@@ -214,6 +216,7 @@ export default function AddressLocationPicker({ latitude, longitude, onResolved 
         onPointerUp={handlePointerUp}
       >
         {tiles.map((tile) => (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img
             key={`${zoom}-${tile.x}-${tile.y}`}
             alt=""

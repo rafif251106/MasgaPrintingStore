@@ -442,8 +442,8 @@ Mengembangkan antarmuka pengguna halaman pembayaran pesanan (`/pembayaran/[order
 | 71 | 1.4.1.5 | PPL-10-05 | Menguji Riwayat Pesanan | Tinggi | 1 | 18 Nov 2026 | 18 Nov 2026 | M. Andhika Erdy Rabbani |
 | 72 | 1.4.2.1 | PPL-11-01 | Mendesain UI/UX Detail Pesanan Pembeli | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Moh Nashrun Yasir |
 | 73 | 1.4.2.2 | PPL-11-02 | Mengembangkan Backend & API Detail Pesanan Pembeli | Tinggi | 2 | 19 Nov 2026 | 20 Nov 2026 | Saiful Rijal |
-| 74 | 1.4.2.3 | PPL-11-03 | Mengintegrasikan Database Detail Pesanan Pembeli | Tinggi | 1 | 21 Nov 2026 | 21 Nov 2026 | Saiful Rijal |
-| 75 | 1.4.2.4 | PPL-11-04 | Mengembangkan Frontend Detail Pesanan Pembeli | Tinggi | 2 | 20 Nov 2026 | 21 Nov 2026 | Mohammad Jefri Yusuf |
+| 74 | 1.4.2.3 | PPL-11-03 | Mengembangkan Frontend Detail Pesanan Pembeli | Tinggi | 2 | 20 Nov 2026 | 21 Nov 2026 | Mohammad Jefri Yusuf |
+| 75 | 1.4.2.4 | PPL-11-04 | Mengintegrasikan Database Detail Pesanan Pembeli | Tinggi | 1 | 21 Nov 2026 | 21 Nov 2026 | Saiful Rijal |
 | 76 | 1.4.2.5 | PPL-11-05 | Menguji Detail Pesanan Pembeli | Tinggi | 1 | 22 Nov 2026 | 22 Nov 2026 | Moh. Rafif Zaki |
 | 77 | 1.4.3.1 | PPL-12-01 | Mengembangkan Backend & API Notifikasi Email Pesanan | Sedang | 2 | 16 Nov 2026 | 17 Nov 2026 | Moh. Rafif Zaki |
 | 78 | 1.4.3.2 | PPL-12-02 | Mengintegrasikan Database Notifikasi Email Pesanan | Sedang | 1 | 18 Nov 2026 | 18 Nov 2026 | Moh. Rafif Zaki |
@@ -498,6 +498,45 @@ Mengembangkan antarmuka pengguna Screen Riwayat Pesanan (`/pesanan`) pada aplika
 - `src/services/orderHistoryService.ts` — Pembaruan lapisan service API untuk mendukung pembatalan pesanan pembeli (`POST /api/checkout/{id}/cancel`).
 - `src/types/orderHistory.ts` — Perluasan definisi tipe data TypeScript modul riwayat pesanan (pembayaran, catatan, status logs).
 - `src/components/ui/Navbar.tsx` — Pembaruan tautan navigasi dropdown pengguna dan mobile menu ke `/pesanan`.
+
+#### Rincian Pelaksanaan Task: PPL-11-03 — Mengembangkan Frontend Detail Pesanan Pembeli
+
+- **Kode & WBS:** PPL-11-03 / 1.4.2.3
+- **Modul:** Modul 4 — Manajemen Pesanan (Pembeli)
+- **User Story Induk:** PPL-11A (Pemantauan Informasi Rinci & Status Pesanan Pembeli, 3 SP)
+- **PIC (Penanggung Jawab):** Mohammad Jefri Yusuf (Frontend Developer)
+- **Jadwal Pelaksanaan:** 20 Nov 2026 – 21 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan halaman antarmuka pengguna Screen Detail Pesanan Pembeli (`/pesanan/[id]`) pada aplikasi Masga Printing Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Fitur ini memungkinkan pelanggan melihat informasi lengkap dan transparan mengenai pesanan stiker tertentu yang telah dibuat, mencakup nomor pesanan, tanggal pemesanan, stepper tahapan pengerjaan visual (Pesanan Dibuat → Pembayaran Diterima → Sedang Dikemas → Sedang Dikirim → Pesanan Selesai), countdown waktu pembayaran belum lunas, rincian produk stiker (varian ukuran, kuantitas, harga, jenis desain kustom/template, diskon), informasi ekspedisi pengiriman beserta nomor resi yang dapat disalin, rincian pembayaran (VA / QRIS / Transfer), catatan pesanan, log riwayat perubahan status perjalanan pesanan (`status_logs`), aksi pembayaran instan, aksi pembatalan pesanan mandiri sebelum dibayar, serta tombol konfirmasi pesanan telah diterima dengan aman (`POST /api/checkout/{id}/complete`).
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Navigasi & Header Pesanan:** Dilengkapi tombol kembali ke `/pesanan`, penampil nomor pesanan monospace dengan tombol salin (copy to clipboard), tanggal pemesanan format bahasa Indonesia, badge status semantik berwarna, dan tombol cetak bukti pesanan (*print invoice*). *(Status: Terpenuhi)*
+2. **Visual Tracker Alur Pengerjaan (Stepper):** Indikator tahapan visual 5 langkah yang responsif untuk memantau progres pesanan dari dibuat hingga selesai, serta banner khusus pembatalan jika pesanan berstatus batal (menampilkan aktor pembatal dan alasan pembatalan). *(Status: Terpenuhi)*
+3. **Countdown Pembayaran Belum Lunas:** Widget penghitung waktu mundur otomatis (*countdown timer*) yang dinamis pada pesanan yang belum dibayar agar pembeli segera menyelesaikan transaksi sebelum kedaluwarsa. *(Status: Terpenuhi)*
+4. **Daftar Rincian Produk Dipesan:** Menampilkan seluruh item produk stiker dengan spesifikasi varian ukuran, kuantitas pcs, jenis desain (custom/template), unit price, label penghematan diskon, subtotal harga, dan catatan pesanan untuk percetakan. *(Status: Terpenuhi)*
+5. **Informasi Pengiriman & Ekspedisi:** Menampilkan nama kurir dan paket layanan ekspedisi, nama penerima, nomor telepon, alamat lengkap pengiriman, nomor resi pengiriman dengan tombol salin, serta tanggal pengiriman. *(Status: Terpenuhi)*
+6. **Informasi Pembayaran:** Menyajikan metode pembayaran yang dipilih (QRIS, VA Bank, Transfer), status pelunasan, nomor rekening VA dengan tombol salin cepat, dan tautan langsung untuk melanjutkan pembayaran (`/pembayaran/[orderId]`). *(Status: Terpenuhi)*
+7. **Log Riwayat Status Pesanan (Audit Trail):** Garis waktu (*timeline*) interaktif yang mencatat riwayat perubahan status pengerjaan pesanan beserta waktu dan catatan dari penjual/sistem. *(Status: Terpenuhi)*
+8. **Aksi Konfirmasi Pesanan Diterima:** Tombol konfirmasi penerimaan pesanan dengan modal dialog konfirmasi bagi pembeli saat pesanan dalam status `dikirim` yang terintegrasi dengan endpoint `POST /api/checkout/{id}/complete`. *(Status: Terpenuhi)*
+9. **Penanganan State Kosong & Loading Skeleton:** Komponen `OrderDetailSkeleton` saat pemuatan data berlangsung serta penanganan pesan error yang ramah pengguna apabila pesanan tidak ditemukan. *(Status: Terpenuhi)*
+10. **Integrasi Kartu Riwayat Pesanan:** Tautan navigasi "Lihat Detail" dan klik nomor pesanan dari daftar riwayat (`/pesanan`) langsung mengarahkan pengguna ke halaman detail pesanan (`/pesanan/[id]`). *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/pesanan/[id]/page.tsx` — Halaman utama detail pesanan pembeli dengan route guard, fetching data dinamis, countdown timer, dan modal handler.
+- `src/features/order-detail/components/OrderDetailHeader.tsx` — Header detail pesanan dengan nomor order, tombol salin, badge status, dan cetak invoice.
+- `src/features/order-detail/components/OrderStatusStepper.tsx` — Stepper progres pengerjaan pesanan visual dan widget countdown timer.
+- `src/features/order-detail/components/OrderDetailItems.tsx` — Rincian item produk cetak, kuantitas, harga, varian, dan catatan pembeli.
+- `src/features/order-detail/components/OrderDetailShipping.tsx` — Informasi ekspedisi pengiriman, nomor resi kurir, dan alamat penerima.
+- `src/features/order-detail/components/OrderDetailPayment.tsx` — Informasi metode pembayaran, rekening VA/QRIS, dan status pembayaran.
+- `src/features/order-detail/components/OrderDetailTimeline.tsx` — Timeline collapsible audit log riwayat perjalanan pesanan.
+- `src/features/order-detail/components/OrderDetailSummary.tsx` — Rincian ringkasan biaya transaksi (subtotal, diskon, ongkir, grand total) beserta tombol aksi kontekstual.
+- `src/features/order-detail/components/CompleteOrderModal.tsx` — Modal konfirmasi penerimaan barang oleh pembeli.
+- `src/features/order-detail/components/OrderDetailSkeleton.tsx` — Placeholder skeleton loader animasi saat data pesanan sedang dimuat.
+- `src/features/order-history/components/OrderCard.tsx` — Penambahan tombol "Lihat Detail" dan tautan nomor pesanan ke `/pesanan/[id]`.
+- `src/services/orderHistoryService.ts` — Penambahan method `getDetail`, `completeOrder`, dan `updateNote`.
+- `src/types/orderHistory.ts` — Perluasan tipe `OrderHistoryOrder` (`cancellation_reason`) dan `OrderHistoryItem` (`discount_amount`).
 
 #### Rincian Pelaksanaan Task: PPL-13-03 — Mengembangkan Frontend Daftar Pesanan (Tab Status)
 
