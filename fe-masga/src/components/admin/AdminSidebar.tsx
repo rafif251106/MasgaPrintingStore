@@ -21,6 +21,7 @@ import {
   Bell,
   Check,
   LoaderCircle,
+  CalendarDays,
 } from 'lucide-react';
 import { incomingOrderNotificationService, type IncomingOrderNotification } from '@/services/incomingOrderNotificationService';
 
@@ -42,6 +43,11 @@ const NAV_ITEMS: NavItem[] = [
     name: 'Kelola Produk',
     href: '/officemsga/produk',
     icon: Package,
+  },
+  {
+    name: 'Pengaturan Toko',
+    href: '/officemsga/pengaturan-toko',
+    icon: CalendarDays,
   },
   {
     name: 'Peringatan Stok',
