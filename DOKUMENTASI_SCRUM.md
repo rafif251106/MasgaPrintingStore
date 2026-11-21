@@ -598,6 +598,34 @@ Mengembangkan infrastruktur backend dan RESTful API terstandarisasi untuk Fitur 
 - `bootstrap/app.php` — Registrasi alias middleware `'store.open' => EnsureStoreIsOpen::class`.
 - `tests/Feature/StoreHolidayTest.php` — Test suite komprehensif 13 skenario pengujian unit & fitur komprehensif (**100% Passed, 42 Assertions**).
 
+#### Rincian Pelaksanaan Task: PPL-14-03 — Mengintegrasikan Database Fitur Toko Libur
+
+- **Modul:** Modul 5 — Manajemen Pesanan (Penjual)
+- **User Story Induk:** PPL-14A (Pengaturan Status Toko Libur & Proteksi Pesanan Baru, 2 SP)
+- **PIC (Penanggung Jawab):** Moh. Rafif Zaki
+- **Tanggal Pengerjaan:** 21 November 2026
+- **Status:** ✅ Selesai
+
+##### Deskripsi Task
+
+Task ini mengintegrasikan basis data untuk fitur toko libur dengan melakukan augmentasi skema tabel, optimasi indeks performa, dan pengujian integrasi komprehensif terhadap seluruh domain logic serta strategi caching yang telah diimplementasikan pada task PPL-14-02.
+
+##### Kriteria Penerimaan & Status Implementasi
+
+1. **Augmentasi Skema Tabel `store_settings` (Kolom Audit):** Menambahkan kolom `holiday_activated_count` (INT UNSIGNED DEFAULT 0) untuk mencatat berapa kali mode libur telah diaktifkan oleh penjual, mendukung kebutuhan analitik frekuensi operasional toko di dashboard. *(Status: Terpenuhi)*
+2. **Indeks Performa `idx_store_settings_holiday_schedule`:** Menambahkan indeks komposit `(is_holiday, holiday_start, holiday_end)` untuk mempercepat evaluasi deteksi jadwal libur otomatis `StoreSetting::isCurrentlyHoliday()` pada saat *cache miss* ($O(\log N)$). *(Status: Terpenuhi)*
+3. **Indeks Performa `idx_orders_status_active_summary`:** Menambahkan indeks komposit `(status, created_at)` pada tabel `orders` untuk mempercepat query agregasi `StoreHolidayService::getActiveOrdersSummary()` yang digunakan admin sebelum mengaktifkan mode libur. *(Status: Terpenuhi)*
+4. **Seed Record Default `store_settings`:** Migrasi menyisipkan satu record default toko buka jika tabel masih kosong, memastikan `GET /api/store/status` selalu mengembalikan data valid tanpa error null. *(Status: Terpenuhi)*
+5. **Validasi Domain Logic Database:** Seluruh metode domain model `StoreSetting::isCurrentlyHoliday()`, `canAcceptOrders()`, dan `getEffectiveHolidayMessage()` tervalidasi bekerja konsisten dalam 4 skenario waktu kritis di basis data. *(Status: Terpenuhi)*
+6. **Validasi Cache-Aside terhadap Database:** `StoreHolidayService::getHolidayStatus()`, `updateHolidaySetting()`, dan `toggleHoliday()` tervalidasi menerapkan pola *Cache-Aside* dengan benar — cache diisi pada *miss*, diinvalidasi instan pada setiap perubahan data. *(Status: Terpenuhi)*
+7. **Integritas Transaksi ACID:** Pembaruan konfigurasi libur yang gagal di tengah `DB::transaction()` terbukti di-rollback penuh tanpa merusak konsistensi data di database. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Integrasi Database PPL-14-03
+
+- `database/migrations/2026_11_21_000001_integrate_database_store_holiday.php` — Migrasi integrasi database: kolom audit `holiday_activated_count`, indeks `idx_store_settings_holiday_schedule`, dan indeks `idx_orders_status_active_summary`.
+- `app/Models/StoreSetting.php` — Penambahan kolom `holiday_activated_count` pada `$fillable` dan `$casts`.
+- `tests/Feature/StoreHolidayDatabaseIntegrationTest.php` — Test suite integrasi database 18 skenario pengujian komprehensif (**100% Passed, 67 Assertions**).
+
 ### Sprint 4 - Dashboard, Penyempurnaan & Luaran Proyek
 
 - **Periode:** 23 Nov 2026 – 30 Nov 2026
