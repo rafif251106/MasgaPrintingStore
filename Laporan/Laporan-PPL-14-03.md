@@ -32,7 +32,7 @@ Berdasarkan hasil eksekusi **18 skenario pengujian otomatis** (67 assertions) pa
 
 | Komponen | Jalur File | Keterangan |
 |---|---|---|
-| **Migrasi Integrasi DB** | [`database/migrations/2026_11_21_000001_integrate_database_store_holiday.php`](../be-masga/database/migrations/2026_11_21_000001_integrate_database_store_holiday.php) | Menambahkan kolom `holiday_activated_count`, indeks `idx_store_settings_holiday_schedule`, indeks `idx_orders_status_active_summary`, dan seed record default. |
+| **Migrasi Integrasi DB** | [`database/migrations/2026_11_21_000001_integrate_database_store_holiday.php`](../be-masga/database/migrations/2026_11_21_000001_integrate_database_store_holiday.php) | Menambahkan kolom `holiday_activated_count`, indeks `idx_store_settings_holiday_schedule`, dan indeks `idx_orders_status_active_summary`. |
 | **Test Suite Integrasi DB** | [`tests/Feature/StoreHolidayDatabaseIntegrationTest.php`](../be-masga/tests/Feature/StoreHolidayDatabaseIntegrationTest.php) | 18 skenario pengujian integrasi komprehensif, 67 assertions. |
 
 ---
@@ -77,24 +77,12 @@ ALTER TABLE `orders`
 |---|---|---|:---:|
 | `idx_orders_status_active_summary` | `(status, created_at)` | Mempercepat query agregasi `StoreHolidayService::getActiveOrdersSummary()`: `WHERE status IN ('belum_bayar', 'paid', 'dikemas', 'dikirim')` yang ditampilkan ke penjual sebelum ia mengaktifkan mode libur toko | $O(\log N)$ |
 
-### 3.3 Seed Record Default `store_settings`
+### 3.3 Penanganan Default Singleton `store_settings`
 
-Migrasi memeriksa apakah tabel `store_settings` kosong dan menyisipkan satu record default jika kosong, sehingga endpoint publik `GET /api/store/status` **selalu mengembalikan data valid** tanpa error `null` meskipun admin belum pernah mengkonfigurasi toko libur.
-
-```php
-// Hanya dieksekusi jika tabel masih kosong
-if (DB::table('store_settings')->count() === 0) {
-    DB::table('store_settings')->insert([
-        'is_holiday'              => false,
-        'holiday_message'         => null,
-        'holiday_start'           => null,
-        'holiday_end'             => null,
-        'auto_cancel_hours'       => 24,
-        'holiday_activated_count' => 0,
-        'updated_at'              => now(),
-    ]);
-}
-```
+Untuk menjamin ketersediaan data pada endpoint publik `GET /api/store/status`, model dan service layer menerapkan pola *Graceful Null-Fallback* dan *Lazy First-or-Create* pada lapisan `StoreHolidayService`:
+- Saat tabel masih kosong, `StoreHolidayService::getHolidayStatus()` mengembalikan status default aman (`is_holiday: false, is_open: true, can_checkout: true`).
+- Saat admin memperbarui status atau melakukan toggle, `StoreSetting::firstOrCreate()` secara otomatis membuat record singleton pertama.
+- Pemisahan ini mematuhi standar *clean migration schema* (DDL murni) sehingga tidak menimbulkan efek samping (*side-effect*) duplikasi baris (*multi-row conflict*) saat suite pengujian dijalankan berulang dengan `RefreshDatabase`.
 
 ---
 

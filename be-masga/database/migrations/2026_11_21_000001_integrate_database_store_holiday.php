@@ -57,23 +57,6 @@ return new class extends Migration
                 $table->index(['status', 'created_at'], 'idx_orders_status_active_summary');
             }
         });
-
-        // -------------------------------------------------------------------------
-        // 3. Seed record store_settings default jika tabel masih kosong
-        // -------------------------------------------------------------------------
-        $count = DB::table('store_settings')->count();
-
-        if ($count === 0) {
-            DB::table('store_settings')->insert([
-                'is_holiday'              => false,
-                'holiday_message'         => null,
-                'holiday_start'           => null,
-                'holiday_end'             => null,
-                'auto_cancel_hours'       => 24,
-                'holiday_activated_count' => 0,
-                'updated_at'              => now(),
-            ]);
-        }
     }
 
     /**

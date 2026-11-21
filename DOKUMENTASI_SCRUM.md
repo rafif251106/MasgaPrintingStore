@@ -622,7 +622,8 @@ Task ini mengintegrasikan basis data untuk fitur toko libur dengan melakukan aug
 
 ##### Deliverables Komponen Integrasi Database PPL-14-03
 
-- `database/migrations/2026_11_21_000001_integrate_database_store_holiday.php` — Migrasi integrasi database: kolom audit `holiday_activated_count`, indeks `idx_store_settings_holiday_schedule`, indeks `idx_orders_status_active_summary`, dan seed record default.
+- `database/migrations/2026_11_21_000001_integrate_database_store_holiday.php` — Migrasi integrasi database: kolom audit `holiday_activated_count`, indeks `idx_store_settings_holiday_schedule`, dan indeks `idx_orders_status_active_summary`.
+- `app/Models/StoreSetting.php` — Penambahan kolom `holiday_activated_count` pada `$fillable` dan `$casts`.
 - `tests/Feature/StoreHolidayDatabaseIntegrationTest.php` — Test suite integrasi database 18 skenario pengujian komprehensif (**100% Passed, 67 Assertions**).
 
 ### Sprint 4 - Dashboard, Penyempurnaan & Luaran Proyek

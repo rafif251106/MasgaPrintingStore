@@ -15,6 +15,7 @@ class StoreSetting extends Model
         'holiday_start',
         'holiday_end',
         'auto_cancel_hours',
+        'holiday_activated_count',
         'updated_at',
     ];
 
@@ -23,6 +24,7 @@ class StoreSetting extends Model
         'holiday_start' => 'datetime',
         'holiday_end' => 'datetime',
         'auto_cancel_hours' => 'integer',
+        'holiday_activated_count' => 'integer',
         'updated_at' => 'datetime',
     ];
 
