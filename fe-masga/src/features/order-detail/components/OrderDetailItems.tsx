@@ -75,6 +75,24 @@ export const OrderDetailItems: React.FC<OrderDetailItemsProps> = ({ items, note 
                       </span>
                     )}
 
+                    {item.design_type === 'custom' && item.design_file && (
+                      <a
+                        href={item.design_file.file_path}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#1677FF] hover:underline"
+                      >
+                        <FileText className="w-3 h-3" />
+                        {item.design_file.original_name}
+                      </a>
+                    )}
+
+                    {item.design_type === 'template' && item.design_template && (
+                      <span className="text-xs text-[#64748B]">
+                        Template: {item.design_template.name}
+                      </span>
+                    )}
+
                     {discount > 0 && (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 text-[10px] text-emerald-700 font-bold border border-emerald-200">
                         <Tag className="w-3 h-3" />
