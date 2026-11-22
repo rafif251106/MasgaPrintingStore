@@ -5,7 +5,7 @@
 **Tanggal pengujian:** 15 November 2026  
 **Sumber:** Laporan-PPL-18-05-Pengujian-Diskon-Otomatis.docx
 
-Pengujian mencakup batas jumlah pembelian, potongan nominal dan persentase, perubahan aturan, pemilihan diskon terbesar, jadwal dan kuota, validasi, hak akses, serta konsistensi checkout. Perhitungan utama pada keranjang berhasil, tetapi fitur belum dinyatakan lulus seluruhnya karena tiga kegagalan backend dan hambatan kalkulasi ongkir pada checkout lokal.
+Pengujian mencakup batas jumlah pembelian, potongan nominal dan persentase, perubahan aturan, pemilihan diskon terbesar, jadwal dan kuota, validasi, hak akses, serta konsistensi checkout. Perhitungan diskon di keranjang berhasil. Pengujian menemukan tiga kegagalan backend dan satu kegagalan kalkulasi ongkir di checkout lokal.
 
 **Produk uji browser:** Sticker Transparan Bening, produk `6`, varian `8`, harga Rp18.000/pcs. Aturan dasar adalah diskon 10% untuk minimal 10 pcs.  
 **Versi aplikasi:** branch `main`, commit `329f756`.  
@@ -26,18 +26,21 @@ Pengujian mencakup batas jumlah pembelian, potongan nominal dan persentase, peru
 | TC-06 | Syarat minimum belanja | Di bawah Rp180.000 tidak mendapat diskon; tepat pada batas mendapat diskon. | Backend: 9 pcs tanpa diskon, sedangkan 10 dan 11 pcs mendapat diskon 10%. | Pass | [A01](#a01-hasil-pengujian-backend-otomatis) |
 | TC-07 | Aturan diubah, dinonaktifkan, dan dihapus | Perhitungan mengikuti aturan terbaru. | Browser: aturan nonaktif menghasilkan total Rp198.000. API terisolasi: perubahan menjadi 20% menghasilkan diskon Rp39.600 untuk 11 pcs; penghapusan aturan menghilangkan diskon. | Pass | [B05](#b05-aturan-dinonaktifkan); [A01](#a01-hasil-pengujian-backend-otomatis) |
 | TC-08 | Dua aturan berlaku bersamaan | Sistem memilih potongan terbesar tanpa menjumlahkan kedua diskon. | Dari diskon 10% senilai Rp19.800 dan potongan tetap Rp25.000, sistem memilih Rp25.000; total Rp173.000. | Pass | [B06](#b06-pemilihan-potongan-terbesar) |
-| TC-09 | Jadwal dan kuota promo | Promo belum mulai, kedaluwarsa, atau habis kuota tidak berlaku; promo aktif saat waktu mulainya tiba. | Ketiga kondisi tidak berlaku lulus. Aktivasi setelah `starts_at` gagal saat cache berisi hasil kosong. | Fail sebagian | [A01](#a01-hasil-pengujian-backend-otomatis); temuan F03 |
+| TC-09a | Promo di luar jadwal atau kuota habis | Promo yang belum mulai, sudah kedaluwarsa, atau kehabisan kuota tidak berlaku. | Sistem tidak menerapkan diskon pada ketiga kondisi. | Pass | [A01](#a01-hasil-pengujian-backend-otomatis) |
+| TC-09b | Aktivasi promo terjadwal saat cache terisi | Promo berlaku saat mencapai `starts_at`. | Aktivasi gagal saat cache masih menyimpan hasil kosong. | Fail | [A01](#a01-hasil-pengujian-backend-otomatis), temuan F03 |
 | TC-10 | Potongan melebihi subtotal | Total paling rendah Rp0 dan tidak menjadi negatif. | Potongan tetap Rp250.000 dibatasi menjadi Rp198.000; total Rp0. Backend juga memeriksa diskon 100%. | Pass | [B07](#b07-total-tidak-menjadi-negatif); [A01](#a01-hasil-pengujian-backend-otomatis) |
-| TC-11 | Checkout dan penyimpanan pesanan | Total setelah diskon ditambah ongkir konsisten; potongan tersimpan pada pesanan. | Subtotal UI Rp178.200 sesuai keranjang. Ongkir menampilkan `Server Error` dan tombol bayar nonaktif. Penyimpanan `orders` dan `order_items` lulus pada backend dengan layanan pembayaran yang dimock. | Terhambat pada UI | [B08](#b08-kalkulasi-ongkir-menampilkan-kesalahan); [B09](#b09-subtotal-checkout-tetap-sesuai); [A01](#a01-hasil-pengujian-backend-otomatis) |
-| TC-12 | Validasi input dan hak akses | Input tidak valid ditolak dan hanya admin dapat mengelola aturan. | Input create tidak valid mendapat HTTP 422, tamu mendapat 401, dan pembeli mendapat 403. Dua bentuk update tidak valid justru mendapat HTTP 200. | Fail sebagian | [A01](#a01-hasil-pengujian-backend-otomatis); temuan F01 dan F02 |
+| TC-11a | Subtotal checkout dan penyimpanan potongan | Subtotal checkout sesuai dengan keranjang dan potongan tersimpan pada pesanan. | Subtotal di browser Rp178.200 sesuai keranjang. Tes backend dengan layanan pembayaran tiruan berhasil menyimpan potongan pada `orders` dan `order_items`. | Pass | [B09](#b09-subtotal-checkout-tetap-sesuai), [A01](#a01-hasil-pengujian-backend-otomatis) |
+| TC-11b | Kalkulasi ongkir di checkout | Aplikasi menampilkan tarif untuk alamat dan layanan pengiriman yang dipilih. | Checkout menampilkan `Server Error` saat menghitung ongkir dan tombol **Bayar Sekarang** nonaktif. | Fail | [B08](#b08-kalkulasi-ongkir-menampilkan-kesalahan), temuan F04 |
+| TC-12a | Validasi pembuatan aturan dan hak akses | Sistem menolak aturan baru yang tidak valid dan membatasi pengelolaan aturan ke admin. | Input pembuatan aturan yang tidak valid mendapat HTTP 422. Tamu mendapat HTTP 401 dan pembeli mendapat HTTP 403. | Pass | [A01](#a01-hasil-pengujian-backend-otomatis) |
+| TC-12b | Validasi perubahan aturan | Perubahan yang menghasilkan aturan diskon tidak valid ditolak dengan HTTP 422. | Dua pembaruan yang menghasilkan diskon lebih dari 100% mendapat HTTP 200. | Fail | [A01](#a01-hasil-pengujian-backend-otomatis), temuan F01 dan F02 |
 
-**Rekap skenario utama:** 12 skenario, terdiri dari 9 Pass, 2 Fail sebagian, dan 1 Terhambat pada UI.
+**Rekap skenario utama** — 15 pemeriksaan dengan **12 Pass dan 3 Fail**.
 
-**Rekap backend otomatis:** 42 pengujian dan 205 assertions, terdiri dari 39 lulus dan 3 gagal. Seluruh 13 tes bawaan lulus; 29 tes tambahan menghasilkan 26 lulus dan 3 gagal. Tidak ada error eksekusi atau tes yang dilewati menurut laporan sumber.
+**Rekap backend otomatis** — 42 pengujian dan 205 assertions dengan **39 Pass dan 3 Fail**. Seluruh 13 tes bawaan lulus. Tes tambahan menghasilkan 26 Pass dan 3 Fail.
 
-**Rekap browser:** 8 kondisi lulus dan 1 terhambat, dengan 9 screenshot bukti. Hasil browser dan backend tidak dijumlahkan karena skenarionya saling beririsan.
+**Rekap browser** — **8 Pass dan 1 Fail** pada kalkulasi ongkir, dengan 9 screenshot bukti.
 
-**Batas bukti:** Hasil berikut ditranskripsikan dari laporan Word, bukan pengujian ulang pada saat konversi. Backend memakai database SQLite `:memory:` dan fixture akun admin/pembeli yang terisolasi. Penyimpanan pesanan diuji dengan layanan pembayaran yang dimock; pembayaran riil dan keberhasilan gateway eksternal belum diuji. Ongkir Rp0 pada B09 belum merupakan tarif yang sah karena kalkulasi ongkir gagal. Syarat minimum belanja dihitung per baris item/varian, dengan ambang Rp180.000 agar batasnya dapat diuji tepat menggunakan harga Rp18.000/pcs.
+Backend memakai database SQLite `:memory:`, akun admin dan pembeli uji, serta layanan pembayaran tiruan. Pada B09, ongkir menunjukkan Rp0 setelah kalkulasi gagal. Syarat minimum belanja Rp180.000 dihitung per baris item atau varian dengan harga Rp18.000 per pcs.
 
 ## Temuan dan Tindak Lanjut
 
@@ -96,15 +99,15 @@ TC-10 lulus. Potongan tetap Rp250.000 dibatasi sebesar subtotal Rp198.000 dan to
 
 ### B08 Kalkulasi Ongkir Menampilkan Kesalahan
 
-TC-11 terhambat. Tujuan Bandung dengan layanan JNE REG menampilkan `Server Error`; penyebab dicatat sebagai F04.
+TC-11b gagal. Kalkulasi ongkir tujuan Bandung dengan layanan JNE REG menampilkan `Server Error` sesuai temuan F04.
 
 ![B08 Kalkulasi ongkir tujuan Bandung dengan JNE REG menampilkan Server Error](docs/PPL-18-05/B08_checkout_ongkir_error.png)
 
 ### B09 Subtotal Checkout Tetap Sesuai
 
-Subtotal setelah diskon Rp178.200 sesuai keranjang. Ongkir belum valid dan tombol Bayar Sekarang nonaktif. Tidak ada transaksi riil yang dibuat.
+Subtotal setelah diskon Rp178.200 sesuai keranjang pada TC-11a. Kegagalan kalkulasi ongkir membuat tombol **Bayar Sekarang** nonaktif.
 
-![B09 Subtotal checkout Rp178200 sesuai keranjang tetapi tombol bayar masih nonaktif](docs/PPL-18-05/B09_checkout_subtotal.png)
+![B09 Subtotal checkout Rp178200 dan tombol Bayar Sekarang nonaktif](docs/PPL-18-05/B09_checkout_subtotal.png)
 
 ### A01 Hasil Pengujian Backend Otomatis
 
