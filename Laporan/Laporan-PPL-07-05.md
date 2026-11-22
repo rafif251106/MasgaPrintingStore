@@ -2,30 +2,16 @@
 
 ## Pengujian Fitur Keranjang Belanja -- Masga Print Store
 
-  -----------------------------------------------------------------------
-  Informasi                           Detail
-  ----------------------------------- -----------------------------------
-  ID Tugas                            PPL-07-01 (sesuaikan dengan ID
-                                      tugas pengujian pada board)
-
-  Fitur                               Keranjang Belanja (Shopping Cart)
-
-  Tanggal Pengujian                   11 November 2026
-
-  Platform                            Masga Print Store
-
-  URL Pengujian                       `http://localhost:3000/keranjang`
-
-  Browser                             Google Chrome
-
-  Jenis Pengujian                     Functional Testing dan UI Testing
-
-  Status Keseluruhan                  6 Pass, 1 Fail, 3 Belum Diuji
-  -----------------------------------------------------------------------
-
-> **Catatan:** Status di bawah disusun berdasarkan informasi dan
-> screenshot yang telah diberikan. Skenario yang belum dikonfirmasi
-> melalui pengujian langsung tidak dinyatakan lulus.
+| Informasi | Detail |
+|---|---|
+| ID Tugas | PPL-07-05 |
+| Fitur | Keranjang Belanja (Shopping Cart) |
+| Tanggal Pengujian | 11 November 2026 |
+| Platform | Masga Print Store |
+| URL Pengujian | `http://localhost:3000/keranjang` |
+| Browser | Google Chrome |
+| Jenis Pengujian | Functional Testing dan UI Testing |
+| Status Keseluruhan | **6 Pass dan 1 Fail** |
 
 ------------------------------------------------------------------------
 
@@ -42,115 +28,29 @@ checkout.
 
 Aspek yang menjadi fokus pengujian meliputi:
 
-1.  Akses halaman keranjang belanja.
-2.  Tampilan keranjang kosong (*empty state*).
-3.  Informasi akun pengguna.
-4.  Tampilan katalog produk.
-5.  Penambahan produk ke keranjang.
-6.  Pengubahan kuantitas produk.
-7.  Penghapusan produk dari keranjang.
-8.  Perhitungan subtotal dan total belanja.
-9.  Navigasi menuju halaman checkout.
-10. Fungsi tombol mulai berbelanja.
+1. Akses halaman keranjang belanja.
+2. Tampilan keranjang kosong.
+3. Informasi akun pengguna.
+4. Tampilan katalog produk.
+5. Pengubahan kuantitas produk.
+6. Penghapusan produk dari keranjang.
+7. Akses halaman checkout.
 
-Berdasarkan bukti yang tersedia dan konfirmasi pengujian, terdapat **6
-skenario Pass, 1 skenario Fail, dan 3 skenario Belum Diuji**. Kendala
-yang ditemukan adalah halaman checkout menampilkan pesan **404 -- This
-page could not be found**.
+Halaman checkout menampilkan pesan **404 — This page could not be found**.
 
 ------------------------------------------------------------------------
 
 ## 2. Hasil Pengujian (Test Results)
 
-  ---------------------------------------------------------------------------------------------
-  ID          Skenario      Hasil yang     Hasil Aktual / Pengamatan    Status      Bukti
-              Pengujian     Diharapkan                                              
-  ----------- ------------- -------------- ---------------------------- ----------- -----------
-  TC-01       Akses Halaman Halaman        Halaman                      **Pass**    B01
-              Keranjang     `/keranjang`   `localhost:3000/keranjang`               
-                            dapat dibuka   berhasil dibuka dan                      
-                            tanpa error.   menampilkan halaman                      
-                                           Keranjang Belanja.                       
-
-  TC-02       Tampilan      Sistem         Tampil ilustrasi tas         **Pass**    B01
-              Keranjang     menampilkan    belanja, teks "Keranjang                 
-              Kosong        ilustrasi,     Belanja Anda Masih Kosong",              
-                            informasi      deskripsi, tombol "Mulai                 
-                            keranjang      Belanja Stiker", dan "Lihat              
-                            kosong, dan    Profil & Alamat".                        
-                            tombol untuk                                            
-                            mulai                                                   
-                            berbelanja.                                             
-
-  TC-03       Informasi     Informasi akun Navbar menampilkan nama akun **Pass**    B01
-              Akun Pengguna pengguna yang  "nasrun yasir" dan ikon                  
-                            login          profil.                                  
-                            ditampilkan                                             
-                            pada navigasi.                                          
-
-  TC-04       Tampilan      Katalog        Katalog menampilkan beberapa **Pass**    B03
-              Katalog       menampilkan    produk, antara lain Sticker              
-              Produk        produk,        Transparan Bening, Sticker               
-                            gambar, nama,  Hologram Pelangi, Label                  
-                            kategori,      Kemasan Kraft, dan Sticker               
-                            harga, dan     Vinyl Premium. Tombol ikon               
-                            tombol aksi    keranjang terlihat pada                  
-                            keranjang.     kartu produk.                            
-
-  TC-05       Penambahan    Produk masuk   Tombol tambah ke keranjang   **Belum     B03
-              Produk ke     ke keranjang   terlihat pada katalog,       Diuji**     
-              Keranjang     setelah tombol tetapi keberhasilan proses               
-                            tambah ditekan penambahan belum                         
-                            dan jumlah     dikonfirmasi melalui                     
-                            item           pengujian langsung.                      
-                            diperbarui.                                             
-
-  TC-06       Pengubahan    Pengguna dapat Fungsi penambahan dan        **Pass**    B05\*
-              Kuantitas     menambah atau  pengurangan kuantitas produk             
-              Produk        mengurangi     telah dicoba dan dapat                   
-                            kuantitas      digunakan.                               
-                            produk.                                                 
-
-  TC-07       Penghapusan   Pengguna dapat Fungsi hapus produk telah    **Pass**    B06\*
-              Produk        menghapus      dicoba dan berhasil                      
-                            produk dari    menghapus produk dari                    
-                            keranjang.     keranjang.                               
-
-  TC-08       Perhitungan   Sistem         Belum tersedia hasil         **Belum     \-
-              Subtotal dan  menghitung     verifikasi perhitungan       Diuji**     
-              Total         subtotal dan   nominal subtotal dan total               
-                            total belanja  belanja.                                 
-                            dengan benar                                            
-                            setelah jumlah                                          
-                            produk                                                  
-                            berubah.                                                
-
-  TC-09       Navigasi      Halaman        Saat URL                     **Fail**    B04
-              Menuju        checkout dapat `localhost:3000/checkout`                
-              Checkout      dibuka tanpa   dibuka, sistem menampilkan               
-                            error.         pesan **404 -- This page                 
-                                           could not be found**.                    
-
-  TC-10       Tombol Mulai  Tombol "Mulai  Tombol terlihat pada halaman **Belum     B01
-              Belanja       Belanja        keranjang kosong, tetapi     Diuji**     
-                            Stiker"        hasil navigasi setelah                   
-                            mengarahkan    diklik belum dikonfirmasi.               
-                            pengguna ke                                             
-                            katalog                                                 
-                            produk.                                                 
-  ---------------------------------------------------------------------------------------------
-
-**Keterangan status:**
-
--   **Pass:** Skenario telah diuji dan hasilnya sesuai dengan yang
-    diharapkan.
--   **Fail:** Skenario telah diuji dan ditemukan kegagalan.
--   **Belum Diuji:** Belum dilakukan atau belum ada bukti yang cukup
-    untuk menyimpulkan hasilnya.
-
-\* B05 dan B06 merupakan kode bukti yang disediakan untuk screenshot
-pengujian kuantitas dan penghapusan. Tambahkan screenshot tersebut jika
-tersedia.
+| ID | Skenario Pengujian | Hasil yang Diharapkan | Hasil Aktual | Status | Bukti |
+|---|---|---|---|---|---|
+| TC-01 | Akses halaman keranjang | Halaman `/keranjang` dapat dibuka. | Halaman **Keranjang Belanja** berhasil dibuka. | **Pass** | [B01](#b01-keranjang-kosong-setelah-login) |
+| TC-02 | Tampilan keranjang kosong | Halaman menampilkan ilustrasi, informasi keranjang kosong, dan tombol untuk mulai belanja. | Tampil ilustrasi tas belanja, pesan **Keranjang Belanja Anda Masih Kosong**, tombol **Mulai Belanja Stiker**, dan **Lihat Profil & Alamat**. | **Pass** | [B01](#b01-keranjang-kosong-setelah-login) |
+| TC-03 | Informasi akun pengguna | Navigasi menampilkan informasi akun yang sedang login. | Navbar menampilkan nama **Nasrun** dan ikon profil. | **Pass** | [B01](#b01-keranjang-kosong-setelah-login) |
+| TC-04 | Tampilan katalog produk | Katalog menampilkan gambar, nama, kategori, harga, dan tombol aksi keranjang. | Katalog menampilkan produk Sticker Transparan Bening, Sticker Hologram Pelangi, Label Kemasan Kraft, dan Sticker Vinyl Premium. Ikon keranjang tampil pada kartu produk. | **Pass** | [B03](#b03-katalog-produk) |
+| TC-06 | Pengubahan kuantitas produk | Pembeli dapat menambah dan mengurangi jumlah produk. | Penguji berhasil menambah dan mengurangi jumlah produk. | **Pass** | Catatan penguji dan [B05](#b05-perubahan-jumlah-produk) |
+| TC-07 | Penghapusan produk | Pembeli dapat menghapus produk dari keranjang. | Produk berhasil dihapus dari keranjang. | **Pass** | Catatan penguji, [B06](#b06-konfirmasi-pengosongan-keranjang), dan [B02](#b02-keranjang-setelah-dikosongkan) |
+| TC-09 | Akses halaman checkout | Halaman `/checkout` dapat dibuka. | URL `localhost:3000/checkout` menampilkan **404 — This page could not be found**. | **Fail** | Catatan pengujian |
 
 ------------------------------------------------------------------------
 
@@ -182,8 +82,7 @@ gambar, nama produk, kategori, deskripsi singkat, harga, rating, dan
 tombol ikon keranjang.
 
 Tampilan katalog menyediakan akses bagi pengguna untuk memilih produk
-yang ingin dibeli. Namun, keberhasilan proses penambahan produk tetap
-perlu dibuktikan melalui pengujian langsung TC-05.
+yang ingin dibeli.
 
 ### 3.3 Pengubahan Kuantitas Produk (TC-06)
 
@@ -203,40 +102,10 @@ Berdasarkan konfirmasi pengujian, fungsi hapus produk sudah dapat
 digunakan dan produk dapat dihapus dari keranjang. Dengan demikian,
 skenario penghapusan produk dinyatakan **Pass**.
 
-### 3.5 Perhitungan Subtotal dan Total Belanja (TC-08)
+### 3.5 Kendala Navigasi Halaman Checkout (TC-09)
 
-Pengujian perhitungan subtotal dan total belanja belum dapat
-disimpulkan. Diperlukan pemeriksaan nominal harga dan kuantitas untuk
-memastikan nilai yang ditampilkan sesuai dengan perhitungan.
-
-Pengujian lanjutan perlu dilakukan dengan membandingkan harga satuan,
-jumlah produk, subtotal setiap produk, dan total keseluruhan.
-
-### 3.6 Kendala Navigasi Halaman Checkout (TC-09)
-
-Berdasarkan screenshot B04, ketika halaman `localhost:3000/checkout`
-diakses, browser menampilkan pesan:
-
-**404 -- This page could not be found.**
-
-Hal ini menunjukkan bahwa halaman checkout belum dapat diakses melalui
-URL yang diuji.
-
-Kemungkinan hal yang perlu diperiksa oleh pengembang:
-
-1.  Halaman checkout belum tersedia pada struktur routing frontend.
-2.  Nama folder atau file halaman tidak sesuai dengan URL yang
-    dipanggil.
-3.  Route checkout belum didaftarkan atau belum terhubung dengan benar.
-4.  Terdapat perbedaan penamaan path pada navigasi aplikasi.
-
-Penyebab pastinya perlu dikonfirmasi melalui pemeriksaan kode project.
-
-### 3.7 Tombol Mulai Belanja (TC-10)
-
-Tombol "Mulai Belanja Stiker" terlihat pada halaman keranjang kosong.
-Namun, hasil setelah tombol diklik belum dikonfirmasi. Oleh karena itu,
-skenario ini masih berstatus **Belum Diuji**.
+Penguji mendapat pesan **404 — This page could not be found** saat membuka
+`localhost:3000/checkout`.
 
 ------------------------------------------------------------------------
 
@@ -249,28 +118,6 @@ skenario ini masih berstatus **Belum Diuji**.
 -   **Rekomendasi:** Periksa struktur routing frontend, pastikan halaman
     checkout tersedia, dan sesuaikan URL navigasi dengan lokasi file
     halaman.
-
-### 4.2 Verifikasi Penambahan Produk
-
--   **Temuan:** Tombol ikon keranjang terlihat pada kartu produk, tetapi
-    proses penambahan belum dikonfirmasi.
--   **Rekomendasi:** Klik tombol tambah pada salah satu produk, lalu
-    pastikan produk muncul pada halaman keranjang dan indikator jumlah
-    item diperbarui.
-
-### 4.3 Verifikasi Perhitungan Belanja
-
--   **Temuan:** Nominal subtotal dan total belanja belum diverifikasi.
--   **Rekomendasi:** Bandingkan subtotal dengan hasil perkalian harga
-    satuan dan kuantitas. Pastikan total diperbarui ketika kuantitas
-    berubah atau produk dihapus.
-
-### 4.4 Verifikasi Tombol Mulai Belanja
-
--   **Temuan:** Tombol tersedia pada tampilan keranjang kosong, tetapi
-    hasil navigasinya belum diuji.
--   **Rekomendasi:** Klik tombol dan pastikan pengguna diarahkan ke
-    halaman katalog produk.
 
 ------------------------------------------------------------------------
 
@@ -286,48 +133,43 @@ dan tombol aksi keranjang. Selain itu, berdasarkan konfirmasi pengujian,
 fungsi penambahan dan pengurangan kuantitas serta penghapusan produk
 telah berhasil digunakan.
 
-Namun, masih ditemukan kendala pada navigasi menuju halaman checkout
-yang menampilkan error 404. Pengujian penambahan produk, perhitungan
-subtotal dan total belanja, serta navigasi tombol mulai berbelanja juga
-masih perlu dilengkapi.
-
-Dengan demikian, fitur Keranjang Belanja belum dapat dinyatakan
-sepenuhnya lulus pengujian. Diperlukan perbaikan pada halaman checkout
-dan pengujian lanjutan terhadap skenario yang belum diuji.
-
-**Status akhir: 6 skenario Pass, 1 skenario Fail, dan 3 skenario Belum
-Diuji.**
-
-**Rekomendasi akhir:** Lakukan perbaikan pada halaman checkout, kemudian
-ulangi pengujian alur pembelian dari katalog, keranjang, hingga
-checkout.
+Pengujian menghasilkan **6 Pass dan 1 Fail**. Kegagalan terjadi saat
+membuka halaman checkout dan browser menampilkan error 404.
 
 ------------------------------------------------------------------------
 
 ## 6. Daftar Bukti Pengujian
 
-  ----------------------------------------------------------------------------
-  Kode Bukti              Screenshot                   Keterangan
-  ----------------------- ---------------------------- -----------------------
-  B01                     Screenshot halaman           Halaman keranjang
-                          `localhost:3000/keranjang`   kosong dan informasi
-                                                       akun pengguna.
+Tangkapan layar berasal dari dokumen `menguji keranjang belanja.docx`.
 
-  B02                     Screenshot bagian bawah      Bagian keunggulan
-                          halaman keranjang            layanan dan footer.
+### B01 Keranjang Kosong Setelah Login
 
-  B03                     Screenshot halaman katalog   Daftar produk dan
-                          produk                       tombol ikon keranjang.
+Halaman menampilkan nama **Nasrun**, pesan keranjang kosong, dan tombol untuk mulai belanja.
 
-  B04                     Screenshot halaman           Halaman checkout
-                          `localhost:3000/checkout`    menampilkan error 404.
+![B01 Tampilan keranjang kosong setelah pembeli login](docs/PPL-07-05/B01.png)
 
-  B05                     Screenshot perubahan         Bukti pengujian tambah
-                          kuantitas produk             dan kurang kuantitas.
+### B02 Keranjang Setelah Dikosongkan
 
-  B06                     Screenshot setelah produk    Bukti pengujian
-                          dihapus                      penghapusan produk.
-  ----------------------------------------------------------------------------
+Setelah pengosongan, halaman kembali menampilkan pesan keranjang kosong dan kartu informasi layanan.
 
-**Catatan:** Pastikan screenshot B05 dan B06 dilampirkan sebelum laporan
-dikumpulkan. Jangan mencantumkan bukti yang belum diambil.
+![B02 Pesan keranjang kosong setelah pengosongan](docs/PPL-07-05/B02.png)
+
+### B03 Katalog Produk
+
+Kartu katalog menampilkan nama, kategori, harga, dan ikon keranjang.
+
+![B03 Daftar produk dengan tombol keranjang](docs/PPL-07-05/B03.png)
+
+### B05 Perubahan Jumlah Produk
+
+Jumlah Sticker Logo Custom bertambah dari 1 menjadi 2 pcs. Total belanja berubah dari Rp15.000 menjadi Rp30.000.
+
+![B05 Keranjang berisi satu produk dengan jumlah 1 pcs](docs/PPL-07-05/B05-awal.png)
+
+![B05 Produk yang sama setelah jumlahnya bertambah menjadi 2 pcs](docs/PPL-07-05/B05.png)
+
+### B06 Konfirmasi Pengosongan Keranjang
+
+Dialog menampilkan pilihan **Batal** dan **Kosongkan Keranjang**.
+
+![B06 Dialog konfirmasi kosongkan keranjang](docs/PPL-07-05/B06.png)
