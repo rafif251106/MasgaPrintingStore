@@ -380,7 +380,14 @@ class CheckoutController extends Controller
     public function show(Request $request, int $id, \App\Services\OrderCancellationService $cancellationService): JsonResponse
     {
         $order = $request->user()->orders()
-            ->with(['items.variant', 'shipment', 'payment', 'statusLogs'])
+            ->with([
+                'items.variant',
+                'items.designFile',
+                'items.designTemplate',
+                'shipment',
+                'payment',
+                'statusLogs',
+            ])
             ->find($id);
 
         if (! $order) {
