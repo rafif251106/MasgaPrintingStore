@@ -38,6 +38,19 @@ export default function Navbar() {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [homeSection, setHomeSection] = useState<'beranda' | 'katalog' | 'cara-pesan'>('beranda');
 
+  // Refs untuk navigasi desktop guna menghitung posisi garis geser (sliding indicator)
+  const berandaRef = React.useRef<HTMLAnchorElement>(null);
+  const katalogRef = React.useRef<HTMLAnchorElement>(null);
+  const caraPesanRef = React.useRef<HTMLAnchorElement>(null);
+  const isManualScrollingRef = React.useRef(false);
+  const manualScrollTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const [indicatorStyle, setIndicatorStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
+
   // Derive status aktif section secara reaktif
   const activeSection = React.useMemo<ActiveSection>(() => {
     if (pathname.startsWith('/produk')) return 'katalog';
@@ -48,44 +61,78 @@ export default function Navbar() {
     return null;
   }, [pathname, homeSection]);
 
+  // Update posisi sliding indicator secara mulus saat activeSection berubah atau resize
+  useEffect(() => {
+    const updateIndicator = () => {
+      let targetEl: HTMLAnchorElement | null = null;
+      if (activeSection === 'beranda') targetEl = berandaRef.current;
+      else if (activeSection === 'katalog') targetEl = katalogRef.current;
+      else if (activeSection === 'cara-pesan') targetEl = caraPesanRef.current;
+
+      if (targetEl) {
+        setIndicatorStyle({
+          left: targetEl.offsetLeft,
+          width: targetEl.offsetWidth,
+          opacity: 1,
+        });
+      } else {
+        setIndicatorStyle((prev) => ({ ...prev, opacity: 0 }));
+      }
+    };
+
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => {
+      window.removeEventListener('resize', updateIndicator);
+    };
+  }, [activeSection]);
+
+  // Cleanup timeout scroll manual saat unmount
+  useEffect(() => {
+    return () => {
+      if (manualScrollTimeoutRef.current) {
+        clearTimeout(manualScrollTimeoutRef.current);
+      }
+    };
+  }, []);
+
   // Sinkronisasi event scroll & hash di halaman beranda
   useEffect(() => {
     if (pathname !== '/') return;
 
     const updateActiveOnHome = () => {
+      if (isManualScrollingRef.current) return;
+
       const scrollY = window.scrollY;
       const katalogEl = document.getElementById('katalog');
       const caraPesanEl = document.getElementById('cara-pesan');
-      const navOffset = 110;
+      const navOffset = 130;
 
+      // Bagian paling atas (Hero)
+      if (scrollY < 200) {
+        setHomeSection('beranda');
+        return;
+      }
+
+      // Bagian cara-pesan jika sudah terjangkau
       if (caraPesanEl) {
         const rect = caraPesanEl.getBoundingClientRect();
-        if (rect.top <= navOffset + 60 && rect.bottom >= navOffset) {
+        if (rect.top <= navOffset) {
           setHomeSection('cara-pesan');
           return;
         }
       }
 
+      // Bagian katalog
       if (katalogEl) {
         const rect = katalogEl.getBoundingClientRect();
-        if (rect.top <= navOffset + 60 && rect.bottom >= navOffset) {
+        if (rect.top <= navOffset) {
           setHomeSection('katalog');
           return;
         }
       }
 
-      if (scrollY < 260) {
-        setHomeSection('beranda');
-        return;
-      }
-
-      if (window.location.hash === '#cara-pesan') {
-        setHomeSection('cara-pesan');
-      } else if (window.location.hash === '#katalog') {
-        setHomeSection('katalog');
-      } else {
-        setHomeSection('beranda');
-      }
+      setHomeSection('beranda');
     };
 
     let ticking = false;
@@ -118,6 +165,16 @@ export default function Navbar() {
     return null;
   }
 
+  const lockManualScroll = () => {
+    isManualScrollingRef.current = true;
+    if (manualScrollTimeoutRef.current) {
+      clearTimeout(manualScrollTimeoutRef.current);
+    }
+    manualScrollTimeoutRef.current = setTimeout(() => {
+      isManualScrollingRef.current = false;
+    }, 850);
+  };
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
@@ -128,39 +185,42 @@ export default function Navbar() {
   const handleHomeClick = (e: React.MouseEvent) => {
     if (pathname === '/') {
       e.preventDefault();
+      setHomeSection('beranda');
+      lockManualScroll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (window.location.hash) {
         window.history.pushState(null, '', '/');
       }
-      setHomeSection('beranda');
     }
   };
 
   const handleKatalogClick = (e: React.MouseEvent) => {
     if (pathname === '/') {
       e.preventDefault();
+      setHomeSection('katalog');
+      lockManualScroll();
       const el = document.getElementById('katalog');
       if (el) {
         const navOffset = 80;
         const targetY = el.getBoundingClientRect().top + window.scrollY - navOffset;
         window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
-        window.history.pushState(null, '', '/#katalog');
-        setHomeSection('katalog');
       }
+      window.history.pushState(null, '', '/#katalog');
     }
   };
 
   const handleCaraPesanClick = (e: React.MouseEvent) => {
     if (pathname === '/') {
       e.preventDefault();
+      setHomeSection('cara-pesan');
+      lockManualScroll();
       const el = document.getElementById('cara-pesan');
       if (el) {
         const navOffset = 80;
         const targetY = el.getBoundingClientRect().top + window.scrollY - navOffset;
         window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
-        window.history.pushState(null, '', '/#cara-pesan');
-        setHomeSection('cara-pesan');
       }
+      window.history.pushState(null, '', '/#cara-pesan');
     }
   };
 
@@ -175,51 +235,55 @@ export default function Navbar() {
           </div>
 
           {/* 2. Navigation Menu Links (Desktop) */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+          <nav className="relative hidden md:flex items-center gap-8 text-sm font-medium">
             <Link
+              ref={berandaRef}
               href="/"
               onClick={handleHomeClick}
-              className={`relative py-2 transition-all duration-200 hover:text-[#1183BA] cursor-pointer ${
+              className={`py-2 transition-colors duration-200 hover:text-[#1183BA] cursor-pointer ${
                 activeSection === 'beranda'
                   ? 'text-[#1183BA] font-bold'
                   : 'text-[#64748B]'
               }`}
             >
               Beranda
-              {activeSection === 'beranda' && (
-                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1183BA] rounded-full transition-all duration-300" />
-              )}
             </Link>
 
             <Link
+              ref={katalogRef}
               href="/#katalog"
               onClick={handleKatalogClick}
-              className={`relative py-2 transition-all duration-200 hover:text-[#1183BA] cursor-pointer ${
+              className={`py-2 transition-colors duration-200 hover:text-[#1183BA] cursor-pointer ${
                 activeSection === 'katalog'
                   ? 'text-[#1183BA] font-bold'
                   : 'text-[#64748B]'
               }`}
             >
               Katalog
-              {activeSection === 'katalog' && (
-                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1183BA] rounded-full transition-all duration-300" />
-              )}
             </Link>
 
             <Link
+              ref={caraPesanRef}
               href="/#cara-pesan"
               onClick={handleCaraPesanClick}
-              className={`relative py-2 transition-all duration-200 hover:text-[#1183BA] cursor-pointer ${
+              className={`py-2 transition-colors duration-200 hover:text-[#1183BA] cursor-pointer ${
                 activeSection === 'cara-pesan'
                   ? 'text-[#1183BA] font-bold'
                   : 'text-[#64748B]'
               }`}
             >
               Cara Pesan
-              {activeSection === 'cara-pesan' && (
-                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1183BA] rounded-full transition-all duration-300" />
-              )}
             </Link>
+
+            {/* Smooth Sliding Underline Bar */}
+            <span
+              className="absolute bottom-0 h-[2.5px] bg-[#1183BA] rounded-full pointer-events-none transition-all duration-300 ease-out"
+              style={{
+                left: `${indicatorStyle.left}px`,
+                width: `${indicatorStyle.width}px`,
+                opacity: indicatorStyle.opacity,
+              }}
+            />
           </nav>
 
           {/* 3. Search Bar (Center / Right) */}
