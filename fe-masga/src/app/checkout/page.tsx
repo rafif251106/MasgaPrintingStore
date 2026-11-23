@@ -232,12 +232,6 @@ export default function CheckoutPage() {
 
     const payload: StoreCheckoutPayload = {
       address_id: selectedAddressId,
-      recipient_name: addressData.recipient_name.trim(),
-      recipient_phone: addressData.recipient_phone.trim(),
-      shipping_address: addressData.shipping_address.trim(),
-      city: addressData.city.trim(),
-      province: addressData.province.trim(),
-      postal_code: addressData.postal_code.trim(),
       courier: selectedCourier,
       service: selectedService,
       note: orderNote.trim() || null,
