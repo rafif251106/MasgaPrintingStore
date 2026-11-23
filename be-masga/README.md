@@ -404,6 +404,17 @@ Implementasi komprehensif sistem pembatalan otomatis (*Auto-Cancel Engine*) pada
    - `POST /api/admin/orders/{id}/cancel` (Admin: Batalkan pesanan unpaid dengan alasan).
    - `PATCH /api/admin/orders/{id}/status` (Admin: Catat transisi proses `paid` → `dikemas` → `dikirim` → `selesai` pada `orders` dan `order_status_logs`; tahap hanya bisa maju satu langkah).
    - `GET|PUT /api/admin/store-settings/auto-cancel` (Admin: Kelola durasi batas waktu pembayaran 1–168 jam).
+
+## PPL-19-02: Mengembangkan Backend & API Dashboard Penjualan
+
+Dashboard admin mengambil data transaksi yang sudah dibayar dan menyediakan ringkasan omzet, jumlah pesanan, nilai rata-rata pesanan, tren penjualan harian, serta lima produk terlaris.
+
+- `GET /api/admin/dashboard/sales` (Admin Bearer Token): ringkasan penjualan.
+- Query `date_from` dan `date_to` opsional dengan format `YYYY-MM-DD`. Tanpa parameter, digunakan rentang 30 hari terakhir termasuk hari ini. Jika rentang diberikan, tanggal akhir harus sama atau setelah tanggal awal.
+- Hanya pesanan berstatus `paid`, `dikemas`, `dikirim`, atau `selesai` yang memiliki `paid_at` yang dihitung. Omzet menggunakan `grand_total`; tren dan produk terlaris mengikuti tanggal pembayaran.
+- Respons berisi `data.period`, `data.summary`, `data.daily_sales` (termasuk tanggal tanpa transaksi dengan nilai nol), dan `data.top_products`.
+- Pengujian: `php artisan test --filter=AdminSalesDashboardTest`.
+- Spesifikasi OpenAPI tersedia pada `/docs/api`, `/docs/api.json`, dan `public/api.json` setelah dijalankan melalui `php artisan scramble:export`.
 5. **Testing**:
    - 	ests/Feature/AutoCancelOrderTest.php: 14 skenario pengujian unit & integrasi lengkap (**100% Passed**).
    - Dokumen arsitektur lengkap: [docs/AUTO_CANCEL_ORDER_SPEC.md](../docs/AUTO_CANCEL_ORDER_SPEC.md).

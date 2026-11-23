@@ -155,6 +155,9 @@ Route::middleware('auth:sanctum')->group(function () {
 */
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function () {
 
+    // Dashboard penjualan admin.
+    Route::get('dashboard/sales', [\App\Http\Controllers\Admin\SalesDashboardController::class, 'index']);
+
     /*
     |------------------------------------------------------------------
     | Product Management Routes
