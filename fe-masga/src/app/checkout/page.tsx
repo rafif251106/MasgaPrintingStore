@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, ShoppingBag, ShieldCheck, AlertCircle, Loader2, MapPin } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
@@ -38,10 +38,71 @@ interface CheckoutAddressData {
   postal_code: string;
 }
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { token, isAuthenticated, isLoading: authLoading } = useAuth();
-  const { items, totalPrice, totalWeightGram, refreshCart, isLoading: cartLoading } = useCart();
+  const { items, refreshCart, isLoading: cartLoading } = useCart();
+
+  // Selected item IDs derived from URL params or sessionStorage
+  const selectedIds = useMemo(() => {
+    const fromParam = searchParams.get('items');
+    if (fromParam) {
+      const parsed = fromParam.split(',').map(Number).filter((n) => !isNaN(n) && n > 0);
+      if (parsed.length > 0) {
+        return parsed;
+      }
+    }
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = sessionStorage.getItem('masga_checkout_item_ids');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch {
+        // Ignore sessionStorage error
+      }
+    }
+    return [];
+  }, [searchParams]);
+
+  // Filter items to checkout based on selection
+  const checkoutItems = useMemo(() => {
+    if (selectedIds.length > 0) {
+      const matched = items.filter((item) => selectedIds.includes(item.id));
+      if (matched.length > 0) return matched;
+    }
+    return items;
+  }, [items, selectedIds]);
+
+  const checkoutWeightGram = useMemo(
+    () =>
+      checkoutItems.reduce((acc, curr) => {
+        const weight = curr.variant?.weight_gram
+          ? Number(curr.variant.weight_gram)
+          : 2;
+        return acc + weight * (curr.quantity || 0);
+      }, 0),
+    [checkoutItems]
+  );
+
+  const checkoutSubtotal = useMemo(() => {
+    if (checkoutItems.every((item) => item.pricing)) {
+      return checkoutItems.reduce(
+        (total, item) => total + (item.pricing?.final_subtotal ?? 0),
+        0
+      );
+    }
+    return checkoutItems.reduce((total, item) => {
+      const unitPrice =
+        item.unit_price ??
+        (item.variant?.price !== undefined ? Number(item.variant.price) : 0);
+      return total + unitPrice * (item.quantity || 0);
+    }, 0);
+  }, [checkoutItems]);
 
   // Address State
   const [addressData, setAddressData] = useState<CheckoutAddressData>({
@@ -157,7 +218,7 @@ export default function CheckoutPage() {
     setShippingError(null);
     setCalculationResult(null);
 
-    const safeWeight = Math.max(1, totalWeightGram || 100);
+    const safeWeight = Math.max(1, checkoutWeightGram || 100);
 
     const res = await checkoutService.calculateShippingCost(
       {
@@ -180,7 +241,7 @@ export default function CheckoutPage() {
     } else {
       setShippingError(res.error || 'Gagal menghitung estimasi ongkos kirim.');
     }
-  }, [addressData, selectedCourier, selectedService, totalWeightGram, token]);
+  }, [addressData, selectedCourier, selectedService, checkoutWeightGram, token]);
 
   // Debounced auto-recalculate shipping when address, courier, or service changes
   useEffect(() => {
@@ -205,7 +266,7 @@ export default function CheckoutPage() {
       && calculationResult.service.toLowerCase() === selectedService.toLowerCase()
       && calculationResult.destination_city.toLowerCase() === addressData.city.trim().toLowerCase()
       && calculationResult.destination_postal_code === addressData.postal_code.trim()
-      && calculationResult.weight_gram === Math.max(1, totalWeightGram || 100)
+      && calculationResult.weight_gram === Math.max(1, checkoutWeightGram || 100)
   );
   const currentCalculation = quoteMatchesSelection ? calculationResult : null;
 
@@ -217,7 +278,7 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (items.length === 0) {
+    if (checkoutItems.length === 0) {
       setSubmitError('Keranjang belanja kosong. Silakan pilih stiker terlebih dahulu.');
       return;
     }
@@ -232,6 +293,7 @@ export default function CheckoutPage() {
 
     const payload: StoreCheckoutPayload = {
       address_id: selectedAddressId,
+      item_ids: checkoutItems.map((item) => item.id),
       courier: selectedCourier,
       service: selectedService,
       note: orderNote.trim() || null,
@@ -245,6 +307,12 @@ export default function CheckoutPage() {
 
     if (res.success && res.data) {
       setOrderResult(res.data);
+      // Clean up checkout storage
+      try {
+        sessionStorage.removeItem('masga_checkout_item_ids');
+      } catch {
+        // Ignore
+      }
       // Synchronize / clear cart
       await refreshCart();
     } else {
@@ -290,7 +358,7 @@ export default function CheckoutPage() {
   }
 
   // Empty Cart State
-  if (items.length === 0 && !orderResult) {
+  if (checkoutItems.length === 0 && !orderResult) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center max-w-md mx-auto">
         <div className="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
@@ -312,13 +380,6 @@ export default function CheckoutPage() {
   }
 
   const shippingCost = currentCalculation?.estimated_cost ?? 0;
-
-const checkoutSubtotal = items.every((item) => item.pricing)
-  ? items.reduce(
-      (total, item) => total + (item.pricing?.final_subtotal ?? 0),
-      0
-    )
-  : totalPrice;
 
   return (
     <div className="min-h-screen bg-slate-50/70 pb-24 lg:pb-16 pt-6">
@@ -361,7 +422,7 @@ const checkoutSubtotal = items.every((item) => item.pricing)
               selectedService={selectedService}
               onSelectCourier={setSelectedCourier}
               onSelectService={setSelectedService}
-              weightGram={totalWeightGram}
+              weightGram={checkoutWeightGram}
               destinationCity={addressData.city}
               calculationResult={currentCalculation}
               isCalculating={isCalculatingShipping}
@@ -375,8 +436,8 @@ const checkoutSubtotal = items.every((item) => item.pricing)
               maxLength={500}
             />
 
-            {/* 4. Rincian Produk Item */}
-            <CheckoutItemsReview items={items} />
+            {/* 4. Rincian Produk Item Terpilih */}
+            <CheckoutItemsReview items={checkoutItems} />
 
             {/* 5. Metode Pembayaran */}
             <PaymentMethodSection
@@ -390,11 +451,11 @@ const checkoutSubtotal = items.every((item) => item.pricing)
 
           {/* Right Summary Column (Desktop) */}
           <div className="lg:col-span-4">
-          <CheckoutSummaryCard
-  subtotal={checkoutSubtotal}
+            <CheckoutSummaryCard
+              subtotal={checkoutSubtotal}
               shippingCost={shippingCost}
-              totalWeightGram={totalWeightGram}
-              itemCount={items.length}
+              totalWeightGram={checkoutWeightGram}
+              itemCount={checkoutItems.length}
               isLoading={isSubmitting}
               onCheckout={handleCreateOrder}
               disabled={isCalculatingShipping || !quoteMatchesSelection || !selectedAddressId}
@@ -407,9 +468,9 @@ const checkoutSubtotal = items.every((item) => item.pricing)
       <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-4 z-40 shadow-lg">
         <div className="flex items-center justify-between gap-4 max-w-md mx-auto">
           <div>
-            <span className="text-[11px] text-slate-500 block">Total Tagihan:</span>
+            <span className="text-[11px] text-slate-500 block">Total Tagihan ({checkoutItems.length} item):</span>
             <span className="text-base font-black text-indigo-600 block">
-            Rp {(checkoutSubtotal + shippingCost).toLocaleString('id-ID')}
+              Rp {(checkoutSubtotal + shippingCost).toLocaleString('id-ID')}
             </span>
           </div>
 
@@ -437,5 +498,20 @@ const checkoutSubtotal = items.every((item) => item.pricing)
         onClose={() => setOrderResult(null)}
       />
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
+          <Loader2 className="w-10 h-10 animate-spin text-indigo-600 mb-3" />
+          <p className="text-sm font-medium text-slate-600">Menyiapkan halaman checkout pesanan...</p>
+        </div>
+      }
+    >
+      <CheckoutContent />
+    </Suspense>
   );
 }

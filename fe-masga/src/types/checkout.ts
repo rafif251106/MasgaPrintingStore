@@ -42,6 +42,7 @@ export interface ShippingCalculationResult {
 
 export interface StoreCheckoutPayload {
   address_id: number;
+  item_ids?: number[] | null;
   courier: ShippingCourier;
   service: string;
   note?: string | null;

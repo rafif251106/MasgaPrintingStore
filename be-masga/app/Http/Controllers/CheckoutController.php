@@ -80,10 +80,22 @@ class CheckoutController extends Controller
             ], 422);
         }
 
-        $cartItems = $cart->items()->with(['variant'])->get();
+        $selectedItemIds = ! empty($validated['item_ids']) ? (array) $validated['item_ids'] : null;
+
+        if (! empty($selectedItemIds)) {
+            $cartItems = $cart->items()->whereIn('id', $selectedItemIds)->with(['variant'])->get();
+            if ($cartItems->isEmpty()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Item keranjang yang dipilih tidak ditemukan.',
+                ], 422);
+            }
+        } else {
+            $cartItems = $cart->items()->with(['variant'])->get();
+        }
 
         $discountService = app(DiscountService::class);
-        $cartCalculation = $discountService->calculateCart($cart);
+        $cartCalculation = $discountService->calculateCart($cart, $selectedItemIds);
         $subtotal = $cartCalculation['subtotal'];
         $discountTotal = $cartCalculation['discount_total'];
 
@@ -132,7 +144,7 @@ class CheckoutController extends Controller
 
         $order = DB::transaction(function () use (
             $user, $validated, $cartItems, $cartCalculation, $cart, $subtotal, $discountTotal, $shippingCost,
-            $grandTotal, $orderNumber, $expiresAt, $totalWeight, &$paymentData, $paymentMethod
+            $grandTotal, $orderNumber, $expiresAt, $totalWeight, &$paymentData, $paymentMethod, $selectedItemIds
         ): Order {
             $order = Order::create([
                 'order_number' => $orderNumber,
@@ -259,7 +271,11 @@ class CheckoutController extends Controller
                 'created_at' => Carbon::now(),
             ]);
 
-            $cart->items()->delete();
+            if (! empty($selectedItemIds)) {
+                $cart->items()->whereIn('id', $selectedItemIds)->delete();
+            } else {
+                $cart->items()->delete();
+            }
 
             return $order;
         });

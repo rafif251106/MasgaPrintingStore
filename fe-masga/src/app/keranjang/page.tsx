@@ -277,6 +277,7 @@ const totalWeightGram = useMemo(
   selectedDiscountTotal={selectedDiscountTotal}
   selectedGrandTotal={selectedGrandTotal}
   totalWeightGram={totalWeightGram}
+  selectedItemIds={selectedItemIds}
   isLoading={cartLoading}
 />
             </div>
@@ -299,7 +300,15 @@ const totalWeightGram = useMemo(
               <Button
                 type="button"
                 size="md"
-                onClick={() => router.push('/checkout')}
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem('masga_checkout_item_ids', JSON.stringify(selectedItemIds));
+                  } catch {
+                    // Ignore storage error
+                  }
+                  const query = selectedItemIds.length > 0 ? `?items=${selectedItemIds.join(',')}` : '';
+                  router.push(`/checkout${query}`);
+                }}
                 disabled={selectedCount === 0 || cartLoading}
                 className="rounded-full shadow-md shadow-[#1677FF]/25 font-bold text-xs px-6 py-3"
               >

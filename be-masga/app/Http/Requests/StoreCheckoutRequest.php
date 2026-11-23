@@ -16,6 +16,8 @@ class StoreCheckoutRequest extends FormRequest
     {
         return [
             'address_id' => ['required', 'integer', Rule::exists('addresses', 'id')->where('user_id', $this->user()->id)],
+            'item_ids' => ['sometimes', 'nullable', 'array'],
+            'item_ids.*' => ['integer'],
             'courier' => ['required', 'string', 'max:50',
                 'in:jne,pos,anteraja,sicepat,jnt'],
             'service' => ['required', 'string', 'max:50'],

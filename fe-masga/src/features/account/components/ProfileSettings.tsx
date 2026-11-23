@@ -104,7 +104,7 @@ export default function ProfileSettings({
       </div>
 
       <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[210px_minmax(0,1fr)]">
-        <aside className="flex flex-row items-center gap-4 rounded-2xl bg-[#F4F9FF] p-4 lg:flex-col lg:items-center lg:justify-center lg:p-6">
+        <aside className="flex flex-row items-center gap-4 overflow-hidden rounded-2xl bg-[#F4F9FF] p-4 lg:flex-col lg:items-center lg:justify-center lg:p-6">
           <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blue-100 text-[#1677FF] ring-4 ring-white sm:h-24 sm:w-24">
             {profile.profile_photo_url ? (
               <Image

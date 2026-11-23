@@ -14,6 +14,7 @@ interface CartSummaryCardProps {
   selectedDiscountTotal: number;
   selectedGrandTotal: number;
   totalWeightGram: number;
+  selectedItemIds?: number[];
   isLoading?: boolean;
 }
 
@@ -24,13 +25,20 @@ export default function CartSummaryCard({
   selectedDiscountTotal,
   selectedGrandTotal,
   totalWeightGram,
+  selectedItemIds = [],
   isLoading = false,
 }: CartSummaryCardProps) {
   const router = useRouter();
 
   const handleProceedCheckout = () => {
     if (selectedCount === 0) return;
-    router.push('/checkout');
+    try {
+      sessionStorage.setItem('masga_checkout_item_ids', JSON.stringify(selectedItemIds));
+    } catch {
+      // Ignore sessionStorage error
+    }
+    const query = selectedItemIds.length > 0 ? `?items=${selectedItemIds.join(',')}` : '';
+    router.push(`/checkout${query}`);
   };
 
   return (

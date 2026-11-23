@@ -88,11 +88,16 @@ class DiscountService
     /**
      * Hitung total diskon dan rincian per item untuk seluruh keranjang belanja.
      */
-    public function calculateCart(Cart $cart): array
+    public function calculateCart(Cart $cart, ?array $itemIds = null): array
     {
-        $items = $cart->items()
-            ->with(['variant.product.discountRules', 'designTemplate', 'designFile'])
-            ->get();
+        $query = $cart->items()
+            ->with(['variant.product.discountRules', 'designTemplate', 'designFile']);
+
+        if (! empty($itemIds)) {
+            $query->whereIn('id', $itemIds);
+        }
+
+        $items = $query->get();
 
         $subtotal      = 0.0;
         $discountTotal = 0.0;
