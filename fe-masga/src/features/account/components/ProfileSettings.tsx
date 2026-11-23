@@ -16,7 +16,7 @@ interface ProfileSettingsProps {
   onDeletePhoto: () => Promise<void>;
 }
 
-const inputClassName = 'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#1677FF] focus:ring-4 focus:ring-blue-100';
+const inputClassName = 'w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#1677FF] focus:ring-4 focus:ring-blue-100';
 
 function getImageDimensions(file: File): Promise<{ width: number; height: number }> {
   return new Promise((resolve, reject) => {
@@ -93,19 +93,19 @@ export default function ProfileSettings({
 
   return (
     <section aria-labelledby="profile-section-title" className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-100 px-5 py-5 sm:px-7">
+      <div className="border-b border-slate-100 px-4 py-4 sm:px-7 sm:py-5">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1677FF]">Informasi akun</p>
-        <h2 id="profile-section-title" className="mt-1 text-xl font-bold tracking-tight text-slate-900">
+        <h2 id="profile-section-title" className="mt-1 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
           Pengaturan profil
         </h2>
-        <p className="mt-1 text-sm leading-6 text-slate-500">
+        <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-sm sm:leading-6">
           Pastikan data kontak selalu aktif untuk informasi pesanan.
         </p>
       </div>
 
-      <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[210px_minmax(0,1fr)]">
-        <aside className="flex flex-row items-center gap-4 overflow-hidden rounded-2xl bg-[#F4F9FF] p-4 lg:flex-col lg:items-center lg:justify-center lg:p-6">
-          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blue-100 text-[#1677FF] ring-4 ring-white sm:h-24 sm:w-24">
+      <div className="grid min-w-0 gap-4 p-4 sm:gap-6 sm:p-7 lg:grid-cols-[210px_minmax(0,1fr)]">
+        <aside className="flex min-w-0 flex-row items-center gap-3 overflow-hidden rounded-2xl bg-[#F4F9FF] p-3 sm:gap-4 sm:p-4 lg:flex-col lg:items-center lg:justify-center lg:p-6">
+          <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blue-100 text-[#1677FF] ring-4 ring-white sm:h-24 sm:w-24">
             {profile.profile_photo_url ? (
               <Image
                 src={profile.profile_photo_url}
@@ -151,10 +151,10 @@ export default function ProfileSettings({
               JPG, PNG, WEBP · Maks. 2 MB
             </p>
           </div>
-          {errors.photo && <p role="alert" className="text-xs text-red-600">{errors.photo}</p>}
+          {errors.photo && <p role="alert" className="min-w-0 break-words text-xs text-red-600">{errors.photo}</p>}
         </aside>
 
-        <form onSubmit={handleSave} noValidate className="space-y-5">
+        <form onSubmit={handleSave} noValidate className="min-w-0 space-y-4 sm:space-y-5">
           <div>
             <label htmlFor="account-name" className="mb-1.5 block text-sm font-semibold text-slate-700">
               Nama lengkap

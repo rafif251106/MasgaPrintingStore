@@ -42,6 +42,8 @@ export default function Navbar() {
   const berandaRef = React.useRef<HTMLAnchorElement>(null);
   const katalogRef = React.useRef<HTMLAnchorElement>(null);
   const caraPesanRef = React.useRef<HTMLAnchorElement>(null);
+  const mobileMenuRef = React.useRef<HTMLDivElement>(null);
+  const mobileMenuToggleRef = React.useRef<HTMLButtonElement>(null);
   const isManualScrollingRef = React.useRef(false);
   const manualScrollTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -95,6 +97,23 @@ export default function Navbar() {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node
+        && !mobileMenuRef.current?.contains(event.target)
+        && !mobileMenuToggleRef.current?.contains(event.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePress);
+    return () => document.removeEventListener('pointerdown', closeOnOutsidePress);
+  }, [mobileMenuOpen]);
 
   // Sinkronisasi event scroll & hash di halaman beranda
   useEffect(() => {
@@ -226,13 +245,34 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-2xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-2 sm:gap-4">
           
           {/* 1. Left: Logo Brand */}
           <div className="shrink-0 flex items-center">
-            <Logo size="md" />
+            <Logo size="md" className="[&_span]:hidden md:[&_span]:inline" />
           </div>
+
+          <form
+            onSubmit={handleSearchSubmit}
+            className="relative flex min-w-0 flex-1 items-center md:hidden"
+          >
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Cari produk"
+              className="w-full min-w-0 rounded-full border border-slate-300 bg-[#F8FAFC] py-2 pl-3 pr-9 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#1183BA] focus:bg-white focus:ring-2 focus:ring-[#1183BA]/15"
+              aria-label="Cari produk"
+            />
+            <button
+              type="submit"
+              className="absolute right-2 flex h-7 w-7 items-center justify-center rounded-full text-[#64748B] transition hover:text-[#1183BA]"
+              aria-label="Cari produk stiker"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+          </form>
 
           {/* 2. Navigation Menu Links (Desktop) */}
           <nav className="relative hidden md:flex items-center gap-8 text-sm font-medium">
@@ -289,14 +329,14 @@ export default function Navbar() {
           {/* 3. Search Bar (Center / Right) */}
           <form
             onSubmit={handleSearchSubmit}
-            className="hidden sm:flex items-center flex-1 max-w-xs relative"
+            className="hidden md:flex items-center flex-1 max-w-xs relative"
           >
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari produk..."
-              className="w-full pl-4 pr-10 py-2.5 bg-[#F8FAFC] hover:bg-[#F1F5F9] focus:bg-white text-xs sm:text-sm text-[#0F172A] rounded-full border border-[#E2E8F0] focus:border-[#1183BA] focus:outline-hidden focus:ring-2 focus:ring-[#1183BA]/20 transition-all placeholder:text-[#94A3B8]"
+              className="w-full rounded-full border border-slate-300 bg-[#F8FAFC] py-2 pl-4 pr-10 text-xs text-[#0F172A] transition-all placeholder:text-[#94A3B8] hover:bg-[#F1F5F9] focus:border-[#1183BA] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#1183BA]/20 sm:text-sm"
             />
             <button
               type="submit"
@@ -308,7 +348,7 @@ export default function Navbar() {
           </form>
 
           {/* 4. Right: Cart Icon & Auth Action */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1.5 sm:gap-4">
             {/* Cart Icon with Red Badge */}
             <Link
               href="/keranjang"
@@ -325,14 +365,17 @@ export default function Navbar() {
 
             {/* Auth Button (Masuk or User Dropdown) */}
             {mounted && isAuthenticated && user ? (
-              <div className="relative">
+              <div className="relative hidden md:block">
                 <button
                   type="button"
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                   className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E7F8FF] hover:bg-[#C5E8FF]/60 border border-[#9ED9FF] text-[#1183BA] font-semibold text-xs transition-colors cursor-pointer"
                 >
                   <div className="w-6 h-6 rounded-full bg-[#1183BA] text-white flex items-center justify-center text-xs font-bold">
-                    {user.name.charAt(0).toUpperCase()}
+                    {user.profile_photo_url || user.profile_photo_path ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img src={user.profile_photo_url || user.profile_photo_path || ''} alt="" className="h-full w-full rounded-full object-cover" />
+                    ) : user.name.charAt(0).toUpperCase()}
                   </div>
                   <span className="max-w-[100px] truncate">{user.name}</span>
                 </button>
@@ -390,7 +433,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="px-6 py-2.5 bg-[#1183BA] hover:bg-[#0F73A5] text-white font-semibold text-sm rounded-full shadow-[0_4px_14px_rgba(17,131,186,0.3)] hover:shadow-[0_6px_20px_rgba(17,131,186,0.4)] transition-all"
+                className="rounded-full bg-[#1183BA] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(17,131,186,0.3)] transition-all hover:bg-[#0F73A5] hover:shadow-[0_6px_20px_rgba(17,131,186,0.4)] sm:px-6 sm:py-2.5 sm:text-sm"
               >
                 Masuk
               </Link>
@@ -398,8 +441,11 @@ export default function Navbar() {
 
             {/* Mobile Hamburger Toggle */}
             <button
+              ref={mobileMenuToggleRef}
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={() => {
+                setMobileMenuOpen(!mobileMenuOpen);
+              }}
               className="md:hidden p-2 text-[#64748B] hover:text-[#0F172A] rounded-xl hover:bg-[#F1F5F9] transition-colors"
               aria-label="Toggle menu"
             >
@@ -411,20 +457,7 @@ export default function Navbar() {
 
         {/* Mobile Dropdown Nav */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#E2E8F0] py-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
-            <form onSubmit={handleSearchSubmit} className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari produk..."
-                className="w-full pl-4 pr-10 py-2.5 text-xs rounded-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1183BA] focus:outline-hidden"
-              />
-              <button type="submit" className="absolute right-3 top-2.5 text-[#94A3B8]">
-                <Search className="w-4 h-4" />
-              </button>
-            </form>
-
+          <div ref={mobileMenuRef} className="md:hidden border-t border-[#E2E8F0] py-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
             <nav className="flex flex-col gap-1 text-sm font-medium">
               <Link
                 href="/"
@@ -520,8 +553,13 @@ export default function Navbar() {
                         : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                     }`}
                   >
-                    <User className="w-4 h-4" />
-                    <span>Profil Saya ({user.name})</span>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1183BA] text-[11px] font-bold text-white">
+                      {user.profile_photo_url || user.profile_photo_path ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img src={user.profile_photo_url || user.profile_photo_path || ''} alt="" className="h-full w-full object-cover" />
+                      ) : user.name.charAt(0).toUpperCase()}
+                    </span>
+                    <span className="min-w-0 truncate">Profil Saya ({user.name})</span>
                   </Link>
 
                   {isAdmin && (

@@ -56,6 +56,11 @@ export default function CategoryChips({
   return (
     <div className="w-full flex flex-col gap-3 py-3">
       
+      <div className="flex sm:hidden items-center gap-2 -mb-1">
+        <span className="w-1.5 h-5 bg-[#1677FF] rounded-full inline-block" />
+        <h2 className="text-base font-extrabold text-[#0F172A] tracking-tight">Katalog Produk</h2>
+      </div>
+
       {/* Top Bar: Title, Filter by Category Button, and Sort Dropdown */}
       <div className="flex items-center justify-between gap-2 sm:gap-3">
         
@@ -225,6 +230,7 @@ export default function CategoryChips({
         </div>
 
       </div>
+
 
       {/* Bottom Bar: Horizontal Scrollable Chips of Registered Categories */}
       <div className="w-full flex items-center gap-2 overflow-x-auto pb-1 pt-0.5 scrollbar-none">

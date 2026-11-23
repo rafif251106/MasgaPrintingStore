@@ -50,7 +50,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <div className="absolute inset-0 opacity-25 bg-[radial-gradient(#1677FF_1px,transparent_1px)] [background-size:12px_12px]" />
 
           {/* Die Cut Astronaut Sticker */}
-          <div className="relative z-10 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-1">
+          <div className="relative z-10">
             <svg
               viewBox="0 0 160 160"
               className="w-32 h-32 drop-shadow-[0_10px_16px_rgba(22,119,255,0.18)]"
@@ -128,7 +128,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <div className="absolute w-56 h-56 rounded-full border border-[#1677FF]/5 pointer-events-none" />
 
           {/* Die Cut Round Sticker Stack */}
-          <div className="relative z-10 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-2deg]">
+          <div className="relative z-10">
             {/* Background stacked shadow sticker */}
             <div className="absolute -inset-1 rounded-full bg-white/60 blur-[1px] translate-y-1" />
 
@@ -175,7 +175,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       return (
         <div className="w-full h-full bg-gradient-to-b from-[#FFF7ED] to-[#FFE8D1] flex items-center justify-center p-4 relative overflow-hidden select-none">
           {/* Pop art sticker bundle visual */}
-          <div className="relative z-10 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-2">
+          <div className="relative z-10">
             <div className="relative">
               {/* Sticker 1: "GOOD VIBES" with bold yellow-orange vinyl & thick white outline */}
               <div className="w-32 h-24 rounded-2xl bg-gradient-to-tr from-[#FFAA00] to-[#FFC44D] p-2.5 shadow-[0_12px_22px_rgba(245,158,11,0.22)] border-4 border-white flex flex-col items-center justify-center text-center rotate-[-3deg]">
@@ -206,7 +206,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       return (
         <div className="w-full h-full bg-gradient-to-b from-[#FBF5ED] to-[#F1E5D3] flex items-center justify-center p-4 relative overflow-hidden select-none">
           {/* Vintage Brown Box & Kraft Label simulation */}
-          <div className="relative z-10 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative z-10">
             {/* Box package silhouette */}
             <div className="w-32 h-26 rounded-xl bg-[#D6A77A] border-2 border-[#BC8857] shadow-[0_10px_20px_rgba(146,64,14,0.14)] p-2.5 flex flex-col items-center justify-center relative">
               {/* Inner Label Sticker with rustic serrated edge look */}
@@ -249,13 +249,13 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Clickable Image & Content Area */}
       <Link href={`/produk/${product.id}`} className="block p-2.5 sm:p-4">
         {/* Product Visual Box */}
-        <div className="w-full h-32 sm:h-48 rounded-xl sm:rounded-2xl overflow-hidden mb-2.5 sm:mb-3.5 border border-[#F1F5F9] relative bg-white">
+        <div className="w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden mb-2.5 sm:mb-3.5 border border-[#F1F5F9] relative bg-white">
           {product.imageUrl ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
               src={product.imageUrl}
               alt={product.name}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              className="w-full h-full object-cover"
               loading="lazy"
             />
           ) : (
