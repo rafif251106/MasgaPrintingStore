@@ -4,7 +4,6 @@ import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import HeroCarousel from '@/components/catalog/HeroCarousel';
 import CategoryChips from '@/components/catalog/CategoryChips';
 import ProductCard from '@/components/catalog/ProductCard';
-import OrderHistorySection from '@/features/orders/components/OrderHistorySection';
 import { productService } from '@/services/productService';
 import { Product, ProductCategory, SortOption, CategoryOption } from '@/types/product';
 import { useSearchParams } from 'next/navigation';
@@ -222,7 +221,7 @@ function CatalogContent() {
 
       {/* State: Loading Skeleton */}
       {loading && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
@@ -280,7 +279,7 @@ function CatalogContent() {
 
       {/* State: Product Grid (4 kolom desktop, 2 kolom tablet, 1-2 mobile) */}
       {!loading && !error && displayedProducts.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {displayedProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -312,63 +311,63 @@ export default function HomePage() {
       </section>
 
       {/* 3. Section Cara Pesan (Anchor #cara-pesan) */}
-      <section id="cara-pesan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
-        <div className="bg-white rounded-[32px] p-6 sm:p-12 border border-[#E2E8F0] shadow-sm">
-          <div className="text-center max-w-xl mx-auto mb-10">
+      <section id="cara-pesan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 w-full">
+        <div className="bg-white rounded-3xl sm:rounded-[32px] p-4 sm:p-12 border border-[#E2E8F0] shadow-sm">
+          <div className="text-center max-w-xl mx-auto mb-6 sm:mb-10">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF4FF] text-[#1677FF] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               Panduan Pemesanan
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-2 tracking-tight">
+            <h2 className="text-xl sm:text-3xl font-extrabold text-[#0F172A] mt-2 tracking-tight">
               Cara Pemesanan Stiker di Masga Print Store
             </h2>
-            <p className="text-xs sm:text-sm text-[#64748B] mt-2">
+            <p className="text-[11px] sm:text-sm text-[#64748B] mt-2">
               4 langkah praktis memesan stiker custom berkualitas tinggi untuk produk dan kemasan bisnis Anda
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             
             {/* Step 1 */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
-                <Layers className="w-5 h-5" />
+            <div className="p-3 sm:p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-2 sm:space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                <Layers className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="font-bold text-sm text-[#0F172A]">1. Pilih Produk &amp; Varian</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
+              <h3 className="font-bold text-xs sm:text-sm text-[#0F172A]">1. Pilih Produk &amp; Varian</h3>
+              <p className="text-[10px] sm:text-xs text-[#64748B] leading-relaxed">
                 Jelajahi katalog stiker die-cut, vinyl tahan air, atau label kemasan kraft sesuai kebutuhan Anda.
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
-                <UploadCloud className="w-5 h-5" />
+            <div className="p-3 sm:p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-2 sm:space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                <UploadCloud className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="font-bold text-sm text-[#0F172A]">2. Unggah Desain Custom</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
+              <h3 className="font-bold text-xs sm:text-sm text-[#0F172A]">2. Unggah Desain Custom</h3>
+              <p className="text-[10px] sm:text-xs text-[#64748B] leading-relaxed">
                 Unggah file desain Anda (JPG, PNG, atau PDF) secara langsung tanpa perlu kirim berkas lewat chat.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
-                <CreditCard className="w-5 h-5" />
+            <div className="p-3 sm:p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-2 sm:space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                <CreditCard className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="font-bold text-sm text-[#0F172A]">3. Cek Ongkir &amp; Bayar</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
+              <h3 className="font-bold text-xs sm:text-sm text-[#0F172A]">3. Cek Ongkir &amp; Bayar</h3>
+              <p className="text-[10px] sm:text-xs text-[#64748B] leading-relaxed">
                 Ongkos kirim dikalkulasi otomatis sesuai alamat tujuan. Bayar aman via QRIS atau Virtual Account.
               </p>
             </div>
 
             {/* Step 4 */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
-                <Truck className="w-5 h-5" />
+            <div className="p-3 sm:p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-2 sm:space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
+                <Truck className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <h3 className="font-bold text-sm text-[#0F172A]">4. Cetak &amp; Kirim Resi</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
+              <h3 className="font-bold text-xs sm:text-sm text-[#0F172A]">4. Cetak &amp; Kirim Resi</h3>
+              <p className="text-[10px] sm:text-xs text-[#64748B] leading-relaxed">
                 Pesanan dicetak presisi oleh tim Masga Printing dan langsung dikirim lengkap dengan nomor resi pelacakan.
               </p>
             </div>
@@ -376,30 +375,27 @@ export default function HomePage() {
           </div>
 
           {/* Value Props Strip */}
-          <div className="mt-8 pt-8 border-t border-[#F1F5F9] grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-            <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#0F172A]">
-              <CheckCircle2 className="w-4 h-4 text-[#1677FF] shrink-0" />
+          <div className="mt-5 sm:mt-8 pt-5 sm:pt-8 border-t border-[#F1F5F9] grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-center">
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold text-[#0F172A]">
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1677FF] shrink-0" />
               <span>Vinyl Anti Air &amp; Pudar</span>
             </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#0F172A]">
-              <CheckCircle2 className="w-4 h-4 text-[#1677FF] shrink-0" />
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold text-[#0F172A]">
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1677FF] shrink-0" />
               <span>Potong Presisi Die Cut</span>
             </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#0F172A]">
-              <CheckCircle2 className="w-4 h-4 text-[#1677FF] shrink-0" />
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold text-[#0F172A]">
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1677FF] shrink-0" />
               <span>Kalkulasi Ongkir Akurat</span>
             </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#0F172A]">
-              <CheckCircle2 className="w-4 h-4 text-[#1677FF] shrink-0" />
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold text-[#0F172A]">
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1677FF] shrink-0" />
               <span>Dukungan UMKM Lokal</span>
             </div>
           </div>
 
         </div>
       </section>
-
-      {/* 4. Riwayat pesanan terhubung dengan data akun di backend */}
-      <OrderHistorySection />
 
     </div>
   );

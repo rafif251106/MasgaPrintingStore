@@ -247,9 +247,9 @@ export default function ProductCard({ product }: ProductCardProps) {
     <div className="group bg-white rounded-3xl border border-[#E2E8F0] hover:border-[#9ED9FF] overflow-hidden shadow-xs hover:shadow-[0_16px_36px_rgba(22,119,255,0.12)] transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
       
       {/* Clickable Image & Content Area */}
-      <Link href={`/produk/${product.id}`} className="block p-3.5 sm:p-4">
+      <Link href={`/produk/${product.id}`} className="block p-2.5 sm:p-4">
         {/* Product Visual Box */}
-        <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-3.5 border border-[#F1F5F9] relative bg-white">
+        <div className="w-full h-32 sm:h-48 rounded-xl sm:rounded-2xl overflow-hidden mb-2.5 sm:mb-3.5 border border-[#F1F5F9] relative bg-white">
           {product.imageUrl ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
@@ -265,7 +265,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Category Chip Tag */}
         <div className="flex items-center gap-2 mb-1">
-          <span className="text-[10px] font-semibold text-[#1677FF] bg-[#EAF4FF] px-2 py-0.5 rounded-full">
+          <span className="text-[9px] sm:text-[10px] font-semibold text-[#1677FF] bg-[#EAF4FF] px-1.5 sm:px-2 py-0.5 rounded-full truncate">
             {product.category}
           </span>
           <div className="flex items-center text-amber-500 text-[11px] gap-0.5 font-bold ml-auto">
@@ -275,21 +275,21 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Product Title */}
-        <h3 className="font-bold text-sm text-[#0F172A] group-hover:text-[#1677FF] transition-colors line-clamp-1 leading-snug">
+        <h3 className="font-bold text-xs sm:text-sm text-[#0F172A] group-hover:text-[#1677FF] transition-colors line-clamp-1 leading-snug">
           {product.name}
         </h3>
 
         {/* Short description */}
-        <p className="text-[11px] text-[#64748B] mt-1 line-clamp-2 leading-relaxed">
+        <p className="text-[10px] sm:text-[11px] text-[#64748B] mt-1 line-clamp-2 leading-relaxed">
           {product.description}
         </p>
       </Link>
 
       {/* Price & Action Button Area */}
-      <div className="px-3.5 sm:px-4 pb-4 pt-2 border-t border-[#F8FAFC] flex items-center justify-between mt-auto">
+      <div className="px-2.5 sm:px-4 pb-3 sm:pb-4 pt-2 border-t border-[#F8FAFC] flex items-center justify-between gap-1 mt-auto">
         <div>
-          <span className="text-[10px] text-[#94A3B8] block leading-none">Mulai dari</span>
-          <span className="text-base sm:text-lg font-black text-[#1677FF] tracking-tight">
+          <span className="text-[9px] sm:text-[10px] text-[#94A3B8] block leading-none">Mulai dari</span>
+          <span className="text-xs sm:text-lg font-black text-[#1677FF] tracking-tight">
             {product.priceFormatted}
           </span>
         </div>
@@ -299,7 +299,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           type="button"
           onClick={handleCartClick}
           disabled={isAdding}
-          className={`h-10 px-3.5 rounded-full border transition-all cursor-pointer shadow-xs active:scale-95 flex items-center justify-center gap-1.5 text-xs font-semibold ${
+          className={`h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full border transition-all cursor-pointer shadow-xs active:scale-95 flex items-center justify-center gap-1.5 text-xs font-semibold shrink-0 ${
             isSuccess
               ? 'bg-emerald-600 text-white border-emerald-600'
               : 'border-[#1183BA]/30 bg-[#E7F8FF] text-[#1183BA] hover:bg-[#1183BA] hover:text-white'

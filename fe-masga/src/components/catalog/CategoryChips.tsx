@@ -57,12 +57,12 @@ export default function CategoryChips({
     <div className="w-full flex flex-col gap-3 py-3">
       
       {/* Top Bar: Title, Filter by Category Button, and Sort Dropdown */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-2 sm:gap-3">
         
         {/* Left: Section Header & Filter Button */}
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Section Indicator */}
-          <div className="flex items-center gap-2 pr-1">
+          <div className="hidden sm:flex items-center gap-2 pr-1">
             <span className="w-1.5 h-5 bg-[#1677FF] rounded-full inline-block" />
             <h2 className="text-base font-extrabold text-[#0F172A] tracking-tight">
               Katalog Produk
@@ -77,15 +77,15 @@ export default function CategoryChips({
                 setFilterDropdownOpen(!filterDropdownOpen);
                 setSortDropdownOpen(false);
               }}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-sm font-bold transition-all cursor-pointer border whitespace-nowrap ${
                 isFiltered
                   ? 'bg-[#1677FF] text-white border-[#1677FF] shadow-[0_4px_12px_rgba(22,119,255,0.25)]'
                   : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#1677FF] hover:text-[#1677FF] shadow-2xs'
               }`}
               title="Filter katalog berdasarkan kategori"
             >
-              <Filter className="w-3.5 h-3.5" />
-              <span>Filter Kategori</span>
+              <Filter className="w-3.5 h-3.5 shrink-0" />
+              <span>Kategori</span>
               {isFiltered && (
                 <span className="px-1.5 py-0.2 bg-white/20 text-white text-[10px] rounded-full font-black">
                   1
@@ -183,16 +183,16 @@ export default function CategoryChips({
         </div>
 
         {/* Right: Sort Dropdown ("Urutkan: Terpopuler ⌵") */}
-        <div className="relative self-end sm:self-auto shrink-0" ref={sortRef}>
+        <div className="relative shrink-0" ref={sortRef}>
           <button
             type="button"
             onClick={() => {
               setSortDropdownOpen(!sortDropdownOpen);
               setFilterDropdownOpen(false);
             }}
-            className="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#0F172A] border border-[#E2E8F0] hover:border-[#CBD5E1] flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
+            className="px-2.5 sm:px-4 py-2 rounded-full text-[11px] sm:text-sm font-semibold bg-white text-[#0F172A] border border-[#E2E8F0] hover:border-[#CBD5E1] flex items-center gap-1 sm:gap-1.5 transition-all shadow-2xs cursor-pointer whitespace-nowrap"
           >
-            <span className="text-[#64748B] font-normal">Urutkan:</span>
+            <span className="hidden sm:inline text-[#64748B] font-normal">Urutkan:</span>
             <span className="font-semibold text-[#0F172A]">{sortLabels[activeSort]}</span>
             <ChevronDown
               className={`w-3.5 h-3.5 text-[#64748B] transition-transform duration-200 ${
