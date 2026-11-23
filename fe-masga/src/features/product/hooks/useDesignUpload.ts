@@ -2,7 +2,6 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { UploadedFileState, DesignUploadConfig } from '../types';
-import { designUploadService } from '../services/designUploadService';
 
 export const DEFAULT_UPLOAD_CONFIG: DesignUploadConfig = {
   allowedFileTypes: ['image/jpeg', 'image/png', 'application/pdf'],
@@ -14,7 +13,6 @@ export const DEFAULT_UPLOAD_CONFIG: DesignUploadConfig = {
 export interface UseDesignUploadOptions {
   config?: Partial<DesignUploadConfig>;
   initialFile?: UploadedFileState | null;
-  token?: string | null;
   onFileAccepted?: (fileState: UploadedFileState) => void;
   onFileRemoved?: () => void;
 }
@@ -22,7 +20,6 @@ export interface UseDesignUploadOptions {
 export function useDesignUpload({
   config: customConfig,
   initialFile = null,
-  token = null,
   onFileAccepted,
   onFileRemoved,
 }: UseDesignUploadOptions = {}) {
@@ -41,6 +38,10 @@ export function useDesignUpload({
       URL.revokeObjectURL(activeBlobUrlRef.current);
       activeBlobUrlRef.current = null;
     }
+  }, []);
+
+  const updateFileState = useCallback((nextFile: UploadedFileState) => {
+    setFileState(nextFile);
   }, []);
 
   useEffect(() => {
@@ -103,7 +104,7 @@ export function useDesignUpload({
   );
 
   /**
-   * Proses file terpilih: validasi lokal → upload ke backend (Cloudinary via BE) → update state
+   * Validasi dan siapkan preview file secara lokal. Upload dilakukan saat tambah ke keranjang.
    */
   const processFile = useCallback(
     async (file: File) => {
@@ -131,53 +132,28 @@ export function useDesignUpload({
       const extension = extMatch ? extMatch[0].toUpperCase().replace('.', '') : (isPdf ? 'PDF' : 'IMG');
 
       // Set state uploading sementara sambil menunggu respons BE
-      const uploadingState: UploadedFileState = {
+      const localFileState: UploadedFileState = {
         file,
+        sourceFile: file,
+        cropRatio: 'original',
+        cropShape: 'square',
         name: file.name,
         sizeFormatted: formatFileSize(file.size),
         sizeBytes: file.size,
         extension,
         previewUrl,
         isPdf,
-        uploadStatus: 'uploading',
+        uploadStatus: 'idle',
         uploadProgress: 0,
       };
-      setFileState(uploadingState);
-
-      // Upload ke backend (BE akan upload ke Cloudinary jika dikonfigurasi)
-      const uploadResult = await designUploadService.uploadFile(file, token);
-
-      if (!uploadResult.success || !uploadResult.data) {
-        const errorMsg = uploadResult.error || 'Gagal mengunggah file desain ke server.';
-        const errorState: UploadedFileState = {
-          ...uploadingState,
-          uploadStatus: 'error',
-          uploadProgress: 0,
-          errorMessage: errorMsg,
-        };
-        setFileState(errorState);
-        setValidationError(errorMsg);
-        return false;
-      }
-
-      // Upload berhasil — simpan serverFileId & serverUrl dari response backend
-      const uploadedData = uploadResult.data;
-      const finalState: UploadedFileState = {
-        ...uploadingState,
-        uploadStatus: 'uploaded',
-        uploadProgress: 100,
-        serverFileId: uploadedData.id,
-        serverUrl: uploadedData.file_url ?? uploadedData.file_path,
-      };
-
-      setFileState(finalState);
+      setFileState(localFileState);
       if (onFileAccepted) {
-        onFileAccepted(finalState);
+        onFileAccepted(localFileState);
       }
 
       return true;
     },
-    [validateFile, revokeActiveBlob, onFileAccepted, token]
+    [validateFile, revokeActiveBlob, onFileAccepted]
   );
 
   /**
@@ -238,6 +214,7 @@ export function useDesignUpload({
 
   return {
     fileState,
+    updateFileState,
     isDragging,
     validationError,
     processFile,

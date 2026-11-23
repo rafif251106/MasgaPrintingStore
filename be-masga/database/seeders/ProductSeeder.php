@@ -70,7 +70,7 @@ class ProductSeeder extends Seeder
             [
                 'category' => $stikerVinyl,
                 'name' => 'Sticker Vinyl Premium',
-                'description' => 'Bahan vinyl tebal dengan laminasi glossy/doff pilihan, tahan panas dan tahan air dingin.',
+                'description' => 'Bahan vinyl tebal dengan hasil cetak tajam, tahan panas dan tahan air dingin.',
                 'image_url' => 'https://res.cloudinary.com/z6awjxcp/image/upload/v1794064187/products/defaults/vinyl-premium/30fe9b01-ea30-4989-8858-a1752cdc79bd.svg',
                 'variants' => [
                     ['size_label' => 'A6 (10.5 x 14.8 cm)', 'width_mm' => 105, 'height_mm' => 148, 'weight_gram' => 12, 'price' => 30000, 'cost_price' => 18000, 'stock' => 4],
