@@ -189,18 +189,17 @@ export default function AccountSettingsPage() {
 
   return (
     <section className="min-h-[70vh] bg-[#F5F9FF]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-        <div className="mb-7 sm:mb-9">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1677FF]">
-            <span className="h-px w-6 bg-[#1677FF]" />
+      <div className="mx-auto w-full max-w-6xl px-3 py-4 sm:px-6 sm:py-8">
+        <div className="mb-4 sm:mb-7">
+          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1677FF] sm:text-[11px]">
             Akun Masga
           </div>
-          <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
             <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+              <h1 className="text-lg font-extrabold tracking-tight text-slate-950 sm:text-3xl">
                 Profil & alamat
               </h1>
-              <p className="mt-1.5 max-w-xl text-sm leading-6 text-slate-500">
+              <p className="mt-1 max-w-xl text-[11px] leading-4 text-slate-500 sm:text-sm sm:leading-6">
                 Kelola informasi kontak dan alamat pengiriman dalam satu tempat.
               </p>
             </div>
@@ -223,23 +222,23 @@ export default function AccountSettingsPage() {
           </div>
         ) : profile ? (
           <>
-            <div className="mb-5 flex gap-2 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm sm:mb-6 sm:inline-flex">
+            <div className="mb-3 flex w-full gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1 shadow-sm sm:mb-5 sm:w-fit sm:gap-2 sm:rounded-2xl sm:p-1.5">
               <button
                 type="button"
                 aria-current={activeTab === 'profile' ? 'page' : undefined}
                 onClick={() => setActiveTab('profile')}
-                className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition ${activeTab === 'profile' ? 'bg-[#EAF4FF] text-[#1264D8]' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'}`}
+                className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[11px] font-semibold transition sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-sm ${activeTab === 'profile' ? 'bg-[#EAF4FF] text-[#1264D8]' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'}`}
               >
-                <UserRound aria-hidden="true" className="h-4 w-4" />
+                <UserRound aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 Profil
               </button>
               <button
                 type="button"
                 aria-current={activeTab === 'addresses' ? 'page' : undefined}
                 onClick={() => setActiveTab('addresses')}
-                className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition ${activeTab === 'addresses' ? 'bg-[#EAF4FF] text-[#1264D8]' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'}`}
+                className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[11px] font-semibold transition sm:min-h-10 sm:gap-2 sm:rounded-xl sm:px-4 sm:text-sm ${activeTab === 'addresses' ? 'bg-[#EAF4FF] text-[#1264D8]' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-800'}`}
               >
-                <BookOpen aria-hidden="true" className="h-4 w-4" />
+                <BookOpen aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 Alamat
                 <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px]">{addresses.length}</span>
               </button>

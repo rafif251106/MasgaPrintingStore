@@ -1,32 +1,28 @@
 'use client';
 
 import React from 'react';
-import { VariantSelectorProps, ProductVariant, MaterialOption, DesignTemplate } from '../types';
+import { VariantSelectorProps, ProductVariant, DesignTemplate } from '../types';
 import { useProductConfig } from '../hooks/useProductConfig';
-import { formatRupiah } from '@/lib/api';
-import { Check, Layers, Sparkles, UploadCloud, Palette, AlertCircle } from 'lucide-react';
+import { Check, Layers, UploadCloud, Palette, AlertCircle } from 'lucide-react';
 
 export default function VariantSelector({
   variants,
-  materials,
   designTypes,
   designTemplates,
   className = '',
 }: VariantSelectorProps) {
   const {
     selectedVariant,
-    selectedMaterial,
     designType,
     selectedTemplate,
     setSelectedVariant,
-    setSelectedMaterial,
     setDesignType,
     setSelectedTemplate,
     validationErrors,
   } = useProductConfig();
 
   return (
-    <div className={`space-y-6 ${className}`}>
+    <div className={`space-y-4 sm:space-y-6 ${className}`}>
       {/* 1. SELEKSI VARIAN UKURAN (SIZE) */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between">
@@ -53,7 +49,7 @@ export default function VariantSelector({
                 type="button"
                 disabled={isOutOfStock}
                 onClick={() => setSelectedVariant(v)}
-                className={`relative px-3.5 py-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between select-none ${
+                className={`relative flex select-none flex-col justify-between rounded-xl border px-2.5 py-2.5 text-left transition-all cursor-pointer sm:rounded-2xl sm:px-3.5 sm:py-3 ${
                   isSelected
                     ? 'border-[#1677FF] bg-[#EAF4FF] ring-2 ring-[#9ED9FF] shadow-xs'
                     : isOutOfStock
@@ -76,14 +72,11 @@ export default function VariantSelector({
                   >
                     {v.size_label}
                   </p>
-                  <p className="text-[11px] font-semibold text-[#0F172A] mt-0.5">
-                    {formatRupiah(v.price)}
-                  </p>
                 </div>
 
-                <div className="mt-2 flex items-center justify-between text-[10px]">
+                <div className="mt-1.5 flex items-center justify-between text-[9px] sm:mt-2 sm:text-[10px]">
                   {isOutOfStock ? (
-                    <span className="text-red-500 font-semibold">Stok Habis</span>
+                    selectedVariant ? <span className="font-semibold text-red-500">Stok Habis</span> : <span className="sr-only">Varian tidak tersedia</span>
                   ) : v.stock < 15 ? (
                     <span className="text-amber-600 font-medium">Sisa {v.stock} pcs</span>
                   ) : (
@@ -103,74 +96,7 @@ export default function VariantSelector({
         )}
       </section>
 
-      {/* 2. SELEKSI BAHAN / FINISHING (MATERIAL) */}
-      {materials && materials.length > 0 && (
-        <section className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-[#0F172A] uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#1677FF]" />
-              <span>Pilihan Bahan / Laminasi</span>
-            </label>
-            {selectedMaterial && (
-              <span className="text-xs text-[#64748B]">
-                {selectedMaterial.extraPrice > 0
-                  ? `+${formatRupiah(selectedMaterial.extraPrice)}`
-                  : 'Termasuk dalam harga'}
-              </span>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {materials.map((mat: MaterialOption) => {
-              const isSelected = selectedMaterial?.id === mat.id;
-
-              return (
-                <div
-                  key={mat.id}
-                  onClick={() => setSelectedMaterial(mat)}
-                  className={`relative p-3 rounded-2xl border transition-all cursor-pointer select-none flex items-start gap-2.5 ${
-                    isSelected
-                      ? 'border-[#1677FF] bg-[#EAF4FF] ring-2 ring-[#9ED9FF] shadow-xs'
-                      : 'border-[#E2E8F0] bg-white hover:border-[#9ED9FF] hover:bg-[#F0F7FF]'
-                  }`}
-                >
-                  <div
-                    className={`w-4 h-4 rounded-full border mt-0.5 flex items-center justify-center shrink-0 transition-all ${
-                      isSelected
-                        ? 'border-[#1677FF] bg-[#1677FF] text-white'
-                        : 'border-[#CBD5E1] bg-white'
-                    }`}
-                  >
-                    {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-1">
-                      <p
-                        className={`text-xs font-bold truncate ${
-                          isSelected ? 'text-[#1677FF]' : 'text-[#0F172A]'
-                        }`}
-                      >
-                        {mat.name}
-                      </p>
-                      {mat.badge && (
-                        <span className="px-1.5 py-0.5 rounded-full bg-[#1677FF]/10 text-[#1677FF] text-[9px] font-bold shrink-0">
-                          {mat.badge}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[11px] text-[#64748B] line-clamp-1 mt-0.5">
-                      {mat.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* 3. SELEKSI MODE DESAIN (CUSTOM vs TEMPLATE) */}
+      {/* 2. SELEKSI MODE DESAIN (CUSTOM vs TEMPLATE) */}
       {designTypes && designTypes.length > 1 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between">
@@ -186,7 +112,7 @@ export default function VariantSelector({
             <button
               type="button"
               onClick={() => setDesignType('custom')}
-              className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[10px] font-bold transition-all cursor-pointer sm:gap-1.5 sm:rounded-xl sm:px-3 sm:text-xs ${
                 designType === 'custom'
                   ? 'bg-white text-[#1677FF] shadow-xs'
                   : 'text-[#64748B] hover:text-[#0F172A]'
@@ -199,7 +125,7 @@ export default function VariantSelector({
             <button
               type="button"
               onClick={() => setDesignType('template')}
-              className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[10px] font-bold transition-all cursor-pointer sm:gap-1.5 sm:rounded-xl sm:px-3 sm:text-xs ${
                 designType === 'template'
                   ? 'bg-white text-[#1677FF] shadow-xs'
                   : 'text-[#64748B] hover:text-[#0F172A]'

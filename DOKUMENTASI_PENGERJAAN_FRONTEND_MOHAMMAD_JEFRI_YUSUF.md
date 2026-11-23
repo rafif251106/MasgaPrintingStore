@@ -112,7 +112,19 @@ flowchart TD
   - Section panduan langkah pemesanan (*Cara Pesan*) dari pemilihan desain, checkout, hingga pengiriman.
   - Floating WhatsApp Help Desk untuk konsultasi cetak kilat.
 
-#### 4. PPL-07-03: Mengembangkan Frontend Keranjang Belanja
+#### 4. PPL-05-03: Mengembangkan Frontend Detail Produk & Konfigurator Kustom
+- **Rute**: `/produk/[id]`
+- **Fitur & Implementasi**:
+  - **Floating Action Bar Mobile & Informasi Harga Lebih Besar**:
+    - Bilah aksi cepat melayang (*floating conversion bar*) di mobile dengan margin menjauh dari bingkai layar (`bottom-3.5 left-3.5 right-3.5`).
+    - Penampilan informasi harga dibuat jauh lebih besar dan kontras berdampingan dengan tombol *"Tambah Keranjang"*.
+  - **Modul Crop & Manipulasi Gambar Interaktif (`DesignUploader.tsx`)**:
+    - Kontrol slider responsif lengkap: Slider Zoom (1.0× – 3.0×), Slider Posisi Horizontal (Kiri ↔ Kanan), Slider Posisi Vertikal (Atas ↔ Bawah), serta tombol *"Pusatkan ke Tengah"*.
+    - Dukungan pemotongan bentuk stiker: Bulat (*Circle*) dan Kotak (*Square*) dengan pilihan rasio aspek (Asli, 1:1, 4:3, 3:4).
+    - **Proteksi Penutupan Modal**: Jika pengguna mengklik di area luar pop-up crop, dialog crop tertutup dan langsung memicu pop-up konfirmasi pembatalan yang menutupi seluruh layar (*full-screen backdrop overlay*), mencegah kehilangan perubahan tanpa persetujuan.
+    - Penguncian scroll latar belakang (*body scroll lock*) saat modal crop aktif.
+
+#### 5. PPL-07-03: Mengembangkan Frontend Keranjang Belanja
 - **Rute**: `/keranjang`
 - **Fitur & Implementasi**:
   - Tabel ringkasan item belanja stiker dengan kalkulasi otomatis subtotal dan jumlah kuantitas.

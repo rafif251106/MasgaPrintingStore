@@ -4,19 +4,12 @@ import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import HeroCarousel from '@/components/catalog/HeroCarousel';
 import CategoryChips from '@/components/catalog/CategoryChips';
 import ProductCard from '@/components/catalog/ProductCard';
-import OrderHistorySection from '@/features/orders/components/OrderHistorySection';
 import { productService } from '@/services/productService';
 import { Product, ProductCategory, SortOption, CategoryOption } from '@/types/product';
 import { useSearchParams } from 'next/navigation';
 import {
   Search,
   Loader2,
-  Layers,
-  UploadCloud,
-  CreditCard,
-  Truck,
-  Sparkles,
-  CheckCircle2,
   X,
   Filter,
 } from 'lucide-react';
@@ -170,16 +163,16 @@ function CatalogContent() {
 
         {/* Active Filter Indicators */}
         {(activeCategory !== 'Semua' || searchFilter) && (
-          <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-2xl bg-white border border-[#E2E8F0] text-xs text-[#64748B] shadow-2xs">
-            <span className="font-semibold text-[#0F172A] flex items-center gap-1.5 pl-1">
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#64748B] shadow-2xs sm:gap-2.5 sm:p-3">
+            <span className="flex items-center gap-1.5 px-1 text-[11px] font-semibold text-[#0F172A]">
               <Filter className="w-3.5 h-3.5 text-[#1677FF]" />
               Filter Aktif:
             </span>
 
             {/* Kategori Filter Pill */}
             {activeCategory !== 'Semua' && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF4FF] text-[#1677FF] font-bold text-xs border border-[#C5E8FF]">
-                <span>Kategori: {activeCategory}</span>
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#C5E8FF] bg-[#EAF4FF] px-2.5 py-1 text-xs font-bold text-[#1677FF]">
+                <span className="max-w-[180px] truncate">Kategori: {activeCategory}</span>
                 <button
                   type="button"
                   onClick={() => setActiveCategory('Semua')}
@@ -193,8 +186,8 @@ function CatalogContent() {
 
             {/* Pencarian Filter Pill */}
             {searchFilter && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F5F9] text-[#0F172A] font-bold text-xs border border-[#CBD5E1]">
-                <span>Cari: &ldquo;{searchFilter}&rdquo;</span>
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-[#F1F5F9] px-2.5 py-1 text-xs font-bold text-[#0F172A]">
+                <span className="max-w-[180px] truncate">Cari: &ldquo;{searchFilter}&rdquo;</span>
                 <button
                   type="button"
                   onClick={() => setSearchFilter('')}
@@ -212,9 +205,9 @@ function CatalogContent() {
                 setActiveCategory('Semua');
                 setSearchFilter('');
               }}
-              className="ml-auto text-[11px] text-[#1677FF] hover:underline font-bold cursor-pointer pr-1"
+              className="ml-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold text-[#1677FF] transition-colors hover:bg-[#EAF4FF] hover:underline cursor-pointer"
             >
-              Reset Semua Filter
+              Reset
             </button>
           </div>
         )}
@@ -222,7 +215,7 @@ function CatalogContent() {
 
       {/* State: Loading Skeleton */}
       {loading && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
@@ -280,7 +273,7 @@ function CatalogContent() {
 
       {/* State: Product Grid (4 kolom desktop, 2 kolom tablet, 1-2 mobile) */}
       {!loading && !error && displayedProducts.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {displayedProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
@@ -312,94 +305,31 @@ export default function HomePage() {
       </section>
 
       {/* 3. Section Cara Pesan (Anchor #cara-pesan) */}
-      <section id="cara-pesan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
-        <div className="bg-white rounded-[32px] p-6 sm:p-12 border border-[#E2E8F0] shadow-sm">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF4FF] text-[#1677FF] text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
-              Panduan Pemesanan
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-2 tracking-tight">
-              Cara Pemesanan Stiker di Masga Print Store
-            </h2>
-            <p className="text-xs sm:text-sm text-[#64748B] mt-2">
-              4 langkah praktis memesan stiker custom berkualitas tinggi untuk produk dan kemasan bisnis Anda
-            </p>
+      <section id="cara-pesan" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 w-full">
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#E2E8F0]">
+          <div className="mb-5 sm:mb-7">
+            <h2 className="text-lg sm:text-2xl font-bold text-[#0F172A] tracking-tight">Panduan Pemesanan</h2>
+            <p className="text-xs sm:text-sm text-[#64748B] mt-1">Ikuti langkah berikut untuk menyelesaikan pesanan.</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            {/* Step 1 */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#0F172A]">1. Pilih Produk &amp; Varian</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                Jelajahi katalog stiker die-cut, vinyl tahan air, atau label kemasan kraft sesuai kebutuhan Anda.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
-                <UploadCloud className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#0F172A]">2. Unggah Desain Custom</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                Unggah file desain Anda (JPG, PNG, atau PDF) secara langsung tanpa perlu kirim berkas lewat chat.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
-                <CreditCard className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#0F172A]">3. Cek Ongkir &amp; Bayar</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                Ongkos kirim dikalkulasi otomatis sesuai alamat tujuan. Bayar aman via QRIS atau Virtual Account.
-              </p>
-            </div>
-
-            {/* Step 4 */}
-            <div className="p-6 rounded-2xl bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 border border-[#E2E8F0] space-y-3 relative group hover:border-[#9ED9FF] hover:bg-white transition-all shadow-2xs">
-              <div className="w-10 h-10 rounded-2xl bg-[#1677FF] text-white font-black text-sm flex items-center justify-center shadow-xs">
-                <Truck className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-sm text-[#0F172A]">4. Cetak &amp; Kirim Resi</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                Pesanan dicetak presisi oleh tim Masga Printing dan langsung dikirim lengkap dengan nomor resi pelacakan.
-              </p>
-            </div>
-
-          </div>
-
-          {/* Value Props Strip */}
-          <div className="mt-8 pt-8 border-t border-[#F1F5F9] grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-            <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#0F172A]">
-              <CheckCircle2 className="w-4 h-4 text-[#1677FF] shrink-0" />
-              <span>Vinyl Anti Air &amp; Pudar</span>
-            </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#0F172A]">
-              <CheckCircle2 className="w-4 h-4 text-[#1677FF] shrink-0" />
-              <span>Potong Presisi Die Cut</span>
-            </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#0F172A]">
-              <CheckCircle2 className="w-4 h-4 text-[#1677FF] shrink-0" />
-              <span>Kalkulasi Ongkir Akurat</span>
-            </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-semibold text-[#0F172A]">
-              <CheckCircle2 className="w-4 h-4 text-[#1677FF] shrink-0" />
-              <span>Dukungan UMKM Lokal</span>
-            </div>
-          </div>
-
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {([
+              ['01', 'Pilih produk', 'Pilih jenis stiker dan varian yang sesuai.'],
+              ['02', 'Kirim desain', 'Unggah desain saat mengatur produk.'],
+              ['03', 'Atur pengiriman', 'Isi alamat, cek ongkir, lalu pilih pembayaran.'],
+              ['04', 'Pantau pesanan', 'Selesaikan pembayaran dan cek status pesanan.'],
+            ] as const).map(([number, title, description]) => (
+              <li key={number} className="flex gap-3 rounded-xl border border-[#E2E8F0] p-3.5 sm:p-4">
+                <span className="pt-0.5 text-xs font-bold tabular-nums text-[#1677FF]">{number}</span>
+                <div>
+                  <h3 className="text-sm font-semibold text-[#0F172A]">{title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#64748B]">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
-
-      {/* 4. Riwayat pesanan terhubung dengan data akun di backend */}
-      <OrderHistorySection />
 
     </div>
   );

@@ -1,35 +1,5 @@
-import { ProductDetailData, ProductVariant, MaterialOption, DesignTemplate } from '../types';
+import { ProductDetailData, ProductVariant, DesignTemplate } from '../types';
 import { request, ApiResponse, resolveApiAssetUrl } from '@/services/apiClient';
-
-export const DEFAULT_MATERIALS: MaterialOption[] = [
-  {
-    id: 'vinyl-glossy',
-    name: 'Vinyl Glossy',
-    description: 'Permukaan mengkilap, tahan air, warna sangat cerah dan kontras.',
-    extraPrice: 0,
-    badge: 'Terlaris',
-  },
-  {
-    id: 'vinyl-matte',
-    name: 'Vinyl Doff / Matte',
-    description: 'Permukaan lembut anti-pantulan cahaya, sentuhan elegan dan premium.',
-    extraPrice: 2000,
-    badge: 'Premium',
-  },
-  {
-    id: 'kraft-vintage',
-    name: 'Kertas Kraft Cokelat',
-    description: 'Nuansa vintage natural ramah lingkungan, cocok untuk packaging toples & box kue.',
-    extraPrice: 0,
-  },
-  {
-    id: 'hologram-rainbow',
-    name: 'Hologram Rainbow',
-    description: 'Efek pantulan spektrum pelangi mewah untuk segel keamanan & branding unik.',
-    extraPrice: 5000,
-    badge: 'Eksklusif',
-  },
-];
 
 interface BackendProductDetail {
   status: string;
@@ -80,7 +50,6 @@ export const productDetailService = {
         total_stock: bData.total_stock ?? 0,
         is_in_stock: bData.is_in_stock ?? true,
         variants: bData.variants || [],
-        materials: DEFAULT_MATERIALS,
         design_types: bData.design_types || ['custom', 'template'],
         design_templates: bData.design_templates || [],
         upload_config: {

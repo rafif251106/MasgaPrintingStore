@@ -5,6 +5,8 @@ export interface User {
   name: string;
   email: string;
   phone?: string | null;
+  profile_photo_path?: string | null;
+  profile_photo_url?: string | null;
   role: UserRole;
   auth_provider?: 'manual' | 'google';
   created_at?: string;

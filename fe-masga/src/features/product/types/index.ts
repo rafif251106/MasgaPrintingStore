@@ -17,18 +17,6 @@ export interface ProductVariant {
 }
 
 /**
- * Pilihan Material / Finishing Cetak
- * Memberikan nilai tambah kustomisasi bagi pelanggan UMKM
- */
-export interface MaterialOption {
-  id: string;
-  name: string;
-  description: string;
-  extraPrice: number;      // Biaya tambahan per item (0 jika sudah termasuk)
-  badge?: string;          // Contoh: 'Terlaris', 'Premium', 'Waterproof'
-}
-
-/**
  * Jenis Desain yang didukung:
  * - 'custom': Pembeli mengunggah file desain sendiri (JPG, PNG, PDF)
  * - 'template': Pembeli memilih template desain siap cetak dari Masga
@@ -62,6 +50,11 @@ export interface DesignUploadConfig {
  */
 export interface UploadedFileState {
   file: File;
+  sourceFile?: File;
+  cropRatio?: 'original' | '1:1' | '4:3' | '3:4';
+  cropShape?: 'square' | 'circle';
+  cropPosition?: { x: number; y: number };
+  cropZoom?: number;
   name: string;
   sizeFormatted: string;
   sizeBytes: number;
@@ -93,7 +86,6 @@ export interface ProductDetailData {
   total_stock: number;
   is_in_stock: boolean;
   variants: ProductVariant[];
-  materials: MaterialOption[];
   design_types: DesignType[];
   design_templates: DesignTemplate[];
   upload_config: DesignUploadConfig;
@@ -104,7 +96,6 @@ export interface ProductDetailData {
  */
 export interface ProductConfigState {
   selectedVariant: ProductVariant | null;
-  selectedMaterial: MaterialOption | null;
   designType: DesignType;
   selectedTemplate: DesignTemplate | null;
   uploadedFile: UploadedFileState | null;
@@ -125,7 +116,6 @@ export interface ProductConfigState {
  */
 export interface ProductConfigActions {
   setSelectedVariant: (variant: ProductVariant) => void;
-  setSelectedMaterial: (material: MaterialOption) => void;
   setDesignType: (type: DesignType) => void;
   setSelectedTemplate: (template: DesignTemplate) => void;
   setUploadedFile: (fileState: UploadedFileState | null) => void;
@@ -148,7 +138,6 @@ export interface ProductDetailProps {
 
 export interface VariantSelectorProps {
   variants: ProductVariant[];
-  materials: MaterialOption[];
   designTypes: DesignType[];
   designTemplates: DesignTemplate[];
   className?: string;
@@ -164,9 +153,6 @@ export interface ProductGalleryProps {
   name: string;
   mainImage: string;
   galleryImages?: string[];
-  category: ProductCategory;
-  rating?: number;
-  soldCount?: number;
   className?: string;
 }
 
