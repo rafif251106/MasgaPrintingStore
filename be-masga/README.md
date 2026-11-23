@@ -327,6 +327,8 @@ Dokumen spesifikasi teknis lengkap untuk **High-Throughput Automatic Discount En
 
 Modul backend API untuk pengelolaan aturan diskon otomatis (*Discount Rules*) per produk oleh admin/penjual, serta kalkulasi otomatis diskon keranjang belanja dan checkout dengan prinsip *Best-Price Guarantee*.
 
+Pada `POST /api/checkout`, alamat pengiriman dipilih memakai `address_id` dari `GET /api/addresses`. Nama penerima, nomor telepon, dan detail alamat disalin dari alamat tersimpan milik pengguna sehingga tidak perlu dikirim ulang di payload checkout. Field checkout lainnya mencakup `courier`, `service`, `payment_method`, serta `payment_bank` (opsional), dan `note` (opsional).
+
 ### Ringkasan Implementasi
 
 #### 1. Core Logic & Service Diskon Otomatis

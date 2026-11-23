@@ -42,12 +42,6 @@ export interface ShippingCalculationResult {
 
 export interface StoreCheckoutPayload {
   address_id: number;
-  recipient_name: string;
-  recipient_phone: string;
-  shipping_address: string;
-  city: string;
-  province: string;
-  postal_code: string;
   courier: ShippingCourier;
   service: string;
   note?: string | null;

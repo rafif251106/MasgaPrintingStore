@@ -190,12 +190,6 @@ class CheckoutTest extends TestCase
 
         $response = $this->withToken($this->token)->postJson('/api/checkout', [
             'address_id'         => $this->address->id,
-            'recipient_name'     => 'Budi Santoso',
-            'recipient_phone'    => '081234567890',
-            'shipping_address'   => 'Jl. Contoh No. 123',
-            'city'               => 'Jakarta',
-            'province'           => 'DKI Jakarta',
-            'postal_code'        => '10110',
             'courier'            => 'jne',
             'service'            => 'REG',
             'note'               => 'Tolong dikemas rapi.',
@@ -256,12 +250,6 @@ class CheckoutTest extends TestCase
 
         $this->withToken($this->token)->postJson('/api/checkout', [
             'address_id' => $this->address->id,
-            'recipient_name' => 'Budi Santoso',
-            'recipient_phone' => '081234567890',
-            'shipping_address' => 'Jl. Contoh No. 123',
-            'city' => 'Jakarta',
-            'province' => 'DKI Jakarta',
-            'postal_code' => '10110',
             'courier' => 'jne',
             'service' => 'REG',
             'payment_method' => 'va',
@@ -279,12 +267,6 @@ class CheckoutTest extends TestCase
     {
         $response = $this->withToken($this->token)->postJson('/api/checkout', [
             'address_id'         => $this->address->id,
-            'recipient_name'     => 'Budi Santoso',
-            'recipient_phone'    => '081234567890',
-            'shipping_address'   => 'Jl. Contoh No. 123',
-            'city'               => 'Jakarta',
-            'province'           => 'DKI Jakarta',
-            'postal_code'        => '10110',
             'courier'            => 'jne',
             'service'            => 'REG',
             'payment_method'     => 'qris',
@@ -312,9 +294,7 @@ class CheckoutTest extends TestCase
             ->postJson('/api/checkout', [])
             ->assertStatus(422)
             ->assertJsonValidationErrors([
-                'address_id', 'recipient_name', 'recipient_phone', 'shipping_address',
-                'city', 'province', 'postal_code', 'courier', 'service',
-                'payment_method',
+                'address_id', 'courier', 'service', 'payment_method',
             ]);
     }
 
@@ -326,68 +306,6 @@ class CheckoutTest extends TestCase
             ->postJson('/api/checkout', ['address_id' => $otherAddress->id])
             ->assertStatus(422)
             ->assertJsonValidationErrors(['address_id']);
-    }
-
-    public function test_checkout_validates_phone_format(): void
-    {
-        $cart = Cart::create(['user_id' => $this->user->id]);
-
-        CartItem::create([
-            'cart_id'          => $cart->id,
-            'variant_id'       => $this->variant->id,
-            'design_type'      => 'template',
-            'design_template_id' => $this->template->id,
-            'design_file_id'   => null,
-            'quantity'         => 1,
-            'created_at'       => now(),
-        ]);
-
-        $this->withToken($this->token)
-            ->postJson('/api/checkout', [
-                'address_id'         => $this->address->id,
-                'recipient_name'     => 'Budi Santoso',
-                'recipient_phone'    => 'invalid',
-                'shipping_address'   => 'Jl. Contoh No. 123',
-                'city'               => 'Jakarta',
-                'province'           => 'DKI Jakarta',
-                'postal_code'        => '10110',
-                'courier'            => 'jne',
-                'service'            => 'REG',
-                'payment_method'     => 'qris',
-            ])
-            ->assertStatus(422)
-            ->assertJsonValidationErrors(['recipient_phone']);
-    }
-
-    public function test_checkout_validates_postal_code_format(): void
-    {
-        $cart = Cart::create(['user_id' => $this->user->id]);
-
-        CartItem::create([
-            'cart_id'          => $cart->id,
-            'variant_id'       => $this->variant->id,
-            'design_type'      => 'template',
-            'design_template_id' => $this->template->id,
-            'design_file_id'   => null,
-            'quantity'         => 1,
-            'created_at'       => now(),
-        ]);
-
-        $this->withToken($this->token)
-            ->postJson('/api/checkout', [
-                'address_id'         => $this->address->id,
-                'recipient_name'     => 'Budi Santoso',
-                'recipient_phone'    => '081234567890',
-                'shipping_address'   => 'Jl. Contoh No. 123',
-                'city'               => 'Jakarta',
-                'province'           => 'DKI Jakarta',
-                'postal_code'        => 'ABC12',
-                'courier'            => 'jne',
-                'service'            => 'REG',
-                'payment_method'     => 'qris',
-            ])
-            ->assertStatus(422)
-            ->assertJsonValidationErrors(['postal_code']);
     }
 
     public function test_checkout_with_va_payment_method(): void
@@ -407,12 +325,6 @@ class CheckoutTest extends TestCase
         $this->withToken($this->token)
             ->postJson('/api/checkout', [
                 'address_id'         => $this->address->id,
-                'recipient_name'     => 'Budi Santoso',
-                'recipient_phone'    => '081234567890',
-                'shipping_address'   => 'Jl. Contoh No. 123',
-                'city'               => 'Jakarta',
-                'province'           => 'DKI Jakarta',
-                'postal_code'        => '10110',
                 'courier'            => 'jne',
                 'service'            => 'REG',
                 'payment_method'     => 'va',

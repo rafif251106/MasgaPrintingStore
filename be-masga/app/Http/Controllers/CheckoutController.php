@@ -35,7 +35,8 @@ class CheckoutController extends Controller
 
     /**
      * POST /api/checkout
-     * Membuat pesanan baru dari keranjang belanja pengguna.
+     * Membuat pesanan dari keranjang dengan address_id yang dipilih dari GET /api/addresses.
+     * Detail penerima dan tujuan pengiriman disalin dari alamat milik pengguna.
      */
     public function store(StoreCheckoutRequest $request): JsonResponse
     {
