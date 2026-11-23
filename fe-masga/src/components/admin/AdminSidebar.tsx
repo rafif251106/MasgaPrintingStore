@@ -172,7 +172,7 @@ export default function AdminSidebar() {
       {/* ========================================================= */}
       {/* 1. MOBILE TOP APP BAR (Sticky, clean & touch-friendly)    */}
       {/* ========================================================= */}
-      <div className="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 py-3 flex items-center justify-between shadow-2xs">
+      <div className="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 py-2.5 flex items-center justify-between shadow-2xs">
         
         {/* Burger Button & Logo */}
         <div className="flex items-center gap-3">
@@ -187,23 +187,27 @@ export default function AdminSidebar() {
             <Menu className="w-5 h-5 stroke-[2.2]" />
           </button>
 
-          {/* Logo Brand M */}
-          <div className="flex items-center">
+          {/* Logo Brand & Label */}
+          <div className="flex items-center gap-2">
             <Logo size="sm" clickable={false} />
+            <div className="flex flex-col">
+              <span className="text-xs font-bold text-[#0F172A] leading-tight">Masga Admin</span>
+              <span className="text-[10px] text-[#64748B]">Panel Pengelola</span>
+            </div>
           </div>
         </div>
 
-        {/* Right Admin Badge & Logout Shortcut */}
+        {/* Right Status Badge & Logout Shortcut */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF4FF] text-[#1677FF] text-[11px] font-bold border border-[#C5E8FF]">
-            <Shield className="w-3 h-3" />
-            <span>Admin</span>
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Aktif</span>
           </div>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="w-9 h-9 flex items-center justify-center rounded-xl text-red-600 bg-red-50 hover:bg-red-100 active:scale-95 transition-all"
+            className="w-10 h-10 flex items-center justify-center rounded-xl text-red-600 bg-red-50 hover:bg-red-100 active:scale-95 transition-all cursor-pointer"
             title="Keluar dari akun admin"
             aria-label="Keluar"
           >
@@ -288,18 +292,18 @@ export default function AdminSidebar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center justify-between px-4 py-3.5 sm:py-2.5 rounded-2xl text-xs font-bold transition-all active:scale-[0.98] ${
+                className={`flex items-center justify-between px-4 py-3 sm:py-2.5 rounded-2xl text-xs font-bold transition-all duration-200 active:scale-[0.98] ${
                   active
-                    ? 'bg-[#1677FF] text-white shadow-[0_4px_16px_rgba(22,119,255,0.3)]'
-                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                    ? 'bg-gradient-to-r from-[#1677FF] to-[#2589FF] text-white shadow-[0_4px_16px_rgba(22,119,255,0.3)] ring-1 ring-white/20'
+                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]/80'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span className="text-xs sm:text-xs tracking-tight">{item.name}</span>
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#64748B]'}`} />
+                  <span className="text-xs tracking-tight">{item.name}</span>
                 </div>
                 {active ? (
-                  <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-white shadow-xs shrink-0" />
                 ) : (
                   <ChevronRight className="w-3.5 h-3.5 opacity-40 shrink-0" />
                 )}
@@ -312,15 +316,25 @@ export default function AdminSidebar() {
               type="button"
               onClick={toggleIncomingNotifications}
               aria-expanded={incomingNotificationsOpen}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-bold transition-all ${incomingNotificationsOpen ? 'bg-[#EAF4FF] text-[#1677FF]' : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'}`}
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
+                incomingNotificationsOpen
+                  ? 'bg-[#EAF4FF] text-[#1677FF] ring-1 ring-[#C5E8FF]'
+                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]/80'
+              }`}
             >
               <span className="flex items-center gap-3">
-                <Bell className="w-4 h-4" />
+                <Bell className={`w-4 h-4 ${unreadIncomingCount > 0 ? 'text-[#1677FF]' : ''}`} />
                 <span>Notifikasi Pesanan</span>
               </span>
               {unreadIncomingCount > 0 && (
-                <span className="min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-black flex items-center justify-center">
-                  {unreadIncomingCount > 99 ? '99+' : unreadIncomingCount}
+                <span className="flex items-center gap-1.5">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
+                  </span>
+                  <span className="min-w-5 h-5 px-1.5 rounded-full bg-red-500 text-white text-[10px] font-black flex items-center justify-center shadow-xs">
+                    {unreadIncomingCount > 99 ? '99+' : unreadIncomingCount}
+                  </span>
                 </span>
               )}
             </button>

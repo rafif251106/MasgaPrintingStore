@@ -1,12 +1,26 @@
 'use client';
 
-import React, { useState, useSyncExternalStore } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import Logo from './Logo';
-import { Search, ShoppingCart, User, LogOut, Package, Shield, Menu, X } from 'lucide-react';
+import {
+  Search,
+  ShoppingCart,
+  User,
+  LogOut,
+  Package,
+  Shield,
+  Menu,
+  X,
+  Home,
+  Layers,
+  HelpCircle,
+} from 'lucide-react';
+
+type ActiveSection = 'beranda' | 'katalog' | 'cara-pesan' | 'keranjang' | 'pesanan' | 'profil' | null;
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -22,6 +36,77 @@ export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const [homeSection, setHomeSection] = useState<'beranda' | 'katalog' | 'cara-pesan'>('beranda');
+
+  // Derive status aktif section secara reaktif
+  const activeSection = React.useMemo<ActiveSection>(() => {
+    if (pathname.startsWith('/produk')) return 'katalog';
+    if (pathname === '/') return homeSection;
+    if (pathname === '/keranjang') return 'keranjang';
+    if (pathname.startsWith('/pesanan')) return 'pesanan';
+    if (pathname.startsWith('/profil')) return 'profil';
+    return null;
+  }, [pathname, homeSection]);
+
+  // Sinkronisasi event scroll & hash di halaman beranda
+  useEffect(() => {
+    if (pathname !== '/') return;
+
+    const updateActiveOnHome = () => {
+      const scrollY = window.scrollY;
+      const katalogEl = document.getElementById('katalog');
+      const caraPesanEl = document.getElementById('cara-pesan');
+      const navOffset = 110;
+
+      if (caraPesanEl) {
+        const rect = caraPesanEl.getBoundingClientRect();
+        if (rect.top <= navOffset + 60 && rect.bottom >= navOffset) {
+          setHomeSection('cara-pesan');
+          return;
+        }
+      }
+
+      if (katalogEl) {
+        const rect = katalogEl.getBoundingClientRect();
+        if (rect.top <= navOffset + 60 && rect.bottom >= navOffset) {
+          setHomeSection('katalog');
+          return;
+        }
+      }
+
+      if (scrollY < 260) {
+        setHomeSection('beranda');
+        return;
+      }
+
+      if (window.location.hash === '#cara-pesan') {
+        setHomeSection('cara-pesan');
+      } else if (window.location.hash === '#katalog') {
+        setHomeSection('katalog');
+      } else {
+        setHomeSection('beranda');
+      }
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateActiveOnHome();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('hashchange', updateActiveOnHome);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('hashchange', updateActiveOnHome);
+    };
+  }, [pathname]);
 
   // Jangan render navbar publik di halaman auth terisolasi dan seluruh rute admin
   if (
@@ -40,8 +125,44 @@ export default function Navbar() {
     }
   };
 
-  const isHomeActive = pathname === '/';
-  const isKatalogActive = pathname.startsWith('/katalog');
+  const handleHomeClick = (e: React.MouseEvent) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.location.hash) {
+        window.history.pushState(null, '', '/');
+      }
+      setHomeSection('beranda');
+    }
+  };
+
+  const handleKatalogClick = (e: React.MouseEvent) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      const el = document.getElementById('katalog');
+      if (el) {
+        const navOffset = 80;
+        const targetY = el.getBoundingClientRect().top + window.scrollY - navOffset;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        window.history.pushState(null, '', '/#katalog');
+        setHomeSection('katalog');
+      }
+    }
+  };
+
+  const handleCaraPesanClick = (e: React.MouseEvent) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      const el = document.getElementById('cara-pesan');
+      if (el) {
+        const navOffset = 80;
+        const targetY = el.getBoundingClientRect().top + window.scrollY - navOffset;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        window.history.pushState(null, '', '/#cara-pesan');
+        setHomeSection('cara-pesan');
+      }
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-2xs">
@@ -54,34 +175,51 @@ export default function Navbar() {
           </div>
 
           {/* 2. Navigation Menu Links (Desktop) */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#64748B]">
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
             <Link
               href="/"
-              className={`relative py-2 transition-colors hover:text-[#1183BA] ${
-                isHomeActive ? 'text-[#1183BA] font-semibold' : ''
+              onClick={handleHomeClick}
+              className={`relative py-2 transition-all duration-200 hover:text-[#1183BA] cursor-pointer ${
+                activeSection === 'beranda'
+                  ? 'text-[#1183BA] font-bold'
+                  : 'text-[#64748B]'
               }`}
             >
               Beranda
-              {isHomeActive && (
-                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1183BA] rounded-full" />
+              {activeSection === 'beranda' && (
+                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1183BA] rounded-full transition-all duration-300" />
               )}
             </Link>
 
             <Link
               href="/#katalog"
-              className={`relative py-2 transition-colors hover:text-[#1183BA] ${
-                isKatalogActive ? 'text-[#1183BA] font-semibold' : ''
+              onClick={handleKatalogClick}
+              className={`relative py-2 transition-all duration-200 hover:text-[#1183BA] cursor-pointer ${
+                activeSection === 'katalog'
+                  ? 'text-[#1183BA] font-bold'
+                  : 'text-[#64748B]'
               }`}
             >
               Katalog
+              {activeSection === 'katalog' && (
+                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1183BA] rounded-full transition-all duration-300" />
+              )}
             </Link>
 
-            <a
-              href="#cara-pesan"
-              className="py-2 transition-colors hover:text-[#1183BA]"
+            <Link
+              href="/#cara-pesan"
+              onClick={handleCaraPesanClick}
+              className={`relative py-2 transition-all duration-200 hover:text-[#1183BA] cursor-pointer ${
+                activeSection === 'cara-pesan'
+                  ? 'text-[#1183BA] font-bold'
+                  : 'text-[#64748B]'
+              }`}
             >
               Cara Pesan
-            </a>
+              {activeSection === 'cara-pesan' && (
+                <span className="absolute bottom-0 left-0 w-full h-[2.5px] bg-[#1183BA] rounded-full transition-all duration-300" />
+              )}
+            </Link>
           </nav>
 
           {/* 3. Search Bar (Center / Right) */}
@@ -198,7 +336,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-[#64748B] hover:text-[#0F172A]"
+              className="md:hidden p-2 text-[#64748B] hover:text-[#0F172A] rounded-xl hover:bg-[#F1F5F9] transition-colors"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -209,82 +347,143 @@ export default function Navbar() {
 
         {/* Mobile Dropdown Nav */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#E2E8F0] py-4 space-y-3">
+          <div className="md:hidden border-t border-[#E2E8F0] py-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
             <form onSubmit={handleSearchSubmit} className="relative">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari produk..."
-                className="w-full pl-4 pr-10 py-2 text-xs rounded-full bg-[#F8FAFC] border border-[#E2E8F0]"
+                className="w-full pl-4 pr-10 py-2.5 text-xs rounded-full bg-[#F8FAFC] border border-[#E2E8F0] focus:border-[#1183BA] focus:outline-hidden"
               />
               <button type="submit" className="absolute right-3 top-2.5 text-[#94A3B8]">
                 <Search className="w-4 h-4" />
               </button>
             </form>
 
-            <nav className="flex flex-col gap-2 text-sm font-medium text-[#64748B]">
+            <nav className="flex flex-col gap-1 text-sm font-medium">
               <Link
                 href="/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1 text-[#1183BA] font-semibold"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleHomeClick(e);
+                }}
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                  activeSection === 'beranda'
+                    ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                }`}
               >
-                Beranda
+                <Home className="w-4 h-4" />
+                <span>Beranda</span>
               </Link>
+
               <Link
                 href="/#katalog"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1 hover:text-[#1183BA]"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleKatalogClick(e);
+                }}
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                  activeSection === 'katalog'
+                    ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                }`}
               >
-                Katalog
+                <Layers className="w-4 h-4" />
+                <span>Katalog</span>
               </Link>
+
+              <Link
+                href="/#cara-pesan"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleCaraPesanClick(e);
+                }}
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                  activeSection === 'cara-pesan'
+                    ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                }`}
+              >
+                <HelpCircle className="w-4 h-4" />
+                <span>Cara Pesan</span>
+              </Link>
+
               <Link
                 href="/keranjang"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1 hover:text-[#1183BA] flex items-center justify-between"
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all ${
+                  pathname === '/keranjang'
+                    ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                }`}
               >
-                <span>Keranjang Belanja</span>
+                <span className="flex items-center gap-3">
+                  <ShoppingCart className="w-4 h-4" />
+                  <span>Keranjang Belanja</span>
+                </span>
                 {mounted && totalCount > 0 && (
                   <span className="px-2 py-0.5 text-[11px] font-bold bg-[#EF4444] text-white rounded-full">
                     {totalCount}
                   </span>
                 )}
               </Link>
+
               {mounted && isAuthenticated && user && (
                 <>
+                  <div className="my-1 border-t border-[#F1F5F9]" />
+
                   <Link
                     href="/pesanan"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-1 hover:text-[#1183BA]"
+                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                      pathname.startsWith('/pesanan')
+                        ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                        : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                    }`}
                   >
-                    Riwayat Pesanan
+                    <Package className="w-4 h-4" />
+                    <span>Riwayat Pesanan</span>
                   </Link>
+
                   <Link
                     href="/profil"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="py-1 hover:text-[#1183BA]"
+                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
+                      pathname.startsWith('/profil')
+                        ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                        : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
+                    }`}
                   >
-                    Profil Saya ({user.name})
+                    <User className="w-4 h-4" />
+                    <span>Profil Saya ({user.name})</span>
                   </Link>
+
+                  {isAdmin && (
+                    <Link
+                      href="/officemsga"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#1183BA] bg-[#E7F8FF]/70 font-semibold hover:bg-[#E7F8FF] transition-all"
+                    >
+                      <Shield className="w-4 h-4" />
+                      <span>Panel Admin</span>
+                    </Link>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
                       logout();
                     }}
-                    className="py-1 text-left text-red-600 hover:text-red-700"
+                    className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-red-600 hover:text-red-700 hover:bg-red-50 font-medium transition-all cursor-pointer"
                   >
-                    Keluar
+                    <LogOut className="w-4 h-4" />
+                    <span>Keluar</span>
                   </button>
                 </>
               )}
-              <a
-                href="#cara-pesan"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1 hover:text-[#1183BA]"
-              >
-                Cara Pesan
-              </a>
             </nav>
           </div>
         )}

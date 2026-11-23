@@ -30,12 +30,40 @@ export default function PengaturanTokoPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  const loadSettings = async () => {
+  useEffect(() => {
+    if (!authLoading && (!isAuthenticated || !isAdmin)) {
+      router.push('/officemsga/login');
+    }
+  }, [authLoading, isAuthenticated, isAdmin, router]);
+
+  useEffect(() => {
+    if (!isAuthenticated || !isAdmin) return;
+    let active = true;
+
+    storeHolidayService.getAdminSettings().then((response) => {
+      if (!active) return;
+      if (response.success && response.data) {
+        const data = response.data;
+        setSettings(data);
+        setIsHoliday(data.is_holiday);
+        setMessage(data.holiday_message || '');
+        setStart(data.holiday_start?.slice(0, 16) || '');
+        setEnd(data.holiday_end?.slice(0, 16) || '');
+      } else {
+        setError(response.error || 'Gagal memuat pengaturan toko.');
+      }
+      setLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [isAuthenticated, isAdmin]);
+
+  const handleRefresh = async () => {
     setLoading(true);
     setError('');
-
     const response = await storeHolidayService.getAdminSettings();
-
     if (response.success && response.data) {
       const data = response.data;
       setSettings(data);
@@ -46,21 +74,8 @@ export default function PengaturanTokoPage() {
     } else {
       setError(response.error || 'Gagal memuat pengaturan toko.');
     }
-
     setLoading(false);
   };
-
-  useEffect(() => {
-    if (!authLoading && (!isAuthenticated || !isAdmin)) {
-      router.push('/officemsga/login');
-    }
-  }, [authLoading, isAuthenticated, isAdmin, router]);
-
-  useEffect(() => {
-    if (isAuthenticated && isAdmin) {
-      void loadSettings();
-    }
-  }, [isAuthenticated, isAdmin]);
 
   const handleSave = async () => {
     setSaving(true);
@@ -229,7 +244,7 @@ export default function PengaturanTokoPage() {
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
-          onClick={() => void loadSettings()}
+          onClick={() => void handleRefresh()}
           disabled={saving}
           className="flex items-center gap-2 px-5 py-3 rounded-xl border border-[#CBD5E1] text-sm font-semibold text-[#334155] hover:bg-slate-50 disabled:opacity-50"
         >
