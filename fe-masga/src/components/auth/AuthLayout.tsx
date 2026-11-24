@@ -10,15 +10,19 @@ interface AuthLayoutProps {
 
 export default function AuthLayout({ children, isAdmin = false }: AuthLayoutProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#EAF4FF] via-[#F0F7FF] to-[#F8FAFC] flex flex-col justify-center items-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
+    <div className={`min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 lg:p-8 relative overflow-hidden ${isAdmin ? 'bg-[#F8FAFC]' : 'bg-gradient-to-b from-[#EAF4FF] via-[#F0F7FF] to-[#F8FAFC]'}`}>
       
       {/* Decorative Background Curved Shapes */}
-      <div className="absolute top-0 left-0 right-0 h-72 bg-gradient-to-b from-[#C5E8FF]/40 to-transparent pointer-events-none" />
-      <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#9ED9FF]/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#C5E8FF]/40 rounded-full blur-3xl pointer-events-none" />
+      {!isAdmin && (
+        <>
+          <div className="absolute top-0 left-0 right-0 h-72 bg-gradient-to-b from-[#C5E8FF]/40 to-transparent pointer-events-none" />
+          <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#9ED9FF]/30 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#C5E8FF]/40 rounded-full blur-3xl pointer-events-none" />
+        </>
+      )}
 
       {/* Main Container */}
-      <div className="relative z-10 w-full max-w-4xl flex items-center justify-center gap-10">
+      <div className={`relative z-10 w-full flex items-center justify-center gap-10 ${isAdmin ? 'max-w-md' : 'max-w-4xl'}`}>
         
         {/* Left Decorative Sticker Sheet (Desktop Only, for Buyer Auth) */}
         {!isAdmin && (
@@ -60,17 +64,17 @@ export default function AuthLayout({ children, isAdmin = false }: AuthLayoutProp
         )}
 
         {/* Center / Right Auth Card */}
-        <div className="w-full max-w-md bg-white rounded-[28px] sm:rounded-[32px] shadow-[0_16px_48px_rgba(22,119,255,0.1)] border border-[#E2E8F0] overflow-hidden relative">
+        <div className={`w-full max-w-md bg-white overflow-hidden relative ${isAdmin ? 'rounded-2xl border border-[#E2E8F0] shadow-sm' : 'rounded-[28px] sm:rounded-[32px] shadow-[0_16px_48px_rgba(22,119,255,0.1)] border border-[#E2E8F0]'}`}>
           {children}
         </div>
 
       </div>
 
       {/* Return to Catalog Footer Link */}
-      <div className="relative z-10 mt-6 text-center">
+      <div className={`relative z-10 text-center ${isAdmin ? 'mt-5' : 'mt-6'}`}>
         <Link
           href="/"
-          className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-white border border-[#E2E8F0] text-xs font-medium text-[#64748B] hover:text-[#1677FF] hover:border-[#9ED9FF] hover:bg-[#EAF4FF] shadow-sm transition-all"
+          className={`inline-flex items-center justify-center px-4 py-2 text-xs font-medium text-[#64748B] transition-colors hover:text-[#1677FF] ${isAdmin ? 'rounded-lg' : 'rounded-full bg-white border border-[#E2E8F0] hover:border-[#9ED9FF] hover:bg-[#EAF4FF] shadow-sm'}`}
         >
           Kembali ke Beranda Masga Print Store
         </Link>

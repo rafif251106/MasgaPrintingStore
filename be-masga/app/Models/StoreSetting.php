@@ -16,6 +16,21 @@ class StoreSetting extends Model
         'holiday_end',
         'auto_cancel_hours',
         'holiday_activated_count',
+        'email_new_order_enabled',
+        'email_payment_enabled',
+        'email_status_enabled',
+        'email_cancellation_enabled',
+        'store_name',
+        'store_address',
+        'origin_city',
+        'origin_province',
+        'origin_postal_code',
+        'origin_latitude',
+        'origin_longitude',
+        'admin_notification_email',
+        'enabled_couriers',
+        'enabled_payment_methods',
+        'enabled_payment_banks',
         'updated_at',
     ];
 
@@ -26,6 +41,13 @@ class StoreSetting extends Model
         'auto_cancel_hours' => 'integer',
         'holiday_activated_count' => 'integer',
         'updated_at' => 'datetime',
+        'email_new_order_enabled' => 'boolean',
+        'email_payment_enabled' => 'boolean',
+        'email_status_enabled' => 'boolean',
+        'email_cancellation_enabled' => 'boolean',
+        'enabled_couriers' => 'array',
+        'enabled_payment_methods' => 'array',
+        'enabled_payment_banks' => 'array',
     ];
 
     /**

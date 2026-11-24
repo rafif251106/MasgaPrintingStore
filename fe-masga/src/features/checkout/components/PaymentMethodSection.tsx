@@ -10,6 +10,8 @@ interface PaymentMethodSectionProps {
   amount: number;
   onSelectMethod: (method: PaymentMethod) => void;
   onSelectBank: (bank: PaymentBank) => void;
+  enabledMethods?: string[];
+  enabledBanks?: string[];
 }
 
 const VA_BANKS: { code: PaymentBank; name: string; shortName: string; description: string }[] = [
@@ -33,6 +35,8 @@ export const PaymentMethodSection: React.FC<PaymentMethodSectionProps> = ({
   amount,
   onSelectMethod,
   onSelectBank,
+  enabledMethods,
+  enabledBanks,
 }) => (
   <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
     <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
@@ -47,7 +51,7 @@ export const PaymentMethodSection: React.FC<PaymentMethodSectionProps> = ({
     </div>
 
     <div className="space-y-3">
-      <button
+      {(!enabledMethods || enabledMethods.includes('qris')) && <button
         type="button"
         aria-pressed={method === 'qris'}
         onClick={() => onSelectMethod('qris')}
@@ -72,9 +76,9 @@ export const PaymentMethodSection: React.FC<PaymentMethodSectionProps> = ({
             <Check className="h-3 w-3" />
           </span>
         </div>
-      </button>
+      </button>}
 
-      <div className={`rounded-xl border transition ${method === 'va' ? 'border-indigo-600 bg-indigo-50/30 ring-1 ring-indigo-600' : 'border-slate-200'}`}>
+      {(!enabledMethods || enabledMethods.includes('va')) && <div className={`rounded-xl border transition ${method === 'va' ? 'border-indigo-600 bg-indigo-50/30 ring-1 ring-indigo-600' : 'border-slate-200'}`}>
         <button
           type="button"
           aria-pressed={method === 'va'}
@@ -101,7 +105,7 @@ export const PaymentMethodSection: React.FC<PaymentMethodSectionProps> = ({
           <div className="space-y-2 border-t border-slate-200/80 px-4 pb-4 pt-3">
             <p className="text-xs font-semibold text-slate-700">Pilih bank</p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {VA_BANKS.map((item) => {
+              {VA_BANKS.filter((item) => !enabledBanks || enabledBanks.includes(item.code)).map((item) => {
                 const selected = bank === item.code;
                 return (
                   <button
@@ -129,7 +133,7 @@ export const PaymentMethodSection: React.FC<PaymentMethodSectionProps> = ({
             </div>
           </div>
         )}
-      </div>
+      </div>}
     </div>
 
     <div className="mt-4 flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">

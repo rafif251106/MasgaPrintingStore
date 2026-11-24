@@ -45,6 +45,10 @@ interface ProductPhotoItem {
 interface VariantFormItem {
   id?: number;
   size_label: string;
+  option1_name?: string;
+  option1_value?: string;
+  option2_name?: string;
+  option2_value?: string;
   width_mm: number;
   height_mm: number;
   weight_gram: number;
@@ -56,6 +60,7 @@ interface VariantFormItem {
 
 const DEFAULT_VARIANT: VariantFormItem = {
   size_label: '5 x 5 cm',
+  option1_name: '', option1_value: '', option2_name: '', option2_value: '',
   width_mm: 50,
   height_mm: 50,
   weight_gram: 2,
@@ -153,6 +158,8 @@ export default function ProductFormModal({
             ? editingProduct.variants.map((v: AdminProductVariant) => ({
                 id: v.id,
                 size_label: v.size_label,
+                option1_name: v.option1_name || '', option1_value: v.option1_value || '',
+                option2_name: v.option2_name || '', option2_value: v.option2_value || '',
                 width_mm: v.width_mm,
                 height_mm: v.height_mm,
                 weight_gram: v.weight_gram,
@@ -336,7 +343,8 @@ export default function ProductFormModal({
     setVariants((prev) => [
       ...prev,
       {
-        size_label: `Varian Ukuran #${prev.length + 1}`,
+        size_label: `SKU #${prev.length + 1}`,
+        option1_name: '', option1_value: '', option2_name: '', option2_value: '',
         width_mm: 50,
         height_mm: 50,
         weight_gram: 2,
@@ -350,7 +358,7 @@ export default function ProductFormModal({
 
   const handleRemoveVariant = (index: number) => {
     if (variants.length <= 1) {
-      alert('Produk wajib memiliki minimal satu varian ukuran!');
+      alert('Produk wajib memiliki minimal satu opsi produk.');
       return;
     }
     setVariants((prev) => prev.filter((_, i) => i !== index));
@@ -398,7 +406,7 @@ export default function ProductFormModal({
     }
 
     if (variants.length === 0) {
-      setServerErrorMsg('Produk wajib memiliki minimal satu varian ukuran.');
+      setServerErrorMsg('Produk wajib memiliki minimal satu opsi produk.');
       isValid = false;
     }
 
@@ -450,6 +458,10 @@ export default function ProductFormModal({
       variants: variants.map((v) => ({
         ...(isEdit && v.id ? { id: v.id } : {}),
         size_label: v.size_label.trim(),
+        option1_name: v.option1_name?.trim() || null,
+        option1_value: v.option1_value?.trim() || null,
+        option2_name: v.option2_name?.trim() || null,
+        option2_value: v.option2_value?.trim() || null,
         width_mm: Number(v.width_mm),
         height_mm: Number(v.height_mm),
         weight_gram: Number(v.weight_gram),
@@ -519,20 +531,17 @@ export default function ProductFormModal({
         }
       }}
     >
-      <div className="relative w-full max-w-3xl my-6 bg-white rounded-3xl shadow-2xl border border-[#E2E8F0] overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="relative my-2 sm:my-6 flex max-h-[96dvh] sm:max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E2E8F0] bg-white shadow-2xl">
         
         {/* Header Modal */}
-        <div className="px-6 py-4 sm:py-5 border-b border-[#E2E8F0] flex items-center justify-between bg-gradient-to-r from-white to-[#F8FAFC]">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#EAF4FF] text-[#1677FF] flex items-center justify-center border border-[#C5E8FF] shrink-0">
-              <Layers className="w-5 h-5" />
-            </div>
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight">
-                {isEdit ? 'Ubah Informasi Produk' : 'Tambah Produk Stiker Baru'}
+              <h3 className="text-base font-semibold text-[#0F172A]">
+                {isEdit ? 'Edit produk' : 'Tambah produk'}
               </h3>
-              <p className="text-[11px] sm:text-xs text-[#64748B]">
-                Kelola nama, kategori, foto produk, harga varian, dan stok bahan cetak
+              <p className="mt-0.5 text-xs text-[#64748B]">
+                Atur detail, foto, opsi, harga, dan stok.
               </p>
             </div>
           </div>
@@ -540,7 +549,7 @@ export default function ProductFormModal({
           <button
             type="button"
             onClick={handleAttemptClose}
-            className="w-9 h-9 flex items-center justify-center text-[#64748B] hover:text-[#0F172A] rounded-xl hover:bg-[#F1F5F9] active:scale-95 transition-all cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A] focus-visible:outline-2 focus-visible:outline-[#1677FF]"
             title="Tutup formulir"
             aria-label="Tutup"
           >
@@ -553,7 +562,7 @@ export default function ProductFormModal({
           id="product-form"
           onSubmit={handleSubmit}
           noValidate
-          className="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1"
+          className="flex-1 space-y-5 overflow-y-auto p-4 sm:p-5"
         >
           {serverErrorMsg && (
             <div className="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-600 text-xs flex items-start gap-2.5">
@@ -811,26 +820,26 @@ export default function ProductFormModal({
             </div>
           </div>
 
-          {/* Section 3: Varian Ukuran, Harga & Stok */}
+          {/* Section 3: Opsi Produk, Harga & Stok */}
           <div className="space-y-3 pt-4 border-t border-[#F1F5F9]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h4 className="text-xs font-bold text-[#1677FF] uppercase tracking-wider flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5" />
-                  Pilihan Varian Ukuran &amp; Stok
+                  Opsi Produk &amp; Stok
                 </h4>
                 <p className="text-[11px] text-[#64748B]">
-                  Minimal 1 varian. Tentukan harga jual, harga modal, dan kuantitas stok bahan cetak.
+                  Nama opsi bebas: ukuran, bahan, warna, finishing, atau kombinasi. Harga dan stok diatur per opsi.
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={handleAddVariant}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#EAF4FF] text-[#1677FF] hover:bg-[#C5E8FF] active:scale-95 text-xs font-bold transition-all cursor-pointer border border-[#C5E8FF]"
+                className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-[#CBD5E1] px-3 text-xs font-medium text-[#334155] transition-colors hover:bg-[#F8FAFC]"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Tambah Varian Ukuran</span>
+                <span>Tambah opsi</span>
               </button>
             </div>
 
@@ -851,7 +860,7 @@ export default function ProductFormModal({
                         <span className="w-5 h-5 rounded-full bg-white border border-[#CBD5E1] text-[10px] font-black flex items-center justify-center text-[#1677FF]">
                           {idx + 1}
                         </span>
-                        <span>Varian {idx + 1}</span>
+                        <span>SKU {idx + 1}</span>
                       </span>
 
                       {variants.length > 1 && (
@@ -868,17 +877,21 @@ export default function ProductFormModal({
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div className="col-span-2 space-y-1"><label className="text-[11px] font-bold text-[#64748B]">Opsi 1 · nama</label><input value={v.option1_name || ''} onChange={(e) => handleVariantChange(idx, 'option1_name', e.target.value)} placeholder="Contoh: Ukuran" className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs" /></div>
+                      <div className="col-span-2 space-y-1"><label className="text-[11px] font-bold text-[#64748B]">Opsi 1 · nilai</label><input value={v.option1_value || ''} onChange={(e) => handleVariantChange(idx, 'option1_value', e.target.value)} placeholder="Contoh: A4" className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs" /></div>
+                      <div className="col-span-2 space-y-1"><label className="text-[11px] font-bold text-[#64748B]">Opsi 2 · nama (opsional)</label><input value={v.option2_name || ''} onChange={(e) => handleVariantChange(idx, 'option2_name', e.target.value)} placeholder="Contoh: Laminasi" className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs" /></div>
+                      <div className="col-span-2 space-y-1"><label className="text-[11px] font-bold text-[#64748B]">Opsi 2 · nilai</label><input value={v.option2_value || ''} onChange={(e) => handleVariantChange(idx, 'option2_value', e.target.value)} placeholder="Contoh: Glossy" className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs" /></div>
                       
                       {/* Label Ukuran */}
                       <div className="col-span-2 space-y-1">
                         <label className="text-[11px] font-bold text-[#64748B]">
-                          Label Ukuran <span className="text-red-500">*</span>
+                          Label varian internal <span className="text-red-500">*</span>
                         </label>
                         <input
                           type="text"
                           value={v.size_label}
                           onChange={(e) => handleVariantChange(idx, 'size_label', e.target.value)}
-                          placeholder="Contoh: 5 x 5 cm / A6"
+                          placeholder="Contoh: 5 × 5 cm · Laminasi glossy"
                           className={`w-full px-3 py-1.5 text-xs rounded-lg border bg-white text-[#0F172A] focus:outline-hidden ${
                             vErr.size_label
                               ? 'border-red-400 bg-red-50/20'
@@ -893,11 +906,11 @@ export default function ProductFormModal({
                       </div>
 
                       {/* Dimensi mm (Lebar x Tinggi) */}
-                      <div className="space-y-1">
+                      <div className="col-span-2 sm:col-span-1 space-y-1">
                         <label className="text-[11px] font-bold text-[#64748B]">
                           Dimensi (P x L mm)
                         </label>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1.5">
                           <input
                             type="number"
                             min={1}
@@ -919,7 +932,7 @@ export default function ProductFormModal({
                       </div>
 
                       {/* Jumlah Stok */}
-                      <div className="space-y-1">
+                      <div className="col-span-1 space-y-1">
                         <label className="text-[11px] font-bold text-[#64748B]">
                           Jumlah Stok <span className="text-red-500">*</span>
                         </label>
@@ -942,7 +955,7 @@ export default function ProductFormModal({
                       </div>
 
                       {/* Harga Jual */}
-                      <div className="space-y-1">
+                      <div className="col-span-1 space-y-1">
                         <label className="text-[11px] font-bold text-[#64748B]">
                           Harga Jual (Rp) <span className="text-red-500">*</span>
                         </label>
@@ -966,7 +979,7 @@ export default function ProductFormModal({
                       </div>
 
                       {/* Harga Modal / Pokok */}
-                      <div className="space-y-1">
+                      <div className="col-span-2 sm:col-span-1 space-y-1">
                         <label className="text-[11px] font-bold text-[#64748B]">
                           Harga Modal (Rp)
                         </label>
@@ -981,7 +994,7 @@ export default function ProductFormModal({
                       </div>
 
                       {/* Kalkulasi Margin Keuntungan */}
-                      <div className="col-span-2 flex items-center justify-between px-3.5 py-1.5 rounded-lg bg-white border border-[#E2E8F0] text-xs">
+                      <div className="col-span-2 sm:col-span-4 flex items-center justify-between px-3.5 py-1.5 rounded-lg bg-white border border-[#E2E8F0] text-xs">
                         <span className="text-[#64748B] font-medium">Margin Untung:</span>
                         <span
                           className={`font-black ${
@@ -1002,7 +1015,7 @@ export default function ProductFormModal({
         </form>
 
         {/* Modal Footer Actions */}
-        <div className="px-6 py-4 border-t border-[#E2E8F0] bg-white flex items-center justify-end gap-3 shrink-0">
+        <div className="px-4 py-3 sm:px-6 sm:py-4 border-t border-[#E2E8F0] bg-white flex flex-col-reverse sm:flex-row items-stretch sm:items-center sm:justify-end gap-2.5 sm:gap-3 shrink-0">
           <Button
             type="button"
             variant="secondary"
@@ -1010,6 +1023,7 @@ export default function ProductFormModal({
             pill
             onClick={handleAttemptClose}
             disabled={submitting}
+            className="w-full sm:w-auto justify-center"
           >
             Batal
           </Button>
@@ -1023,7 +1037,7 @@ export default function ProductFormModal({
             pill
             isLoading={submitting}
             leftIcon={isEdit ? <Save className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-            className="shadow-[0_6px_20px_rgba(22,119,255,0.35)] px-6 whitespace-nowrap font-bold"
+            className="w-full sm:w-auto justify-center shadow-[0_6px_20px_rgba(22,119,255,0.35)] px-6 whitespace-nowrap font-bold"
           >
             {submitting ? 'Menyimpan Data...' : isEdit ? 'Simpan Perubahan' : 'Tambahkan Produk'}
           </Button>

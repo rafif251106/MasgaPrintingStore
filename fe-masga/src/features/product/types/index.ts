@@ -7,6 +7,10 @@ import { ProductCategory } from '@/types/product';
 export interface ProductVariant {
   id: number;
   size_label: string;      // Contoh: '3 x 3 cm', '4 x 4 cm', '5 x 5 cm', 'A3+ Sheet'
+  option1_name?: string | null;
+  option1_value?: string | null;
+  option2_name?: string | null;
+  option2_value?: string | null;
   width_mm: number;        // Lebar dalam milimeter
   height_mm: number;       // Tinggi dalam milimeter
   weight_gram: number;     // Berat untuk kalkulasi ongkir otomatis
@@ -115,7 +119,7 @@ export interface ProductConfigState {
  * Action Dispatcher / Handler pada ProductConfigContext
  */
 export interface ProductConfigActions {
-  setSelectedVariant: (variant: ProductVariant) => void;
+  setSelectedVariant: (variant: ProductVariant | null) => void;
   setDesignType: (type: DesignType) => void;
   setSelectedTemplate: (template: DesignTemplate) => void;
   setUploadedFile: (fileState: UploadedFileState | null) => void;

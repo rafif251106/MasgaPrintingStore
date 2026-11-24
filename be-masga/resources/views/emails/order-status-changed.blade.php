@@ -1,0 +1,2 @@
+<!doctype html>
+<html lang="id"><body style="font-family:Arial,sans-serif;color:#172033;line-height:1.6"><h2>Pesanan diperbarui</h2><p>Halo {{ $order->user?->name ?? 'Pelanggan' }},</p><p>Status pesanan <strong>{{ $order->order_number }}</strong> sekarang <strong>{{ $statusLabel }}</strong>.</p>@if($order->shipment?->tracking_number)<p>Nomor resi: <strong>{{ $order->shipment->tracking_number }}</strong></p>@endif<p>Terima kasih,<br>{{ config('app.name', 'Masga Printing') }}</p></body></html>

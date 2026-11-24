@@ -185,7 +185,7 @@ export default function PeringatanStokPage() {
   }
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl">
+    <main className="mx-auto w-full max-w-7xl space-y-5 p-4 sm:p-6 lg:p-8">
       {/* Toast Notification */}
       {feedback && (
         <div
@@ -205,21 +205,14 @@ export default function PeringatanStokPage() {
       )}
 
       {/* 1. Header Banner */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-xl p-4 sm:p-5 border border-[#E2E8F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-bold">
-              Rule-Based Inventory
-            </span>
-            <span className="text-xs text-[#64748B]">Sistem Peringatan Stok Otomatis</span>
-          </div>
-          <h1 className="text-2xl font-bold text-[#0F172A] flex items-center gap-2">
-            <AlertTriangle className="w-6 h-6 text-amber-500" />
+          <h1 className="text-xl font-semibold tracking-tight text-[#0F172A] flex items-center gap-2 sm:text-2xl">
+            <AlertTriangle className="w-5 h-5 text-amber-500" />
             <span>Peringatan Stok Menipis</span>
           </h1>
-          <p className="text-xs text-[#64748B] mt-1 max-w-2xl leading-relaxed">
-            Pantau varian produk stiker yang stoknya berada di bawah ambang batas minimum.
-            Lakukan restok cepat langsung sebelum stok fisik bahan habis dan pesanan pembeli terhambat.
+          <p className="text-sm text-[#64748B] mt-1 max-w-2xl">
+            Tinjau stok di bawah batas minimum dan catat jumlah restok.
           </p>
         </div>
 
@@ -231,7 +224,7 @@ export default function PeringatanStokPage() {
             onClick={handleRefresh}
             disabled={isRefreshing}
             leftIcon={<RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />}
-            className="rounded-full text-xs font-bold"
+            className="rounded-lg text-xs font-medium"
           >
             Segarkan
           </Button>
@@ -242,7 +235,7 @@ export default function PeringatanStokPage() {
               variant="primary"
               size="sm"
               leftIcon={<Package className="w-3.5 h-3.5" />}
-              className="rounded-full text-xs font-bold bg-[#1677FF] hover:bg-[#0F6AF0] text-white shadow-sm shadow-[#1677FF]/20"
+              className="rounded-lg text-xs font-medium"
             >
               Kelola Semua Produk
             </Button>
@@ -276,12 +269,12 @@ export default function PeringatanStokPage() {
 
       {/* 4. Pagination (if applicable) */}
       {meta && meta.last_page > 1 && (
-        <div className="flex items-center justify-between bg-white px-6 py-4 rounded-2xl border border-[#E2E8F0] text-xs text-[#64748B]">
+        <div className="flex flex-col gap-3 bg-white px-4 py-4 rounded-xl border border-[#E2E8F0] text-xs text-[#64748B] sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <span>
             Menampilkan {meta.from ?? 1} - {meta.to ?? alerts.length} dari total {meta.total} peringatan
           </span>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-2 sm:justify-start">
             <Button
               type="button"
               variant="outline"
@@ -316,7 +309,7 @@ export default function PeringatanStokPage() {
         alertItem={activeAlertForRestock}
         onConfirmRestock={handleConfirmRestock}
       />
-    </div>
+    </main>
   );
 }
 

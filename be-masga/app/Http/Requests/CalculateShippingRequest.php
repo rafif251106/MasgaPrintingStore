@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use App\Models\StoreSetting;
 
 class CalculateShippingRequest extends FormRequest
 {
@@ -13,6 +15,7 @@ class CalculateShippingRequest extends FormRequest
 
     public function rules(): array
     {
+        $settings = StoreSetting::query()->first();
         return [
             'origin_city' => ['required', 'string', 'max:80'],
             'origin_postal_code' => ['required', 'string', 'max:10',
@@ -21,8 +24,7 @@ class CalculateShippingRequest extends FormRequest
             'destination_postal_code' => ['required', 'string', 'max:10',
                 'regex:/^[0-9]{5}$/'],
             'weight_gram' => ['required', 'integer', 'min:1', 'max:50000'],
-            'courier' => ['required', 'string', 'max:50',
-                'in:jne,pos,anteraja,sicepat,jnt'],
+            'courier' => ['required', 'string', 'max:50', Rule::in($settings?->enabled_couriers ?: ['jne','pos','anteraja','sicepat','jnt'])],
             'service' => ['required', 'string', 'max:50'],
         ];
     }

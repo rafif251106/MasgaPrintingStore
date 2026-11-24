@@ -14,7 +14,7 @@ class VerifyEmailRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'token' => ['required', 'string', 'size:64'],
+            'token' => ['required', 'string', 'size:6', 'regex:/^[0-9]{6}$/'],
         ];
     }
 
@@ -22,7 +22,7 @@ class VerifyEmailRequest extends FormRequest
     {
         return [
             'token.required' => 'Token verifikasi wajib diisi.',
-            'token.size'     => 'Token verifikasi tidak valid.',
+            'token.size'     => 'Kode verifikasi harus terdiri dari 6 angka.',
         ];
     }
 }

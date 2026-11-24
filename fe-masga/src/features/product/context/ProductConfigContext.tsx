@@ -69,8 +69,7 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
 
   // 2. Kalkulasi Reaktif Real-Time
   const unitPrice = useMemo(() => {
-    const base = selectedVariant ? selectedVariant.price : product.price_min || 0;
-    return base;
+    return selectedVariant ? selectedVariant.price : 0;
   }, [selectedVariant, product.price_min]);
 
   const totalPrice = useMemo(() => {
@@ -84,7 +83,7 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
   const isInStock = stockRemaining > 0;
 
   // 3. Action Handlers
-  const setSelectedVariant = useCallback((variant: ProductVariant) => {
+  const setSelectedVariant = useCallback((variant: ProductVariant | null) => {
     setSelectedVariantState(variant);
     setValidationErrors((prev) => {
       const next = { ...prev };

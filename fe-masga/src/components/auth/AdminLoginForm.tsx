@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import TextInput from '@/components/ui/TextInput';
 import PasswordInput from '@/components/ui/PasswordInput';
 import Button from '@/components/ui/Button';
-import { Shield, Mail, AlertCircle, CheckCircle2, Lock } from 'lucide-react';
+import { Shield, Mail, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export default function AdminLoginForm() {
   const router = useRouter();
@@ -83,55 +83,43 @@ export default function AdminLoginForm() {
 
   return (
     <div className="relative">
-      
-      {/* Decorative Blue Top Wave Banner on Card Header (matching Image 1 Mockup 3) */}
-      <div className="h-28 bg-gradient-to-r from-[#1677FF] via-[#22A6FF] to-[#1677FF] relative overflow-hidden flex items-center justify-center">
-        <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/20 rounded-full blur-xl pointer-events-none" />
-        <div className="absolute -bottom-8 -left-8 w-28 h-28 bg-[#0B57CC]/30 rounded-full blur-lg pointer-events-none" />
-
-        {/* Shield Icon with Padlock in Center */}
-        <div className="relative z-10 w-16 h-16 rounded-2xl bg-white shadow-xl flex items-center justify-center text-[#1677FF] border-2 border-white translate-y-4">
-          <div className="relative">
-            <Shield className="w-8 h-8 fill-[#1677FF]/10 text-[#1677FF]" />
-            <Lock className="w-4 h-4 text-[#1677FF] absolute inset-0 m-auto" />
+      <div className="p-6 sm:p-8 space-y-6">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-md bg-[#EFF6FF] px-2.5 py-1 text-xs font-medium text-[#1D4ED8]">
+            <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+            Admin Masga
           </div>
-        </div>
-      </div>
-
-      <div className="p-6 sm:p-8 pt-8 space-y-4">
-        
-        {/* Title & Subtitle */}
-        <div className="text-center">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
-            Masuk ke Panel Admin
+          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#0F172A]">
+            Masuk ke panel admin
           </h2>
-          <p className="text-xs text-[#64748B] mt-1 max-w-xs mx-auto">
-            Kelola toko dan pesanan Masga Print Store
+          <p className="mt-1 text-sm text-[#64748B]">
+            Kelola toko dan pesanan Masga Print Store.
           </p>
         </div>
 
         {/* Alerts */}
         {serverError && (
-          <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs flex items-start gap-2">
+          <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{serverError}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-3 rounded-xl bg-blue-50 border border-[#9ED9FF] text-[#1677FF] text-xs flex items-start gap-2 font-medium">
+          <div role="status" className="flex items-start gap-2 rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-700">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-3.5">
+        <form onSubmit={handleSubmit} className="space-y-4">
           
           {/* Email Admin */}
           <TextInput
+            label="Email"
             type="email"
-            placeholder="Email Admin"
+            placeholder="nama@contoh.com"
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
@@ -144,7 +132,8 @@ export default function AdminLoginForm() {
 
           {/* Password */}
           <PasswordInput
-            placeholder="Password"
+            label="Password"
+            placeholder="Masukkan password"
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);
@@ -154,8 +143,7 @@ export default function AdminLoginForm() {
             autoComplete="current-password"
           />
 
-          {/* Checkbox Ingat Saya & Quick Demo Admin */}
-          <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center justify-between pt-0.5">
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -163,16 +151,16 @@ export default function AdminLoginForm() {
                 onChange={(e) => setRememberMe(e.target.checked)}
                 className="w-4 h-4 rounded border-[#CBD5E1] text-[#1677FF] focus:ring-[#1677FF]"
               />
-              <span className="text-xs text-[#64748B]">Ingat saya</span>
+              <span className="text-sm text-[#475569]">Ingat saya</span>
             </label>
 
             <button
               type="button"
               onClick={fillDefaultAdmin}
-              className="text-[11px] text-[#1677FF] hover:underline"
+              className="text-xs font-medium text-[#475569] underline-offset-4 hover:text-[#1677FF] hover:underline"
               title="Isi kredensial default admin seeder"
             >
-              Isi Default Admin
+              Isi akun demo
             </button>
           </div>
 
@@ -182,18 +170,16 @@ export default function AdminLoginForm() {
             variant="primary"
             size="md"
             fullWidth
-            pill
+            pill={false}
             isLoading={isLoading}
-            className="mt-2"
+            className="mt-1 py-3"
           >
             Masuk sebagai Admin
           </Button>
         </form>
 
-        {/* Footer Note "Akses khusus pengelola toko" */}
-        <div className="pt-4 border-t border-[#F1F5F9] flex items-center justify-center gap-1.5 text-xs text-[#64748B]">
-          <Shield className="w-3.5 h-3.5 text-[#1677FF]" />
-          <span>Akses khusus pengelola toko</span>
+        <div className="border-t border-[#E2E8F0] pt-4 text-xs text-[#64748B]">
+          Akses khusus pengelola toko.
         </div>
 
       </div>

@@ -1,0 +1,2 @@
+<!doctype html>
+<html lang="id"><body style="font-family:Arial,sans-serif;color:#172033;line-height:1.6"><h2>Verifikasi email</h2><p>Halo {{ $customerName }},</p><p>Masukkan kode berikut untuk memverifikasi alamat email akun Anda:</p><p style="font-size:28px;font-weight:700;letter-spacing:8px">{{ $code }}</p><p>Kode berlaku selama 10 menit. Jika Anda tidak meminta kode ini, abaikan email ini.</p><p>Masga Printing</p></body></html>

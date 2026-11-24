@@ -14,6 +14,8 @@ interface ProfileSettingsProps {
   onSave: (input: ProfileInput) => Promise<void>;
   onUploadPhoto: (photo: File) => Promise<void>;
   onDeletePhoto: () => Promise<void>;
+  onRequestVerification: () => Promise<boolean>;
+  onVerifyEmail: (code: string) => Promise<boolean>;
 }
 
 const inputClassName = 'w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#1677FF] focus:ring-4 focus:ring-blue-100 sm:rounded-xl sm:px-3.5 sm:py-2.5 sm:text-sm';
@@ -41,10 +43,29 @@ export default function ProfileSettings({
   onSave,
   onUploadPhoto,
   onDeletePhoto,
+  onRequestVerification,
+  onVerifyEmail,
 }: ProfileSettingsProps) {
   const [name, setName] = useState(profile.name);
   const [phone, setPhone] = useState(profile.phone ?? '');
   const [errors, setErrors] = useState<ProfileFieldErrors>({});
+  const [verificationCode, setVerificationCode] = useState('');
+  const [sendingCode, setSendingCode] = useState(false);
+  const [verifyingCode, setVerifyingCode] = useState(false);
+  const [codeSent, setCodeSent] = useState(false);
+
+  const requestCode = async () => {
+    setSendingCode(true);
+    if (await onRequestVerification()) setCodeSent(true);
+    setSendingCode(false);
+  };
+
+  const verifyCode = async () => {
+    if (!/^\d{6}$/.test(verificationCode)) return;
+    setVerifyingCode(true);
+    if (await onVerifyEmail(verificationCode)) { setCodeSent(false); setVerificationCode(''); }
+    setVerifyingCode(false);
+  };
 
   const handlePhotoChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const photo = event.currentTarget.files?.[0];
@@ -225,7 +246,7 @@ export default function ProfileSettings({
 
           <div className="flex flex-col gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-5">
             <p className="flex items-center gap-1.5 text-[10px] text-slate-500 sm:text-xs">
-              <Check aria-hidden="true" className="h-3.5 w-3.5 text-emerald-600 sm:h-4 sm:w-4" />
+              {profile.email_verified ? <Check aria-hidden="true" className="h-3.5 w-3.5 text-emerald-600 sm:h-4 sm:w-4" /> : <Mail aria-hidden="true" className="h-3.5 w-3.5 text-amber-600 sm:h-4 sm:w-4" />}
               {profile.email_verified ? 'Email telah terverifikasi' : 'Email belum terverifikasi'}
             </p>
             <button
@@ -241,6 +262,7 @@ export default function ProfileSettings({
               {saving ? 'Menyimpan...' : 'Simpan profil'}
             </button>
           </div>
+          {!profile.email_verified && <div className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-3 sm:p-4"><p className="text-xs leading-5 text-amber-900">Verifikasi memakai kode 6 digit yang dikirim ke <strong>{profile.email}</strong>. Kode berlaku 10 menit.</p><div className="flex flex-col gap-2 sm:flex-row"><button type="button" onClick={() => void requestCode()} disabled={sendingCode} className="min-h-10 rounded-lg border border-amber-300 bg-white px-3 text-xs font-semibold text-amber-900 disabled:opacity-50">{sendingCode ? 'Mengirim kode…' : codeSent ? 'Kirim ulang kode' : 'Kirim kode verifikasi'}</button>{codeSent && <div className="flex min-w-0 flex-1 gap-2"><input aria-label="Kode verifikasi email 6 digit" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={verificationCode} onChange={(event) => setVerificationCode(event.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="000000" className="min-w-0 w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm tracking-[0.3em]" /><button type="button" onClick={() => void verifyCode()} disabled={verifyingCode || verificationCode.length !== 6} className="shrink-0 rounded-lg bg-[#1677FF] px-3 text-xs font-semibold text-white disabled:opacity-50">{verifyingCode ? 'Memeriksa…' : 'Verifikasi'}</button></div>}</div></div>}
         </form>
       </div>
     </section>

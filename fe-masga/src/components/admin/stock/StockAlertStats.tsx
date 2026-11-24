@@ -19,9 +19,9 @@ export default function StockAlertStats({
   const readCount = alerts.filter((a) => a.is_read).length;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {/* 1. Belum Dibaca (Perlu Tindakan) */}
-      <div className="bg-white p-5 rounded-3xl border border-[#E2E8F0] shadow-2xs space-y-2 hover:shadow-sm transition">
+      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E2E8F0] space-y-2">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-[#64748B]">Perlu Tindakan Restok</span>
           <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
@@ -33,7 +33,7 @@ export default function StockAlertStats({
       </div>
 
       {/* 2. Stok Kritis (0 pcs) */}
-      <div className="bg-white p-5 rounded-3xl border border-[#E2E8F0] shadow-2xs space-y-2 hover:shadow-sm transition">
+      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E2E8F0] space-y-2">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-[#64748B]">Stok Habis Total (0)</span>
           <div className="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
@@ -45,7 +45,7 @@ export default function StockAlertStats({
       </div>
 
       {/* 3. Stok Menipis (<= Ambang Batas) */}
-      <div className="bg-white p-5 rounded-3xl border border-[#E2E8F0] shadow-2xs space-y-2 hover:shadow-sm transition">
+      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E2E8F0] space-y-2">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-[#64748B]">Di Bawah Ambang Batas</span>
           <div className="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
@@ -57,7 +57,7 @@ export default function StockAlertStats({
       </div>
 
       {/* 4. Sudah Ditangani / Dibaca */}
-      <div className="bg-white p-5 rounded-3xl border border-[#E2E8F0] shadow-2xs space-y-2 hover:shadow-sm transition">
+      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E2E8F0] space-y-2">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-[#64748B]">Riwayat Tertangani</span>
           <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">

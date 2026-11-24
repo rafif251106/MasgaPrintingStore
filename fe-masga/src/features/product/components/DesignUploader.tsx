@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import {
   AlertCircle,
@@ -90,11 +90,7 @@ export default function DesignUploader({
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   const [dialogPreviewUrl, setDialogPreviewUrl] = useState<string | null>(null);
   const [sourceAspectRatio, setSourceAspectRatio] = useState(1);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const dragRef = useRef<{ pointerId: number; x: number; y: number; positionX: number; positionY: number } | null>(null);
 
   const acceptLocalFile = useCallback((file: UploadedFileState) => {

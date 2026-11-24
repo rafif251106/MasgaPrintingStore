@@ -15,6 +15,8 @@ class UpdateProductVariantRequest extends FormRequest
     {
         return [
             'size_label' => ['sometimes', 'required', 'string', 'max:50'],
+            'option1_name' => ['nullable', 'string', 'max:50'], 'option1_value' => ['nullable', 'string', 'max:80'],
+            'option2_name' => ['nullable', 'string', 'max:50'], 'option2_value' => ['nullable', 'string', 'max:80'],
             'width_mm' => ['sometimes', 'required', 'integer', 'min:1', 'max:100000'],
             'height_mm' => ['sometimes', 'required', 'integer', 'min:1', 'max:100000'],
             'weight_gram' => ['sometimes', 'required', 'integer', 'min:1', 'max:1000000'],

@@ -13,6 +13,21 @@ use Illuminate\Http\Request;
 
 class DiscountRuleController extends Controller
 {
+    /** GET /api/admin/discount-rules */
+    public function all(): JsonResponse
+    {
+        $rules = DiscountRule::query()
+            ->with('product:id,name')
+            ->orderByDesc('id')
+            ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Daftar aturan diskon berhasil diambil.',
+            'data' => $rules->map(fn (DiscountRule $rule) => $this->formatRule($rule))->values(),
+        ]);
+    }
+
     /**
      * GET /api/admin/products/{productId}/discount-rules
      * Menampilkan semua aturan diskon milik suatu produk.

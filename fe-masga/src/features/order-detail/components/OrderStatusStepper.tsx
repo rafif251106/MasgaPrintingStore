@@ -33,7 +33,7 @@ const STEPS: StepItem[] = [
   },
   {
     id: 'dibayar',
-    title: 'Pembayaran Diterima',
+    title: 'Sudah dibayar',
     description: 'Pesanan siap diproses percetakan',
     icon: CreditCard,
   },

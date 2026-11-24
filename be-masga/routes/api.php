@@ -40,6 +40,7 @@ Route::get('products/{id}', [ProductController::class, 'show'])->whereNumber('id
 // Status Toko Publik (Fitur Toko Libur PPL-14)
 Route::get('store/status', [\App\Http\Controllers\StoreHolidayController::class, 'status']);
 Route::get('store-settings/holiday', [\App\Http\Controllers\StoreHolidayController::class, 'status']);
+Route::get('store/checkout-config', [\App\Http\Controllers\Admin\StoreConfigurationController::class, 'publicCheckout']);
 
 /*
 |--------------------------------------------------------------------------
@@ -225,6 +226,7 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     */
     Route::get('products/{productId}/discount-rules', [DiscountRuleController::class, 'index'])->whereNumber('productId');
     Route::post('products/{productId}/discount-rules', [DiscountRuleController::class, 'store'])->whereNumber('productId');
+    Route::get('discount-rules', [DiscountRuleController::class, 'all']);
     Route::get('discount-rules/{id}', [DiscountRuleController::class, 'show'])->whereNumber('id');
     Route::put('discount-rules/{id}', [DiscountRuleController::class, 'update'])->whereNumber('id');
     Route::patch('discount-rules/{id}', [DiscountRuleController::class, 'update'])->whereNumber('id');
@@ -251,11 +253,14 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::get('orders', [\App\Http\Controllers\Admin\OrderController::class, 'index']);
     Route::get('orders/auto-cancel-stats', [\App\Http\Controllers\Admin\OrderController::class, 'autoCancelStats']);
     Route::post('orders/cancel-expired', [\App\Http\Controllers\Admin\OrderController::class, 'cancelExpired']);
+    Route::post('orders/{id}/email', [\App\Http\Controllers\Admin\NotificationController::class, 'sendCustomerEmail'])->whereNumber('id');
     Route::get('orders/{id}', [\App\Http\Controllers\Admin\OrderController::class, 'show'])->whereNumber('id');
     Route::patch('orders/{id}/status', [\App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->whereNumber('id');
     Route::post('orders/{id}/cancel', [\App\Http\Controllers\Admin\OrderController::class, 'cancel'])->whereNumber('id');
     Route::get('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'getAutoCancelSetting']);
     Route::put('store-settings/auto-cancel', [\App\Http\Controllers\Admin\OrderController::class, 'updateAutoCancelSetting']);
+    Route::get('store-settings/configuration', [\App\Http\Controllers\Admin\StoreConfigurationController::class, 'show']);
+    Route::put('store-settings/configuration', [\App\Http\Controllers\Admin\StoreConfigurationController::class, 'update']);
 
     /*
     |------------------------------------------------------------------
