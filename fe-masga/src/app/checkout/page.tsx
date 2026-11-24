@@ -24,6 +24,7 @@ import { PaymentMethodSection } from '@/features/checkout/components/PaymentMeth
 import { CheckoutItemsReview } from '@/features/checkout/components/CheckoutItemsReview';
 import { CheckoutSummaryCard } from '@/features/checkout/components/CheckoutSummaryCard';
 import { OrderSuccessModal } from '@/features/checkout/components/OrderSuccessModal';
+import { request } from '@/services/apiClient';
 
 const ORIGIN_CITY = 'Bandung';
 const ORIGIN_POSTAL_CODE = '40135';
@@ -121,6 +122,7 @@ function CheckoutContent() {
 
   // Shipping & Courier State
   const [selectedCourier, setSelectedCourier] = useState<ShippingCourier>('jne');
+  const [checkoutConfig, setCheckoutConfig] = useState<{ origin_city: string; origin_postal_code: string; store_address?: string | null; enabled_couriers: string[]; enabled_payment_methods: string[]; enabled_payment_banks: string[] }>({ origin_city: ORIGIN_CITY, origin_postal_code: ORIGIN_POSTAL_CODE, store_address: null, enabled_couriers: ['jne','pos','anteraja','sicepat','jnt'], enabled_payment_methods: ['qris','va'], enabled_payment_banks: ['bca','bni','mandiri','bri'] });
   const [selectedService, setSelectedService] = useState<string>('REG');
   const [calculationResult, setCalculationResult] = useState<ShippingCalculationResult | null>(null);
   const [isCalculatingShipping, setIsCalculatingShipping] = useState<boolean>(false);
@@ -137,6 +139,19 @@ function CheckoutContent() {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [orderResult, setOrderResult] = useState<CheckoutOrderResult | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void request<{ data: typeof checkoutConfig }>('/store/checkout-config').then((response) => {
+      if (!active || !response.success || !response.data?.data) return;
+      const config = response.data.data;
+      setCheckoutConfig(config);
+      if (config.enabled_couriers.length) setSelectedCourier(config.enabled_couriers[0] as ShippingCourier);
+      if (config.enabled_payment_methods.length) setPaymentMethod(config.enabled_payment_methods[0] as PaymentMethod);
+      if (config.enabled_payment_banks.length) setPaymentBank(config.enabled_payment_banks[0] as PaymentBank);
+    });
+    return () => { active = false; };
+  }, []);
 
   // Debounce ref for shipping calculation
   const calcTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -222,8 +237,8 @@ function CheckoutContent() {
 
     const res = await checkoutService.calculateShippingCost(
       {
-        origin_city: ORIGIN_CITY,
-        origin_postal_code: ORIGIN_POSTAL_CODE,
+        origin_city: checkoutConfig.origin_city,
+        origin_postal_code: checkoutConfig.origin_postal_code,
         destination_city: city.trim(),
         destination_postal_code: postal_code.trim(),
         weight_gram: safeWeight,
@@ -427,6 +442,8 @@ function CheckoutContent() {
               calculationResult={currentCalculation}
               isCalculating={isCalculatingShipping}
               error={shippingError}
+              enabledCouriers={checkoutConfig.enabled_couriers}
+              originLabel={`${checkoutConfig.store_address ? `${checkoutConfig.store_address}, ` : ''}${checkoutConfig.origin_city} (${checkoutConfig.origin_postal_code})`}
             />
 
             {/* 3. Catatan Pesanan Khusus Percetakan (PPL-08A) */}
@@ -446,6 +463,8 @@ function CheckoutContent() {
               amount={checkoutSubtotal + shippingCost}
               onSelectMethod={setPaymentMethod}
               onSelectBank={setPaymentBank}
+              enabledMethods={checkoutConfig.enabled_payment_methods}
+              enabledBanks={checkoutConfig.enabled_payment_banks}
             />
           </div>
 

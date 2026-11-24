@@ -4,7 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Notification;
+use App\Models\Order;
+use App\Mail\CustomerMessageMail;
+use App\Jobs\SendOrderEmailJob;
 use App\Services\OrderNotificationService;
+use Illuminate\Support\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -184,5 +188,55 @@ class NotificationController extends Controller
             'message' => 'Email notifikasi berhasil dimasukkan kembali ke antrean pengiriman.',
             'data'    => $notification->fresh(),
         ]);
+    }
+
+    /** POST /api/admin/orders/{id}/email */
+    public function sendCustomerEmail(Request $request, int $id): JsonResponse
+    {
+        $validated = $request->validate([
+            'subject' => ['required', 'string', 'max:120'],
+            'message' => ['required', 'string', 'max:5000'],
+        ]);
+
+        $order = Order::with('user')->find($id);
+        if (! $order || ! $order->user || ! $order->user->email) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Pelanggan untuk pesanan ini tidak ditemukan.',
+            ], 404);
+        }
+
+        $subject = preg_replace('/[\r\n]+/', ' ', trim($validated['subject'])) ?? '';
+        $message = trim($validated['message']);
+        if ($subject === '' || $message === '') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Subjek dan isi email wajib diisi.',
+            ], 422);
+        }
+
+        $notification = Notification::create([
+            'user_id' => $order->user_id,
+            'order_id' => $order->id,
+            'type' => 'order_status',
+            'channel' => 'email',
+            'title' => '[Pesan Admin] ' . $subject,
+            'message' => $message,
+            'status' => 'pending',
+            'is_read' => false,
+            'created_at' => Carbon::now(),
+        ]);
+
+        SendOrderEmailJob::dispatch(
+            recipientEmail: $order->user->email,
+            mailable: new CustomerMessageMail($subject, $message, $order->user->name, $order->order_number),
+            notificationId: $notification->id,
+        );
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Email pelanggan masuk ke antrean pengiriman.',
+            'data' => $notification->load(['user:id,name,email', 'order:id,order_number,status']),
+        ], 202);
     }
 }

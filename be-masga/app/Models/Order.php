@@ -14,6 +14,7 @@ class Order extends Model
         'order_number', 'user_id', 'status', 'is_processed', 'note',
         'subtotal', 'discount_total', 'shipping_cost', 'grand_total',
         'cancelled_by', 'cancellation_reason', 'expires_at', 'paid_at', 'shipped_at', 'completed_at', 'cancelled_at',
+        'inventory_deducted',
     ];
 
     protected $casts = [
@@ -22,6 +23,7 @@ class Order extends Model
         'shipping_cost' => 'decimal:2',
         'grand_total' => 'decimal:2',
         'is_processed' => 'boolean',
+        'inventory_deducted' => 'boolean',
         'expires_at' => 'datetime',
         'paid_at' => 'datetime',
         'shipped_at' => 'datetime',

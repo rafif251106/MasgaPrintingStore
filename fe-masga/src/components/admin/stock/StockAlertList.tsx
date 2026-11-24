@@ -61,9 +61,9 @@ export default function StockAlertList({
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-[#E2E8F0] shadow-sm overflow-hidden">
+    <div className="bg-white rounded-xl border border-[#E2E8F0] overflow-hidden">
       {/* 1. Header Toolbar & Filters */}
-      <div className="p-5 sm:p-6 border-b border-[#E2E8F0] bg-white flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 border-b border-[#E2E8F0] bg-white flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -72,20 +72,20 @@ export default function StockAlertList({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Cari nama produk stiker..."
-            className="w-full pl-10 pr-4 py-2.5 text-xs rounded-full border border-[#E2E8F0] focus:border-[#1677FF] focus:ring-2 focus:ring-[#1677FF]/15 outline-hidden transition bg-[#F8FAFC]"
+            className="w-full rounded-lg border border-[#CBD5E1] bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#1677FF] focus:ring-2 focus:ring-[#1677FF]/15"
           />
         </div>
 
         {/* Filter Pills & Actions */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Status Tabs */}
-          <div className="bg-[#F1F5F9] p-1 rounded-full flex items-center text-xs font-semibold text-[#64748B]">
+          <div className="flex items-center gap-1 rounded-lg border border-[#E2E8F0] p-1 text-xs font-medium text-[#64748B]">
             <button
               type="button"
               onClick={() => onStatusFilterChange('all')}
-              className={`px-3 py-1.5 rounded-full transition ${
+              className={`rounded-md px-2.5 py-1.5 transition ${
                 statusFilter === 'all'
-                  ? 'bg-white text-[#1677FF] font-bold shadow-2xs'
+                  ? 'bg-[#EFF6FF] text-[#1D4ED8]'
                   : 'hover:text-[#0F172A]'
               }`}
             >
@@ -94,9 +94,9 @@ export default function StockAlertList({
             <button
               type="button"
               onClick={() => onStatusFilterChange('unread')}
-              className={`px-3 py-1.5 rounded-full transition ${
+              className={`rounded-md px-2.5 py-1.5 transition ${
                 statusFilter === 'unread'
-                  ? 'bg-white text-[#1677FF] font-bold shadow-2xs'
+                  ? 'bg-[#EFF6FF] text-[#1D4ED8]'
                   : 'hover:text-[#0F172A]'
               }`}
             >
@@ -105,9 +105,9 @@ export default function StockAlertList({
             <button
               type="button"
               onClick={() => onStatusFilterChange('read')}
-              className={`px-3 py-1.5 rounded-full transition ${
+              className={`rounded-md px-2.5 py-1.5 transition ${
                 statusFilter === 'read'
-                  ? 'bg-white text-[#1677FF] font-bold shadow-2xs'
+                  ? 'bg-[#EFF6FF] text-[#1D4ED8]'
                   : 'hover:text-[#0F172A]'
               }`}
             >
@@ -122,6 +122,7 @@ export default function StockAlertList({
               variant="outline"
               size="sm"
               onClick={onMarkAllRead}
+              pill={false}
               disabled={markingAll}
               leftIcon={
                 markingAll ? (
@@ -130,7 +131,7 @@ export default function StockAlertList({
                   <CheckCheck className="w-3.5 h-3.5 text-[#1677FF]" />
                 )
               }
-              className="rounded-full text-xs font-bold text-[#1677FF] hover:bg-[#EAF4FF] border-[#C5E8FF]"
+              className="rounded-lg text-xs font-medium"
             >
               Tandai Semua Selesai
             </Button>
@@ -155,7 +156,7 @@ export default function StockAlertList({
             Stok Bahan Cetak Aman
           </h3>
           <p className="text-xs text-[#64748B] leading-relaxed">
-            Tidak ada produk yang berada di bawah ambang batas stok saat ini. Sistem akan otomatis memunculkan peringatan ketika pesanan masuk mengurangi stok bahan hingga batas minimum.
+            Stok produk saat ini berada di atas batas minimum.
           </p>
         </div>
       ) : (

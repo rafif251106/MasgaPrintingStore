@@ -4,17 +4,25 @@ namespace App\Services;
 
 use App\Jobs\SendOrderEmailJob;
 use App\Mail\AdminNewOrderMail;
+use App\Mail\CustomerMessageMail;
 use App\Mail\OrderCancelledMail;
 use App\Mail\OrderCreatedMail;
+use App\Mail\OrderStatusChangedMail;
 use App\Mail\PaymentConfirmedMail;
 use App\Models\Notification;
 use App\Models\Order;
+use App\Models\StoreSetting;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 
 class OrderNotificationService
 {
+    private function emailEnabled(string $column): bool
+    {
+        $setting = StoreSetting::query()->first();
+        return $setting === null || (bool) $setting->{$column};
+    }
     /**
      * Kirim notifikasi email dan in-app saat pesanan berhasil dibuat (Checkout).
      */
@@ -40,6 +48,10 @@ class OrderNotificationService
             'created_at' => Carbon::now(),
         ]);
 
+        if (! $this->emailEnabled('email_new_order_enabled')) {
+            return;
+        }
+
         // 2. Notifikasi Email untuk Pembeli (Asynchronous Queue Job)
         $buyerEmailNotif = Notification::create([
             'user_id'    => $order->user_id,
@@ -60,7 +72,7 @@ class OrderNotificationService
         );
 
         // 3. Notifikasi Email untuk Admin Toko Percetakan
-        $adminEmail = config('admin.email', 'admin@masgaprinting.test');
+        $adminEmail = StoreSetting::query()->value('admin_notification_email') ?: config('admin.email', 'admin@masgaprinting.test');
         $adminUser = User::where('role', 'penjual')->where('email', $adminEmail)->first()
             ?? User::where('role', 'penjual')->first();
         if ($adminUser) {
@@ -109,6 +121,11 @@ class OrderNotificationService
             'created_at' => Carbon::now(),
         ]);
 
+        if (! $this->emailEnabled('email_payment_enabled')) {
+            $this->sendIncomingOrderToSellers($order);
+            return;
+        }
+
         // 2. Email Notification (Async Queue)
         $emailNotif = Notification::create([
             'user_id'    => $order->user_id,
@@ -124,7 +141,7 @@ class OrderNotificationService
 
         SendOrderEmailJob::dispatch(
             recipientEmail: $order->user->email,
-            mailable: new PaymentConfirmedMail($order),
+            mailable: new OrderStatusChangedMail($order, $newStatus),
             notificationId: $emailNotif->id
         );
 
@@ -191,6 +208,10 @@ class OrderNotificationService
             'created_at' => Carbon::now(),
         ]);
 
+        if (! $this->emailEnabled('email_cancellation_enabled')) {
+            return;
+        }
+
         // 2. Email Notification (Async Queue)
         $emailNotif = Notification::create([
             'user_id'    => $order->user_id,
@@ -252,6 +273,10 @@ class OrderNotificationService
             'created_at' => Carbon::now(),
         ]);
 
+        if (! $this->emailEnabled('email_status_enabled')) {
+            return;
+        }
+
         // 2. Notifikasi Email untuk Pembeli (Asynchronous Queue Job)
         $emailNotif = Notification::create([
             'user_id'    => $order->user_id,
@@ -288,11 +313,22 @@ class OrderNotificationService
             return false;
         }
 
-        $mailable = match ($notification->type) {
-            'new_order'    => new OrderCreatedMail($order),
-            'order_status' => $order->status === 'paid' ? new PaymentConfirmedMail($order) : new OrderCancelledMail($order),
-            default        => new OrderCreatedMail($order),
-        };
+        $mailable = str_starts_with($notification->title, '[Pesan Admin] ')
+            ? new CustomerMessageMail(
+                subjectLine: substr($notification->title, strlen('[Pesan Admin] ')),
+                messageBody: $notification->message,
+                customerName: $user->name,
+                orderNumber: $order->order_number,
+            )
+            : match ($notification->type) {
+                'new_order'    => new OrderCreatedMail($order),
+                'order_status' => match ($order->status) {
+                    'paid' => new PaymentConfirmedMail($order),
+                    'batal' => new OrderCancelledMail($order),
+                    default => new OrderStatusChangedMail($order, $order->status),
+                },
+                default        => new OrderCreatedMail($order),
+            };
 
         $notification->update(['status' => 'pending']);
 

@@ -53,22 +53,23 @@ export default function RestockModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-[#E2E8F0] overflow-hidden">
+      <div className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-[#F8FAFC]">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3.5 sm:px-5">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
               <Package className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#0F172A]">Restok Cepat Produk</h3>
-              <p className="text-xs text-[#64748B]">Perbarui stok fisik varian bahan cetak</p>
+              <h3 className="text-base font-semibold text-[#0F172A]">Tambah stok</h3>
+              <p className="text-xs text-[#64748B]">{alertItem.product_name} · {alertItem.size_label}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             disabled={submitting}
+            aria-label="Tutup dialog restok"
             className="p-1.5 text-[#64748B] hover:text-[#0F172A] rounded-lg hover:bg-slate-200 transition"
           >
             <X className="w-5 h-5" />
@@ -76,14 +77,11 @@ export default function RestockModal({
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4 p-4 sm:p-5">
           {/* Product & Variant Highlight */}
           <div className="p-4 rounded-2xl bg-[#F0F7FF] border border-[#C5E8FF] space-y-2">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[11px] font-semibold text-[#1677FF] uppercase tracking-wider block">
-                  Produk Stiker
-                </span>
                 <h4 className="text-sm font-black text-[#0F172A] mt-0.5">
                   {alertItem.product_name}
                 </h4>
@@ -169,7 +167,8 @@ export default function RestockModal({
               size="md"
               onClick={onClose}
               disabled={submitting}
-              className="rounded-xl text-xs font-semibold"
+            pill={false}
+              className="rounded-lg text-xs font-medium"
             >
               Batal
             </Button>
@@ -179,7 +178,8 @@ export default function RestockModal({
               size="md"
               disabled={submitting}
               leftIcon={submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-              className="rounded-xl text-xs font-bold bg-[#1677FF] hover:bg-[#0F6AF0] text-white shadow-md shadow-[#1677FF]/20"
+              pill={false}
+              className="rounded-lg text-xs font-medium shadow-none"
             >
               {submitting ? 'Menyimpan...' : 'Konfirmasi Restok'}
             </Button>

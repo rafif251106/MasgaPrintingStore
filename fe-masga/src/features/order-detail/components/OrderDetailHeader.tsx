@@ -41,7 +41,7 @@ export const STATUS_CONFIG: Record<
     badgeBorder: 'border-amber-200',
   },
   paid: {
-    label: 'Dibayar',
+    label: 'Sudah dibayar',
     icon: Package,
     badgeBg: 'bg-blue-50',
     badgeText: 'text-[#1677FF]',

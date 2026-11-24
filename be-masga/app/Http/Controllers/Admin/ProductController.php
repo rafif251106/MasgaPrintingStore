@@ -901,6 +901,7 @@ class ProductController extends Controller
     {
         $attributes = Arr::only($payload, [
             'size_label',
+            'option1_name', 'option1_value', 'option2_name', 'option2_value',
             'width_mm',
             'height_mm',
             'weight_gram',

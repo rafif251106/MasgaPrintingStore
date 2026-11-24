@@ -12,7 +12,6 @@ import {
   BarChart3,
   ExternalLink,
   LogOut,
-  Shield,
   Menu,
   X,
   Store,
@@ -22,6 +21,8 @@ import {
   Check,
   LoaderCircle,
   CalendarDays,
+  Tag,
+  Mail,
 } from 'lucide-react';
 import { incomingOrderNotificationService, type IncomingOrderNotification } from '@/services/incomingOrderNotificationService';
 
@@ -29,43 +30,37 @@ interface NavItem {
   name: string;
   href: string;
   icon: React.ElementType;
-  badge?: string;
-  isUpcoming?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
   {
-    name: 'Ringkasan Toko',
+    name: 'Ringkasan',
     href: '/officemsga',
     icon: LayoutDashboard,
   },
   {
-    name: 'Kelola Produk',
+    name: 'Produk',
     href: '/officemsga/produk',
     icon: Package,
   },
   {
-    name: 'Pengaturan Toko',
+    name: 'Pengaturan toko',
     href: '/officemsga/pengaturan-toko',
     icon: CalendarDays,
   },
   {
-    name: 'Peringatan Stok',
+    name: 'Stok menipis',
     href: '/officemsga/peringatan-stok',
     icon: AlertTriangle,
   },
   {
-    name: 'Pesanan Masuk',
+    name: 'Pesanan',
     href: '/officemsga/pesanan',
     icon: ShoppingBag,
   },
-  {
-    name: 'Laporan Penjualan',
-    href: '/officemsga/laporan',
-    icon: BarChart3,
-    badge: 'Segera Hadir',
-    isUpcoming: true,
-  },
+  { name: 'Diskon otomatis', href: '/officemsga/diskon', icon: Tag },
+  { name: 'Email pelanggan', href: '/officemsga/email', icon: Mail },
+  { name: 'Laporan', href: '/officemsga/laporan', icon: BarChart3 },
 ];
 
 export default function AdminSidebar() {
@@ -172,7 +167,7 @@ export default function AdminSidebar() {
       {/* ========================================================= */}
       {/* 1. MOBILE TOP APP BAR (Sticky, clean & touch-friendly)    */}
       {/* ========================================================= */}
-      <div className="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 py-2.5 flex items-center justify-between shadow-2xs">
+      <div className="lg:hidden sticky top-0 z-40 h-14 bg-white border-b border-[#E2E8F0] px-4 flex items-center justify-between">
         
         {/* Burger Button & Logo */}
         <div className="flex items-center gap-3">
@@ -180,7 +175,7 @@ export default function AdminSidebar() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="w-11 h-11 flex items-center justify-center rounded-2xl bg-[#F8FAFC] active:bg-[#EAF4FF] active:scale-95 border border-[#E2E8F0] text-[#0F172A] hover:text-[#1677FF] hover:border-[#9ED9FF] transition-all cursor-pointer shadow-2xs"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#334155] hover:bg-[#F1F5F9] focus-visible:outline-2 focus-visible:outline-[#1677FF]"
             aria-label="Buka navigasi menu admin"
             title="Buka menu"
           >
@@ -189,31 +184,15 @@ export default function AdminSidebar() {
 
           {/* Logo Brand & Label */}
           <div className="flex items-center gap-2">
-            <Logo size="sm" clickable={false} />
-            <div className="flex flex-col">
-              <span className="text-xs font-bold text-[#0F172A] leading-tight">Masga Admin</span>
-              <span className="text-[10px] text-[#64748B]">Panel Pengelola</span>
-            </div>
+            <Logo size="sm" showText={false} clickable={false} />
+            <span className="text-xs font-bold text-[#0F172A] tracking-tight">Admin Panel</span>
           </div>
         </div>
 
-        {/* Right Status Badge & Logout Shortcut */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Aktif</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="w-10 h-10 flex items-center justify-center rounded-xl text-red-600 bg-red-50 hover:bg-red-100 active:scale-95 transition-all cursor-pointer"
-            title="Keluar dari akun admin"
-            aria-label="Keluar"
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
-        </div>
+        <button type="button" onClick={toggleIncomingNotifications} className="relative flex h-9 w-9 items-center justify-center rounded-lg text-[#334155] hover:bg-[#F1F5F9]" aria-label="Notifikasi pesanan">
+          <Bell className="h-5 w-5" />
+          {unreadIncomingCount > 0 && <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-red-500" />}
+        </button>
 
       </div>
 
@@ -232,17 +211,17 @@ export default function AdminSidebar() {
       {/* 3. SIDEBAR CONTAINER (Desktop Fixed & Mobile Slide-in)   */}
       {/* ========================================================= */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-72 sm:w-80 lg:w-64 bg-white border-r border-[#E2E8F0] flex flex-col transition-transform duration-300 ease-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-[min(18rem,calc(100vw-2rem))] lg:w-64 bg-white border-r border-[#E2E8F0] flex flex-col transition-transform duration-300 ease-out lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:shadow-none'
         }`}
       >
         {/* Top Brand Header */}
-        <div className="p-5 border-b border-[#F1F5F9] flex items-center justify-between bg-gradient-to-r from-white to-[#F8FAFC]">
-          <div>
-            <Logo size="md" clickable={false} />
-            <div className="inline-flex items-center gap-1.5 mt-2 px-2 py-0.5 rounded-full bg-[#EAF4FF] text-[10px] font-bold text-[#1677FF] border border-[#C5E8FF]">
-              <Shield className="w-3 h-3" />
-              <span>Panel Pengelola Toko</span>
+        <div className="p-4 border-b border-[#E2E8F0] flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <Logo size="md" showText={false} clickable={false} />
+            <div className="flex flex-col">
+              <span className="text-xs font-black text-[#0F172A] leading-tight">Masga Printing</span>
+              <span className="text-[10px] font-bold text-[#1677FF] uppercase tracking-wider">Admin Panel</span>
             </div>
           </div>
 
@@ -259,51 +238,32 @@ export default function AdminSidebar() {
 
         {/* Navigation Items (Touch-Friendly Padding & Feedback) */}
         <div className="p-3.5 sm:p-4 flex-1 overflow-y-auto space-y-1.5">
-          <p className="px-3.5 py-2 text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">
-            Menu Utama
+          <p className="px-3 py-2 text-[11px] font-medium text-[#94A3B8]">
+            Toko
           </p>
 
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = isActiveRoute(item.href);
 
-            if (item.isUpcoming) {
-              return (
-                <div
-                  key={item.href}
-                  className="flex items-center justify-between px-4 py-3 sm:py-2.5 rounded-2xl text-xs font-medium text-[#94A3B8] opacity-75 cursor-not-allowed select-none"
-                  title="Fitur ini akan segera hadir dalam pembaruan berikutnya"
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{item.name}</span>
-                  </div>
-                  {item.badge && (
-                    <span className="text-[9px] font-bold bg-[#F1F5F9] text-[#64748B] px-2 py-0.5 rounded-full">
-                      {item.badge}
-                    </span>
-                  )}
-                </div>
-              );
-            }
-
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center justify-between px-4 py-3 sm:py-2.5 rounded-2xl text-xs font-bold transition-all duration-200 active:scale-[0.98] ${
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   active
-                    ? 'bg-gradient-to-r from-[#1677FF] to-[#2589FF] text-white shadow-[0_4px_16px_rgba(22,119,255,0.3)] ring-1 ring-white/20'
-                    : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]/80'
+                    ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                    : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#64748B]'}`} />
-                  <span className="text-xs tracking-tight">{item.name}</span>
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#1D4ED8]' : 'text-[#64748B]'}`} />
+                  <span>{item.name}</span>
                 </div>
                 {active ? (
-                  <span className="w-2 h-2 rounded-full bg-white shadow-xs shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] shrink-0" />
                 ) : (
                   <ChevronRight className="w-3.5 h-3.5 opacity-40 shrink-0" />
                 )}
@@ -399,8 +359,8 @@ export default function AdminSidebar() {
 
           {/* Shortcut Toko Publik */}
           <div className="pt-4 mt-4 border-t border-[#F1F5F9] space-y-1">
-            <p className="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">
-              Toko Publik
+          <p className="px-3 py-1.5 text-[11px] font-medium text-[#94A3B8]">
+              Tautan
             </p>
             <Link
               href="/"
@@ -427,9 +387,7 @@ export default function AdminSidebar() {
               <p className="text-xs font-bold text-[#0F172A] truncate">
                 {user?.name || 'Admin Penjual'}
               </p>
-              <p className="text-[11px] text-[#64748B] truncate">
-                {user?.email || 'admin@masgaprinting.test'}
-              </p>
+              {user?.email && <p className="truncate text-[11px] text-[#64748B]">{user.email}</p>}
             </div>
           </div>
 

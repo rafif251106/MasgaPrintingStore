@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Validation\Rule;
+use App\Models\StoreSetting;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCheckoutRequest extends FormRequest
@@ -14,17 +15,16 @@ class StoreCheckoutRequest extends FormRequest
 
     public function rules(): array
     {
+        $settings = StoreSetting::query()->first();
         return [
             'address_id' => ['required', 'integer', Rule::exists('addresses', 'id')->where('user_id', $this->user()->id)],
             'item_ids' => ['sometimes', 'nullable', 'array'],
             'item_ids.*' => ['integer'],
-            'courier' => ['required', 'string', 'max:50',
-                'in:jne,pos,anteraja,sicepat,jnt'],
+            'courier' => ['required', 'string', 'max:50', Rule::in($settings?->enabled_couriers ?: ['jne','pos','anteraja','sicepat','jnt'])],
             'service' => ['required', 'string', 'max:50'],
             'note' => ['sometimes', 'nullable', 'string', 'max:500'],
-            'payment_method' => ['required', 'string', 'in:qris,va'],
-            'payment_bank' => ['sometimes', 'nullable', 'string', 'max:20',
-                'in:bca,bni,mandiri,bri'],
+            'payment_method' => ['required', 'string', Rule::in($settings?->enabled_payment_methods ?: ['qris','va'])],
+            'payment_bank' => ['sometimes', 'nullable', 'string', 'max:20', Rule::in($settings?->enabled_payment_banks ?: ['bca','bni','mandiri','bri'])],
         ];
     }
 

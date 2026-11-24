@@ -121,6 +121,7 @@ class OrderController extends Controller
         $validated = $request->validate([
             'status' => ['required', 'string', 'in:dikemas,dikirim,selesai'],
             'note' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'tracking_number' => ['required_if:status,dikirim', 'nullable', 'string', 'max:100'],
         ]);
 
         $allowedTransitions = [
@@ -142,6 +143,13 @@ class OrderController extends Controller
 
             if ($validated['status'] === 'dikirim') {
                 $changes['shipped_at'] = $now;
+                $shipment = $order->shipment()->lockForUpdate()->first();
+                if (! $shipment) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'tracking_number' => 'Data pengiriman pesanan belum tersedia.',
+                    ]);
+                }
+                $shipment->update(['tracking_number' => trim($validated['tracking_number'])]);
             } elseif ($validated['status'] === 'selesai') {
                 $changes['completed_at'] = $now;
             }

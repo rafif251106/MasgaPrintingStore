@@ -159,6 +159,29 @@ class OrderCancellationService
                 'created_at' => $now,
             ]);
 
+            if ($lockedOrder->inventory_deducted) {
+                $reservedItems = DB::table('order_items')
+                    ->where('order_id', $lockedOrder->id)
+                    ->select('variant_id')
+                    ->selectRaw('SUM(quantity) AS quantity')
+                    ->groupBy('variant_id')
+                    ->get();
+
+                foreach ($reservedItems as $reservedItem) {
+                    $variant = DB::table('product_variants')
+                        ->where('id', $reservedItem->variant_id)
+                        ->lockForUpdate()
+                        ->first();
+                    if ($variant) {
+                        DB::table('product_variants')
+                            ->where('id', $reservedItem->variant_id)
+                            ->increment('stock', (int) $reservedItem->quantity);
+                    }
+                }
+
+                $lockedOrder->update(['inventory_deducted' => false]);
+            }
+
             // Revert kuota penggunaan diskon / promo yang sebelumnya dipotong
             $this->discountService->revertUsage($lockedOrder->id);
 

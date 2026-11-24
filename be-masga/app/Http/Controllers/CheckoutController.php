@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\OrderStatusLog;
 use App\Models\Payment;
+use App\Models\ProductVariant;
 use App\Models\Shipment;
 use App\Models\StoreSetting;
 use App\Services\DiscountService;
@@ -18,6 +19,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
@@ -107,8 +109,9 @@ class CheckoutController extends Controller
 
         // Tarif dihitung ulang di server dari berat aktual keranjang. Jangan
         // memakai nilai shipping_cost kiriman browser karena dapat diubah user.
+        $storeSettings = StoreSetting::query()->first();
         $shippingQuote = $this->attemptRajaOngkir([
-            'origin_city' => 'Bandung',
+            'origin_city' => $storeSettings?->origin_city ?: 'Bandung',
             'destination_city' => $validated['city'],
             'weight_gram' => max(1, $totalWeight),
             'courier' => $validated['courier'],
@@ -157,10 +160,21 @@ class CheckoutController extends Controller
                 'shipping_cost' => $shippingCost,
                 'grand_total' => $grandTotal,
                 'expires_at' => $expiresAt,
+                'inventory_deducted' => true,
             ]);
 
             foreach ($cartCalculation['items'] as $itemData) {
-                $variant = $cartItems->firstWhere('id', $itemData['id'])->variant;
+                $cartItem = $cartItems->firstWhere('id', $itemData['id']);
+                $variant = $cartItem?->variant;
+                $lockedVariant = $variant ? ProductVariant::query()->whereKey($variant->id)->lockForUpdate()->first() : null;
+                $lockedVariant?->loadMissing('product');
+                if (! $lockedVariant || ! $lockedVariant->is_active || ! $lockedVariant->product?->is_active || (int) $lockedVariant->stock < (int) $itemData['quantity']) {
+                    throw ValidationException::withMessages([
+                        'stock' => ['Stok salah satu varian tidak mencukupi. Perbarui keranjang sebelum melanjutkan.'],
+                    ]);
+                }
+                $lockedVariant->decrement('stock', (int) $itemData['quantity']);
+                $variant = $lockedVariant;
                 $pricing = $itemData['pricing'];
                 OrderItem::create([
                     'order_id' => $order->id,
@@ -537,6 +551,9 @@ class CheckoutController extends Controller
     public function shippingCost(CalculateShippingRequest $request): JsonResponse
     {
         $validated = $request->validated();
+        $storeSettings = StoreSetting::query()->first();
+        $validated['origin_city'] = $storeSettings?->origin_city ?: 'Bandung';
+        $validated['origin_postal_code'] = $storeSettings?->origin_postal_code ?: '40135';
 
         $rajaResult = $this->calculateViaRajaOngkir($validated);
 

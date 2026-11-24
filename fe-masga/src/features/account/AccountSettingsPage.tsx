@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BookOpen, UserRound } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import type { Profile } from '@/services/profileService';
+import { profileService, type Profile } from '@/services/profileService';
 import AccountSkeleton from './components/AccountSkeleton';
 import AddressManager from './components/AddressManager';
 import ProfileSettings from './components/ProfileSettings';
@@ -84,6 +84,29 @@ export default function AccountSettingsPage() {
     } finally {
       setSavingProfile(false);
     }
+  };
+
+  const handleRequestVerification = async (): Promise<boolean> => {
+    if (!token) return false;
+    const response = await profileService.sendVerificationCode(token);
+    if (!response.success) {
+      showToast('error', response.error || 'Kode verifikasi gagal dikirim.');
+      return false;
+    }
+    showToast('success', 'Kode verifikasi telah dikirim ke email Anda.');
+    return true;
+  };
+
+  const handleVerifyEmail = async (code: string): Promise<boolean> => {
+    if (!token) return false;
+    const response = await profileService.verifyEmailCode(token, code);
+    if (!response.success) {
+      showToast('error', response.error || 'Kode verifikasi tidak valid atau kedaluwarsa.');
+      return false;
+    }
+    setProfile((current) => current ? { ...current, email_verified: true } : current);
+    showToast('success', 'Email berhasil diverifikasi.');
+    return true;
   };
 
   const handleUploadPhoto = async (photo: File) => {
@@ -252,6 +275,8 @@ export default function AccountSettingsPage() {
                 onSave={handleSaveProfile}
                 onUploadPhoto={handleUploadPhoto}
                 onDeletePhoto={handleDeletePhoto}
+                onRequestVerification={handleRequestVerification}
+                onVerifyEmail={handleVerifyEmail}
               />
             ) : (
               <AddressManager

@@ -31,25 +31,11 @@ import Button from '@/components/ui/Button';
 function ProductDetailInner() {
   const { product, selectedVariant, quantity, designType, isInStock, isAddingToCart, handleAddToCart } =
     useProductConfig();
-  const activePrices = product.variants.filter((variant) => variant.is_active).map((variant) => variant.price);
-  const prices = activePrices.length ? activePrices : product.variants.map((variant) => variant.price);
-  const priceMin = prices.length ? Math.min(...prices) : product.price_min || 0;
-  const priceMax = prices.length ? Math.max(...prices) : product.price_max || priceMin;
-  const displayPrice = selectedVariant
-    ? formatRupiah(selectedVariant.price)
-    : priceMin === priceMax
-      ? formatRupiah(priceMin)
-      : `${formatRupiah(priceMin)} – ${formatRupiah(priceMax)}`;
+  const displayPrice = selectedVariant ? formatRupiah(selectedVariant.price) : 'Pilih opsi produk';
 
-  const calculatedUnitPrice = selectedVariant
-    ? Number(selectedVariant.price)
-    : priceMin;
+  const calculatedUnitPrice = selectedVariant ? Number(selectedVariant.price) : 0;
   const calculatedTotalPrice = calculatedUnitPrice * (quantity || 1);
-  const displayTotalPrice = selectedVariant
-    ? formatRupiah(calculatedTotalPrice)
-    : priceMin === priceMax
-      ? formatRupiah(priceMin * (quantity || 1))
-      : `${formatRupiah(priceMin * (quantity || 1))} – ${formatRupiah(priceMax * (quantity || 1))}`;
+  const displayTotalPrice = selectedVariant ? formatRupiah(calculatedTotalPrice) : 'Pilih opsi produk';
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-3 pb-32 pt-4 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8 lg:pb-8">

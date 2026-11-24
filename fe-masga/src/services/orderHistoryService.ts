@@ -121,13 +121,14 @@ export const orderHistoryService = {
     orderId: number,
     status: 'dikemas' | 'dikirim' | 'selesai',
     token: string,
-    note?: string
+    note?: string,
+    trackingNumber?: string
   ): Promise<ApiResponse<OrderHistoryOrder>> {
     const response = await request<ApiEnvelope<OrderHistoryOrder>>(
       `/admin/orders/${orderId}/status`,
       {
         method: 'PATCH',
-        body: JSON.stringify({ status, note }),
+        body: JSON.stringify({ status, note, tracking_number: trackingNumber }),
       },
       token
     );

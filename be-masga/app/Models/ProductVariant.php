@@ -12,6 +12,10 @@ class ProductVariant extends Model
     protected $fillable = [
         'product_id',
         'size_label',
+        'option1_name',
+        'option1_value',
+        'option2_name',
+        'option2_value',
         'width_mm',
         'height_mm',
         'weight_gram',

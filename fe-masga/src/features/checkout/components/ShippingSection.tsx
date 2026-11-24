@@ -75,6 +75,8 @@ interface ShippingSectionProps {
   calculationResult: ShippingCalculationResult | null;
   isCalculating: boolean;
   error?: string | null;
+  enabledCouriers?: string[];
+  originLabel?: string;
 }
 
 export const ShippingSection: React.FC<ShippingSectionProps> = ({
@@ -87,8 +89,11 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
   calculationResult,
   isCalculating,
   error,
+  enabledCouriers,
+  originLabel = 'Bandung (40135)',
 }) => {
-  const currentCourierData = AVAILABLE_COURIERS.find((c) => c.code === selectedCourier) || AVAILABLE_COURIERS[0];
+  const courierOptions = enabledCouriers?.length ? AVAILABLE_COURIERS.filter((courier) => enabledCouriers.includes(courier.code)) : AVAILABLE_COURIERS;
+  const currentCourierData = courierOptions.find((c) => c.code === selectedCourier) || courierOptions[0];
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-md transition-shadow">
@@ -101,7 +106,7 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
           <div>
             <h2 className="text-base font-bold text-slate-900">Opsi & Ongkos Kirim</h2>
             <p className="text-xs text-slate-500">
-              Dikirim dari Workshop Masga: <span className="font-semibold text-slate-700">Bandung (40135)</span>
+              Dikirim dari toko: <span className="font-semibold text-slate-700">{originLabel}</span>
             </p>
           </div>
         </div>
@@ -134,7 +139,7 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
             Pilih Ekspedisi Pengiriman
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            {AVAILABLE_COURIERS.map((courier) => {
+            {courierOptions.map((courier) => {
               const isSelected = selectedCourier === courier.code;
               return (
                 <button

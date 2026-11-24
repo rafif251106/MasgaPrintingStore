@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { VariantSelectorProps, ProductVariant, DesignTemplate } from '../types';
 import { useProductConfig } from '../hooks/useProductConfig';
 import { Check, Layers, UploadCloud, Palette, AlertCircle } from 'lucide-react';
@@ -11,6 +11,11 @@ export default function VariantSelector({
   designTemplates,
   className = '',
 }: VariantSelectorProps) {
+  const optionMode = variants.some((variant) => variant.option1_name && variant.option1_value);
+  const option1Name = variants.find((variant) => variant.option1_name)?.option1_name || 'Opsi produk';
+  const option1Values = useMemo(() => [...new Set(variants.map((variant) => variant.option1_value).filter((value): value is string => Boolean(value)))], [variants]);
+  const [pickedOption1, setPickedOption1] = useState('');
+  const [pickedOption2, setPickedOption2] = useState('');
   const {
     selectedVariant,
     designType,
@@ -20,6 +25,14 @@ export default function VariantSelector({
     setSelectedTemplate,
     validationErrors,
   } = useProductConfig();
+  const option1 = pickedOption1 || selectedVariant?.option1_value || '';
+  const matchingOptions = variants.filter((variant) => variant.option1_value === option1);
+  const option2Name = matchingOptions.find((variant) => variant.option2_name)?.option2_name || '';
+  const option2Values = [...new Set(matchingOptions.map((variant) => variant.option2_value).filter((value): value is string => Boolean(value)))];
+  const applyOption = (first: string, second: string) => {
+    const matched = variants.find((variant) => variant.option1_value === first && (!variant.option2_value || variant.option2_value === second));
+    setSelectedVariant(matched || null);
+  };
 
   return (
     <div className={`space-y-4 sm:space-y-6 ${className}`}>
@@ -28,7 +41,7 @@ export default function VariantSelector({
         <div className="flex items-center justify-between">
           <label className="text-xs font-bold text-[#0F172A] uppercase tracking-wider flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 text-[#1677FF]" />
-            <span>Pilih Ukuran Stiker</span>
+            <span>{optionMode ? `Pilih ${option1Name}` : 'Pilih Ukuran Stiker'}</span>
             <span className="text-red-500">*</span>
           </label>
           {selectedVariant && (
@@ -38,7 +51,10 @@ export default function VariantSelector({
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        {optionMode ? <div className="space-y-3">
+          <p className="text-xs font-medium text-[#64748B]">{option1Name}</p><div className="flex flex-wrap gap-2">{option1Values.map((value) => <button key={value} type="button" onClick={() => { setPickedOption1(value); setPickedOption2(''); if (variants.some((variant) => variant.option1_value === value && variant.option2_value)) setSelectedVariant(null); else applyOption(value, ''); }} className={`rounded-lg border px-3 py-2 text-xs ${option1 === value ? 'border-[#1677FF] bg-[#EAF4FF] text-[#1677FF]' : 'border-[#E2E8F0] bg-white text-[#334155]'}`} aria-pressed={option1 === value}>{value}</button>)}</div>
+          {option2Name && option1 && <div className="space-y-1.5"><p className="text-xs font-medium text-[#64748B]">{option2Name}</p><div className="flex flex-wrap gap-2">{option2Values.map((value) => { const match = matchingOptions.find((variant) => variant.option2_value === value); const disabled = !match?.is_active || (match?.stock || 0) < 1; return <button key={value} type="button" disabled={disabled} onClick={() => { setPickedOption2(value); applyOption(option1, value); }} className={`rounded-lg border px-3 py-2 text-xs disabled:opacity-40 ${pickedOption2 === value || selectedVariant?.option2_value === value ? 'border-[#1677FF] bg-[#EAF4FF] text-[#1677FF]' : 'border-[#E2E8F0] bg-white text-[#334155]'}`}>{value}</button>; })}</div></div>}
+        </div> : <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           {variants.map((v: ProductVariant) => {
             const isSelected = selectedVariant?.id === v.id;
             const isOutOfStock = v.stock <= 0 || !v.is_active;
@@ -86,7 +102,7 @@ export default function VariantSelector({
               </button>
             );
           })}
-        </div>
+        </div>}
 
         {validationErrors.variant && (
           <div className="flex items-center gap-1.5 text-xs text-red-500 font-medium">

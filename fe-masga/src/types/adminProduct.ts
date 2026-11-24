@@ -7,6 +7,10 @@ export interface AdminProductVariant {
   id?: number;
   product_id?: number;
   size_label: string;
+  option1_name?: string | null;
+  option1_value?: string | null;
+  option2_name?: string | null;
+  option2_value?: string | null;
   width_mm: number;
   height_mm: number;
   weight_gram: number;
