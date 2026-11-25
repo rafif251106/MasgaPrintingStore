@@ -103,7 +103,7 @@ export default function PengaturanTokoPage() {
     storeConfigurationService.get().then(async (result) => {
       if (!active) return;
       if (result.success && result.data) {
-        setConfiguration(result.data);
+        setConfiguration((current) => ({ ...current, ...result.data }));
         try {
           const provs = await indonesiaRegionService.getProvinces();
           if (!active) return;

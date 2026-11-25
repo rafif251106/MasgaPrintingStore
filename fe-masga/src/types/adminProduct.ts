@@ -52,6 +52,7 @@ export interface AdminProductSummary {
   gallery_images?: string[];
   low_stock_threshold: number;
   is_active: boolean;
+  allow_custom_design?: boolean;
   price_min: number | null;
   price_max: number | null;
   total_stock: number;
@@ -59,6 +60,7 @@ export interface AdminProductSummary {
   active_variants_count: number;
   has_low_stock: boolean;
   variants: AdminProductVariant[];
+  design_templates?: AdminDesignTemplate[];
   created_at?: string;
   updated_at?: string;
 }
@@ -126,6 +128,7 @@ export interface CreateProductPayload {
   gallery_images?: string[];
   low_stock_threshold?: number;
   is_active?: boolean;
+  allow_custom_design?: boolean;
   variants: Array<{
     id?: number;
     size_label: string;
@@ -138,8 +141,9 @@ export interface CreateProductPayload {
     is_active?: boolean;
   }>;
   design_templates?: Array<{
+    id?: number;
     name: string;
-    image_url: string;
+    image_url?: string;
     is_active?: boolean;
   }>;
 }

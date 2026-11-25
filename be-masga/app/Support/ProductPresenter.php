@@ -98,9 +98,18 @@ class ProductPresenter
             ? $product->discountRules->where('is_active', true)
             : collect();
 
-        $data['design_types'] = $templates->isEmpty()
-            ? ['custom']
-            : ['template', 'custom'];
+        $designTypes = [];
+        if ($templates->isNotEmpty()) {
+            $designTypes[] = 'template';
+        }
+        if ((bool) ($product->allow_custom_design ?? true)) {
+            $designTypes[] = 'custom';
+        }
+        if ($designTypes === []) {
+            $designTypes[] = 'custom';
+        }
+
+        $data['design_types'] = $designTypes;
 
         $data['design_templates'] = $templates
             ->map(fn (DesignTemplate $template) => self::template($template))

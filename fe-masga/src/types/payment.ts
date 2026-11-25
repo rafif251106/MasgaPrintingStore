@@ -63,11 +63,12 @@ export interface OrderPayment {
   gateway_ref?: string | null;
   snap_token?: string | null;
   redirect_url?: string | null;
+  client_key?: string | null;
+  is_sandbox?: boolean;
   midtrans_order_id?: string | null;
   bank?: string | null;
   va_number?: string | null;
   qr_string?: string | null;
-  is_sandbox?: boolean;
   expires_at?: string | null;
   paid_at?: string | null;
   payment_type?: string | null;

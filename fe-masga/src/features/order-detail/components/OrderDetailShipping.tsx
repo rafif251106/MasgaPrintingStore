@@ -99,7 +99,7 @@ export const OrderDetailShipping: React.FC<OrderDetailShippingProps> = ({
       ) : (
         <div className="p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#64748B] flex items-center gap-2">
           <Truck className="w-4 h-4 text-[#94A3B8]" />
-          <span>Nomor resi akan otomatis diperbarui begitu paket diserahkan ke kurir ekspedisi.</span>
+          <span>Nomor resi akan tampil setelah penjual menandai pesanan Dikirim dan memasukkan nomor resi.</span>
         </div>
       )}
 

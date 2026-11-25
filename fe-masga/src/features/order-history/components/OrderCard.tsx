@@ -48,7 +48,7 @@ export const STATUS_CONFIG: Record<
     badgeBorder: 'border-amber-200',
   },
   paid: {
-    label: 'Sudah dibayar',
+    label: 'Dibayar',
     icon: Package,
     badgeBg: 'bg-blue-50',
     badgeText: 'text-[#1677FF]',
@@ -245,6 +245,9 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onOpenCancelModal }
                   )}
                 </button>
               </div>
+            )}
+            {!order.shipment.tracking_number && (
+              <span className="text-[11px] text-amber-700">Resi akan tampil setelah pesanan dikirim.</span>
             )}
           </div>
         )}

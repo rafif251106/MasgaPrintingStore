@@ -17,12 +17,14 @@ class Product extends Model
         'gallery_images',
         'low_stock_threshold',
         'is_active',
+        'allow_custom_design',
     ];
 
     protected $casts = [
         'gallery_images' => 'array',
         'low_stock_threshold' => 'integer',
         'is_active' => 'boolean',
+        'allow_custom_design' => 'boolean',
     ];
 
     public function category(): BelongsTo

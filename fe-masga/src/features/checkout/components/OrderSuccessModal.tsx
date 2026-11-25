@@ -6,11 +6,12 @@ import {
   CheckCircle,
   Copy,
   Check,
-  ExternalLink,
   Clock,
-  ArrowRight,
   ShieldCheck,
   X,
+  QrCode,
+  Building2,
+  ExternalLink,
 } from 'lucide-react';
 import type { CheckoutOrderResult } from '@/types/checkout';
 
@@ -20,23 +21,29 @@ interface OrderSuccessModalProps {
 }
 
 export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ orderResult, onClose }) => {
-  const [copied, setCopied] = useState(false);
+  const [copiedField, setCopiedField] = useState<'va' | 'biller' | 'qr' | null>(null);
 
   if (!orderResult) return null;
 
-  const { order_number, grand_total, payment } = orderResult;
+  const { order_id, order_number, grand_total, payment } = orderResult;
+  const bankKey = (payment.bank || '').toLowerCase();
+  const isMandiri = bankKey === 'mandiri';
+  const mandiriParts = isMandiri && payment.va_number ? payment.va_number.trim().split(/\s+/) : [];
+  const billerCode = isMandiri ? (mandiriParts.length > 1 ? mandiriParts[0] : null) : null;
+  const vaNumberValue = isMandiri
+    ? (mandiriParts.length > 1 ? mandiriParts.slice(1).join(' ') : payment.va_number)
+    : payment.va_number;
 
-  const handleCopyVa = () => {
-    if (payment.va_number) {
-      navigator.clipboard.writeText(payment.va_number);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    }
+  const handleCopy = async (value: string | null | undefined, field: 'va' | 'biller' | 'qr') => {
+    if (!value) return;
+    await navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2500);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden text-center p-6 sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
+      <div className="relative max-h-[92vh] w-full max-w-lg overflow-x-hidden overflow-y-auto rounded-3xl border border-slate-100 bg-white p-5 text-center shadow-2xl sm:p-8">
         {onClose && (
           <button
             type="button"
@@ -49,20 +56,20 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ orderResul
         )}
 
         {/* Success Icon */}
-        <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 ring-8 ring-emerald-50">
-          <CheckCircle className="w-10 h-10" />
+        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 sm:mb-4 ring-8 ring-emerald-50">
+          <CheckCircle className="w-8 h-8 sm:w-10 sm:h-10" />
         </div>
 
-        <h3 className="text-xl font-black text-slate-900">Pesanan Berhasil Dibuat!</h3>
+        <h3 className="text-lg sm:text-xl font-black text-slate-900">Pesanan Berhasil Dibuat!</h3>
         <p className="text-xs text-slate-500 mt-1">
           Nomor Pesanan: <span className="font-bold text-slate-800">{order_number}</span>
         </p>
 
         {/* Amount & Expiry Banner */}
-        <div className="my-5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-left space-y-2">
+        <div className="my-4 sm:my-5 p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-left space-y-2">
           <div className="flex justify-between items-center text-xs text-slate-500">
             <span>Total Tagihan:</span>
-            <span className="text-lg font-black text-indigo-600">
+            <span className="text-base sm:text-lg font-black text-indigo-600">
               Rp {grand_total.toLocaleString('id-ID')}
             </span>
           </div>
@@ -76,95 +83,159 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ orderResul
 
         {/* Payment Specific Action */}
         {payment.method === 'qris' ? (
-          <div className="space-y-3 mb-6">
-            <div className="p-3.5 bg-indigo-50 border border-indigo-200 rounded-xl text-left">
-              <span className="text-xs font-bold text-indigo-950 block">Instruksi Pembayaran QRIS:</span>
-              <p className="text-[11px] text-indigo-800 mt-0.5">
-                Klik tombol di bawah untuk membuka jendela pembayaran Midtrans Snap dan scan QRIS menggunakan aplikasi pembayaran Anda.
-              </p>
-            </div>
-
-            {payment.redirect_url ? (
-              <a
-                href={payment.redirect_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md hover:shadow-emerald-200 transition-all flex items-center justify-center gap-2"
-              >
-                <span>Buka Pembayaran QRIS</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            ) : (
-              <div className="p-4 bg-slate-100 rounded-xl text-xs text-slate-600">
-                Kode pembayaran telah disiapkan. Silakan cek detail di riwayat pesanan Anda.
+          <div className="space-y-3 mb-5">
+            <div className="p-4 bg-indigo-50/70 border border-indigo-200 rounded-2xl flex flex-col items-center text-center space-y-3">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-950">
+                <QrCode className="w-4 h-4 text-indigo-600" />
+                <span>Scan Kode QRIS untuk Membayar</span>
               </div>
-            )}
+
+              {payment.qr_string ? (
+                <>
+                  <div className="bg-white p-3 rounded-xl border border-indigo-100 shadow-xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={payment.qr_string}
+                      alt="QRIS Pembayaran"
+                      className="h-48 w-48 sm:h-52 sm:w-52 object-contain"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(payment.qr_string, 'qr')}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 border border-indigo-200 hover:bg-indigo-50 transition-colors"
+                  >
+                    {copiedField === 'qr' ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <span className="text-emerald-600">URL QR Tersalin</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Salin URL QR</span>
+                      </>
+                    )}
+                  </button>
+                  <p className="text-[11px] text-indigo-800">
+                    Buka GoPay, OVO, DANA, ShopeePay, atau m-Banking lalu scan QR di atas.
+                  </p>
+                </>
+              ) : (
+                <p className="text-xs text-indigo-800 py-2">
+                  QR Code QRIS sedang disiapkan. Silakan buka halaman detail pembayaran untuk memuat QR terbaru.
+                </p>
+              )}
+            </div>
           </div>
         ) : (
-          <div className="space-y-3 mb-6">
-            <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-left">
-              <span className="text-xs font-bold text-blue-950 block">
-                Nomor Virtual Account ({payment.bank ? payment.bank.toUpperCase() : 'BANK'}):
-              </span>
-              <div className="flex items-center justify-between mt-2 bg-white px-3 py-2 rounded-lg border border-blue-200">
-                <span className="text-base font-mono font-bold text-slate-900 tracking-wider">
-                  {payment.va_number || 'Nomor VA tersedia di halaman pembayaran Midtrans'}
-                </span>
-                {payment.va_number && <button
-                  type="button"
-                  onClick={handleCopyVa}
-                  className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-600">Tersalin!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Salin</span>
-                    </>
-                  )}
-                </button>}
+          <div className="space-y-3 mb-5">
+            <div className="p-3.5 sm:p-4 bg-blue-50 border border-blue-200 rounded-2xl text-left space-y-3">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-blue-950">
+                <Building2 className="w-4 h-4 text-blue-600" />
+                <span>Virtual Account ({payment.bank ? payment.bank.toUpperCase() : 'BANK'})</span>
               </div>
-              <p className="text-[11px] text-slate-500 mt-2">
-                Transfer dapat dilakukan melalui m-Banking, ATM, atau SMS Banking ke rekening VA di atas.
+
+              {isMandiri ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <p className="text-[11px] text-blue-700 font-medium mb-1">Kode Perusahaan (Biller Code):</p>
+                    <div className="flex items-center justify-between bg-white rounded-lg px-3 py-2.5 border border-blue-200">
+                      <span className="text-sm sm:text-base font-mono font-bold text-slate-900 tracking-wider break-all">
+                        {billerCode || 'Menunggu...'}
+                      </span>
+                      {billerCode && (
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(billerCode, 'biller')}
+                          className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 ml-2 shrink-0"
+                        >
+                          {copiedField === 'biller' ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-[11px] text-blue-700 font-medium mb-1">Nomor Virtual Account (Bill Key):</p>
+                    <div className="flex items-center justify-between bg-white rounded-lg px-3 py-2.5 border border-blue-200">
+                      <span className="text-sm sm:text-base font-mono font-bold text-slate-900 tracking-wider break-all">
+                        {vaNumberValue || 'Menunggu...'}
+                      </span>
+                      {vaNumberValue && (
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(vaNumberValue, 'va')}
+                          className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 ml-2 shrink-0"
+                        >
+                          {copiedField === 'va' ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between bg-white px-3 py-2.5 rounded-lg border border-blue-200">
+                  <span className="text-sm sm:text-base font-mono font-bold text-slate-900 tracking-wider break-all">
+                    {payment.va_number || 'Menunggu nomor VA...'}
+                  </span>
+                  {payment.va_number && (
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(payment.va_number, 'va')}
+                      className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 ml-2 shrink-0"
+                    >
+                      {copiedField === 'va' ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-emerald-600">Tersalin!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Salin</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+              )}
+
+              <p className="text-[11px] text-slate-600">
+                Transfer dapat dilakukan melalui m-Banking, ATM, atau internet banking ke rekening VA di atas.
               </p>
             </div>
-            {payment.redirect_url && (
-              <a
-                href={payment.redirect_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
-              >
-                <span>Buka Pembayaran VA</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            )}
           </div>
         )}
 
-        {/* Navigation Links */}
         <div className="space-y-2">
           <Link
-            href={`/pembayaran/${orderResult.order_id}`}
-            className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-all flex items-center justify-center gap-2"
+            href={`/pembayaran/${order_id}`}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-4 py-2.5 text-xs font-bold text-white transition"
           >
-            <span>Buka Halaman Pembayaran</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Lihat Halaman Pembayaran &amp; Cek Status</span>
+            <ExternalLink className="w-3.5 h-3.5" />
           </Link>
 
-          <Link
-            href="/"
-            className="w-full py-2.5 px-4 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all block"
-          >
-            Kembali ke Beranda Belanja
-          </Link>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100"
+            >
+              Tutup
+            </button>
+          )}
         </div>
 
-        <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+        <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
           <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
           <span>Transaksi Anda terenkripsi dan dilindungi garansi Masga Print</span>
         </div>
@@ -172,4 +243,3 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ orderResul
     </div>
   );
 };
-

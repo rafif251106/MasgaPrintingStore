@@ -208,20 +208,11 @@ class CheckoutController extends Controller
                 'package_height_cm' => 5,
             ]);
 
-            // Buat transaksi Midtrans Snap untuk qris atau va
+            // Buat transaksi Midtrans Core API langsung untuk qris atau va
             $midtransResult = null;
             if ($paymentMethod === 'qris' || $paymentMethod === 'va') {
                 $selectedBank = $validated['payment_bank'] ?? 'bca';
-                $enabledPayments = $paymentMethod === 'qris'
-                    ? ['other_qris']
-                    : [[
-                        'bca' => 'bca_va',
-                        'bni' => 'bni_va',
-                        'mandiri' => 'echannel',
-                        'bri' => 'bri_va',
-                    ][$selectedBank]];
-
-                $midtransResult = $this->midtrans->createSnapTransaction([
+                $coreParams = [
                     'transaction_details' => [
                         'order_id' => $orderNumber,
                         'gross_amount' => (int) $grandTotal,
@@ -238,12 +229,28 @@ class CheckoutController extends Controller
                         'first_name' => $validated['recipient_name'],
                         'phone' => $validated['recipient_phone'],
                     ],
-                    'enabled_payments' => $enabledPayments,
-                    'expiry' => [
+                    'custom_expiry' => [
+                        'expiry_duration' => (int) ($setting?->auto_cancel_hours ?? 24),
                         'unit' => 'hour',
-                        'duration' => $setting?->auto_cancel_hours ?? 24,
                     ],
-                ]);
+                ];
+
+                if ($paymentMethod === 'qris') {
+                    $coreParams['payment_type'] = 'qris';
+                } elseif ($selectedBank === 'mandiri') {
+                    $coreParams['payment_type'] = 'echannel';
+                    $coreParams['echannel'] = [
+                        'bill_info1' => 'Pembayaran Masga',
+                        'bill_info2' => $orderNumber,
+                    ];
+                } else {
+                    $coreParams['payment_type'] = 'bank_transfer';
+                    $coreParams['bank_transfer'] = [
+                        'bank' => $selectedBank,
+                    ];
+                }
+
+                $midtransResult = $this->midtrans->chargeCoreTransaction($coreParams);
 
                 if (! $midtransResult['success']) {
                     Log::warning('Midtrans transaction creation failed during checkout', [
@@ -264,8 +271,11 @@ class CheckoutController extends Controller
             ];
 
             if ($midtransResult && $midtransResult['success']) {
-                $paymentData['snap_token'] = $midtransResult['snap_token'];
-                $paymentData['redirect_url'] = $midtransResult['redirect_url'];
+                $paymentData['transaction_id'] = $midtransResult['transaction_id'] ?? null;
+                $paymentData['transaction_status'] = $midtransResult['transaction_status'] ?? 'pending';
+                $paymentData['payment_type'] = $midtransResult['payment_type'] ?? null;
+                $paymentData['va_number'] = $midtransResult['va_number'] ?? null;
+                $paymentData['qr_string'] = $midtransResult['qr_string'] ?? null;
                 $paymentData['midtrans_order_id'] = $orderNumber;
             }
 
@@ -335,6 +345,8 @@ class CheckoutController extends Controller
                     'snap_token' => $paymentData['snap_token'] ?? null,
                     'redirect_url' => $paymentData['redirect_url'] ?? null,
                     'midtrans_order_id' => $paymentData['midtrans_order_id'] ?? null,
+                    'client_key' => config('services.midtrans.client_key'),
+                    'is_sandbox' => ! (bool) config('services.midtrans.is_production', false),
                     'bank' => $paymentData['bank'] ?? null,
                     'va_number' => $paymentData['va_number'] ?? null,
                     'qr_string' => $paymentData['qr_string'] ?? null,
@@ -436,6 +448,59 @@ class CheckoutController extends Controller
         }
 
         if ($order->payment) {
+            if (! $order->payment->snap_token && $order->payment->redirect_url) {
+                $extractedToken = basename((string) parse_url($order->payment->redirect_url, PHP_URL_PATH));
+                if ($extractedToken !== '') {
+                    $order->payment->update(['snap_token' => $extractedToken]);
+                }
+            }
+            if ($order->status === 'belum_bayar' && (
+                ($order->payment->method === 'va' && ! $order->payment->va_number)
+                || ($order->payment->method === 'qris' && ! $order->payment->qr_string)
+            )) {
+                $gatewayStatus = $this->midtrans->getTransactionStatus($order->order_number);
+                if (($gatewayStatus['success'] ?? false) && (! empty($gatewayStatus['va_number']) || ! empty($gatewayStatus['qr_image_url']))) {
+                    $order->payment->update([
+                        'va_number' => $gatewayStatus['va_number'] ?: $order->payment->va_number,
+                        'qr_string' => $gatewayStatus['qr_image_url'] ?: $order->payment->qr_string,
+                        'transaction_id' => $gatewayStatus['transaction_id'] ?: $order->payment->transaction_id,
+                        'transaction_status' => $gatewayStatus['transaction_status'] ?: $order->payment->transaction_status,
+                        'payment_type' => $gatewayStatus['payment_type'] ?: $order->payment->payment_type,
+                    ]);
+                } else {
+                    $coreParams = [
+                        'transaction_details' => [
+                            'order_id' => $order->order_number,
+                            'gross_amount' => (int) round((float) $order->grand_total),
+                        ],
+                    ];
+                    if ($order->payment->method === 'qris') {
+                        $coreParams['payment_type'] = 'qris';
+                    } elseif (($order->payment->bank ?? '') === 'mandiri') {
+                        $coreParams['payment_type'] = 'echannel';
+                        $coreParams['echannel'] = [
+                            'bill_info1' => 'Pembayaran Masga',
+                            'bill_info2' => $order->order_number,
+                        ];
+                    } else {
+                        $coreParams['payment_type'] = 'bank_transfer';
+                        $coreParams['bank_transfer'] = [
+                            'bank' => $order->payment->bank ?: 'bca',
+                        ];
+                    }
+                    $charged = $this->midtrans->chargeCoreTransaction($coreParams);
+                    if ($charged['success'] ?? false) {
+                        $order->payment->update([
+                            'va_number' => $charged['va_number'] ?: $order->payment->va_number,
+                            'qr_string' => $charged['qr_string'] ?: $order->payment->qr_string,
+                            'transaction_id' => $charged['transaction_id'] ?: $order->payment->transaction_id,
+                            'transaction_status' => $charged['transaction_status'] ?: $order->payment->transaction_status,
+                            'payment_type' => $charged['payment_type'] ?: $order->payment->payment_type,
+                        ]);
+                    }
+                }
+            }
+            $order->payment->setAttribute('client_key', config('services.midtrans.client_key'));
             $order->payment->setAttribute(
                 'is_sandbox',
                 ! (bool) config('services.midtrans.is_production', false)

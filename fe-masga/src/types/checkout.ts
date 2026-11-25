@@ -57,6 +57,8 @@ export interface CheckoutPaymentData {
   gateway_ref?: string | null;
   snap_token?: string | null;
   redirect_url?: string | null;
+  client_key?: string | null;
+  is_sandbox?: boolean;
   midtrans_order_id?: string | null;
   bank?: string | null;
   va_number?: string | null;
