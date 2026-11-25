@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Order;
+use App\Models\Shipment;
 use App\Models\User;
 use App\Services\OrderNotificationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -49,8 +50,26 @@ class OrderStatusHistoryTest extends TestCase
         $buyer = User::factory()->create(['role' => 'pembeli']);
         Sanctum::actingAs($admin);
         $order = $this->createOrder($buyer, 'dikemas');
+        Shipment::create([
+            'order_id' => $order->id,
+            'recipient_name' => $buyer->name,
+            'recipient_phone' => '08123456789',
+            'shipping_address' => 'Jl. Uji No. 1',
+            'city' => 'Bandung',
+            'province' => 'Jawa Barat',
+            'postal_code' => '40111',
+            'courier' => 'JNE',
+            'service' => 'REG',
+            'total_weight_gram' => 100,
+            'package_length_cm' => 10,
+            'package_width_cm' => 10,
+            'package_height_cm' => 5,
+        ]);
 
-        $this->patchJson("/api/admin/orders/{$order->id}/status", ['status' => 'dikirim'])->assertOk();
+        $this->patchJson("/api/admin/orders/{$order->id}/status", [
+            'status' => 'dikirim',
+            'tracking_number' => 'JNE12345678',
+        ])->assertOk();
         $this->assertNotNull($order->fresh()->shipped_at);
 
         $this->patchJson("/api/admin/orders/{$order->id}/status", ['status' => 'selesai'])->assertOk();

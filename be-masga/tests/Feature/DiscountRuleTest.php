@@ -32,6 +32,13 @@ class DiscountRuleTest extends TestCase
             'snap_token' => 'sandbox-snap-token',
             'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/sandbox-snap-token',
         ]);
+        $midtrans->shouldReceive('chargeCoreTransaction')->andReturn([
+            'success' => true,
+            'transaction_id' => 'test-transaction-id',
+            'transaction_status' => 'pending',
+            'payment_type' => 'qris',
+            'qr_string' => 'test-qr-string',
+        ]);
         $this->app->instance(MidtransService::class, $midtrans);
     }
 

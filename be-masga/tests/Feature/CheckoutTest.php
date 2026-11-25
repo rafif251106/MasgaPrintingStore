@@ -32,6 +32,7 @@ class CheckoutTest extends TestCase
     private DesignTemplate $template;
     private DesignFile $designFile;
     private array $snapParams = [];
+    private array $coreParams = [];
 
     protected function setUp(): void
     {
@@ -45,6 +46,17 @@ class CheckoutTest extends TestCase
                 'success' => true,
                 'snap_token' => 'sandbox-snap-token',
                 'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/sandbox-snap-token',
+            ];
+        });
+        $midtrans->shouldReceive('chargeCoreTransaction')->andReturnUsing(function (array $params): array {
+            $this->coreParams = $params;
+
+            return [
+            'success' => true,
+            'transaction_id' => 'test-transaction-id',
+            'transaction_status' => 'pending',
+            'payment_type' => 'qris',
+            'qr_string' => 'test-qr-string',
             ];
         });
         $this->app->instance(MidtransService::class, $midtrans);
@@ -205,7 +217,7 @@ class CheckoutTest extends TestCase
                 ],
             ]);
 
-        $this->assertSame(['other_qris'], $this->snapParams['enabled_payments']);
+        $this->assertSame('qris', $this->coreParams['payment_type']);
 
         $this->assertDatabaseHas('orders', [
             'user_id'    => $this->user->id,
@@ -256,7 +268,8 @@ class CheckoutTest extends TestCase
             'payment_bank' => 'mandiri',
         ])->assertCreated();
 
-        $this->assertSame(['echannel'], $this->snapParams['enabled_payments']);
+        $this->assertSame('echannel', $this->coreParams['payment_type']);
+        $this->assertSame('Pembayaran Masga', $this->coreParams['echannel']['bill_info1']);
         $this->assertDatabaseHas('payments', [
             'method' => 'va',
             'bank' => 'mandiri',

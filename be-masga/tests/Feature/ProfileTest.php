@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
@@ -181,8 +182,11 @@ class ProfileTest extends TestCase
 
     public function test_user_can_verify_email_with_correct_token(): void
     {
-        $token = bin2hex(random_bytes(32));
-        $this->user->update(['email_verification_token' => $token]);
+        $token = '123456';
+        $this->user->update([
+            'email_verification_token' => Hash::make($token),
+            'email_verification_expires_at' => now()->addMinutes(10),
+        ]);
 
         $response = $this->withToken($this->token)
             ->postJson('/api/profile/verify-email', ['token' => $token]);
@@ -199,11 +203,14 @@ class ProfileTest extends TestCase
 
     public function test_verify_email_with_wrong_token_returns_422(): void
     {
-        $token = bin2hex(random_bytes(32));
-        $this->user->update(['email_verification_token' => $token]);
+        $token = '123456';
+        $this->user->update([
+            'email_verification_token' => Hash::make($token),
+            'email_verification_expires_at' => now()->addMinutes(10),
+        ]);
 
         $this->withToken($this->token)
-            ->postJson('/api/profile/verify-email', ['token' => str_repeat('a', 64)])
+            ->postJson('/api/profile/verify-email', ['token' => '654321'])
             ->assertStatus(422);
     }
 }
