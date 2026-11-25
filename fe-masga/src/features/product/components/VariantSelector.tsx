@@ -113,7 +113,7 @@ export default function VariantSelector({
       </section>
 
       {/* 2. SELEKSI MODE DESAIN (CUSTOM vs TEMPLATE) */}
-      {designTypes && designTypes.length > 1 && (
+      {designTypes && (designTypes.length > 1 || designTypes.includes('template')) && (
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-[#0F172A] uppercase tracking-wider flex items-center gap-1.5">
@@ -124,6 +124,7 @@ export default function VariantSelector({
           </div>
 
           {/* Segmented Tab Control */}
+          {designTypes.length > 1 && (
           <div className="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 border border-[#E2E8F0]">
             <button
               type="button"
@@ -151,6 +152,7 @@ export default function VariantSelector({
               <span>Pilih Dari Template</span>
             </button>
           </div>
+          )}
 
           {/* 4. TEMPLATE SELECTOR GRID (Jika mode Template aktif) */}
           {designType === 'template' && (

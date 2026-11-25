@@ -48,6 +48,7 @@ class ProductController extends Controller
         $query = Product::query()->with([
             'category:id,name,slug',
             'variants' => fn ($variants) => $variants->orderBy('price'),
+            'designTemplates' => fn ($templates) => $templates->orderBy('name'),
         ]);
 
         $this->applySearch($query, $validated['q'] ?? null);
@@ -884,6 +885,7 @@ class ProductController extends Controller
             'gallery_images',
             'low_stock_threshold',
             'is_active',
+            'allow_custom_design',
         ]);
 
         if (array_key_exists('name', $attributes)) {
@@ -922,6 +924,7 @@ class ProductController extends Controller
     private function templateAttributes(array $payload): array
     {
         $attributes = Arr::only($payload, ['name', 'image_url', 'is_active']);
+        $attributes['image_url'] = trim((string) ($attributes['image_url'] ?? ''));
         $attributes['is_active'] = $attributes['is_active'] ?? true;
 
         return $attributes;

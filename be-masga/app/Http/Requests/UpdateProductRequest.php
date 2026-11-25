@@ -22,6 +22,7 @@ class UpdateProductRequest extends FormRequest
             'gallery_images.*' => ['required', 'string', 'max:2048'],
             'low_stock_threshold' => ['sometimes', 'integer', 'min:0', 'max:100000'],
             'is_active' => ['sometimes', 'boolean'],
+            'allow_custom_design' => ['sometimes', 'boolean'],
 
             'variants' => ['sometimes', 'array', 'min:1'],
             'variants.*.id' => ['sometimes', 'integer', 'min:1'],
@@ -41,7 +42,7 @@ class UpdateProductRequest extends FormRequest
             'design_templates' => ['sometimes', 'array'],
             'design_templates.*.id' => ['sometimes', 'integer', 'min:1'],
             'design_templates.*.name' => ['required_with:design_templates', 'string', 'max:100', 'distinct'],
-            'design_templates.*.image_url' => ['required_with:design_templates', 'string', 'max:2048'],
+            'design_templates.*.image_url' => ['nullable', 'string', 'max:2048'],
             'design_templates.*.is_active' => ['sometimes', 'boolean'],
         ];
     }

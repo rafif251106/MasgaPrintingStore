@@ -98,6 +98,11 @@ export default function ProductFormModal({
   const [lowStockThreshold, setLowStockThreshold] = useState<number>(10);
   const [isActive, setIsActive] = useState<boolean>(true);
   const [variants, setVariants] = useState<VariantFormItem[]>([{ ...DEFAULT_VARIANT }]);
+  const [enableCustomDesign, setEnableCustomDesign] = useState<boolean>(true);
+  const [enableTemplateDesign, setEnableTemplateDesign] = useState<boolean>(false);
+  const [designTemplates, setDesignTemplates] = useState<
+    Array<{ id?: number; name: string; image_url: string; is_active: boolean }>
+  >([]);
 
   // Per-field Error Messages (mirip di halaman Login/Register)
   const [nameError, setNameError] = useState<string | undefined>(undefined);
@@ -178,6 +183,18 @@ export default function ProductFormModal({
         setLowStockThreshold(editThreshold);
         setIsActive(editActive);
         setVariants(editVariants);
+        const existingTemplates = editingProduct.design_templates || [];
+        const editAllowCustom = editingProduct.allow_custom_design ?? true;
+        const editEnableTemplate = existingTemplates.length > 0;
+        const mappedTemplates = existingTemplates.map((t) => ({
+          id: t.id,
+          name: t.name,
+          image_url: t.image_url || '',
+          is_active: t.is_active ?? true,
+        }));
+        setEnableCustomDesign(editAllowCustom);
+        setEnableTemplateDesign(editEnableTemplate);
+        setDesignTemplates(mappedTemplates);
 
         initialData = {
           name: editName,
@@ -188,6 +205,9 @@ export default function ProductFormModal({
           lowStockThreshold: editThreshold,
           isActive: editActive,
           variants: editVariants,
+          enableCustomDesign: editAllowCustom,
+          enableTemplateDesign: editEnableTemplate,
+          designTemplates: mappedTemplates,
         };
       } else {
         // Reset form mode tambah baru
@@ -200,6 +220,9 @@ export default function ProductFormModal({
         setLowStockThreshold(10);
         setIsActive(true);
         setVariants([{ ...DEFAULT_VARIANT }]);
+        setEnableCustomDesign(true);
+        setEnableTemplateDesign(false);
+        setDesignTemplates([]);
 
         initialData = {
           name: '',
@@ -210,6 +233,9 @@ export default function ProductFormModal({
           lowStockThreshold: 10,
           isActive: true,
           variants: [{ ...DEFAULT_VARIANT }],
+          enableCustomDesign: true,
+          enableTemplateDesign: false,
+          designTemplates: [],
         };
       }
 
@@ -238,9 +264,12 @@ export default function ProductFormModal({
       lowStockThreshold,
       isActive,
       variants,
+      enableCustomDesign,
+      enableTemplateDesign,
+      designTemplates,
     };
     return JSON.stringify(currentData) !== initialSnapshot;
-  }, [name, categoryId, description, imageUrl, photoList.length, lowStockThreshold, isActive, variants, initialSnapshot]);
+  }, [name, categoryId, description, imageUrl, photoList.length, lowStockThreshold, isActive, variants, enableCustomDesign, enableTemplateDesign, designTemplates, initialSnapshot]);
 
   // Handle kategori baru dibuat
   const handleCategoryCreated = (newCat: AdminCategory) => {
@@ -410,6 +439,16 @@ export default function ProductFormModal({
       isValid = false;
     }
 
+    if (!enableCustomDesign && !enableTemplateDesign) {
+      setServerErrorMsg('Aktifkan minimal satu mode desain (Desain Custom atau Desain Template).');
+      isValid = false;
+    }
+
+    if (enableTemplateDesign && !designTemplates.some((t) => t.name.trim() !== '')) {
+      setServerErrorMsg('Tambahkan minimal satu kode desain template jika mode Desain Template diaktifkan.');
+      isValid = false;
+    }
+
     variants.forEach((v, idx) => {
       const vErr: { size_label?: string; price?: string; stock?: string } = {};
 
@@ -455,6 +494,7 @@ export default function ProductFormModal({
       gallery_images: existingGalleryUrls.length > 0 ? existingGalleryUrls : undefined,
       low_stock_threshold: Number(lowStockThreshold),
       is_active: isActive,
+      allow_custom_design: enableCustomDesign,
       variants: variants.map((v) => ({
         ...(isEdit && v.id ? { id: v.id } : {}),
         size_label: v.size_label.trim(),
@@ -470,6 +510,16 @@ export default function ProductFormModal({
         stock: Number(v.stock),
         is_active: v.is_active,
       })),
+      design_templates: enableTemplateDesign
+        ? designTemplates
+            .filter((t) => t.name.trim() !== '')
+            .map((t) => ({
+              ...(isEdit && t.id ? { id: t.id } : {}),
+              name: t.name.trim(),
+              image_url: t.image_url.trim() || (catalogPhoto && !catalogPhoto.file ? catalogPhoto.url : ''),
+              is_active: t.is_active,
+            }))
+        : [],
     };
 
     try {
@@ -1010,6 +1060,144 @@ export default function ProductFormModal({
                 );
               })}
             </div>
+          </div>
+
+          {/* Section 4: Mode Desain (Custom & Template) */}
+          <div className="space-y-3 pt-4 border-t border-[#F1F5F9]">
+            <div>
+              <h4 className="text-xs font-bold text-[#1677FF] uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                Mode Desain Pelanggan
+              </h4>
+              <p className="text-[11px] text-[#64748B]">
+                Aktifkan opsi desain yang tersedia untuk pelanggan (unggah desain sendiri atau pilih kode template).
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="flex items-center justify-between p-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] cursor-pointer">
+                <div className="pr-2">
+                  <p className="text-xs font-bold text-[#0F172A]">Desain Custom</p>
+                  <p className="text-[10px] text-[#64748B]">Pembeli unggah file desain sendiri</p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={enableCustomDesign}
+                  onChange={(e) => setEnableCustomDesign(e.target.checked)}
+                  className="h-4 w-4 accent-[#1677FF] cursor-pointer"
+                />
+              </label>
+
+              <label className="flex items-center justify-between p-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] cursor-pointer">
+                <div className="pr-2">
+                  <p className="text-xs font-bold text-[#0F172A]">Desain Template</p>
+                  <p className="text-[10px] text-[#64748B]">Pembeli pilih kode/template toko</p>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={enableTemplateDesign}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setEnableTemplateDesign(checked);
+                    if (checked && designTemplates.length === 0) {
+                      setDesignTemplates([{ name: '', image_url: '', is_active: true }]);
+                    }
+                  }}
+                  className="h-4 w-4 accent-[#1677FF] cursor-pointer"
+                />
+              </label>
+            </div>
+
+            {enableTemplateDesign && (
+              <div className="space-y-2.5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold text-[#0F172A]">
+                    Daftar Kode / Template Desain ({designTemplates.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDesignTemplates((prev) => [
+                        ...prev,
+                        { name: '', image_url: '', is_active: true },
+                      ])
+                    }
+                    className="inline-flex min-h-8 items-center justify-center gap-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 text-xs font-semibold text-[#1677FF] hover:bg-[#EAF4FF] transition-colors cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Tambah Kode Desain</span>
+                  </button>
+                </div>
+
+                <div className="space-y-2.5">
+                  {designTemplates.map((tpl, tIdx) => (
+                    <div
+                      key={tIdx}
+                      className="rounded-xl border border-[#E2E8F0] bg-white p-3 space-y-2.5 sm:space-y-0 sm:grid sm:grid-cols-[1.1fr_1.3fr_auto] sm:gap-2.5 sm:items-end"
+                    >
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-[#64748B]">
+                          Kode Desain #{tIdx + 1} <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={tpl.name}
+                          onChange={(e) =>
+                            setDesignTemplates((prev) =>
+                              prev.map((item, i) => (i === tIdx ? { ...item, name: e.target.value } : item))
+                            )
+                          }
+                          placeholder="Contoh: TPL-001 / Tema Pastel"
+                          className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs font-medium text-[#0F172A] focus:border-[#1677FF] focus:outline-hidden"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-[#64748B]">
+                          URL Preview (opsional)
+                        </label>
+                        <input
+                          type="text"
+                          value={tpl.image_url}
+                          onChange={(e) =>
+                            setDesignTemplates((prev) =>
+                              prev.map((item, i) => (i === tIdx ? { ...item, image_url: e.target.value } : item))
+                            )
+                          }
+                          placeholder="https://... (kosongkan jika hanya kode)"
+                          className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs text-[#0F172A] focus:border-[#1677FF] focus:outline-hidden"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-0 sm:pb-1">
+                        <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={tpl.is_active}
+                            onChange={(e) =>
+                              setDesignTemplates((prev) =>
+                                prev.map((item, i) => (i === tIdx ? { ...item, is_active: e.target.checked } : item))
+                              )
+                            }
+                            className="h-4 w-4 accent-[#1677FF]"
+                          />
+                          <span>Aktif</span>
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDesignTemplates((prev) => prev.filter((_, i) => i !== tIdx))
+                          }
+                          className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                          title="Hapus kode desain"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span className="sm:hidden">Hapus</span>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
         </form>

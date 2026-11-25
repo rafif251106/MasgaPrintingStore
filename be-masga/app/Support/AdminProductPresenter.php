@@ -69,6 +69,7 @@ class AdminProductPresenter
     {
         $threshold = (int) $product->low_stock_threshold;
         $variants = $product->relationLoaded('variants') ? $product->variants : collect();
+        $templates = $product->relationLoaded('designTemplates') ? $product->designTemplates : collect();
         $activeVariants = $variants->where('is_active', true);
         $prices = $activeVariants->map(fn (ProductVariant $variant) => (float) $variant->price);
         $totalStock = (int) $variants->sum('stock');
@@ -86,6 +87,7 @@ class AdminProductPresenter
             'gallery_images' => $galleryImages,
             'low_stock_threshold' => $threshold,
             'is_active' => $product->is_active,
+            'allow_custom_design' => (bool) ($product->allow_custom_design ?? true),
             'price_min' => $prices->isEmpty() ? null : $prices->min(),
             'price_max' => $prices->isEmpty() ? null : $prices->max(),
             'total_stock' => $totalStock,
@@ -96,6 +98,10 @@ class AdminProductPresenter
             ),
             'variants' => $variants
                 ->map(fn (ProductVariant $variant) => self::variant($variant, $threshold))
+                ->values()
+                ->all(),
+            'design_templates' => $templates
+                ->map(fn (DesignTemplate $template) => self::template($template))
                 ->values()
                 ->all(),
             'created_at' => $product->created_at,

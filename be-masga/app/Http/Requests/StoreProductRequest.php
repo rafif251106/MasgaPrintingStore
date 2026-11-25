@@ -22,6 +22,7 @@ class StoreProductRequest extends FormRequest
             'gallery_images.*' => ['required', 'string', 'max:2048'],
             'low_stock_threshold' => ['nullable', 'integer', 'min:0', 'max:100000'],
             'is_active' => ['sometimes', 'boolean'],
+            'allow_custom_design' => ['sometimes', 'boolean'],
 
             'variants' => ['required', 'array', 'min:1'],
             'variants.*.size_label' => ['required', 'string', 'max:50', 'distinct'],
@@ -39,7 +40,7 @@ class StoreProductRequest extends FormRequest
 
             'design_templates' => ['nullable', 'array'],
             'design_templates.*.name' => ['required', 'string', 'max:100', 'distinct'],
-            'design_templates.*.image_url' => ['required', 'string', 'max:2048'],
+            'design_templates.*.image_url' => ['nullable', 'string', 'max:2048'],
             'design_templates.*.is_active' => ['sometimes', 'boolean'],
         ];
     }

@@ -156,10 +156,17 @@ export default function PaymentPage({ params }: PaymentPageProps) {
           const { order_status, payment } = res.data;
           setCurrentOrderStatus(order_status);
           setCurrentPaymentStatus(payment?.status);
-          if (payment?.qr_image_url || payment?.qr_string) {
-            const qrImageUrl = payment.qr_image_url || payment.qr_string;
+          if (payment) {
             setOrder((current) => current?.payment
-              ? { ...current, payment: { ...current.payment, qr_string: qrImageUrl, is_sandbox: payment.is_sandbox } }
+              ? {
+                  ...current,
+                  payment: {
+                    ...current.payment,
+                    va_number: payment.va_number || current.payment.va_number,
+                    qr_string: payment.qr_image_url || payment.qr_string || current.payment.qr_string,
+                    is_sandbox: payment.is_sandbox ?? current.payment.is_sandbox,
+                  },
+                }
               : current);
           }
 
@@ -281,7 +288,7 @@ export default function PaymentPage({ params }: PaymentPageProps) {
           <div className="lg:col-span-3 space-y-4">
             {/* Payment method card — only show when pending */}
             {order.payment && isPending && (
-              <PaymentMethodCard payment={order.payment} />
+              <PaymentMethodCard payment={order.payment} onPaymentResult={handleCheckStatus} />
             )}
 
             {/* Paid state */}

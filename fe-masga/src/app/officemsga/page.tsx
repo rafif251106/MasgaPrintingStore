@@ -13,6 +13,7 @@ import type { AdminProductStats } from '@/types/adminProduct';
 interface SalesSummary {
   summary: { total_revenue: number; total_orders: number; average_order_value: number };
   daily_sales: Array<{ date: string; orders: number; revenue: number }>;
+  top_products: Array<{ product_name: string; quantity_sold: number; revenue: number }>;
 }
 
 const currency = (value: number) => new Intl.NumberFormat('id-ID', {
@@ -112,6 +113,28 @@ export default function AdminDashboardPage() {
           </div>
           <Link href="/officemsga/pesanan" className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#1677FF] hover:underline">Buka daftar pesanan <ArrowRight className="h-3.5 w-3.5" /></Link>
         </article>
+      </section>
+
+      <section aria-labelledby="top-products-title" className="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5">
+        <div>
+          <h2 id="top-products-title" className="text-base font-semibold text-[#0F172A]">Produk terlaris</h2>
+          <p className="mt-1 text-xs text-[#64748B]">Berdasarkan jumlah terjual dalam 30 hari terakhir.</p>
+        </div>
+        {sales?.top_products.length ? (
+          <ol className="mt-4 divide-y divide-[#F1F5F9]">
+            {sales.top_products.map((product, index) => (
+              <li key={product.product_name} className="flex items-center justify-between gap-3 py-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-semibold text-[#1D4ED8]">{index + 1}</span>
+                  <span className="truncate text-sm font-medium text-[#0F172A]">{product.product_name}</span>
+                </div>
+                <span className="shrink-0 text-right text-xs text-[#64748B]">{product.quantity_sold} terjual · {currency(product.revenue)}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="mt-4 text-sm text-[#64748B]">Belum ada produk terjual pada periode ini.</p>
+        )}
       </section>
     </main>
   );

@@ -5,13 +5,14 @@ import type { OrderStatus } from '@/types/orderHistory';
 import {
   Layers,
   Clock,
+  CreditCard,
   Package,
   Truck,
   CheckCircle2,
   XCircle,
 } from 'lucide-react';
 
-export type TabKey = 'semua' | 'belum_bayar' | 'dikemas' | 'dikirim' | 'selesai' | 'batal';
+export type TabKey = 'semua' | 'belum_bayar' | 'dibayar' | 'dikemas' | 'dikirim' | 'selesai' | 'batal';
 
 interface TabItem {
   key: TabKey;
@@ -23,6 +24,7 @@ interface TabItem {
 const TABS: TabItem[] = [
   { key: 'semua', label: 'Semua', icon: Layers },
   { key: 'belum_bayar', label: 'Belum Bayar', statusValue: 'belum_bayar', icon: Clock },
+  { key: 'dibayar', label: 'Dibayar', statusValue: 'paid', icon: CreditCard },
   { key: 'dikemas', label: 'Dikemas', statusValue: 'dikemas', icon: Package },
   { key: 'dikirim', label: 'Dikirim', statusValue: 'dikirim', icon: Truck },
   { key: 'selesai', label: 'Selesai', statusValue: 'selesai', icon: CheckCircle2 },
