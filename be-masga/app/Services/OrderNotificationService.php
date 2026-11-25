@@ -141,7 +141,7 @@ class OrderNotificationService
 
         SendOrderEmailJob::dispatch(
             recipientEmail: $order->user->email,
-            mailable: new OrderStatusChangedMail($order, $newStatus),
+            mailable: new PaymentConfirmedMail($order),
             notificationId: $emailNotif->id
         );
 
@@ -292,7 +292,7 @@ class OrderNotificationService
 
         SendOrderEmailJob::dispatch(
             recipientEmail: $order->user->email,
-            mailable: new PaymentConfirmedMail($order),
+            mailable: new OrderStatusChangedMail($order, $newStatus),
             notificationId: $emailNotif->id
         );
     }

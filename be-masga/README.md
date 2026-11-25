@@ -417,9 +417,18 @@ Dashboard admin mengambil data transaksi yang sudah dibayar dan menyediakan ring
 - Respons berisi `data.period`, `data.summary`, `data.daily_sales` (termasuk tanggal tanpa transaksi dengan nilai nol), dan `data.top_products`.
 - Pengujian: `php artisan test --filter=AdminSalesDashboardTest`.
 - Spesifikasi OpenAPI tersedia pada `/docs/api`, `/docs/api.json`, dan `public/api.json` setelah dijalankan melalui `php artisan scramble:export`.
+
 5. **Testing**:
    - 	ests/Feature/AutoCancelOrderTest.php: 14 skenario pengujian unit & integrasi lengkap (**100% Passed**).
    - Dokumen arsitektur lengkap: [docs/AUTO_CANCEL_ORDER_SPEC.md](../docs/AUTO_CANCEL_ORDER_SPEC.md).
+
+## PPL-20-02: Backend & API Riwayat dan Data Pelanggan
+
+Endpoint pelanggan admin berada di bawah middleware Sanctum dan role `penjual`:
+
+- `GET /api/admin/customers` menampilkan pelanggan (`role=pembeli`) yang pernah membuat pesanan, dengan pencarian nama/email/nomor telepon melalui `search` dan pagination (`page`, `per_page`, maksimum 100). Setiap pelanggan menyertakan `orders_count`, `total_spent` (pesanan berstatus `paid`, `dikemas`, `dikirim`, atau `selesai`), dan waktu pesanan terakhir (`orders_max_created_at`).
+- `GET /api/admin/customers/{id}` menampilkan data kontak dan ringkasan transaksi pelanggan beserta daftar pesanan paginasi (`per_page` default 10). Tiap pesanan memuat item, pengiriman, pembayaran, dan log perubahan status.
+- Pelanggan tidak dapat mengubah data dari endpoint ini; akun non-pembeli dan ID yang tidak ditemukan menghasilkan 404.
 
 ---
 

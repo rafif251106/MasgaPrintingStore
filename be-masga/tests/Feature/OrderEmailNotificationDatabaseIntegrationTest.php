@@ -543,6 +543,7 @@ class OrderEmailNotificationDatabaseIntegrationTest extends TestCase
             ->patchJson("/api/admin/orders/{$this->order->id}/status", [
                 'status' => 'dikirim',
                 'note'   => 'Paket diserahkan ke kurir JNE.',
+                'tracking_number' => 'JNE12345678',
             ]);
 
         $response->assertOk()
