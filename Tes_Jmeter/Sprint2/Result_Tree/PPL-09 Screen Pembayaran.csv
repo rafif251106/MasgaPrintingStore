@@ -1,0 +1,201 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795700101825,312,Login,200,OK,Thread Group 1-1,text,true,,21824,243,7,7,http://localhost:3000/login,312,0,8
+1795700101869,389,Login,200,OK,Thread Group 1-2,text,true,,21824,243,9,9,http://localhost:3000/login,389,0,2
+1795700101919,514,Login,200,OK,Thread Group 1-3,text,true,,21824,243,13,13,http://localhost:3000/login,514,0,1
+1795700101970,566,Login,200,OK,Thread Group 1-4,text,true,,21824,243,15,15,http://localhost:3000/login,565,0,1
+1795700102019,819,Login,200,OK,Thread Group 1-5,text,true,,21824,243,21,21,http://localhost:3000/login,819,0,2
+1795700102121,918,Login,200,OK,Thread Group 1-7,text,true,,21824,243,25,25,http://localhost:3000/login,918,0,1
+1795700102069,1248,Login,200,OK,Thread Group 1-6,text,true,,21824,243,30,30,http://localhost:3000/login,1248,0,2
+1795700102173,1296,Login,200,OK,Thread Group 1-8,text,true,,21824,243,34,34,http://localhost:3000/login,1295,0,2
+1795700102221,1410,Login,200,OK,Thread Group 1-9,text,true,,21824,243,37,37,http://localhost:3000/login,1409,0,1
+1795700102269,1511,Login,200,OK,Thread Group 1-10,text,true,,21824,243,40,40,http://localhost:3000/login,1510,0,2
+1795700102321,1600,Login,200,OK,Thread Group 1-11,text,true,,21824,243,43,43,http://localhost:3000/login,1600,0,2
+1795700102372,1667,Login,200,OK,Thread Group 1-12,text,true,,21824,243,45,45,http://localhost:3000/login,1667,0,2
+1795700102421,1774,Login,200,OK,Thread Group 1-13,text,true,,21824,243,48,48,http://localhost:3000/login,1774,0,2
+1795700102470,1917,Login,200,OK,Thread Group 1-14,text,true,,21824,243,52,52,http://localhost:3000/login,1917,0,1
+1795700102519,2029,Login,200,OK,Thread Group 1-15,text,true,,21824,243,55,55,http://localhost:3000/login,2028,0,2
+1795700102570,2217,Login,200,OK,Thread Group 1-16,text,true,,21824,243,60,60,http://localhost:3000/login,2215,0,2
+1795700102139,2840,Screen Pembayaran,200,OK,Thread Group 1-1,text,true,,24026,184,64,64,http://localhost:3000/pembayaran/5,2839,0,0
+1795700102259,2876,Screen Pembayaran,200,OK,Thread Group 1-2,text,true,,24026,184,66,66,http://localhost:3000/pembayaran/5,2876,0,0
+1795700102619,2659,Login,200,OK,Thread Group 1-17,text,true,,21824,243,68,68,http://localhost:3000/login,2659,0,3
+1795700102434,3047,Screen Pembayaran,200,OK,Thread Group 1-3,text,true,,24026,184,72,72,http://localhost:3000/pembayaran/5,3047,0,0
+1795700102538,3102,Screen Pembayaran,200,OK,Thread Group 1-4,text,true,,24026,184,74,74,http://localhost:3000/pembayaran/5,3101,0,0
+1795700102669,3124,Login,200,OK,Thread Group 1-18,text,true,,21824,243,76,76,http://localhost:3000/login,3123,0,2
+1795700102720,3217,Login,200,OK,Thread Group 1-19,text,true,,21824,243,79,79,http://localhost:3000/login,3216,0,1
+1795700102770,3321,Login,200,OK,Thread Group 1-20,text,true,,21824,243,82,82,http://localhost:3000/login,3321,0,2
+1795700102819,3424,Login,200,OK,Thread Group 1-21,text,true,,21824,243,85,85,http://localhost:3000/login,3423,0,2
+1795700102871,3526,Login,200,OK,Thread Group 1-22,text,true,,21824,243,88,88,http://localhost:3000/login,3525,0,2
+1795700102920,3617,Login,200,OK,Thread Group 1-23,text,true,,21824,243,91,91,http://localhost:3000/login,3616,0,2
+1795700102968,3722,Login,200,OK,Thread Group 1-24,text,true,,21824,243,94,94,http://localhost:3000/login,3722,0,3
+1795700103020,3796,Login,200,OK,Thread Group 1-25,text,true,,21824,243,96,96,http://localhost:3000/login,3796,0,2
+1795700103070,3900,Login,200,OK,Thread Group 1-26,text,true,,21824,243,96,96,http://localhost:3000/login,3899,0,1
+1795700103120,3983,Login,200,OK,Thread Group 1-27,text,true,,21824,243,96,96,http://localhost:3000/login,3983,0,2
+1795700103171,4074,Login,200,OK,Thread Group 1-28,text,true,,21824,243,96,96,http://localhost:3000/login,4073,0,3
+1795700103220,4191,Login,200,OK,Thread Group 1-29,text,true,,21824,243,96,96,http://localhost:3000/login,4190,0,3
+1795700103269,4270,Login,200,OK,Thread Group 1-30,text,true,,21824,243,96,96,http://localhost:3000/login,4270,0,2
+1795700103321,4350,Login,200,OK,Thread Group 1-31,text,true,,21824,243,96,96,http://localhost:3000/login,4349,0,3
+1795700103369,4436,Login,200,OK,Thread Group 1-32,text,true,,21824,243,96,96,http://localhost:3000/login,4436,0,3
+1795700103419,4492,Login,200,OK,Thread Group 1-33,text,true,,21824,243,96,96,http://localhost:3000/login,4492,0,2
+1795700103470,4589,Login,200,OK,Thread Group 1-34,text,true,,21824,243,96,96,http://localhost:3000/login,4588,0,2
+1795700102840,5373,Screen Pembayaran,200,OK,Thread Group 1-5,text,true,,24026,184,96,96,http://localhost:3000/pembayaran/5,5373,0,0
+1795700103519,4830,Login,200,OK,Thread Group 1-35,text,true,,21824,243,95,95,http://localhost:3000/login,4829,0,2
+1795700103570,4906,Login,200,OK,Thread Group 1-36,text,true,,21824,243,95,95,http://localhost:3000/login,4906,0,2
+1795700103618,4989,Login,200,OK,Thread Group 1-37,text,true,,21824,243,95,95,http://localhost:3000/login,4989,0,2
+1795700103040,5706,Screen Pembayaran,200,OK,Thread Group 1-7,text,true,,24026,184,95,95,http://localhost:3000/pembayaran/5,5706,0,0
+1795700103668,5223,Login,200,OK,Thread Group 1-38,text,true,,21824,243,94,94,http://localhost:3000/login,5222,0,2
+1795700103719,5387,Login,200,OK,Thread Group 1-39,text,true,,21824,243,94,94,http://localhost:3000/login,5386,0,3
+1795700103769,5489,Login,200,OK,Thread Group 1-40,text,true,,21824,243,94,94,http://localhost:3000/login,5489,0,2
+1795700103319,6085,Screen Pembayaran,200,OK,Thread Group 1-6,text,true,,24026,184,94,94,http://localhost:3000/pembayaran/5,6084,0,0
+1795700103820,5702,Login,200,OK,Thread Group 1-41,text,true,,21824,243,93,93,http://localhost:3000/login,5702,0,2
+1795700103870,5792,Login,200,OK,Thread Group 1-42,text,true,,21824,243,93,93,http://localhost:3000/login,5791,0,1
+1795700103920,5867,Login,200,OK,Thread Group 1-43,text,true,,21824,243,93,93,http://localhost:3000/login,5867,0,2
+1795700103471,6461,Screen Pembayaran,200,OK,Thread Group 1-8,text,true,,24026,184,93,93,http://localhost:3000/pembayaran/5,6461,0,0
+1795700103969,6087,Login,200,OK,Thread Group 1-44,text,true,,21824,243,92,92,http://localhost:3000/login,6087,0,2
+1795700104018,6201,Login,200,OK,Thread Group 1-45,text,true,,21824,243,92,92,http://localhost:3000/login,6200,0,2
+1795700103632,6719,Screen Pembayaran,200,OK,Thread Group 1-9,text,true,,24026,184,92,92,http://localhost:3000/pembayaran/5,6718,0,0
+1795700104070,6403,Login,200,OK,Thread Group 1-46,text,true,,21824,243,91,91,http://localhost:3000/login,6403,0,3
+1795700104120,6549,Login,200,OK,Thread Group 1-47,text,true,,21824,243,91,91,http://localhost:3000/login,6549,0,1
+1795700104169,6630,Login,200,OK,Thread Group 1-48,text,true,,21824,243,91,91,http://localhost:3000/login,6629,0,1
+1795700103780,7161,Screen Pembayaran,200,OK,Thread Group 1-10,text,true,,24026,184,91,91,http://localhost:3000/pembayaran/5,7161,0,0
+1795700104220,6850,Login,200,OK,Thread Group 1-49,text,true,,21824,243,90,90,http://localhost:3000/login,6849,0,2
+1795700104270,6929,Login,200,OK,Thread Group 1-50,text,true,,21824,243,90,90,http://localhost:3000/login,6929,0,2
+1795700104320,7007,Login,200,OK,Thread Group 1-51,text,true,,21824,243,90,90,http://localhost:3000/login,7007,0,1
+1795700104368,7110,Login,200,OK,Thread Group 1-52,text,true,,21824,243,90,90,http://localhost:3000/login,7110,0,2
+1795700103922,7695,Screen Pembayaran,200,OK,Thread Group 1-11,text,true,,24026,184,90,90,http://localhost:3000/pembayaran/5,7695,0,0
+1795700104419,7327,Login,200,OK,Thread Group 1-53,text,true,,21824,243,89,89,http://localhost:3000/login,7326,0,2
+1795700104470,7397,Login,200,OK,Thread Group 1-54,text,true,,21824,243,89,89,http://localhost:3000/login,7396,0,1
+1795700104519,7495,Login,200,OK,Thread Group 1-55,text,true,,21824,243,89,89,http://localhost:3000/login,7495,0,1
+1795700104040,8134,Screen Pembayaran,200,OK,Thread Group 1-12,text,true,,24026,184,89,89,http://localhost:3000/pembayaran/5,8133,0,0
+1795700104571,7734,Login,200,OK,Thread Group 1-56,text,true,,21824,243,88,88,http://localhost:3000/login,7734,0,2
+1795700104622,7809,Login,200,OK,Thread Group 1-57,text,true,,21824,243,88,88,http://localhost:3000/login,7809,0,2
+1795700104670,7893,Login,200,OK,Thread Group 1-58,text,true,,21824,243,88,88,http://localhost:3000/login,7892,0,2
+1795700104719,7984,Login,200,OK,Thread Group 1-59,text,true,,21824,243,88,88,http://localhost:3000/login,7984,0,2
+1795700104769,8173,Login,200,OK,Thread Group 1-60,text,true,,21824,243,88,88,http://localhost:3000/login,8173,0,2
+1795700104196,8908,Screen Pembayaran,200,OK,Thread Group 1-13,text,true,,24026,184,88,88,http://localhost:3000/pembayaran/5,8908,0,0
+1795700104820,8435,Login,200,OK,Thread Group 1-61,text,true,,21824,243,87,87,http://localhost:3000/login,8435,0,2
+1795700104869,8513,Login,200,OK,Thread Group 1-62,text,true,,21824,243,87,87,http://localhost:3000/login,8513,0,2
+1795700104919,8585,Login,200,OK,Thread Group 1-63,text,true,,21824,243,87,87,http://localhost:3000/login,8584,0,1
+1795700104968,8692,Login,200,OK,Thread Group 1-64,text,true,,21824,243,87,87,http://localhost:3000/login,8692,0,1
+1795700104388,9417,Screen Pembayaran,200,OK,Thread Group 1-14,text,true,,24026,184,87,87,http://localhost:3000/pembayaran/5,9417,0,0
+1795700105019,8939,Login,200,OK,Thread Group 1-65,text,true,,21824,243,86,86,http://localhost:3000/login,8939,0,2
+1795700105068,9017,Login,200,OK,Thread Group 1-66,text,true,,21824,243,86,86,http://localhost:3000/login,9017,0,1
+1795700105119,9100,Login,200,OK,Thread Group 1-67,text,true,,21824,243,86,86,http://localhost:3000/login,9100,0,1
+1795700104549,9893,Screen Pembayaran,200,OK,Thread Group 1-15,text,true,,24026,184,86,86,http://localhost:3000/pembayaran/5,9893,0,0
+1795700105168,9391,Login,200,OK,Thread Group 1-68,text,true,,21824,243,85,85,http://localhost:3000/login,9390,0,2
+1795700105218,9497,Login,200,OK,Thread Group 1-69,text,true,,21824,243,85,85,http://localhost:3000/login,9497,0,1
+1795700105269,9579,Login,200,OK,Thread Group 1-70,text,true,,21824,243,85,85,http://localhost:3000/login,9578,0,2
+1795700104788,10223,Screen Pembayaran,200,OK,Thread Group 1-16,text,true,,24026,184,85,85,http://localhost:3000/pembayaran/5,10222,0,0
+1795700105319,9846,Login,200,OK,Thread Group 1-71,text,true,,21824,243,84,84,http://localhost:3000/login,9845,0,2
+1795700105370,9931,Login,200,OK,Thread Group 1-72,text,true,,21824,243,84,84,http://localhost:3000/login,9931,0,2
+1795700105419,10012,Login,200,OK,Thread Group 1-73,text,true,,21824,243,84,84,http://localhost:3000/login,10011,0,3
+1795700105468,10109,Login,200,OK,Thread Group 1-74,text,true,,21824,243,84,84,http://localhost:3000/login,10109,0,1
+1795700105520,10211,Login,200,OK,Thread Group 1-75,text,true,,21824,243,84,84,http://localhost:3000/login,10211,0,1
+1795700105569,10288,Login,200,OK,Thread Group 1-76,text,true,,21824,243,84,84,http://localhost:3000/login,10287,0,1
+1795700105618,10399,Login,200,OK,Thread Group 1-77,text,true,,21824,243,84,84,http://localhost:3000/login,10399,0,0
+1795700105669,10475,Login,200,OK,Thread Group 1-78,text,true,,21824,243,84,84,http://localhost:3000/login,10474,0,3
+1795700105720,10567,Login,200,OK,Thread Group 1-79,text,true,,21824,243,84,84,http://localhost:3000/login,10566,0,1
+1795700105769,10693,Login,200,OK,Thread Group 1-80,text,true,,21824,243,84,84,http://localhost:3000/login,10693,0,2
+1795700105279,11355,Screen Pembayaran,200,OK,Thread Group 1-17,text,true,,24026,184,84,84,http://localhost:3000/pembayaran/5,11355,0,0
+1795700105820,10973,Login,200,OK,Thread Group 1-81,text,true,,21824,243,83,83,http://localhost:3000/login,10972,0,2
+1795700105870,11148,Login,200,OK,Thread Group 1-82,text,true,,21824,243,83,83,http://localhost:3000/login,11147,0,2
+1795700105919,11234,Login,200,OK,Thread Group 1-83,text,true,,21824,243,83,83,http://localhost:3000/login,11234,0,2
+1795700105971,11333,Login,200,OK,Thread Group 1-84,text,true,,21824,243,83,83,http://localhost:3000/login,11332,0,1
+1795700106020,11431,Login,200,OK,Thread Group 1-85,text,true,,21824,243,83,83,http://localhost:3000/login,11429,0,1
+1795700106069,11518,Login,200,OK,Thread Group 1-86,text,true,,21824,243,83,83,http://localhost:3000/login,11517,0,1
+1795700106122,11617,Login,200,OK,Thread Group 1-87,text,true,,21824,243,83,83,http://localhost:3000/login,11616,0,2
+1795700106169,11700,Login,200,OK,Thread Group 1-88,text,true,,21824,243,83,83,http://localhost:3000/login,11699,0,2
+1795700106220,11838,Login,200,OK,Thread Group 1-89,text,true,,21824,243,83,83,http://localhost:3000/login,11838,0,1
+1795700105794,12417,Screen Pembayaran,200,OK,Thread Group 1-18,text,true,,24026,184,83,83,http://localhost:3000/pembayaran/5,12416,0,0
+1795700106268,12082,Login,200,OK,Thread Group 1-90,text,true,,21824,243,82,82,http://localhost:3000/login,12081,0,1
+1795700106318,12215,Login,200,OK,Thread Group 1-91,text,true,,21824,243,82,82,http://localhost:3000/login,12214,0,2
+1795700106368,12339,Login,200,OK,Thread Group 1-92,text,true,,21824,243,82,82,http://localhost:3000/login,12339,0,2
+1795700105938,12931,Screen Pembayaran,200,OK,Thread Group 1-19,text,true,,24026,184,82,82,http://localhost:3000/pembayaran/5,12930,0,0
+1795700106418,12601,Login,200,OK,Thread Group 1-93,text,true,,21824,243,81,81,http://localhost:3000/login,12600,0,2
+1795700106469,12695,Login,200,OK,Thread Group 1-94,text,true,,21824,243,81,81,http://localhost:3000/login,12695,0,1
+1795700106519,12815,Login,200,OK,Thread Group 1-95,text,true,,21824,243,81,81,http://localhost:3000/login,12815,0,2
+1795700106092,13372,Screen Pembayaran,200,OK,Thread Group 1-20,text,true,,24026,184,81,81,http://localhost:3000/pembayaran/5,13372,0,0
+1795700106571,13046,Login,200,OK,Thread Group 1-96,text,true,,21824,243,80,80,http://localhost:3000/login,13046,0,1
+1795700106620,13141,Login,200,OK,Thread Group 1-97,text,true,,21824,243,80,80,http://localhost:3000/login,13141,0,1
+1795700106669,13251,Login,200,OK,Thread Group 1-98,text,true,,21824,243,80,80,http://localhost:3000/login,13251,0,3
+1795700106244,13845,Screen Pembayaran,200,OK,Thread Group 1-21,text,true,,24026,184,80,80,http://localhost:3000/pembayaran/5,13844,0,0
+1795700106719,13520,Login,200,OK,Thread Group 1-99,text,true,,21824,243,79,79,http://localhost:3000/login,13519,0,3
+1795700106771,13650,Login,200,OK,Thread Group 1-100,text,true,,21824,243,79,79,http://localhost:3000/login,13650,0,1
+1795700106397,14184,Screen Pembayaran,200,OK,Thread Group 1-22,text,true,,24026,184,79,79,http://localhost:3000/pembayaran/5,14184,0,0
+1795700106538,14192,Screen Pembayaran,200,OK,Thread Group 1-23,text,true,,24026,184,78,78,http://localhost:3000/pembayaran/5,14191,0,0
+1795700106691,14211,Screen Pembayaran,200,OK,Thread Group 1-24,text,true,,24026,184,77,77,http://localhost:3000/pembayaran/5,14210,0,0
+1795700106818,14231,Screen Pembayaran,200,OK,Thread Group 1-25,text,true,,24026,184,76,76,http://localhost:3000/pembayaran/5,14231,0,0
+1795700106971,14348,Screen Pembayaran,200,OK,Thread Group 1-26,text,true,,24026,184,75,75,http://localhost:3000/pembayaran/5,14347,0,0
+1795700107104,14455,Screen Pembayaran,200,OK,Thread Group 1-27,text,true,,24026,184,74,74,http://localhost:3000/pembayaran/5,14455,0,0
+1795700107246,14498,Screen Pembayaran,200,OK,Thread Group 1-28,text,true,,24026,184,73,73,http://localhost:3000/pembayaran/5,14497,0,0
+1795700107411,14555,Screen Pembayaran,200,OK,Thread Group 1-29,text,true,,24026,184,72,72,http://localhost:3000/pembayaran/5,14554,0,0
+1795700107540,14577,Screen Pembayaran,200,OK,Thread Group 1-30,text,true,,24026,184,71,71,http://localhost:3000/pembayaran/5,14577,0,0
+1795700107671,14576,Screen Pembayaran,200,OK,Thread Group 1-31,text,true,,24026,184,70,70,http://localhost:3000/pembayaran/5,14575,0,0
+1795700107806,14612,Screen Pembayaran,200,OK,Thread Group 1-32,text,true,,24026,184,69,69,http://localhost:3000/pembayaran/5,14611,0,0
+1795700107912,14612,Screen Pembayaran,200,OK,Thread Group 1-33,text,true,,24026,184,68,68,http://localhost:3000/pembayaran/5,14611,0,0
+1795700108060,14666,Screen Pembayaran,200,OK,Thread Group 1-34,text,true,,24026,184,67,67,http://localhost:3000/pembayaran/5,14665,0,0
+1795700108350,14474,Screen Pembayaran,200,OK,Thread Group 1-35,text,true,,24026,184,66,66,http://localhost:3000/pembayaran/5,14473,0,0
+1795700108477,14480,Screen Pembayaran,200,OK,Thread Group 1-36,text,true,,24026,184,65,65,http://localhost:3000/pembayaran/5,14480,0,0
+1795700108608,14486,Screen Pembayaran,200,OK,Thread Group 1-37,text,true,,24026,184,64,64,http://localhost:3000/pembayaran/5,14485,0,0
+1795700108892,14307,Screen Pembayaran,200,OK,Thread Group 1-38,text,true,,24026,184,63,63,http://localhost:3000/pembayaran/5,14307,0,0
+1795700109107,14220,Screen Pembayaran,200,OK,Thread Group 1-39,text,true,,24026,184,62,62,http://localhost:3000/pembayaran/5,14219,0,0
+1795700109260,14204,Screen Pembayaran,200,OK,Thread Group 1-40,text,true,,24026,184,61,61,http://localhost:3000/pembayaran/5,14203,0,0
+1795700109523,14039,Screen Pembayaran,200,OK,Thread Group 1-41,text,true,,24026,184,60,60,http://localhost:3000/pembayaran/5,14039,0,0
+1795700109662,14084,Screen Pembayaran,200,OK,Thread Group 1-42,text,true,,24026,184,59,59,http://localhost:3000/pembayaran/5,14083,0,0
+1795700109788,14062,Screen Pembayaran,200,OK,Thread Group 1-43,text,true,,24026,184,58,58,http://localhost:3000/pembayaran/5,14061,0,0
+1795700110057,13934,Screen Pembayaran,200,OK,Thread Group 1-44,text,true,,24026,184,57,57,http://localhost:3000/pembayaran/5,13934,0,0
+1795700110220,13921,Screen Pembayaran,200,OK,Thread Group 1-45,text,true,,24026,184,56,56,http://localhost:3000/pembayaran/5,13921,0,0
+1795700110475,13775,Screen Pembayaran,200,OK,Thread Group 1-46,text,true,,24026,184,55,55,http://localhost:3000/pembayaran/5,13775,0,0
+1795700110671,13738,Screen Pembayaran,200,OK,Thread Group 1-47,text,true,,24026,184,54,54,http://localhost:3000/pembayaran/5,13737,0,0
+1795700110800,13719,Screen Pembayaran,200,OK,Thread Group 1-48,text,true,,24026,184,53,53,http://localhost:3000/pembayaran/5,13718,0,0
+1795700111071,13588,Screen Pembayaran,200,OK,Thread Group 1-49,text,true,,24026,184,52,52,http://localhost:3000/pembayaran/5,13588,0,0
+1795700111200,13591,Screen Pembayaran,200,OK,Thread Group 1-50,text,true,,24026,184,51,51,http://localhost:3000/pembayaran/5,13591,0,0
+1795700111328,13577,Screen Pembayaran,200,OK,Thread Group 1-51,text,true,,24026,184,50,50,http://localhost:3000/pembayaran/5,13577,0,0
+1795700111479,13554,Screen Pembayaran,200,OK,Thread Group 1-52,text,true,,24026,184,49,49,http://localhost:3000/pembayaran/5,13554,0,0
+1795700111747,13382,Screen Pembayaran,200,OK,Thread Group 1-53,text,true,,24026,184,48,48,http://localhost:3000/pembayaran/5,13382,0,0
+1795700111867,13443,Screen Pembayaran,200,OK,Thread Group 1-54,text,true,,24026,184,47,47,http://localhost:3000/pembayaran/5,13443,0,0
+1795700112015,13399,Screen Pembayaran,200,OK,Thread Group 1-55,text,true,,24026,184,46,46,http://localhost:3000/pembayaran/5,13399,0,0
+1795700112306,13241,Screen Pembayaran,200,OK,Thread Group 1-56,text,true,,24026,184,45,45,http://localhost:3000/pembayaran/5,13241,0,0
+1795700112432,13263,Screen Pembayaran,200,OK,Thread Group 1-57,text,true,,24026,184,44,44,http://localhost:3000/pembayaran/5,13262,0,0
+1795700112564,13233,Screen Pembayaran,200,OK,Thread Group 1-58,text,true,,24026,184,43,43,http://localhost:3000/pembayaran/5,13233,0,0
+1795700112704,13312,Screen Pembayaran,200,OK,Thread Group 1-59,text,true,,24026,184,42,42,http://localhost:3000/pembayaran/5,13311,0,0
+1795700112943,13167,Screen Pembayaran,200,OK,Thread Group 1-60,text,true,,24026,184,41,41,http://localhost:3000/pembayaran/5,13167,0,0
+1795700113256,13017,Screen Pembayaran,200,OK,Thread Group 1-61,text,true,,24026,184,40,40,http://localhost:3000/pembayaran/5,13017,0,0
+1795700113383,12990,Screen Pembayaran,200,OK,Thread Group 1-62,text,true,,24026,184,39,39,http://localhost:3000/pembayaran/5,12990,0,0
+1795700113505,13061,Screen Pembayaran,200,OK,Thread Group 1-63,text,true,,24026,184,38,38,http://localhost:3000/pembayaran/5,13061,0,0
+1795700113661,13020,Screen Pembayaran,200,OK,Thread Group 1-64,text,true,,24026,184,37,37,http://localhost:3000/pembayaran/5,13019,0,0
+1795700113959,12834,Screen Pembayaran,200,OK,Thread Group 1-65,text,true,,24026,184,36,36,http://localhost:3000/pembayaran/5,12834,0,0
+1795700114087,12856,Screen Pembayaran,200,OK,Thread Group 1-66,text,true,,24026,184,35,35,http://localhost:3000/pembayaran/5,12855,0,0
+1795700114220,12852,Screen Pembayaran,200,OK,Thread Group 1-67,text,true,,24026,184,34,34,http://localhost:3000/pembayaran/5,12852,0,0
+1795700114559,12672,Screen Pembayaran,200,OK,Thread Group 1-68,text,true,,24026,184,33,33,http://localhost:3000/pembayaran/5,12671,0,0
+1795700114716,12627,Screen Pembayaran,200,OK,Thread Group 1-69,text,true,,24026,184,32,32,http://localhost:3000/pembayaran/5,12627,0,0
+1795700114848,12636,Screen Pembayaran,200,OK,Thread Group 1-70,text,true,,24026,184,31,31,http://localhost:3000/pembayaran/5,12635,0,0
+1795700115165,12431,Screen Pembayaran,200,OK,Thread Group 1-71,text,true,,24026,184,30,30,http://localhost:3000/pembayaran/5,12431,0,0
+1795700115302,12423,Screen Pembayaran,200,OK,Thread Group 1-72,text,true,,24026,184,29,29,http://localhost:3000/pembayaran/5,12423,0,0
+1795700115432,12405,Screen Pembayaran,200,OK,Thread Group 1-73,text,true,,24026,184,28,28,http://localhost:3000/pembayaran/5,12404,0,0
+1795700115578,12394,Screen Pembayaran,200,OK,Thread Group 1-74,text,true,,24026,184,27,27,http://localhost:3000/pembayaran/5,12394,0,0
+1795700115732,12370,Screen Pembayaran,200,OK,Thread Group 1-75,text,true,,24026,184,26,26,http://localhost:3000/pembayaran/5,12369,0,0
+1795700115857,12348,Screen Pembayaran,200,OK,Thread Group 1-76,text,true,,24026,184,25,25,http://localhost:3000/pembayaran/5,12348,0,0
+1795700116018,12329,Screen Pembayaran,200,OK,Thread Group 1-77,text,true,,24026,184,24,24,http://localhost:3000/pembayaran/5,12329,0,0
+1795700116145,12336,Screen Pembayaran,200,OK,Thread Group 1-78,text,true,,24026,184,23,23,http://localhost:3000/pembayaran/5,12336,0,0
+1795700116288,12293,Screen Pembayaran,200,OK,Thread Group 1-79,text,true,,24026,184,22,22,http://localhost:3000/pembayaran/5,12293,0,0
+1795700116463,12246,Screen Pembayaran,200,OK,Thread Group 1-80,text,true,,24026,184,21,21,http://localhost:3000/pembayaran/5,12246,0,0
+1795700116793,12047,Screen Pembayaran,200,OK,Thread Group 1-81,text,true,,24026,184,20,20,http://localhost:3000/pembayaran/5,12046,0,0
+1795700117019,11910,Screen Pembayaran,200,OK,Thread Group 1-82,text,true,,24026,184,19,19,http://localhost:3000/pembayaran/5,11909,0,0
+1795700117154,11939,Screen Pembayaran,200,OK,Thread Group 1-83,text,true,,24026,184,18,18,http://localhost:3000/pembayaran/5,11938,0,0
+1795700117304,11897,Screen Pembayaran,200,OK,Thread Group 1-84,text,true,,24026,184,17,17,http://localhost:3000/pembayaran/5,11896,0,0
+1795700117452,11880,Screen Pembayaran,200,OK,Thread Group 1-85,text,true,,24026,184,16,16,http://localhost:3000/pembayaran/5,11879,0,0
+1795700117588,11876,Screen Pembayaran,200,OK,Thread Group 1-86,text,true,,24026,184,15,15,http://localhost:3000/pembayaran/5,11876,0,0
+1795700117740,11819,Screen Pembayaran,200,OK,Thread Group 1-87,text,true,,24026,184,14,14,http://localhost:3000/pembayaran/5,11819,0,0
+1795700117870,11837,Screen Pembayaran,200,OK,Thread Group 1-88,text,true,,24026,184,13,13,http://localhost:3000/pembayaran/5,11836,0,0
+1795700118059,11804,Screen Pembayaran,200,OK,Thread Group 1-89,text,true,,24026,184,12,12,http://localhost:3000/pembayaran/5,11804,0,0
+1795700118351,11668,Screen Pembayaran,200,OK,Thread Group 1-90,text,true,,24026,184,11,11,http://localhost:3000/pembayaran/5,11667,0,0
+1795700118533,11592,Screen Pembayaran,200,OK,Thread Group 1-91,text,true,,24026,184,10,10,http://localhost:3000/pembayaran/5,11592,0,0
+1795700118708,11638,Screen Pembayaran,200,OK,Thread Group 1-92,text,true,,24026,184,9,9,http://localhost:3000/pembayaran/5,11637,0,0
+1795700119020,11444,Screen Pembayaran,200,OK,Thread Group 1-93,text,true,,24026,184,8,8,http://localhost:3000/pembayaran/5,11443,0,0
+1795700119165,11418,Screen Pembayaran,200,OK,Thread Group 1-94,text,true,,24026,184,7,7,http://localhost:3000/pembayaran/5,11418,0,0
+1795700119335,11365,Screen Pembayaran,200,OK,Thread Group 1-95,text,true,,24026,184,6,6,http://localhost:3000/pembayaran/5,11365,0,0
+1795700119619,11180,Screen Pembayaran,200,OK,Thread Group 1-96,text,true,,24026,184,5,5,http://localhost:3000/pembayaran/5,11179,0,0
+1795700119762,11205,Screen Pembayaran,200,OK,Thread Group 1-97,text,true,,24026,184,4,4,http://localhost:3000/pembayaran/5,11205,0,0
+1795700119921,11154,Screen Pembayaran,200,OK,Thread Group 1-98,text,true,,24026,184,3,3,http://localhost:3000/pembayaran/5,11153,0,0
+1795700120240,10965,Screen Pembayaran,200,OK,Thread Group 1-99,text,true,,24026,184,2,2,http://localhost:3000/pembayaran/5,10964,0,0
+1795700120422,10897,Screen Pembayaran,200,OK,Thread Group 1-100,text,true,,24026,184,1,1,http://localhost:3000/pembayaran/5,10896,0,0

@@ -1,0 +1,401 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795701171553,354,Login Admin,200,OK,Thread Group 1-1,text,true,,20083,254,8,8,http://localhost:3000/officemsga/login,353,0,7
+1795701171599,427,Login Admin,200,OK,Thread Group 1-2,text,true,,20083,254,10,10,http://localhost:3000/officemsga/login,426,0,2
+1795701171649,509,Login Admin,200,OK,Thread Group 1-3,text,true,,20083,254,13,13,http://localhost:3000/officemsga/login,509,0,1
+1795701171700,626,Login Admin,200,OK,Thread Group 1-4,text,true,,20083,254,16,16,http://localhost:3000/officemsga/login,626,0,2
+1795701171749,754,Login Admin,200,OK,Thread Group 1-5,text,true,,20083,254,20,20,http://localhost:3000/officemsga/login,753,0,2
+1795701171800,858,Login Admin,200,OK,Thread Group 1-6,text,true,,20083,254,23,23,http://localhost:3000/officemsga/login,857,0,1
+1795701171852,970,Login Admin,200,OK,Thread Group 1-7,text,true,,20083,254,26,26,http://localhost:3000/officemsga/login,969,0,1
+1795701172027,1226,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-2,text,true,,33090,198,35,35,http://localhost:3000/officemsga/pengaturan-toko,1225,0,0
+1795701171908,1513,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-1,text,true,,33090,198,37,37,http://localhost:3000/officemsga/pengaturan-toko,1513,0,0
+1795701171898,1664,Login Admin,200,OK,Thread Group 1-8,text,true,,20083,254,39,39,http://localhost:3000/officemsga/login,1664,0,1
+1795701171949,1761,Login Admin,200,OK,Thread Group 1-9,text,true,,20083,254,42,42,http://localhost:3000/officemsga/login,1760,0,1
+1795701172001,1840,Login Admin,200,OK,Thread Group 1-10,text,true,,20083,254,44,44,http://localhost:3000/officemsga/login,1840,0,1
+1795701172159,1828,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-3,text,true,,33090,198,47,47,http://localhost:3000/officemsga/pengaturan-toko,1828,0,0
+1795701172051,2069,Login Admin,200,OK,Thread Group 1-11,text,true,,20083,254,49,49,http://localhost:3000/officemsga/login,2068,0,1
+1795701172099,2179,Login Admin,200,OK,Thread Group 1-12,text,true,,20083,254,52,52,http://localhost:3000/officemsga/login,2178,0,2
+1795701172148,2305,Login Admin,200,OK,Thread Group 1-13,text,true,,20083,254,56,56,http://localhost:3000/officemsga/login,2305,0,1
+1795701172327,2280,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-4,text,true,,33090,198,59,59,http://localhost:3000/officemsga/pengaturan-toko,2279,0,0
+1795701172202,2585,Login Admin,200,OK,Thread Group 1-14,text,true,,20083,254,61,61,http://localhost:3000/officemsga/login,2584,0,1
+1795701172251,2676,Login Admin,200,OK,Thread Group 1-15,text,true,,20083,254,64,64,http://localhost:3000/officemsga/login,2676,0,2
+1795701172300,2770,Login Admin,200,OK,Thread Group 1-16,text,true,,20083,254,67,67,http://localhost:3000/officemsga/login,2769,0,2
+1795701172351,2850,Login Admin,200,OK,Thread Group 1-17,text,true,,20083,254,70,70,http://localhost:3000/officemsga/login,2849,0,1
+1795701172503,2853,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-5,text,true,,33090,198,73,73,http://localhost:3000/officemsga/pengaturan-toko,2853,0,0
+1795701172400,3112,Login Admin,200,OK,Thread Group 1-18,text,true,,20083,254,75,75,http://localhost:3000/officemsga/login,3111,0,2
+1795701172452,3186,Login Admin,200,OK,Thread Group 1-19,text,true,,20083,254,77,77,http://localhost:3000/officemsga/login,3185,0,0
+1795701172500,3257,Login Admin,200,OK,Thread Group 1-20,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,3257,0,1
+1795701172658,3250,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-6,text,true,,33090,198,83,83,http://localhost:3000/officemsga/pengaturan-toko,3250,0,0
+1795701172548,3487,Login Admin,200,OK,Thread Group 1-21,text,true,,20083,254,84,84,http://localhost:3000/officemsga/login,3486,0,1
+1795701172600,3561,Login Admin,200,OK,Thread Group 1-22,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,3561,0,2
+1795701172651,3653,Login Admin,200,OK,Thread Group 1-23,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,3652,0,2
+1795701172823,3614,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-7,text,true,,33090,198,92,92,http://localhost:3000/officemsga/pengaturan-toko,3613,0,0
+1795701172701,3882,Login Admin,200,OK,Thread Group 1-24,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,3882,0,1
+1795701172749,4016,Login Admin,200,OK,Thread Group 1-25,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4015,0,1
+1795701172800,4089,Login Admin,200,OK,Thread Group 1-26,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4089,0,2
+1795701172850,4144,Login Admin,200,OK,Thread Group 1-27,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4143,0,2
+1795701172900,4205,Login Admin,200,OK,Thread Group 1-28,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4205,0,2
+1795701172951,4261,Login Admin,200,OK,Thread Group 1-29,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4260,0,2
+1795701172999,4320,Login Admin,200,OK,Thread Group 1-30,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4319,0,2
+1795701173049,4385,Login Admin,200,OK,Thread Group 1-31,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4384,0,1
+1795701173098,4441,Login Admin,200,OK,Thread Group 1-32,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4440,0,2
+1795701173148,4504,Login Admin,200,OK,Thread Group 1-33,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4504,0,2
+1795701173201,4554,Login Admin,200,OK,Thread Group 1-34,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4553,0,1
+1795701173249,4622,Login Admin,200,OK,Thread Group 1-35,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4621,0,2
+1795701173300,4707,Login Admin,200,OK,Thread Group 1-36,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4707,0,2
+1795701173349,4771,Login Admin,200,OK,Thread Group 1-37,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4770,0,2
+1795701173401,4835,Login Admin,200,OK,Thread Group 1-38,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,4835,0,1
+1795701173563,4807,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-8,text,true,,33090,198,93,93,http://localhost:3000/officemsga/pengaturan-toko,4806,0,0
+1795701173452,5029,Login Admin,200,OK,Thread Group 1-39,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,5028,0,2
+1795701173497,5100,Login Admin,200,OK,Thread Group 1-40,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,5100,0,1
+1795701173549,5156,Login Admin,200,OK,Thread Group 1-41,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,5156,0,1
+1795701173710,5140,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-9,text,true,,33090,198,92,92,http://localhost:3000/officemsga/pengaturan-toko,5140,0,0
+1795701173599,5328,Login Admin,200,OK,Thread Group 1-42,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,5328,0,1
+1795701173651,5383,Login Admin,200,OK,Thread Group 1-43,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,5383,0,2
+1795701173699,5459,Login Admin,200,OK,Thread Group 1-44,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,5459,0,1
+1795701173748,5520,Login Admin,200,OK,Thread Group 1-45,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,5520,0,1
+1795701173842,5566,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-10,text,true,,33090,198,91,91,http://localhost:3000/officemsga/pengaturan-toko,5566,0,0
+1795701173799,5722,Login Admin,200,OK,Thread Group 1-46,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,5721,0,1
+1795701173850,5782,Login Admin,200,OK,Thread Group 1-47,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,5782,0,1
+1795701173899,5852,Login Admin,200,OK,Thread Group 1-48,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,5852,0,2
+1795701173949,5923,Login Admin,200,OK,Thread Group 1-49,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,5923,0,2
+1795701174000,5982,Login Admin,200,OK,Thread Group 1-50,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,5982,0,2
+1795701174050,6011,Login Admin,200,OK,Thread Group 1-51,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,6010,0,1
+1795701174100,6149,Login Admin,200,OK,Thread Group 1-52,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,6148,0,1
+1795701174121,6277,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-11,text,true,,33090,198,90,90,http://localhost:3000/officemsga/pengaturan-toko,6276,0,0
+1795701174149,6332,Login Admin,200,OK,Thread Group 1-53,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,6331,0,1
+1795701174199,6387,Login Admin,200,OK,Thread Group 1-54,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,6386,0,1
+1795701174248,6457,Login Admin,200,OK,Thread Group 1-55,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,6454,0,1
+1795701174280,6534,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-12,text,true,,33090,198,89,89,http://localhost:3000/officemsga/pengaturan-toko,6534,0,0
+1795701174454,6508,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-13,text,true,,33090,198,88,88,http://localhost:3000/officemsga/pengaturan-toko,6508,0,0
+1795701174298,6745,Login Admin,200,OK,Thread Group 1-56,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,6744,0,2
+1795701174350,6804,Login Admin,200,OK,Thread Group 1-57,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,6803,0,1
+1795701174399,6854,Login Admin,200,OK,Thread Group 1-58,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,6854,0,2
+1795701174449,6907,Login Admin,200,OK,Thread Group 1-59,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,6906,0,2
+1795701174498,6957,Login Admin,200,OK,Thread Group 1-60,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,6957,0,1
+1795701174548,7012,Login Admin,200,OK,Thread Group 1-61,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,7012,0,1
+1795701174598,7058,Login Admin,200,OK,Thread Group 1-62,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,7058,0,1
+1795701174787,7023,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-14,text,true,,33090,198,87,87,http://localhost:3000/officemsga/pengaturan-toko,7023,0,0
+1795701174648,7273,Login Admin,200,OK,Thread Group 1-63,text,true,,20083,254,86,86,http://localhost:3000/officemsga/login,7273,0,1
+1795701174698,7297,Login Admin,200,OK,Thread Group 1-64,text,true,,20083,254,86,86,http://localhost:3000/officemsga/login,7297,0,1
+1795701174749,7355,Login Admin,200,OK,Thread Group 1-65,text,true,,20083,254,86,86,http://localhost:3000/officemsga/login,7355,0,1
+1795701174928,7307,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-15,text,true,,33090,198,86,86,http://localhost:3000/officemsga/pengaturan-toko,7306,0,0
+1795701174799,7548,Login Admin,200,OK,Thread Group 1-66,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,7547,0,0
+1795701174848,7579,Login Admin,200,OK,Thread Group 1-67,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,7579,0,1
+1795701174899,7649,Login Admin,200,OK,Thread Group 1-68,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,7649,0,2
+1795701175070,7604,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-16,text,true,,33090,198,85,85,http://localhost:3000/officemsga/pengaturan-toko,7603,0,0
+1795701174949,7845,Login Admin,200,OK,Thread Group 1-69,text,true,,20083,254,84,84,http://localhost:3000/officemsga/login,7845,0,1
+1795701174999,7891,Login Admin,200,OK,Thread Group 1-70,text,true,,20083,254,84,84,http://localhost:3000/officemsga/login,7891,0,2
+1795701175049,7957,Login Admin,200,OK,Thread Group 1-71,text,true,,20083,254,84,84,http://localhost:3000/officemsga/login,7956,0,1
+1795701175201,7908,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-17,text,true,,33090,198,84,84,http://localhost:3000/officemsga/pengaturan-toko,7908,0,0
+1795701175099,8135,Login Admin,200,OK,Thread Group 1-72,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,8135,0,1
+1795701175148,8200,Login Admin,200,OK,Thread Group 1-73,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,8199,0,1
+1795701175199,8260,Login Admin,200,OK,Thread Group 1-74,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,8260,0,1
+1795701175249,8311,Login Admin,200,OK,Thread Group 1-75,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,8311,0,1
+1795701175299,8374,Login Admin,200,OK,Thread Group 1-76,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,8374,0,2
+1795701175347,8411,Login Admin,200,OK,Thread Group 1-77,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,8411,0,1
+1795701175511,8379,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-18,text,true,,33090,198,83,83,http://localhost:3000/officemsga/pengaturan-toko,8378,0,0
+1795701175397,8681,Login Admin,200,OK,Thread Group 1-78,text,true,,20083,254,82,82,http://localhost:3000/officemsga/login,8680,0,1
+1795701175448,8744,Login Admin,200,OK,Thread Group 1-79,text,true,,20083,254,82,82,http://localhost:3000/officemsga/login,8744,0,2
+1795701175499,8815,Login Admin,200,OK,Thread Group 1-80,text,true,,20083,254,82,82,http://localhost:3000/officemsga/login,8815,0,2
+1795701175637,8807,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-19,text,true,,33090,198,82,82,http://localhost:3000/officemsga/pengaturan-toko,8806,0,0
+1795701175548,9009,Login Admin,200,OK,Thread Group 1-81,text,true,,20083,254,81,81,http://localhost:3000/officemsga/login,9009,0,2
+1795701175598,9056,Login Admin,200,OK,Thread Group 1-82,text,true,,20083,254,81,81,http://localhost:3000/officemsga/login,9056,0,1
+1795701175757,9028,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-20,text,true,,33090,198,81,81,http://localhost:3000/officemsga/pengaturan-toko,9027,0,0
+1795701175647,9250,Login Admin,200,OK,Thread Group 1-83,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,9250,0,1
+1795701175697,9294,Login Admin,200,OK,Thread Group 1-84,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,9294,0,1
+1795701175750,9342,Login Admin,200,OK,Thread Group 1-85,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,9342,0,1
+1795701175797,9394,Login Admin,200,OK,Thread Group 1-86,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,9393,0,1
+1795701175847,9438,Login Admin,200,OK,Thread Group 1-87,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,9438,0,1
+1795701175898,9489,Login Admin,200,OK,Thread Group 1-88,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,9488,0,2
+1795701176035,9472,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-21,text,true,,33090,198,80,80,http://localhost:3000/officemsga/pengaturan-toko,9471,0,0
+1795701175949,9657,Login Admin,200,OK,Thread Group 1-89,text,true,,20083,254,79,79,http://localhost:3000/officemsga/login,9656,0,1
+1795701175999,9726,Login Admin,200,OK,Thread Group 1-90,text,true,,20083,254,79,79,http://localhost:3000/officemsga/login,9725,0,2
+1795701176161,9668,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-22,text,true,,33090,198,79,79,http://localhost:3000/officemsga/pengaturan-toko,9667,0,0
+1795701176047,9876,Login Admin,200,OK,Thread Group 1-91,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,9876,0,2
+1795701176098,9935,Login Admin,200,OK,Thread Group 1-92,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,9935,0,2
+1795701176148,9978,Login Admin,200,OK,Thread Group 1-93,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,9978,0,1
+1795701176248,9981,Login Admin,200,OK,Thread Group 1-95,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,9980,0,1
+1795701176197,10149,Login Admin,200,OK,Thread Group 1-94,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,10149,0,2
+1795701176303,10162,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-23,text,true,,33090,198,78,78,http://localhost:3000/officemsga/pengaturan-toko,10162,0,0
+1795701176297,10295,Login Admin,200,OK,Thread Group 1-96,text,true,,20083,254,77,77,http://localhost:3000/officemsga/login,10294,0,1
+1795701176349,10360,Login Admin,200,OK,Thread Group 1-97,text,true,,20083,254,77,77,http://localhost:3000/officemsga/login,10359,0,1
+1795701176399,10411,Login Admin,200,OK,Thread Group 1-98,text,true,,20083,254,77,77,http://localhost:3000/officemsga/login,10411,0,1
+1795701176583,10355,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-24,text,true,,33090,198,77,77,http://localhost:3000/officemsga/pengaturan-toko,10354,0,0
+1795701176450,10598,Login Admin,200,OK,Thread Group 1-99,text,true,,20083,254,76,76,http://localhost:3000/officemsga/login,10598,0,1
+1795701176499,10679,Login Admin,200,OK,Thread Group 1-100,text,true,,20083,254,76,76,http://localhost:3000/officemsga/login,10678,0,1
+1795701176764,10546,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-25,text,true,,33090,198,76,76,http://localhost:3000/officemsga/pengaturan-toko,10546,0,0
+1795701176889,10542,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-26,text,true,,33090,198,75,75,http://localhost:3000/officemsga/pengaturan-toko,10541,0,0
+1795701176993,10567,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-27,text,true,,33090,198,74,74,http://localhost:3000/officemsga/pengaturan-toko,10567,0,0
+1795701177105,10595,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-28,text,true,,33090,198,73,73,http://localhost:3000/officemsga/pengaturan-toko,10595,0,0
+1795701177212,10590,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-29,text,true,,33090,198,72,72,http://localhost:3000/officemsga/pengaturan-toko,10589,0,0
+1795701177318,10703,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-30,text,true,,33090,198,71,71,http://localhost:3000/officemsga/pengaturan-toko,10703,0,0
+1795701177434,10721,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-31,text,true,,33090,198,70,70,http://localhost:3000/officemsga/pengaturan-toko,10721,0,0
+1795701177539,10716,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-32,text,true,,33090,198,69,69,http://localhost:3000/officemsga/pengaturan-toko,10716,0,0
+1795701177652,10753,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-33,text,true,,33090,198,68,68,http://localhost:3000/officemsga/pengaturan-toko,10753,0,0
+1795701177754,10741,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-34,text,true,,33090,198,67,67,http://localhost:3000/officemsga/pengaturan-toko,10740,0,0
+1795701177870,10754,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-35,text,true,,33090,198,66,66,http://localhost:3000/officemsga/pengaturan-toko,10754,0,0
+1795701178007,10739,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-36,text,true,,33090,198,65,65,http://localhost:3000/officemsga/pengaturan-toko,10739,0,0
+1795701178120,10739,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-37,text,true,,33090,198,64,64,http://localhost:3000/officemsga/pengaturan-toko,10739,0,0
+1795701178236,10760,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-38,text,true,,33090,198,63,63,http://localhost:3000/officemsga/pengaturan-toko,10760,0,0
+1795701178480,10648,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-39,text,true,,33090,198,62,62,http://localhost:3000/officemsga/pengaturan-toko,10648,0,0
+1795701178597,10654,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-40,text,true,,33090,198,61,61,http://localhost:3000/officemsga/pengaturan-toko,10654,0,0
+1795701178704,10664,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-41,text,true,,33090,198,60,60,http://localhost:3000/officemsga/pengaturan-toko,10663,0,0
+1795701178927,10562,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-42,text,true,,33090,198,59,59,http://localhost:3000/officemsga/pengaturan-toko,10562,0,0
+1795701179034,10574,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-43,text,true,,33090,198,58,58,http://localhost:3000/officemsga/pengaturan-toko,10574,0,0
+1795701179158,10564,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-44,text,true,,33090,198,57,57,http://localhost:3000/officemsga/pengaturan-toko,10564,0,0
+1795701179267,10581,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-45,text,true,,33090,198,56,56,http://localhost:3000/officemsga/pengaturan-toko,10580,0,0
+1795701179520,10449,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-46,text,true,,33090,198,55,55,http://localhost:3000/officemsga/pengaturan-toko,10448,0,0
+1795701179632,10464,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-47,text,true,,33090,198,54,54,http://localhost:3000/officemsga/pengaturan-toko,10464,0,0
+1795701179751,10468,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-48,text,true,,33090,198,53,53,http://localhost:3000/officemsga/pengaturan-toko,10468,0,0
+1795701179871,10481,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-49,text,true,,33090,198,52,52,http://localhost:3000/officemsga/pengaturan-toko,10481,0,0
+1795701179982,10485,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-50,text,true,,33090,198,51,51,http://localhost:3000/officemsga/pengaturan-toko,10485,0,0
+1795701180060,10535,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-51,text,true,,33090,198,50,50,http://localhost:3000/officemsga/pengaturan-toko,10534,0,0
+1795701180248,10452,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-52,text,true,,33090,198,49,49,http://localhost:3000/officemsga/pengaturan-toko,10452,0,0
+1795701180481,10346,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-53,text,true,,33090,198,48,48,http://localhost:3000/officemsga/pengaturan-toko,10346,0,0
+1795701180585,10380,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-54,text,true,,33090,198,47,47,http://localhost:3000/officemsga/pengaturan-toko,10379,0,0
+1795701180704,10358,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-55,text,true,,33090,198,46,46,http://localhost:3000/officemsga/pengaturan-toko,10357,0,0
+1795701181042,10161,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-56,text,true,,33090,198,45,45,http://localhost:3000/officemsga/pengaturan-toko,10161,0,0
+1795701181153,10182,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-57,text,true,,33090,198,44,44,http://localhost:3000/officemsga/pengaturan-toko,10181,0,0
+1795701181253,10221,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-58,text,true,,33090,198,43,43,http://localhost:3000/officemsga/pengaturan-toko,10221,0,0
+1795701181355,10234,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-59,text,true,,33090,198,42,42,http://localhost:3000/officemsga/pengaturan-toko,10234,0,0
+1795701181455,10258,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-60,text,true,,33090,198,41,41,http://localhost:3000/officemsga/pengaturan-toko,10258,0,0
+1795701181559,10270,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-61,text,true,,33090,198,40,40,http://localhost:3000/officemsga/pengaturan-toko,10270,0,0
+1795701181656,10304,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-62,text,true,,33090,198,39,39,http://localhost:3000/officemsga/pengaturan-toko,10303,0,0
+1795701181921,10152,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-63,text,true,,33090,198,38,38,http://localhost:3000/officemsga/pengaturan-toko,10151,0,0
+1795701181994,10198,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-64,text,true,,33090,198,37,37,http://localhost:3000/officemsga/pengaturan-toko,10198,0,0
+1795701182104,10217,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-65,text,true,,33090,198,36,36,http://localhost:3000/officemsga/pengaturan-toko,10216,0,0
+1795701182346,10164,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-66,text,true,,33090,198,35,35,http://localhost:3000/officemsga/pengaturan-toko,10164,0,0
+1795701182427,10202,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-67,text,true,,33090,198,34,34,http://localhost:3000/officemsga/pengaturan-toko,10202,0,0
+1795701182548,10196,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-68,text,true,,33090,198,33,33,http://localhost:3000/officemsga/pengaturan-toko,10196,0,0
+1795701182793,10076,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-69,text,true,,33090,198,32,32,http://localhost:3000/officemsga/pengaturan-toko,10075,0,0
+1795701182890,10110,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-70,text,true,,33090,198,31,31,http://localhost:3000/officemsga/pengaturan-toko,10109,0,0
+1795701183005,10115,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-71,text,true,,33090,198,30,30,http://localhost:3000/officemsga/pengaturan-toko,10114,0,0
+1795701183233,9997,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-72,text,true,,33090,198,29,29,http://localhost:3000/officemsga/pengaturan-toko,9997,0,0
+1795701183347,10017,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-73,text,true,,33090,198,28,28,http://localhost:3000/officemsga/pengaturan-toko,10017,0,0
+1795701183458,10027,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-74,text,true,,33090,198,27,27,http://localhost:3000/officemsga/pengaturan-toko,10027,0,0
+1795701183559,10060,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-75,text,true,,33090,198,26,26,http://localhost:3000/officemsga/pengaturan-toko,10060,0,0
+1795701183672,10047,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-76,text,true,,33090,198,25,25,http://localhost:3000/officemsga/pengaturan-toko,10047,0,0
+1795701183758,10100,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-77,text,true,,33090,198,24,24,http://localhost:3000/officemsga/pengaturan-toko,10100,0,0
+1795701184078,9905,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-78,text,true,,33090,198,23,23,http://localhost:3000/officemsga/pengaturan-toko,9905,0,0
+1795701184192,9911,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-79,text,true,,33090,198,22,22,http://localhost:3000/officemsga/pengaturan-toko,9910,0,0
+1795701184314,9919,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-80,text,true,,33090,198,21,21,http://localhost:3000/officemsga/pengaturan-toko,9919,0,0
+1795701184557,9767,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-81,text,true,,33090,198,20,20,http://localhost:3000/officemsga/pengaturan-toko,9767,0,0
+1795701184655,9808,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-82,text,true,,33090,198,19,19,http://localhost:3000/officemsga/pengaturan-toko,9808,0,0
+1795701184897,9659,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-83,text,true,,33090,198,18,18,http://localhost:3000/officemsga/pengaturan-toko,9658,0,0
+1795701184992,9693,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-84,text,true,,33090,198,17,17,http://localhost:3000/officemsga/pengaturan-toko,9693,0,0
+1795701185093,9713,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-85,text,true,,33090,198,16,16,http://localhost:3000/officemsga/pengaturan-toko,9712,0,0
+1795701185192,9727,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-86,text,true,,33090,198,15,15,http://localhost:3000/officemsga/pengaturan-toko,9727,0,0
+1795701185286,9751,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-87,text,true,,33090,198,14,14,http://localhost:3000/officemsga/pengaturan-toko,9751,0,0
+1795701185387,9778,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-88,text,true,,33090,198,13,13,http://localhost:3000/officemsga/pengaturan-toko,9777,0,0
+1795701185606,9654,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-89,text,true,,33090,198,12,12,http://localhost:3000/officemsga/pengaturan-toko,9654,0,0
+1795701185725,9687,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-90,text,true,,33090,198,11,11,http://localhost:3000/officemsga/pengaturan-toko,9686,0,0
+1795701185924,9579,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-91,text,true,,33090,198,10,10,http://localhost:3000/officemsga/pengaturan-toko,9579,0,0
+1795701186034,9592,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-92,text,true,,33090,198,9,9,http://localhost:3000/officemsga/pengaturan-toko,9591,0,0
+1795701186127,9620,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-93,text,true,,33090,198,8,8,http://localhost:3000/officemsga/pengaturan-toko,9620,0,0
+1795701186229,9632,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-95,text,true,,33090,198,7,7,http://localhost:3000/officemsga/pengaturan-toko,9632,0,0
+1795701186347,9634,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-94,text,true,,33090,198,6,6,http://localhost:3000/officemsga/pengaturan-toko,9634,0,0
+1795701186592,9512,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-96,text,true,,33090,198,5,5,http://localhost:3000/officemsga/pengaturan-toko,9511,0,0
+1795701186709,9524,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-97,text,true,,33090,198,4,4,http://localhost:3000/officemsga/pengaturan-toko,9524,0,0
+1795701186811,9530,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-98,text,true,,33090,198,3,3,http://localhost:3000/officemsga/pengaturan-toko,9529,0,0
+1795701187049,9419,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-99,text,true,,33090,198,2,2,http://localhost:3000/officemsga/pengaturan-toko,9419,0,0
+1795701187179,9400,Screen Detail Pesanan Pembeli,200,OK,Thread Group 1-100,text,true,,33090,198,1,1,http://localhost:3000/officemsga/pengaturan-toko,9399,0,0
+1795701217436,423,Login Admin,200,OK,Thread Group 1-1,text,true,,20083,254,9,9,http://localhost:3000/officemsga/login,423,0,5
+1795701217484,479,Login Admin,200,OK,Thread Group 1-2,text,true,,20083,254,11,11,http://localhost:3000/officemsga/login,478,0,1
+1795701217534,623,Login Admin,200,OK,Thread Group 1-3,text,true,,20083,254,15,15,http://localhost:3000/officemsga/login,623,0,1
+1795701217584,692,Login Admin,200,OK,Thread Group 1-4,text,true,,20083,254,17,17,http://localhost:3000/officemsga/login,692,0,2
+1795701217635,721,Login Admin,200,OK,Thread Group 1-5,text,true,,20083,254,19,19,http://localhost:3000/officemsga/login,721,0,1
+1795701217683,808,Login Admin,200,OK,Thread Group 1-6,text,true,,20083,254,22,22,http://localhost:3000/officemsga/login,807,0,2
+1795701217735,919,Login Admin,200,OK,Thread Group 1-7,text,true,,20083,254,25,25,http://localhost:3000/officemsga/login,919,0,1
+1795701217784,1009,Login Admin,200,OK,Thread Group 1-8,text,true,,20083,254,28,28,http://localhost:3000/officemsga/login,1009,0,2
+1795701217834,1092,Login Admin,200,OK,Thread Group 1-9,text,true,,20083,254,30,30,http://localhost:3000/officemsga/login,1092,0,1
+1795701217860,1231,Fitur Toko Libur,200,OK,Thread Group 1-1,text,true,,33090,198,34,34,http://localhost:3000/officemsga/pengaturan-toko,1230,0,0
+1795701217963,1318,Fitur Toko Libur,200,OK,Thread Group 1-2,text,true,,33090,198,36,36,http://localhost:3000/officemsga/pengaturan-toko,1318,0,0
+1795701217884,1531,Login Admin,200,OK,Thread Group 1-10,text,true,,20083,254,38,38,http://localhost:3000/officemsga/login,1531,0,1
+1795701217934,1620,Login Admin,200,OK,Thread Group 1-11,text,true,,20083,254,41,41,http://localhost:3000/officemsga/login,1619,0,1
+1795701218157,1544,Fitur Toko Libur,200,OK,Thread Group 1-3,text,true,,33090,198,44,44,http://localhost:3000/officemsga/pengaturan-toko,1544,0,0
+1795701217986,1835,Login Admin,200,OK,Thread Group 1-12,text,true,,20083,254,45,45,http://localhost:3000/officemsga/login,1835,0,1
+1795701218034,1917,Login Admin,200,OK,Thread Group 1-13,text,true,,20083,254,48,48,http://localhost:3000/officemsga/login,1917,0,1
+1795701218085,2006,Login Admin,200,OK,Thread Group 1-14,text,true,,20083,254,51,51,http://localhost:3000/officemsga/login,2006,0,1
+1795701218135,2100,Login Admin,200,OK,Thread Group 1-15,text,true,,20083,254,54,54,http://localhost:3000/officemsga/login,2099,0,1
+1795701218276,2102,Fitur Toko Libur,200,OK,Thread Group 1-4,text,true,,33090,198,56,56,http://localhost:3000/officemsga/pengaturan-toko,2102,0,0
+1795701218356,2170,Fitur Toko Libur,200,OK,Thread Group 1-5,text,true,,33090,198,58,58,http://localhost:3000/officemsga/pengaturan-toko,2170,0,0
+1795701218186,2554,Login Admin,200,OK,Thread Group 1-16,text,true,,20083,254,62,62,http://localhost:3000/officemsga/login,2554,0,1
+1795701218236,2625,Login Admin,200,OK,Thread Group 1-17,text,true,,20083,254,64,64,http://localhost:3000/officemsga/login,2624,0,1
+1795701218286,2689,Login Admin,200,OK,Thread Group 1-18,text,true,,20083,254,66,66,http://localhost:3000/officemsga/login,2689,0,0
+1795701218335,2767,Login Admin,200,OK,Thread Group 1-19,text,true,,20083,254,69,69,http://localhost:3000/officemsga/login,2767,0,0
+1795701218491,2762,Fitur Toko Libur,200,OK,Thread Group 1-6,text,true,,33090,198,72,72,http://localhost:3000/officemsga/pengaturan-toko,2761,0,0
+1795701218384,3001,Login Admin,200,OK,Thread Group 1-20,text,true,,20083,254,74,74,http://localhost:3000/officemsga/login,3000,0,1
+1795701218434,3086,Login Admin,200,OK,Thread Group 1-21,text,true,,20083,254,76,76,http://localhost:3000/officemsga/login,3086,0,1
+1795701218484,3156,Login Admin,200,OK,Thread Group 1-22,text,true,,20083,254,79,79,http://localhost:3000/officemsga/login,3155,0,1
+1795701218655,3123,Fitur Toko Libur,200,OK,Thread Group 1-7,text,true,,33090,198,81,81,http://localhost:3000/officemsga/pengaturan-toko,3123,0,0
+1795701218534,3356,Login Admin,200,OK,Thread Group 1-23,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,3356,0,1
+1795701218586,3441,Login Admin,200,OK,Thread Group 1-24,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,3441,0,2
+1795701218633,3513,Login Admin,200,OK,Thread Group 1-25,text,true,,20083,254,88,88,http://localhost:3000/officemsga/login,3513,0,1
+1795701218794,3511,Fitur Toko Libur,200,OK,Thread Group 1-8,text,true,,33090,198,91,91,http://localhost:3000/officemsga/pengaturan-toko,3510,0,0
+1795701218683,3742,Login Admin,200,OK,Thread Group 1-26,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,3741,0,2
+1795701218734,3810,Login Admin,200,OK,Thread Group 1-27,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,3810,0,1
+1795701218784,3881,Login Admin,200,OK,Thread Group 1-28,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,3881,0,0
+1795701218927,3887,Fitur Toko Libur,200,OK,Thread Group 1-9,text,true,,33090,198,92,92,http://localhost:3000/officemsga/pengaturan-toko,3886,0,0
+1795701218834,4094,Login Admin,200,OK,Thread Group 1-29,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,4093,0,1
+1795701218884,4154,Login Admin,200,OK,Thread Group 1-30,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,4154,0,1
+1795701218983,4183,Login Admin,200,OK,Thread Group 1-32,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,4183,0,1
+1795701218933,4346,Login Admin,200,OK,Thread Group 1-31,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,4346,0,1
+1795701219033,4341,Login Admin,200,OK,Thread Group 1-33,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,4341,0,1
+1795701219084,4394,Login Admin,200,OK,Thread Group 1-34,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,4394,0,1
+1795701219133,4453,Login Admin,200,OK,Thread Group 1-35,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,4453,0,2
+1795701219184,4502,Login Admin,200,OK,Thread Group 1-36,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,4501,0,1
+1795701219234,4552,Login Admin,200,OK,Thread Group 1-37,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,4552,0,2
+1795701219416,4492,Fitur Toko Libur,200,OK,Thread Group 1-10,text,true,,33090,198,91,91,http://localhost:3000/officemsga/pengaturan-toko,4492,0,0
+1795701219283,4718,Login Admin,200,OK,Thread Group 1-38,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,4718,0,1
+1795701219333,4769,Login Admin,200,OK,Thread Group 1-39,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,4768,0,1
+1795701219383,4828,Login Admin,200,OK,Thread Group 1-40,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,4828,0,1
+1795701219554,4847,Fitur Toko Libur,200,OK,Thread Group 1-11,text,true,,33090,198,90,90,http://localhost:3000/officemsga/pengaturan-toko,4846,0,0
+1795701219432,5076,Login Admin,200,OK,Thread Group 1-41,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,5076,0,2
+1795701219484,5126,Login Admin,200,OK,Thread Group 1-42,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,5126,0,1
+1795701219536,5173,Login Admin,200,OK,Thread Group 1-43,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,5173,0,1
+1795701219585,5240,Login Admin,200,OK,Thread Group 1-44,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,5240,0,1
+1795701219634,5294,Login Admin,200,OK,Thread Group 1-45,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,5294,0,1
+1795701219685,5363,Login Admin,200,OK,Thread Group 1-46,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,5363,0,1
+1795701219822,5354,Fitur Toko Libur,200,OK,Thread Group 1-12,text,true,,33090,198,89,89,http://localhost:3000/officemsga/pengaturan-toko,5354,0,0
+1795701219733,5563,Login Admin,200,OK,Thread Group 1-47,text,true,,20083,254,88,88,http://localhost:3000/officemsga/login,5563,0,1
+1795701219784,5633,Login Admin,200,OK,Thread Group 1-48,text,true,,20083,254,88,88,http://localhost:3000/officemsga/login,5633,0,1
+1795701219952,5558,Fitur Toko Libur,200,OK,Thread Group 1-13,text,true,,33090,198,88,88,http://localhost:3000/officemsga/pengaturan-toko,5558,0,0
+1795701219834,5792,Login Admin,200,OK,Thread Group 1-49,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,5792,0,2
+1795701219884,5878,Login Admin,200,OK,Thread Group 1-50,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,5878,0,1
+1795701219934,5933,Login Admin,200,OK,Thread Group 1-51,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,5933,0,1
+1795701220091,5917,Fitur Toko Libur,200,OK,Thread Group 1-14,text,true,,33090,198,87,87,http://localhost:3000/officemsga/pengaturan-toko,5916,0,0
+1795701219984,6118,Login Admin,200,OK,Thread Group 1-52,text,true,,20083,254,86,86,http://localhost:3000/officemsga/login,6118,0,2
+1795701220034,6201,Login Admin,200,OK,Thread Group 1-53,text,true,,20083,254,86,86,http://localhost:3000/officemsga/login,6200,0,1
+1795701220084,6236,Login Admin,200,OK,Thread Group 1-54,text,true,,20083,254,86,86,http://localhost:3000/officemsga/login,6236,0,1
+1795701220235,6218,Fitur Toko Libur,200,OK,Thread Group 1-15,text,true,,33090,198,86,86,http://localhost:3000/officemsga/pengaturan-toko,6218,0,0
+1795701220133,6425,Login Admin,200,OK,Thread Group 1-55,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,6425,0,1
+1795701220184,6502,Login Admin,200,OK,Thread Group 1-56,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,6502,0,1
+1795701220235,6562,Login Admin,200,OK,Thread Group 1-57,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,6562,0,1
+1795701220284,6625,Login Admin,200,OK,Thread Group 1-58,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,6624,0,1
+1795701220334,6687,Login Admin,200,OK,Thread Group 1-59,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,6687,0,1
+1795701220384,6740,Login Admin,200,OK,Thread Group 1-60,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,6740,0,1
+1795701220435,6794,Login Admin,200,OK,Thread Group 1-61,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,6794,0,1
+1795701220484,6856,Login Admin,200,OK,Thread Group 1-62,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,6856,0,1
+1795701220740,6715,Fitur Toko Libur,200,OK,Thread Group 1-16,text,true,,33090,198,85,85,http://localhost:3000/officemsga/pengaturan-toko,6715,0,0
+1795701220535,7027,Login Admin,200,OK,Thread Group 1-63,text,true,,20083,254,84,84,http://localhost:3000/officemsga/login,7027,0,1
+1795701220583,7092,Login Admin,200,OK,Thread Group 1-64,text,true,,20083,254,84,84,http://localhost:3000/officemsga/login,7092,0,1
+1795701220633,7122,Login Admin,200,OK,Thread Group 1-65,text,true,,20083,254,84,84,http://localhost:3000/officemsga/login,7122,0,1
+1795701220682,7192,Login Admin,200,OK,Thread Group 1-66,text,true,,20083,254,84,84,http://localhost:3000/officemsga/login,7192,0,1
+1795701220733,7251,Login Admin,200,OK,Thread Group 1-67,text,true,,20083,254,84,84,http://localhost:3000/officemsga/login,7251,0,2
+1795701220861,7250,Fitur Toko Libur,200,OK,Thread Group 1-17,text,true,,33090,198,84,84,http://localhost:3000/officemsga/pengaturan-toko,7250,0,0
+1795701220784,7433,Login Admin,200,OK,Thread Group 1-68,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,7433,0,1
+1795701220833,7546,Login Admin,200,OK,Thread Group 1-69,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,7546,0,1
+1795701220976,7523,Fitur Toko Libur,200,OK,Thread Group 1-18,text,true,,33090,198,83,83,http://localhost:3000/officemsga/pengaturan-toko,7522,0,0
+1795701220883,7726,Login Admin,200,OK,Thread Group 1-70,text,true,,20083,254,82,82,http://localhost:3000/officemsga/login,7726,0,1
+1795701220933,7748,Login Admin,200,OK,Thread Group 1-71,text,true,,20083,254,82,82,http://localhost:3000/officemsga/login,7748,0,1
+1795701221103,7706,Fitur Toko Libur,200,OK,Thread Group 1-19,text,true,,33090,198,82,82,http://localhost:3000/officemsga/pengaturan-toko,7705,0,0
+1795701220984,7927,Login Admin,200,OK,Thread Group 1-72,text,true,,20083,254,81,81,http://localhost:3000/officemsga/login,7926,0,1
+1795701221033,7997,Login Admin,200,OK,Thread Group 1-73,text,true,,20083,254,81,81,http://localhost:3000/officemsga/login,7996,0,1
+1795701221084,8042,Login Admin,200,OK,Thread Group 1-74,text,true,,20083,254,81,81,http://localhost:3000/officemsga/login,8042,0,1
+1795701221133,8094,Login Admin,200,OK,Thread Group 1-75,text,true,,20083,254,81,81,http://localhost:3000/officemsga/login,8094,0,1
+1795701221183,8150,Login Admin,200,OK,Thread Group 1-76,text,true,,20083,254,81,81,http://localhost:3000/officemsga/login,8150,0,1
+1795701221234,8202,Login Admin,200,OK,Thread Group 1-77,text,true,,20083,254,81,81,http://localhost:3000/officemsga/login,8202,0,1
+1795701221385,8169,Fitur Toko Libur,200,OK,Thread Group 1-20,text,true,,33090,198,81,81,http://localhost:3000/officemsga/pengaturan-toko,8169,0,0
+1795701221284,8389,Login Admin,200,OK,Thread Group 1-78,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,8389,0,1
+1795701221334,8414,Login Admin,200,OK,Thread Group 1-79,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,8413,0,1
+1795701221384,8468,Login Admin,200,OK,Thread Group 1-80,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,8467,0,1
+1795701221521,8467,Fitur Toko Libur,200,OK,Thread Group 1-21,text,true,,33090,198,80,80,http://localhost:3000/officemsga/pengaturan-toko,8466,0,0
+1795701221433,8690,Login Admin,200,OK,Thread Group 1-81,text,true,,20083,254,79,79,http://localhost:3000/officemsga/login,8689,0,1
+1795701221485,8744,Login Admin,200,OK,Thread Group 1-82,text,true,,20083,254,79,79,http://localhost:3000/officemsga/login,8744,0,1
+1795701221640,8741,Fitur Toko Libur,200,OK,Thread Group 1-22,text,true,,33090,198,79,79,http://localhost:3000/officemsga/pengaturan-toko,8741,0,0
+1795701221536,8954,Login Admin,200,OK,Thread Group 1-83,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,8954,0,1
+1795701221585,8985,Login Admin,200,OK,Thread Group 1-84,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,8985,0,1
+1795701221634,9037,Login Admin,200,OK,Thread Group 1-85,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,9037,0,1
+1795701221684,9093,Login Admin,200,OK,Thread Group 1-86,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,9093,0,1
+1795701221734,9155,Login Admin,200,OK,Thread Group 1-87,text,true,,20083,254,78,78,http://localhost:3000/officemsga/login,9154,0,1
+1795701221891,9124,Fitur Toko Libur,200,OK,Thread Group 1-23,text,true,,33090,198,78,78,http://localhost:3000/officemsga/pengaturan-toko,9123,0,0
+1795701221784,9338,Login Admin,200,OK,Thread Group 1-88,text,true,,20083,254,77,77,http://localhost:3000/officemsga/login,9338,0,1
+1795701221833,9398,Login Admin,200,OK,Thread Group 1-89,text,true,,20083,254,77,77,http://localhost:3000/officemsga/login,9398,0,1
+1795701221884,9447,Login Admin,200,OK,Thread Group 1-90,text,true,,20083,254,77,77,http://localhost:3000/officemsga/login,9446,0,1
+1795701222028,9448,Fitur Toko Libur,200,OK,Thread Group 1-24,text,true,,33090,198,77,77,http://localhost:3000/officemsga/pengaturan-toko,9448,0,0
+1795701221934,9615,Login Admin,200,OK,Thread Group 1-91,text,true,,20083,254,76,76,http://localhost:3000/officemsga/login,9615,0,1
+1795701221984,9674,Login Admin,200,OK,Thread Group 1-92,text,true,,20083,254,76,76,http://localhost:3000/officemsga/login,9673,0,1
+1795701222147,9646,Fitur Toko Libur,200,OK,Thread Group 1-25,text,true,,33090,198,76,76,http://localhost:3000/officemsga/pengaturan-toko,9646,0,0
+1795701222034,9877,Login Admin,200,OK,Thread Group 1-93,text,true,,20083,254,75,75,http://localhost:3000/officemsga/login,9877,0,0
+1795701222084,9944,Login Admin,200,OK,Thread Group 1-94,text,true,,20083,254,75,75,http://localhost:3000/officemsga/login,9944,0,1
+1795701222134,9987,Login Admin,200,OK,Thread Group 1-95,text,true,,20083,254,75,75,http://localhost:3000/officemsga/login,9987,0,1
+1795701222184,10044,Login Admin,200,OK,Thread Group 1-96,text,true,,20083,254,75,75,http://localhost:3000/officemsga/login,10043,0,1
+1795701222235,10099,Login Admin,200,OK,Thread Group 1-97,text,true,,20083,254,75,75,http://localhost:3000/officemsga/login,10099,0,1
+1795701222284,10175,Login Admin,200,OK,Thread Group 1-98,text,true,,20083,254,75,75,http://localhost:3000/officemsga/login,10174,0,0
+1795701222425,10289,Fitur Toko Libur,200,OK,Thread Group 1-26,text,true,,33090,198,75,75,http://localhost:3000/officemsga/pengaturan-toko,10289,0,0
+1795701222333,10494,Login Admin,200,OK,Thread Group 1-99,text,true,,20083,254,74,74,http://localhost:3000/officemsga/login,10493,0,1
+1795701222384,10589,Login Admin,200,OK,Thread Group 1-100,text,true,,20083,254,74,74,http://localhost:3000/officemsga/login,10589,0,1
+1795701222544,10556,Fitur Toko Libur,200,OK,Thread Group 1-27,text,true,,33090,198,74,74,http://localhost:3000/officemsga/pengaturan-toko,10556,0,0
+1795701222666,10564,Fitur Toko Libur,200,OK,Thread Group 1-28,text,true,,33090,198,73,73,http://localhost:3000/officemsga/pengaturan-toko,10564,0,0
+1795701222928,10436,Fitur Toko Libur,200,OK,Thread Group 1-29,text,true,,33090,198,72,72,http://localhost:3000/officemsga/pengaturan-toko,10435,0,0
+1795701223038,10468,Fitur Toko Libur,200,OK,Thread Group 1-30,text,true,,33090,198,71,71,http://localhost:3000/officemsga/pengaturan-toko,10468,0,0
+1795701223167,10432,Fitur Toko Libur,200,OK,Thread Group 1-32,text,true,,33090,198,70,70,http://localhost:3000/officemsga/pengaturan-toko,10432,0,0
+1795701223280,10472,Fitur Toko Libur,200,OK,Thread Group 1-31,text,true,,33090,198,69,69,http://localhost:3000/officemsga/pengaturan-toko,10471,0,0
+1795701223374,10493,Fitur Toko Libur,200,OK,Thread Group 1-33,text,true,,33090,198,68,68,http://localhost:3000/officemsga/pengaturan-toko,10492,0,0
+1795701223479,10514,Fitur Toko Libur,200,OK,Thread Group 1-34,text,true,,33090,198,67,67,http://localhost:3000/officemsga/pengaturan-toko,10514,0,0
+1795701223586,10524,Fitur Toko Libur,200,OK,Thread Group 1-35,text,true,,33090,198,66,66,http://localhost:3000/officemsga/pengaturan-toko,10524,0,0
+1795701223686,10536,Fitur Toko Libur,200,OK,Thread Group 1-36,text,true,,33090,198,65,65,http://localhost:3000/officemsga/pengaturan-toko,10536,0,0
+1795701223787,10562,Fitur Toko Libur,200,OK,Thread Group 1-37,text,true,,33090,198,64,64,http://localhost:3000/officemsga/pengaturan-toko,10561,0,0
+1795701224002,10464,Fitur Toko Libur,200,OK,Thread Group 1-38,text,true,,33090,198,63,63,http://localhost:3000/officemsga/pengaturan-toko,10464,0,0
+1795701224102,10482,Fitur Toko Libur,200,OK,Thread Group 1-39,text,true,,33090,198,62,62,http://localhost:3000/officemsga/pengaturan-toko,10482,0,0
+1795701224212,10501,Fitur Toko Libur,200,OK,Thread Group 1-40,text,true,,33090,198,61,61,http://localhost:3000/officemsga/pengaturan-toko,10500,0,0
+1795701224509,10332,Fitur Toko Libur,200,OK,Thread Group 1-41,text,true,,33090,198,60,60,http://localhost:3000/officemsga/pengaturan-toko,10331,0,0
+1795701224610,10331,Fitur Toko Libur,200,OK,Thread Group 1-42,text,true,,33090,198,59,59,http://localhost:3000/officemsga/pengaturan-toko,10330,0,0
+1795701224710,10364,Fitur Toko Libur,200,OK,Thread Group 1-43,text,true,,33090,198,58,58,http://localhost:3000/officemsga/pengaturan-toko,10363,0,0
+1795701224826,10359,Fitur Toko Libur,200,OK,Thread Group 1-44,text,true,,33090,198,57,57,http://localhost:3000/officemsga/pengaturan-toko,10358,0,0
+1795701224928,10380,Fitur Toko Libur,200,OK,Thread Group 1-45,text,true,,33090,198,56,56,http://localhost:3000/officemsga/pengaturan-toko,10379,0,0
+1795701225049,10352,Fitur Toko Libur,200,OK,Thread Group 1-46,text,true,,33090,198,55,55,http://localhost:3000/officemsga/pengaturan-toko,10352,0,0
+1795701225296,10238,Fitur Toko Libur,200,OK,Thread Group 1-47,text,true,,33090,198,54,54,http://localhost:3000/officemsga/pengaturan-toko,10237,0,0
+1795701225418,10236,Fitur Toko Libur,200,OK,Thread Group 1-48,text,true,,33090,198,53,53,http://localhost:3000/officemsga/pengaturan-toko,10233,0,0
+1795701225627,10156,Fitur Toko Libur,200,OK,Thread Group 1-49,text,true,,33090,198,52,52,http://localhost:3000/officemsga/pengaturan-toko,10155,0,0
+1795701225763,10127,Fitur Toko Libur,200,OK,Thread Group 1-50,text,true,,33090,198,51,51,http://localhost:3000/officemsga/pengaturan-toko,10127,0,0
+1795701225868,10160,Fitur Toko Libur,200,OK,Thread Group 1-51,text,true,,33090,198,50,50,http://localhost:3000/officemsga/pengaturan-toko,10160,0,0
+1795701226103,10044,Fitur Toko Libur,200,OK,Thread Group 1-52,text,true,,33090,198,49,49,http://localhost:3000/officemsga/pengaturan-toko,10044,0,0
+1795701226235,10038,Fitur Toko Libur,200,OK,Thread Group 1-53,text,true,,33090,198,48,48,http://localhost:3000/officemsga/pengaturan-toko,10037,0,0
+1795701226320,10065,Fitur Toko Libur,200,OK,Thread Group 1-54,text,true,,33090,198,47,47,http://localhost:3000/officemsga/pengaturan-toko,10065,0,0
+1795701226558,9952,Fitur Toko Libur,200,OK,Thread Group 1-55,text,true,,33090,198,46,46,http://localhost:3000/officemsga/pengaturan-toko,9952,0,0
+1795701226686,9936,Fitur Toko Libur,200,OK,Thread Group 1-56,text,true,,33090,198,45,45,http://localhost:3000/officemsga/pengaturan-toko,9936,0,0
+1795701226798,9958,Fitur Toko Libur,200,OK,Thread Group 1-57,text,true,,33090,198,44,44,http://localhost:3000/officemsga/pengaturan-toko,9957,0,0
+1795701226910,9978,Fitur Toko Libur,200,OK,Thread Group 1-58,text,true,,33090,198,43,43,http://localhost:3000/officemsga/pengaturan-toko,9977,0,0
+1795701227022,9963,Fitur Toko Libur,200,OK,Thread Group 1-59,text,true,,33090,198,42,42,http://localhost:3000/officemsga/pengaturan-toko,9963,0,0
+1795701227125,9994,Fitur Toko Libur,200,OK,Thread Group 1-60,text,true,,33090,198,41,41,http://localhost:3000/officemsga/pengaturan-toko,9993,0,0
+1795701227229,10098,Fitur Toko Libur,200,OK,Thread Group 1-61,text,true,,33090,198,40,40,http://localhost:3000/officemsga/pengaturan-toko,10097,0,0
+1795701227341,10092,Fitur Toko Libur,200,OK,Thread Group 1-62,text,true,,33090,198,39,39,http://localhost:3000/officemsga/pengaturan-toko,10092,0,0
+1795701227562,9992,Fitur Toko Libur,200,OK,Thread Group 1-63,text,true,,33090,198,38,38,http://localhost:3000/officemsga/pengaturan-toko,9992,0,0
+1795701227675,10007,Fitur Toko Libur,200,OK,Thread Group 1-64,text,true,,33090,198,37,37,http://localhost:3000/officemsga/pengaturan-toko,10007,0,0
+1795701227755,10071,Fitur Toko Libur,200,OK,Thread Group 1-65,text,true,,33090,198,36,36,http://localhost:3000/officemsga/pengaturan-toko,10071,0,0
+1795701227875,10066,Fitur Toko Libur,200,OK,Thread Group 1-66,text,true,,33090,198,35,35,http://localhost:3000/officemsga/pengaturan-toko,10066,0,0
+1795701227984,10100,Fitur Toko Libur,200,OK,Thread Group 1-67,text,true,,33090,198,34,34,http://localhost:3000/officemsga/pengaturan-toko,10100,0,0
+1795701228217,9970,Fitur Toko Libur,200,OK,Thread Group 1-68,text,true,,33090,198,33,33,http://localhost:3000/officemsga/pengaturan-toko,9970,0,0
+1795701228380,9938,Fitur Toko Libur,200,OK,Thread Group 1-69,text,true,,33090,198,32,32,http://localhost:3000/officemsga/pengaturan-toko,9937,0,0
+1795701228609,9833,Fitur Toko Libur,200,OK,Thread Group 1-70,text,true,,33090,198,31,31,http://localhost:3000/officemsga/pengaturan-toko,9832,0,0
+1795701228682,9885,Fitur Toko Libur,200,OK,Thread Group 1-71,text,true,,33090,198,30,30,http://localhost:3000/officemsga/pengaturan-toko,9885,0,0
+1795701228911,9751,Fitur Toko Libur,200,OK,Thread Group 1-72,text,true,,33090,198,29,29,http://localhost:3000/officemsga/pengaturan-toko,9751,0,0
+1795701229030,9767,Fitur Toko Libur,200,OK,Thread Group 1-73,text,true,,33090,198,28,28,http://localhost:3000/officemsga/pengaturan-toko,9766,0,0
+1795701229127,9796,Fitur Toko Libur,200,OK,Thread Group 1-74,text,true,,33090,198,27,27,http://localhost:3000/officemsga/pengaturan-toko,9796,0,0
+1795701229227,9862,Fitur Toko Libur,200,OK,Thread Group 1-75,text,true,,33090,198,26,26,http://localhost:3000/officemsga/pengaturan-toko,9861,0,0
+1795701229334,9843,Fitur Toko Libur,200,OK,Thread Group 1-76,text,true,,33090,198,25,25,http://localhost:3000/officemsga/pengaturan-toko,9843,0,0
+1795701229436,9872,Fitur Toko Libur,200,OK,Thread Group 1-77,text,true,,33090,198,24,24,http://localhost:3000/officemsga/pengaturan-toko,9871,0,0
+1795701229673,9764,Fitur Toko Libur,200,OK,Thread Group 1-78,text,true,,33090,198,23,23,http://localhost:3000/officemsga/pengaturan-toko,9764,0,0
+1795701229748,9806,Fitur Toko Libur,200,OK,Thread Group 1-79,text,true,,33090,198,22,22,http://localhost:3000/officemsga/pengaturan-toko,9806,0,0
+1795701229852,9828,Fitur Toko Libur,200,OK,Thread Group 1-80,text,true,,33090,198,21,21,http://localhost:3000/officemsga/pengaturan-toko,9827,0,0
+1795701230123,9677,Fitur Toko Libur,200,OK,Thread Group 1-81,text,true,,33090,198,20,20,http://localhost:3000/officemsga/pengaturan-toko,9677,0,0
+1795701230229,9689,Fitur Toko Libur,200,OK,Thread Group 1-82,text,true,,33090,198,19,19,http://localhost:3000/officemsga/pengaturan-toko,9688,0,0
+1795701230492,9568,Fitur Toko Libur,200,OK,Thread Group 1-83,text,true,,33090,198,18,18,http://localhost:3000/officemsga/pengaturan-toko,9567,0,0
+1795701230572,9613,Fitur Toko Libur,200,OK,Thread Group 1-84,text,true,,33090,198,17,17,http://localhost:3000/officemsga/pengaturan-toko,9613,0,0
+1795701230673,9644,Fitur Toko Libur,200,OK,Thread Group 1-85,text,true,,33090,198,16,16,http://localhost:3000/officemsga/pengaturan-toko,9644,0,0
+1795701230779,9659,Fitur Toko Libur,200,OK,Thread Group 1-86,text,true,,33090,198,15,15,http://localhost:3000/officemsga/pengaturan-toko,9658,0,0
+1795701230890,9668,Fitur Toko Libur,200,OK,Thread Group 1-87,text,true,,33090,198,14,14,http://localhost:3000/officemsga/pengaturan-toko,9667,0,0
+1795701231123,9563,Fitur Toko Libur,200,OK,Thread Group 1-88,text,true,,33090,198,13,13,http://localhost:3000/officemsga/pengaturan-toko,9563,0,0
+1795701231232,9576,Fitur Toko Libur,200,OK,Thread Group 1-89,text,true,,33090,198,12,12,http://localhost:3000/officemsga/pengaturan-toko,9576,0,0
+1795701231332,9623,Fitur Toko Libur,200,OK,Thread Group 1-90,text,true,,33090,198,11,11,http://localhost:3000/officemsga/pengaturan-toko,9623,0,0
+1795701231551,9530,Fitur Toko Libur,200,OK,Thread Group 1-91,text,true,,33090,198,10,10,http://localhost:3000/officemsga/pengaturan-toko,9530,0,0
+1795701231659,9552,Fitur Toko Libur,200,OK,Thread Group 1-92,text,true,,33090,198,9,9,http://localhost:3000/officemsga/pengaturan-toko,9552,0,0
+1795701231913,9457,Fitur Toko Libur,200,OK,Thread Group 1-93,text,true,,33090,198,8,8,http://localhost:3000/officemsga/pengaturan-toko,9457,0,0
+1795701232030,9461,Fitur Toko Libur,200,OK,Thread Group 1-94,text,true,,33090,198,7,7,http://localhost:3000/officemsga/pengaturan-toko,9461,0,0
+1795701232123,9507,Fitur Toko Libur,200,OK,Thread Group 1-95,text,true,,33090,198,6,6,http://localhost:3000/officemsga/pengaturan-toko,9507,0,0
+1795701232229,9503,Fitur Toko Libur,200,OK,Thread Group 1-96,text,true,,33090,198,5,5,http://localhost:3000/officemsga/pengaturan-toko,9503,0,0
+1795701232336,9536,Fitur Toko Libur,200,OK,Thread Group 1-97,text,true,,33090,198,4,4,http://localhost:3000/officemsga/pengaturan-toko,9536,0,0
+1795701232460,9518,Fitur Toko Libur,200,OK,Thread Group 1-98,text,true,,33090,198,3,3,http://localhost:3000/officemsga/pengaturan-toko,9517,0,0
+1795701232828,9348,Fitur Toko Libur,200,OK,Thread Group 1-99,text,true,,33090,198,2,2,http://localhost:3000/officemsga/pengaturan-toko,9348,0,0
+1795701232975,9305,Fitur Toko Libur,200,OK,Thread Group 1-100,text,true,,33090,198,1,1,http://localhost:3000/officemsga/pengaturan-toko,9305,0,0
