@@ -14,9 +14,9 @@ export default function StockAlertStats({
   totalAlertsCount,
 }: StockAlertStatsProps) {
   const unreadCount = alerts.filter((a) => !a.is_read).length;
-  const criticalCount = alerts.filter((a) => a.stock_at_alert === 0).length;
+  const criticalCount = alerts.filter((a) => a.current_stock === 0).length;
   const lowCount = alerts.filter(
-    (a) => a.stock_at_alert > 0 && a.stock_at_alert <= a.threshold
+    (a) => a.current_stock > 0 && a.current_stock <= a.threshold
   ).length;
   const readCount = alerts.filter((a) => a.is_read).length;
 

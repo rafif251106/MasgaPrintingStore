@@ -15,6 +15,7 @@ use App\Models\StoreSetting;
 use App\Services\DiscountService;
 use App\Services\MidtransService;
 use App\Services\RajaOngkirService;
+use App\Services\StockAlertService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -174,6 +175,7 @@ class CheckoutController extends Controller
                     ]);
                 }
                 $lockedVariant->decrement('stock', (int) $itemData['quantity']);
+                app(StockAlertService::class)->generateIfNeeded($lockedVariant->fresh(), $lockedVariant->product);
                 $variant = $lockedVariant;
                 $pricing = $itemData['pricing'];
                 OrderItem::create([

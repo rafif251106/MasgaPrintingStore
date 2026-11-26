@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\StockAlert;
 use App\Models\ProductVariant;
+use App\Services\StockAlertService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -135,31 +136,7 @@ class StockAlertController extends Controller
      */
     public function generateIfNeeded(ProductVariant $variant, Product $product): void
     {
-        if ((int) $variant->stock > (int) $product->low_stock_threshold) {
-            StockAlert::query()
-                ->where('variant_id', $variant->id)
-                ->unread()
-                ->update(['is_read' => true]);
-
-            return;
-        }
-
-        $alreadyUnread = StockAlert::query()
-            ->where('variant_id', $variant->id)
-            ->where('is_read', false)
-            ->exists();
-
-        if ($alreadyUnread) {
-            return;
-        }
-
-        StockAlert::create([
-            'variant_id' => $variant->id,
-            'stock_at_alert' => (int) $variant->stock,
-            'threshold' => (int) $product->low_stock_threshold,
-            'is_read' => false,
-            'created_at' => now(),
-        ]);
+        app(StockAlertService::class)->generateIfNeeded($variant, $product);
     }
 
     private function present(StockAlert $alert): array
@@ -174,6 +151,7 @@ class StockAlertController extends Controller
             'product_name' => $product->name,
             'size_label' => $variant->size_label,
             'stock_at_alert' => (int) $alert->stock_at_alert,
+            'current_stock' => (int) $variant->stock,
             'threshold' => (int) $alert->threshold,
             'is_read' => $alert->is_read,
             'created_at' => $alert->created_at,

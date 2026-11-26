@@ -10,6 +10,7 @@ export interface StockAlertItem {
   product_name: string;
   size_label: string;
   stock_at_alert: number;
+  current_stock: number;
   threshold: number;
   is_read: boolean;
   created_at: string;
