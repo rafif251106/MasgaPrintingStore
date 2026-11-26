@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
@@ -79,25 +80,72 @@ export default function AdminSidebar() {
   const [unreadIncomingCount, setUnreadIncomingCount] = useState(0);
   const [loadingIncomingNotifications, setLoadingIncomingNotifications] = useState(false);
   const [updatingNotificationId, setUpdatingNotificationId] = useState<number | null>(null);
+  const [incomingNotificationError, setIncomingNotificationError] = useState('');
+  const highestIncomingNotificationId = useRef<number | null>(null);
+  const [desktopNotificationSlot, setDesktopNotificationSlot] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    setDesktopNotificationSlot(document.getElementById('admin-navbar-actions'));
+  }, []);
 
   useEffect(() => {
     if (!token) return;
     let active = true;
 
-    const refreshUnreadCount = async () => {
-      const response = await incomingOrderNotificationService.unreadCount(token);
-      if (active && response.success && response.data !== undefined) {
-        setUnreadIncomingCount(response.data);
+    const refreshIncomingNotifications = async () => {
+      const [listResponse, countResponse] = await Promise.all([
+        incomingOrderNotificationService.list(token),
+        incomingOrderNotificationService.unreadCount(token),
+      ]);
+
+      if (!active) return;
+      if (listResponse.success && listResponse.data) {
+        const notifications = listResponse.data;
+        const latestId = notifications.reduce((latest, item) => Math.max(latest, item.id), 0);
+        const previousId = highestIncomingNotificationId.current;
+
+        if (previousId === null) {
+          highestIncomingNotificationId.current = latestId;
+        } else if (latestId > previousId) {
+          highestIncomingNotificationId.current = latestId;
+          const newlyCreated = notifications
+            .filter((item) => item.id > previousId)
+            .sort((first, second) => first.id - second.id);
+
+          if (typeof window !== 'undefined' && 'Notification' in window && window.Notification.permission === 'granted') {
+            newlyCreated.forEach((item) => {
+              const notice = new window.Notification(item.title, {
+                body: item.message,
+                icon: '/favicon.ico',
+                tag: `masga-order-${item.order_id ?? item.id}`,
+              });
+              notice.onclick = () => {
+                window.focus();
+                router.push('/officemsga/pesanan');
+                notice.close();
+              };
+            });
+          }
+        }
+
+        setIncomingNotifications(notifications);
+        setIncomingNotificationError('');
+      } else {
+        setIncomingNotificationError(listResponse.error || 'Notifikasi pesanan gagal dimuat.');
+      }
+
+      if (countResponse.success && countResponse.data !== undefined) {
+        setUnreadIncomingCount(countResponse.data);
       }
     };
 
-    void refreshUnreadCount();
-    const intervalId = window.setInterval(refreshUnreadCount, 60_000);
+    void refreshIncomingNotifications();
+    const intervalId = window.setInterval(refreshIncomingNotifications, 20_000);
     return () => {
       active = false;
       window.clearInterval(intervalId);
     };
-  }, [token]);
+  }, [token, router]);
 
   const loadIncomingNotifications = async () => {
     if (!token) return;
@@ -106,7 +154,12 @@ export default function AdminSidebar() {
       incomingOrderNotificationService.list(token),
       incomingOrderNotificationService.unreadCount(token),
     ]);
-    if (listResponse.success && listResponse.data) setIncomingNotifications(listResponse.data);
+    if (listResponse.success && listResponse.data) {
+      setIncomingNotifications(listResponse.data);
+      setIncomingNotificationError('');
+    } else {
+      setIncomingNotificationError(listResponse.error || 'Notifikasi pesanan gagal dimuat.');
+    }
     if (countResponse.success && countResponse.data !== undefined) setUnreadIncomingCount(countResponse.data);
     setLoadingIncomingNotifications(false);
   };
@@ -114,7 +167,12 @@ export default function AdminSidebar() {
   const toggleIncomingNotifications = () => {
     const nextOpen = !incomingNotificationsOpen;
     setIncomingNotificationsOpen(nextOpen);
-    if (nextOpen) void loadIncomingNotifications();
+    if (nextOpen) {
+      if (typeof window !== 'undefined' && 'Notification' in window && window.Notification.permission === 'default') {
+        void window.Notification.requestPermission();
+      }
+      void loadIncomingNotifications();
+    }
   };
 
   const openIncomingOrder = async (notification: IncomingOrderNotification) => {
@@ -167,6 +225,51 @@ export default function AdminSidebar() {
     }
     return pathname.startsWith(href);
   };
+
+  const renderIncomingNotificationsDropdown = (className: string) => (
+    <div className={`${className} overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-lg`}>
+      <div className="flex items-center justify-between border-b border-[#F1F5F9] px-4 py-3">
+        <span className="text-xs font-bold uppercase tracking-wide text-[#64748B]">Pesanan Terbaru</span>
+        <button
+          type="button"
+          onClick={markAllIncomingAsRead}
+          disabled={unreadIncomingCount === 0 || updatingNotificationId !== null}
+          className="text-xs font-semibold text-[#1677FF] hover:underline disabled:text-[#94A3B8] disabled:no-underline"
+        >
+          Tandai semua dibaca
+        </button>
+      </div>
+      {loadingIncomingNotifications ? (
+        <div className="flex items-center justify-center gap-2 p-5 text-xs text-[#64748B]"><LoaderCircle className="h-4 w-4 animate-spin" />Memuat notifikasi...</div>
+      ) : incomingNotificationError ? (
+        <p role="alert" className="p-4 text-center text-xs text-red-600">{incomingNotificationError}</p>
+      ) : incomingNotifications.length === 0 ? (
+        <p className="p-4 text-center text-xs text-[#64748B]">Belum ada notifikasi pesanan masuk.</p>
+      ) : (
+        <div className="max-h-80 divide-y divide-[#F1F5F9] overflow-y-auto">
+          {incomingNotifications.map((notification) => (
+            <button
+              key={notification.id}
+              type="button"
+              onClick={() => void openIncomingOrder(notification)}
+              disabled={updatingNotificationId === notification.id}
+              className={`w-full px-4 py-3 text-left hover:bg-[#F8FAFC] disabled:opacity-60 ${notification.is_read ? 'bg-white' : 'bg-[#F0F7FF]'}`}
+            >
+              <span className="flex items-start gap-2">
+                <span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${notification.is_read ? 'border border-[#CBD5E1]' : 'bg-[#1677FF]'}`} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-xs font-bold text-[#0F172A]">{notification.order?.order_number || notification.title}</span>
+                  <span className="mt-1 block line-clamp-2 text-xs leading-relaxed text-[#64748B]">{notification.message}</span>
+                  {notification.created_at && <span className="mt-1 block text-[10px] text-[#94A3B8]">{new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(notification.created_at))}</span>}
+                </span>
+                {updatingNotificationId === notification.id ? <LoaderCircle className="h-3.5 w-3.5 animate-spin text-[#1677FF]" /> : notification.is_read ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : null}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <>
@@ -277,110 +380,23 @@ export default function AdminSidebar() {
             );
           })}
 
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={toggleIncomingNotifications}
-              aria-expanded={incomingNotificationsOpen}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
-                incomingNotificationsOpen
-                  ? 'bg-[#EAF4FF] text-[#1677FF] ring-1 ring-[#C5E8FF]'
-                  : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]/80'
-              }`}
-            >
-              <span className="flex items-center gap-3">
-                <Bell className={`w-4 h-4 ${unreadIncomingCount > 0 ? 'text-[#1677FF]' : ''}`} />
-                <span>Notifikasi Pesanan</span>
-              </span>
-              {unreadIncomingCount > 0 && (
-                <span className="flex items-center gap-1.5">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
-                  </span>
-                  <span className="min-w-5 h-5 px-1.5 rounded-full bg-red-500 text-white text-[10px] font-black flex items-center justify-center shadow-xs">
-                    {unreadIncomingCount > 99 ? '99+' : unreadIncomingCount}
-                  </span>
-                </span>
-              )}
-            </button>
-
-            {incomingNotificationsOpen && (
-              <div className="mt-2 rounded-2xl border border-[#E2E8F0] bg-white shadow-sm overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 border-b border-[#F1F5F9]">
-                  <span className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Pesanan Terbaru</span>
-                  <button
-                    type="button"
-                    onClick={markAllIncomingAsRead}
-                    disabled={unreadIncomingCount === 0 || updatingNotificationId !== null}
-                    className="text-[10px] font-semibold text-[#1677FF] hover:underline disabled:text-[#94A3B8] disabled:no-underline"
-                  >
-                    Tandai semua dibaca
-                  </button>
-                </div>
-                {loadingIncomingNotifications ? (
-                  <div className="flex items-center justify-center gap-2 p-5 text-xs text-[#64748B]">
-                    <LoaderCircle className="w-4 h-4 animate-spin" /> Memuat notifikasi...
-                  </div>
-                ) : incomingNotifications.length === 0 ? (
-                  <p className="p-4 text-center text-xs text-[#64748B]">Belum ada notifikasi pesanan masuk.</p>
-                ) : (
-                  <div className="max-h-72 overflow-y-auto divide-y divide-[#F1F5F9]">
-                    {incomingNotifications.map((notification) => (
-                      <button
-                        key={notification.id}
-                        type="button"
-                        onClick={() => void openIncomingOrder(notification)}
-                        disabled={updatingNotificationId === notification.id}
-                        className={`w-full text-left px-3 py-3 hover:bg-[#F8FAFC] disabled:opacity-60 ${notification.is_read ? 'bg-white' : 'bg-[#F0F7FF]'}`}
-                      >
-                        <span className="flex items-start gap-2">
-                          <span className={`mt-0.5 w-2 h-2 rounded-full shrink-0 ${notification.is_read ? 'bg-transparent border border-[#CBD5E1]' : 'bg-[#1677FF]'}`} />
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-[11px] font-bold text-[#0F172A] truncate">
-                              {notification.order?.order_number || notification.title}
-                            </span>
-                            <span className="mt-0.5 block text-[10px] leading-relaxed text-[#64748B] line-clamp-2">
-                              {notification.message}
-                            </span>
-                            {notification.created_at && (
-                              <span className="mt-1 block text-[9px] text-[#94A3B8]">
-                                {new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(notification.created_at))}
-                              </span>
-                            )}
-                          </span>
-                          {updatingNotificationId === notification.id ? (
-                            <LoaderCircle className="w-3.5 h-3.5 animate-spin text-[#1677FF]" />
-                          ) : notification.is_read ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-500" />
-                          ) : null}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Shortcut Toko Publik */}
-          <div className="pt-4 mt-4 border-t border-[#F1F5F9] space-y-1">
-          <p className="px-3 py-1.5 text-[11px] font-medium text-[#94A3B8]">
-              Tautan
-            </p>
+          <div className="mt-4 border-t border-[#F1F5F9] pt-4">
+            <p className="px-3 py-1.5 text-[11px] font-medium text-[#94A3B8]">Tautan</p>
             <Link
               href="/"
               target="_blank"
+              rel="noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between px-4 py-3 sm:py-2 rounded-2xl text-xs font-medium text-[#64748B] hover:text-[#1677FF] hover:bg-[#EAF4FF] transition-all active:scale-[0.98]"
+              className="flex items-center justify-between rounded-2xl px-4 py-3 text-xs font-medium text-[#64748B] transition-all hover:bg-[#EAF4FF] hover:text-[#1677FF] active:scale-[0.98]"
             >
-              <div className="flex items-center gap-3">
-                <Store className="w-4 h-4 shrink-0" />
+              <span className="flex items-center gap-3">
+                <Store className="h-4 w-4 shrink-0" />
                 <span>Lihat Beranda Toko</span>
-              </div>
-              <ExternalLink className="w-3.5 h-3.5 opacity-60 shrink-0" />
+              </span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-60" />
             </Link>
           </div>
+
         </div>
 
         {/* User Card & Logout Bottom */}
@@ -408,6 +424,28 @@ export default function AdminSidebar() {
         </div>
 
       </aside>
+
+      {/* The desktop control is rendered inside the navbar's normal layout slot. */}
+      {desktopNotificationSlot && createPortal(
+        <div className="relative flex h-14 items-center">
+          <button
+            type="button"
+            onClick={toggleIncomingNotifications}
+            aria-expanded={incomingNotificationsOpen}
+            aria-label="Notifikasi pesanan"
+            title="Notifikasi pesanan"
+            className={`relative flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-medium transition-colors ${incomingNotificationsOpen ? 'bg-[#EFF6FF] text-[#1677FF]' : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#1677FF]'}`}
+          >
+            <Bell className="h-4 w-4" />
+            <span>Notifikasi Pesanan</span>
+            {unreadIncomingCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">{unreadIncomingCount > 99 ? '99+' : unreadIncomingCount}</span>}
+          </button>
+          {incomingNotificationsOpen && renderIncomingNotificationsDropdown('absolute right-0 top-full z-[60] mt-1 w-[min(24rem,calc(100vw-1.5rem))]')}
+        </div>,
+        desktopNotificationSlot
+      )}
+
+      {incomingNotificationsOpen && renderIncomingNotificationsDropdown('fixed right-3 top-[3.75rem] z-[60] w-[min(24rem,calc(100vw-1.5rem))] sm:right-4 lg:hidden')}
     </>
   );
 }

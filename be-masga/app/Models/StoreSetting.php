@@ -99,7 +99,7 @@ class StoreSetting extends Model
             return $this->holiday_message;
         }
 
-        return 'Toko sedang libur sementara dan tidak dapat menerima pesanan baru.';
+        return 'Workshop percetakan sedang libur sementara dan tidak dapat menerima pesanan baru.';
     }
 
     public static function getAutoCancelHours(): int

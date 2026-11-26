@@ -1,10 +1,8 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import AdminSidebar from '@/components/admin/AdminSidebar';
-import { Store, ExternalLink } from 'lucide-react';
 
 export default function OfficemsgaLayout({
   children,
@@ -44,19 +42,7 @@ export default function OfficemsgaLayout({
           <div>
             <h1 className="text-sm font-semibold text-[#0F172A]">{getPageTitle(pathname)}</h1>
           </div>
-
-          <div className="flex items-center gap-4 text-xs">
-            <Link
-              href="/"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-[#475569] hover:text-[#1677FF] transition-colors"
-            >
-              <Store className="w-4 h-4" />
-              <span>Lihat toko</span>
-              <ExternalLink className="w-3 h-3" />
-            </Link>
-          </div>
+          <div id="admin-navbar-actions" className="flex h-full items-center" />
         </header>
 
         {/* Page Main View */}
