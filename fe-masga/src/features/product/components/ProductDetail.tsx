@@ -31,16 +31,38 @@ import Button from '@/components/ui/Button';
 function ProductDetailInner() {
   const { product, selectedVariant, quantity, designType, isInStock, isAddingToCart, handleAddToCart } =
     useProductConfig();
-  const displayPrice = selectedVariant ? formatRupiah(selectedVariant.price) : 'Pilih opsi produk';
+
+  const variantPrices = product.variants
+    .map((v) => Number(v.price))
+    .filter((p) => Number.isFinite(p) && p > 0);
+  const minPrice =
+    variantPrices.length > 0 ? Math.min(...variantPrices) : Number(product.price_min || 0);
+  const maxPrice =
+    variantPrices.length > 0 ? Math.max(...variantPrices) : Number(product.price_max || minPrice);
+  const defaultPriceLabel =
+    minPrice === maxPrice
+      ? formatRupiah(minPrice)
+      : `${formatRupiah(minPrice)} – ${formatRupiah(maxPrice)}`;
+
+  const displayPrice = selectedVariant ? formatRupiah(selectedVariant.price) : defaultPriceLabel;
 
   const calculatedUnitPrice = selectedVariant ? Number(selectedVariant.price) : 0;
   const calculatedTotalPrice = calculatedUnitPrice * (quantity || 1);
-  const displayTotalPrice = selectedVariant ? formatRupiah(calculatedTotalPrice) : 'Pilih opsi produk';
+  const displayTotalPrice = selectedVariant ? formatRupiah(calculatedTotalPrice) : defaultPriceLabel;
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-3 pb-32 pt-4 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8 lg:pb-8">
-      {/* 1. BREADCRUMB & BACK BUTTON NAVIGATION */}
-      <div className="flex items-center justify-between gap-2 text-[10px] sm:text-xs">
+      {/* 1. TOP-LEFT BACK BUTTON & BREADCRUMB */}
+      <div className="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-xs">
+        <Link
+          href="/#katalog"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] shadow-2xs transition-all hover:border-[#9ED9FF] hover:bg-[#EAF4FF] hover:text-[#1677FF]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Kembali ke Katalog</span>
+          <span className="sm:hidden">Kembali</span>
+        </Link>
+
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1 text-[#64748B]">
           <Link href="/" className="hover:text-[#1677FF] transition-colors">
             Beranda
@@ -56,15 +78,6 @@ function ProductDetailInner() {
             {product.name}
           </span>
         </nav>
-
-        <Link
-          href="/#katalog"
-          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-[10px] font-semibold text-[#0F172A] shadow-2xs transition-all hover:border-[#9ED9FF] hover:bg-[#EAF4FF] hover:text-[#1677FF] sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
-        >
-          <ArrowLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-          <span className="hidden sm:inline">Kembali ke Katalog</span>
-          <span className="sm:hidden">Kembali</span>
-        </Link>
       </div>
 
       {/* 2. MAIN 2-COLUMN GRID (MOBILE FIRST & DESKTOP SPLIT) */}

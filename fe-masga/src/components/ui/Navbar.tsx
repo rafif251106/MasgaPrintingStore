@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
+import { storeHolidayService } from '@/services/storeHolidayService';
+import type { StoreHolidayStatus } from '@/types/storeHoliday';
 import Logo from './Logo';
 import {
   Search,
@@ -18,6 +20,7 @@ import {
   Home,
   Layers,
   HelpCircle,
+  CalendarClock,
 } from 'lucide-react';
 
 type ActiveSection = 'beranda' | 'katalog' | 'cara-pesan' | 'keranjang' | 'pesanan' | 'profil' | null;
@@ -37,6 +40,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [homeSection, setHomeSection] = useState<'beranda' | 'katalog' | 'cara-pesan'>('beranda');
+  const [holidayStatus, setHolidayStatus] = useState<StoreHolidayStatus | null>(null);
 
   // Refs untuk navigasi desktop guna menghitung posisi garis geser (sliding indicator)
   const berandaRef = React.useRef<HTMLAnchorElement>(null);
@@ -44,6 +48,7 @@ export default function Navbar() {
   const caraPesanRef = React.useRef<HTMLAnchorElement>(null);
   const mobileMenuRef = React.useRef<HTMLDivElement>(null);
   const mobileMenuToggleRef = React.useRef<HTMLButtonElement>(null);
+  const userDropdownRef = React.useRef<HTMLDivElement>(null);
   const isManualScrollingRef = React.useRef(false);
   const manualScrollTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -114,6 +119,52 @@ export default function Navbar() {
     document.addEventListener('pointerdown', closeOnOutsidePress);
     return () => document.removeEventListener('pointerdown', closeOnOutsidePress);
   }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!userDropdownOpen) return;
+
+    const closeOnOutsidePress = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node
+        && !userDropdownRef.current?.contains(event.target)
+      ) {
+        setUserDropdownOpen(false);
+      }
+    };
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setUserDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePress);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePress);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [userDropdownOpen]);
+
+  useEffect(() => {
+    if (
+      pathname === '/login' ||
+      pathname === '/daftar' ||
+      pathname === '/register' ||
+      pathname.startsWith('/officemsga')
+    ) {
+      return;
+    }
+    let active = true;
+    void storeHolidayService.getPublicStatus().then((res) => {
+      if (active && res.success && res.data) {
+        setHolidayStatus(res.data);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   // Sinkronisasi event scroll & hash di halaman beranda
   useEffect(() => {
@@ -365,7 +416,7 @@ export default function Navbar() {
 
             {/* Auth Button (Masuk or User Dropdown) */}
             {mounted && isAuthenticated && user ? (
-              <div className="relative hidden md:block">
+              <div ref={userDropdownRef} className="relative hidden md:block">
                 <button
                   type="button"
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
@@ -590,6 +641,23 @@ export default function Navbar() {
           </div>
         )}
       </div>
+
+      {holidayStatus?.is_holiday && (
+        <div
+          role="status"
+          className="border-t border-amber-200 bg-amber-50 px-4 py-2 text-amber-900"
+        >
+          <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 text-center text-xs font-medium">
+            <CalendarClock className="h-4 w-4 shrink-0 text-amber-600" />
+            <span>
+              <strong>Toko Sedang Libur:</strong>{' '}
+              {holidayStatus.effective_message ||
+                holidayStatus.holiday_message ||
+                'Pesanan baru sementara tidak dapat diproses hingga toko buka kembali.'}
+            </span>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

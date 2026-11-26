@@ -22,6 +22,7 @@ export default function OfficemsgaLayout({
     if (path === '/officemsga') return 'Ringkasan';
     if (path.startsWith('/officemsga/produk')) return 'Produk';
     if (path.startsWith('/officemsga/pesanan')) return 'Pesanan';
+    if (path.startsWith('/officemsga/pelanggan')) return 'Pelanggan';
     if (path.startsWith('/officemsga/peringatan-stok')) return 'Stok';
     if (path.startsWith('/officemsga/pengaturan-toko')) return 'Pengaturan toko';
     if (path.startsWith('/officemsga/laporan')) return 'Laporan';

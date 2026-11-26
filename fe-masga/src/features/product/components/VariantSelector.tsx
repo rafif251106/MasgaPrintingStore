@@ -166,43 +166,30 @@ export default function VariantSelector({
                   const isSelected = selectedTemplate?.id === template.id;
 
                   return (
-                    <div
+                    <button
                       key={template.id}
+                      type="button"
                       onClick={() => setSelectedTemplate(template)}
-                      className={`p-2.5 rounded-2xl border transition-all cursor-pointer flex flex-col items-center text-center select-none ${
+                      className={`relative px-3 py-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 text-left select-none ${
                         isSelected
                           ? 'border-[#1677FF] bg-[#EAF4FF] ring-2 ring-[#9ED9FF] shadow-xs'
-                          : 'border-[#E2E8F0] bg-white hover:border-[#9ED9FF]'
+                          : 'border-[#E2E8F0] bg-white hover:border-[#9ED9FF] hover:bg-[#F8FBFF]'
                       }`}
                     >
-                      {/* Template Thumbnail Visual */}
-                      <div className="w-full h-20 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center p-2 mb-2 overflow-hidden">
-                        {template.image_url && template.image_url.startsWith('http') ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={template.image_url}
-                            alt={template.name}
-                            className="max-h-full object-contain"
-                          />
-                        ) : (
-                          <div className="w-12 h-12 rounded-full border-2 border-dashed border-[#1677FF] flex items-center justify-center bg-white text-[#1677FF] font-black text-xs">
-                            {template.id}
-                          </div>
-                        )}
-                      </div>
-
-                      <p
-                        className={`text-xs font-bold line-clamp-1 ${
+                      <span
+                        className={`text-xs font-bold truncate ${
                           isSelected ? 'text-[#1677FF]' : 'text-[#0F172A]'
                         }`}
                       >
                         {template.name}
-                      </p>
-
-                      <span className="text-[10px] text-[#64748B] mt-0.5">
-                        {isSelected ? '✓ Terpilih' : 'Klik untuk pilih'}
                       </span>
-                    </div>
+
+                      {isSelected && (
+                        <span className="w-4 h-4 rounded-full bg-[#1677FF] text-white flex items-center justify-center shrink-0">
+                          <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        </span>
+                      )}
+                    </button>
                   );
                 })}
               </div>

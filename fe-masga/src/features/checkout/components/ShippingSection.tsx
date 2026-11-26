@@ -126,7 +126,7 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
           <div>
             <span className="text-xs font-bold block">Pemberitahuan Hari Libur Toko</span>
             <p className="text-xs mt-0.5">
-              {calculationResult.holiday_message || 'Saat ini workshop percetakan sedang libur operasional. Estimasi pengiriman disesuaikan (+2 hari).'}
+              {calculationResult.holiday_message || 'Saat ini toko sedang libur. Estimasi pengiriman disesuaikan (+2 hari).'}
             </p>
           </div>
         </div>

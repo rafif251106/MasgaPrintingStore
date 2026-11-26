@@ -180,15 +180,24 @@ const totalWeightGram = useMemo(
   return (
     <div className="min-h-screen bg-[#F8FAFC] pb-24 sm:pb-16 pt-4 sm:pt-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 1. BREADCRUMBS */}
-        <nav className="flex items-center gap-2 text-xs font-semibold text-[#64748B] mb-6">
-          <Link href="/" className="hover:text-[#1677FF] transition-colors flex items-center gap-1">
-            <ArrowLeft className="w-3.5 h-3.5 sm:hidden" />
-            <span>Beranda</span>
+        {/* 1. TOP-LEFT BACK BUTTON & BREADCRUMBS */}
+        <div className="flex flex-wrap items-center gap-2.5 mb-6 text-xs">
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 font-semibold text-[#0F172A] shadow-2xs transition-colors hover:border-[#9ED9FF] hover:bg-[#EAF4FF] hover:text-[#1677FF]"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Kembali ke Beranda</span>
+            <span className="sm:hidden">Kembali</span>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
-          <span className="text-[#0F172A]">Keranjang Belanja</span>
-        </nav>
+          <nav className="flex items-center gap-1.5 font-medium text-[#64748B]">
+            <Link href="/" className="hover:text-[#1677FF] transition-colors">
+              Beranda
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
+            <span className="font-semibold text-[#0F172A]">Keranjang Belanja</span>
+          </nav>
+        </div>
 
         {/* 2. PAGE HEADER TITLE */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">

@@ -15,61 +15,58 @@ export default function StockAlertStats({
 }: StockAlertStatsProps) {
   const unreadCount = alerts.filter((a) => !a.is_read).length;
   const criticalCount = alerts.filter((a) => a.stock_at_alert === 0).length;
-  const lowCount = alerts.filter((a) => a.stock_at_alert > 0 && a.stock_at_alert <= a.threshold).length;
+  const lowCount = alerts.filter(
+    (a) => a.stock_at_alert > 0 && a.stock_at_alert <= a.threshold
+  ).length;
   const readCount = alerts.filter((a) => a.is_read).length;
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {/* 1. Belum Dibaca (Perlu Tindakan) */}
-      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E2E8F0] space-y-2">
+    <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <article className="bg-white p-3.5 sm:p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-1">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-[#64748B]">Perlu Tindakan Restok</span>
-          <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <Bell className="w-4 h-4" />
+          <span className="text-[11px] sm:text-xs text-[#64748B]">Perlu Tindakan</span>
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
         </div>
-        <p className="text-2xl font-black text-[#0F172A]">{unreadCount}</p>
-        <p className="text-[11px] text-amber-600 font-medium">Peringatan aktif belum dibaca</p>
-      </div>
+        <p className="text-xl sm:text-2xl font-black text-[#0F172A]">{unreadCount}</p>
+        <p className="text-[10px] sm:text-[11px] text-[#64748B]">Belum dibaca</p>
+      </article>
 
-      {/* 2. Stok Kritis (0 pcs) */}
-      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E2E8F0] space-y-2">
+      <article className="bg-white p-3.5 sm:p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-1">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-[#64748B]">Stok Habis Total (0)</span>
-          <div className="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
-            <Flame className="w-4 h-4" />
+          <span className="text-[11px] sm:text-xs text-[#64748B]">Stok Habis</span>
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+            <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
         </div>
-        <p className="text-2xl font-black text-red-600">{criticalCount}</p>
-        <p className="text-[11px] text-red-500 font-medium">Bahan cetak kosong tidak bisa dipesan</p>
-      </div>
+        <p className="text-xl sm:text-2xl font-black text-red-600">{criticalCount}</p>
+        <p className="text-[10px] sm:text-[11px] text-[#64748B]">Stok 0 pcs</p>
+      </article>
 
-      {/* 3. Stok Menipis (<= Ambang Batas) */}
-      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E2E8F0] space-y-2">
+      <article className="bg-white p-3.5 sm:p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-1">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-[#64748B]">Di Bawah Ambang Batas</span>
-          <div className="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
-            <AlertTriangle className="w-4 h-4" />
+          <span className="text-[11px] sm:text-xs text-[#64748B]">Stok Menipis</span>
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+            <AlertTriangle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
         </div>
-        <p className="text-2xl font-black text-orange-600">{lowCount}</p>
-        <p className="text-[11px] text-orange-500 font-medium">Segera hubungi supplier percetakan</p>
-      </div>
+        <p className="text-xl sm:text-2xl font-black text-orange-600">{lowCount}</p>
+        <p className="text-[10px] sm:text-[11px] text-[#64748B]">Di bawah batas min.</p>
+      </article>
 
-      {/* 4. Sudah Ditangani / Dibaca */}
-      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#E2E8F0] space-y-2">
+      <article className="bg-white p-3.5 sm:p-5 rounded-2xl border border-[#E2E8F0] shadow-2xs space-y-1">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-[#64748B]">Riwayat Tertangani</span>
-          <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <CheckCircle2 className="w-4 h-4" />
+          <span className="text-[11px] sm:text-xs text-[#64748B]">Sudah Ditinjau</span>
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </div>
         </div>
-        <p className="text-2xl font-black text-[#0F172A]">{readCount}</p>
-        <p className="text-[11px] text-emerald-600 font-medium">
-          Dari total {totalAlertsCount} peringatan tercatat
+        <p className="text-xl sm:text-2xl font-black text-[#0F172A]">{readCount}</p>
+        <p className="text-[10px] sm:text-[11px] text-[#64748B]">
+          Total {totalAlertsCount} tercatat
         </p>
-      </div>
-    </div>
+      </article>
+    </section>
   );
 }
-
