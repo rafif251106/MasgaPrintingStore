@@ -145,7 +145,7 @@ export default function StockAlertList({
       ) : (
         <div className="divide-y divide-[#E2E8F0]">
           {alerts.map((alert) => {
-            const isOutOfStock = alert.stock_at_alert === 0;
+            const isOutOfStock = alert.current_stock === 0;
             const isUpdatingThis = markingId === alert.id;
 
             return (
@@ -167,7 +167,7 @@ export default function StockAlertList({
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">
                         <AlertTriangle className="w-3 h-3 text-amber-600" />
-                        <span>Menipis ({alert.stock_at_alert} pcs)</span>
+                        <span>Menipis ({alert.current_stock} pcs)</span>
                       </span>
                     )}
 
@@ -197,8 +197,8 @@ export default function StockAlertList({
                   </div>
 
                   <p className="text-xs text-[#64748B]">
-                    Stok tersisa{' '}
-                    <span className="font-bold text-red-600">{alert.stock_at_alert} pcs</span>, di
+                    Stok saat ini{' '}
+                    <span className="font-bold text-red-600">{alert.current_stock} pcs</span>, di
                     bawah batas minimum{' '}
                     <span className="font-semibold text-[#0F172A]">{alert.threshold} pcs</span>.
                   </p>

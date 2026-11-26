@@ -23,7 +23,7 @@ export default function RestockModal({
 
   if (!isOpen || !alertItem) return null;
 
-  const currentStock = alertItem.stock_at_alert;
+  const currentStock = alertItem.current_stock;
   const targetStock = currentStock + addedStock;
 
   const handleSubmit = async (e: React.FormEvent) => {
