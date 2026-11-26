@@ -23,6 +23,7 @@ import {
   CalendarDays,
   Tag,
   Mail,
+  Users,
 } from 'lucide-react';
 import { incomingOrderNotificationService, type IncomingOrderNotification } from '@/services/incomingOrderNotificationService';
 
@@ -57,6 +58,11 @@ const NAV_ITEMS: NavItem[] = [
     name: 'Pesanan',
     href: '/officemsga/pesanan',
     icon: ShoppingBag,
+  },
+  {
+    name: 'Pelanggan',
+    href: '/officemsga/pelanggan',
+    icon: Users,
   },
   { name: 'Diskon otomatis', href: '/officemsga/diskon', icon: Tag },
   { name: 'Email pelanggan', href: '/officemsga/email', icon: Mail },

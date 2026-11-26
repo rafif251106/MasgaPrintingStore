@@ -287,10 +287,6 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
       if (success) {
         const summaryMsg = `Berhasil menambahkan ${quantity} pcs "${product.name}" (${selectedVariant?.size_label}) ke keranjang!`;
         setSuccessNotification(summaryMsg);
-        // Auto clear toast setelah 4 detik
-        setTimeout(() => {
-          setSuccessNotification(null);
-        }, 4000);
       }
 
       return success;

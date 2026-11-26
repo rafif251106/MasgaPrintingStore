@@ -3,9 +3,11 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, ShoppingBag, ShieldCheck, AlertCircle, Loader2, MapPin } from 'lucide-react';
+import { ArrowLeft, ShoppingBag, ShieldCheck, AlertCircle, Loader2, MapPin, CalendarClock } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
+import { storeHolidayService } from '@/services/storeHolidayService';
+import type { StoreHolidayStatus } from '@/types/storeHoliday';
 import { addressService } from '@/features/account/services/addressService';
 import type { CustomerAddress } from '@/features/account/types/account';
 import { checkoutService } from '@/services/checkoutService';
@@ -139,9 +141,15 @@ function CheckoutContent() {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [orderResult, setOrderResult] = useState<CheckoutOrderResult | null>(null);
+  const [storeHoliday, setStoreHoliday] = useState<StoreHolidayStatus | null>(null);
 
   useEffect(() => {
     let active = true;
+    void storeHolidayService.getPublicStatus().then((res) => {
+      if (active && res.success && res.data) {
+        setStoreHoliday(res.data);
+      }
+    });
     void request<{ data: typeof checkoutConfig }>('/store/checkout-config').then((response) => {
       if (!active || !response.success || !response.data?.data) return;
       const config = response.data.data;
@@ -399,15 +407,34 @@ function CheckoutContent() {
   return (
     <div className="min-h-screen bg-slate-50/70 pb-24 lg:pb-16 pt-6">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Navigation Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs text-slate-500 mb-6">
-          <Link href="/keranjang" className="hover:text-indigo-600 flex items-center gap-1 transition">
+        {/* Navigation Back Button & Breadcrumb */}
+        <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500 mb-6">
+          <Link
+            href="/keranjang"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-900 shadow-2xs hover:bg-indigo-50 hover:text-indigo-600 transition"
+          >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Kembali ke Keranjang</span>
+            <span className="hidden sm:inline">Kembali ke Keranjang</span>
+            <span className="sm:hidden">Kembali</span>
           </Link>
           <span>/</span>
           <span className="font-semibold text-slate-800">Checkout Pesanan</span>
         </div>
+
+        {/* Store Holiday Guard Banner */}
+        {storeHoliday?.is_holiday && (
+          <div className="mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-amber-900">
+            <CalendarClock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="text-xs">
+              <span className="font-bold block">Toko Sedang Libur Sementara</span>
+              <p className="mt-0.5">
+                {storeHoliday.effective_message ||
+                  storeHoliday.holiday_message ||
+                  'Checkout pesanan baru sedang ditutup sementara hingga toko buka kembali. Item di keranjang Anda tetap tersimpan.'}
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Global Submit Error Banner */}
         {submitError && (
@@ -477,7 +504,7 @@ function CheckoutContent() {
               itemCount={checkoutItems.length}
               isLoading={isSubmitting}
               onCheckout={handleCreateOrder}
-              disabled={isCalculatingShipping || !quoteMatchesSelection || !selectedAddressId}
+              disabled={Boolean(storeHoliday?.is_holiday) || isCalculatingShipping || !quoteMatchesSelection || !selectedAddressId}
             />
           </div>
         </div>
@@ -496,7 +523,7 @@ function CheckoutContent() {
           <button
             type="button"
             onClick={handleCreateOrder}
-            disabled={isSubmitting || isCalculatingShipping || !quoteMatchesSelection || !selectedAddressId}
+            disabled={Boolean(storeHoliday?.is_holiday) || isSubmitting || isCalculatingShipping || !quoteMatchesSelection || !selectedAddressId}
             className="flex-1 max-w-[200px] py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
           >
             {isSubmitting ? (

@@ -1,3 +1,11 @@
+export interface ActiveOrdersSummary {
+  total_active: number;
+  unpaid: number;
+  needs_processing: number;
+  packaging: number;
+  shipping: number;
+}
+
 export interface StoreHolidayStatus {
     is_holiday: boolean;
     is_open: boolean;
@@ -7,7 +15,7 @@ export interface StoreHolidayStatus {
     holiday_end: string | null;
     notice?: string | null;
     effective_message?: string | null;
-    active_orders_summary?: Record<string, unknown>;
+    active_orders_summary?: ActiveOrdersSummary;
   }
   
   export interface StoreHolidayResponse {

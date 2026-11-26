@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { storeHolidayService } from '@/services/storeHolidayService';
+import type { ActiveOrdersSummary } from '@/types/storeHoliday';
 import { adminOrderSettingsService } from '@/services/adminOrderSettingsService';
 import { storeConfigurationService, type StoreConfiguration } from '@/services/storeConfigurationService';
 import AddressLocationPicker, { type ResolvedMapAddress } from '@/features/account/components/AddressLocationPicker';
@@ -45,6 +46,7 @@ export default function PengaturanTokoPage() {
   const { isAuthenticated, isAdmin, isLoading: authLoading } = useAuth();
 
   const [isHoliday, setIsHoliday] = useState(false);
+  const [activeOrdersSummary, setActiveOrdersSummary] = useState<ActiveOrdersSummary | null>(null);
   const [message, setMessage] = useState('');
   const [start, setStart] = useState('');
   const [end, setEnd] = useState('');
@@ -90,6 +92,7 @@ export default function PengaturanTokoPage() {
       if (response.success && response.data) {
         const data = response.data;
         setIsHoliday(data.is_holiday);
+        setActiveOrdersSummary(data.active_orders_summary ?? null);
         setMessage(data.holiday_message || '');
         setStart(data.holiday_start?.slice(0, 16) || '');
         setEnd(data.holiday_end?.slice(0, 16) || '');
@@ -146,6 +149,7 @@ export default function PengaturanTokoPage() {
     if (response.success && response.data) {
       const data = response.data;
       setIsHoliday(data.is_holiday);
+      setActiveOrdersSummary(data.active_orders_summary ?? null);
       setMessage(data.holiday_message || '');
       setStart(data.holiday_start?.slice(0, 16) || '');
       setEnd(data.holiday_end?.slice(0, 16) || '');
@@ -495,6 +499,32 @@ export default function PengaturanTokoPage() {
             ? 'Toko akan ditandai libur dan checkout pesanan baru dibatasi.'
             : 'Toko dalam kondisi buka dan dapat menerima pesanan baru.'}
         </p>
+
+        {activeOrdersSummary && (
+          <div className="pt-3 border-t border-[#E2E8F0]">
+            <p className="text-xs font-semibold text-[#334155] mb-2">
+              Ringkasan Pesanan Aktif Saat Ini ({activeOrdersSummary.total_active} pesanan)
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2">
+                <span className="text-[#64748B] block">Belum Bayar</span>
+                <span className="font-bold text-[#0F172A]">{activeOrdersSummary.unpaid}</span>
+              </div>
+              <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2">
+                <span className="text-[#64748B] block">Perlu Diproses</span>
+                <span className="font-bold text-[#1677FF]">{activeOrdersSummary.needs_processing}</span>
+              </div>
+              <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2">
+                <span className="text-[#64748B] block">Dikemas</span>
+                <span className="font-bold text-[#0F172A]">{activeOrdersSummary.packaging}</span>
+              </div>
+              <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2">
+                <span className="text-[#64748B] block">Dikirim</span>
+                <span className="font-bold text-[#0F172A]">{activeOrdersSummary.shipping}</span>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 sm:p-5 space-y-5">

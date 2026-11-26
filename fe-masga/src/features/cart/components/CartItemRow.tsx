@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Trash2, Plus, Minus, FileText, Palette, AlertCircle, Layers } from 'lucide-react';
+import { Trash2, Plus, Minus, FileText, Palette, AlertCircle, Layers, Eye, X, ExternalLink } from 'lucide-react';
 import { CartItem } from '@/types/cart';
 import { formatRupiah } from '@/lib/api';
 import { resolveApiAssetUrl } from '@/services/apiClient';
@@ -26,6 +26,7 @@ export default function CartItemRow({
   onDeleteRequest,
 }: CartItemRowProps) {
   const [imgError, setImgError] = useState(false);
+  const [showDesignPreview, setShowDesignPreview] = useState(false);
 
   // Extract core product and variant fields
   const productName =
@@ -65,6 +66,11 @@ const discountPercentage = item.pricing?.discount_percentage ?? 0;
 
   const isCustom = item.design_type === 'custom';
   const customFileName = item.design_file?.original_name || 'Desain Kustom Pembeli';
+  const customFileUrl = item.design_file?.file_path ? resolveApiAssetUrl(item.design_file.file_path) : null;
+  const isPdfDesign = Boolean(
+    item.design_file?.file_type?.toLowerCase().includes('pdf') ||
+      customFileUrl?.toLowerCase().endsWith('.pdf')
+  );
   const templateName = item.design_template?.name || 'Template Standar';
 
   const isMaxStockReached = item.quantity >= availableStock || item.quantity >= 99;
@@ -148,6 +154,31 @@ const discountPercentage = item.pricing?.discount_percentage ?? 0;
     </p>
   )}
 </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              {isCustom ? (
+                <>
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-purple-50 border border-purple-200 px-2 py-0.5 text-[10px] font-medium text-purple-700 max-w-[160px]">
+                    <FileText className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{customFileName}</span>
+                  </span>
+                  {customFileUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setShowDesignPreview(true)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#EAF4FF] px-2 py-0.5 text-[10px] font-semibold text-[#1677FF] hover:bg-[#C5E8FF] cursor-pointer"
+                    >
+                      <Eye className="w-3 h-3" />
+                      <span>Lihat Desain</span>
+                    </button>
+                  )}
+                </>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-lg bg-blue-50 border border-blue-200 px-2 py-0.5 text-[10px] font-medium text-[#1677FF] max-w-[180px]">
+                  <Palette className="w-3 h-3 shrink-0" />
+                  <span className="truncate">{templateName}</span>
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
@@ -183,12 +214,24 @@ const discountPercentage = item.pricing?.discount_percentage ?? 0;
           </div>
 
           {/* Design Details Badge */}
-          <div className="pt-0.5">
+          <div className="pt-0.5 flex flex-wrap items-center gap-2">
             {isCustom ? (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-50 border border-purple-200 text-purple-700 text-[11px] font-medium max-w-sm">
-                <FileText className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">File: {customFileName}</span>
-              </div>
+              <>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-50 border border-purple-200 text-purple-700 text-[11px] font-medium max-w-sm">
+                  <FileText className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">File: {customFileName}</span>
+                </div>
+                {customFileUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setShowDesignPreview(true)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#EAF4FF] border border-[#C5E8FF] text-[#1677FF] text-[11px] font-semibold hover:bg-[#C5E8FF]/60 transition-colors cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>Lihat Desain</span>
+                  </button>
+                )}
+              </>
             ) : (
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-blue-50 border border-blue-200 text-[#1677FF] text-[11px] font-medium max-w-sm">
                 <Palette className="w-3.5 h-3.5 shrink-0" />
@@ -284,6 +327,75 @@ const discountPercentage = item.pricing?.discount_percentage ?? 0;
           </button>
         </div>
       </div>
+
+      {/* Modal Preview Desain Custom */}
+      {showDesignPreview && customFileUrl && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Pratinjau desain ${customFileName}`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4 backdrop-blur-xs"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowDesignPreview(false);
+          }}
+        >
+          <div className="relative w-full max-w-lg rounded-3xl border border-[#E2E8F0] bg-white p-4 sm:p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-[#0F172A] truncate">
+                  Pratinjau Desain Custom
+                </h3>
+                <p className="text-xs text-[#64748B] truncate">{customFileName}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowDesignPreview(false)}
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] cursor-pointer"
+                aria-label="Tutup pratinjau desain"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-center rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 min-h-[240px] max-h-[60dvh] overflow-hidden">
+              {isPdfDesign ? (
+                <div className="text-center space-y-3 py-6">
+                  <FileText className="w-12 h-12 text-purple-600 mx-auto" />
+                  <p className="text-xs text-[#475569]">
+                    File desain berformat PDF. Klik tombol di bawah untuk membuka file.
+                  </p>
+                </div>
+              ) : (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={customFileUrl}
+                  alt={customFileName}
+                  className="max-h-[55dvh] w-auto object-contain rounded-xl"
+                />
+              )}
+            </div>
+
+            <div className="flex items-center justify-end gap-2">
+              <a
+                href={customFileUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#334155] hover:bg-[#F8FAFC]"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Buka File Asli</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setShowDesignPreview(false)}
+                className="rounded-xl bg-[#1677FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F6AF0] cursor-pointer"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
