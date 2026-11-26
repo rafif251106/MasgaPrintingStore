@@ -1,0 +1,201 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795622210474,1648,Login Admin,200,OK,Thread Group 1-2,text,true,,20083,254,35,35,http://localhost:3000/officemsga/login,1647,0,1
+1795622210774,1483,Login Admin,200,OK,Thread Group 1-8,text,true,,20083,254,37,37,http://localhost:3000/officemsga/login,1482,0,1
+1795622210724,1646,Login Admin,200,OK,Thread Group 1-7,text,true,,20083,254,39,39,http://localhost:3000/officemsga/login,1645,0,0
+1795622210674,2278,Login Admin,200,OK,Thread Group 1-6,text,true,,20083,254,50,50,http://localhost:3000/officemsga/login,2277,0,1
+1795622210523,2746,Login Admin,200,OK,Thread Group 1-3,text,true,,20083,254,57,57,http://localhost:3000/officemsga/login,2746,0,1
+1795622210431,3024,Login Admin,200,OK,Thread Group 1-1,text,true,,20083,254,61,61,http://localhost:3000/officemsga/login,3022,0,9
+1795622210574,3108,Login Admin,200,OK,Thread Group 1-4,text,true,,20083,254,66,66,http://localhost:3000/officemsga/login,3107,0,1
+1795622210624,3257,Login Admin,200,OK,Thread Group 1-5,text,true,,20083,254,70,70,http://localhost:3000/officemsga/login,3257,0,1
+1795622210824,3238,Login Admin,200,OK,Thread Group 1-9,text,true,,20083,254,73,73,http://localhost:3000/officemsga/login,3237,0,1
+1795622210874,3356,Login Admin,200,OK,Thread Group 1-10,text,true,,20083,254,77,77,http://localhost:3000/officemsga/login,3355,0,1
+1795622210974,3429,Login Admin,200,OK,Thread Group 1-12,text,true,,20083,254,80,80,http://localhost:3000/officemsga/login,3429,0,1
+1795622210923,3650,Login Admin,200,OK,Thread Group 1-11,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,3649,0,2
+1795622211025,3718,Login Admin,200,OK,Thread Group 1-13,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,3717,0,1
+1795622211076,3823,Login Admin,200,OK,Thread Group 1-14,text,true,,20083,254,90,90,http://localhost:3000/officemsga/login,3821,0,1
+1795622211124,3938,Login Admin,200,OK,Thread Group 1-15,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,3938,0,1
+1795622211175,4047,Login Admin,200,OK,Thread Group 1-16,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,4045,0,1
+1795622211224,4159,Login Admin,200,OK,Thread Group 1-17,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,4158,0,1
+1795622211274,4277,Login Admin,200,OK,Thread Group 1-18,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,4277,0,1
+1795622211324,4355,Login Admin,200,OK,Thread Group 1-19,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,4355,0,2
+1795622211376,4560,Login Admin,200,OK,Thread Group 1-20,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,4560,0,2
+1795622211425,4749,Login Admin,200,OK,Thread Group 1-21,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,4749,0,1
+1795622211474,4840,Login Admin,200,OK,Thread Group 1-22,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,4839,0,1
+1795622211523,4926,Login Admin,200,OK,Thread Group 1-23,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,4925,0,1
+1795622211575,5073,Login Admin,200,OK,Thread Group 1-24,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5073,0,2
+1795622211625,5149,Login Admin,200,OK,Thread Group 1-25,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5148,0,3
+1795622211674,5264,Login Admin,200,OK,Thread Group 1-26,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5263,0,2
+1795622211724,5356,Login Admin,200,OK,Thread Group 1-27,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5354,0,1
+1795622211774,5428,Login Admin,200,OK,Thread Group 1-28,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5427,0,1
+1795622211823,5491,Login Admin,200,OK,Thread Group 1-29,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5490,0,2
+1795622211873,5575,Login Admin,200,OK,Thread Group 1-30,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5575,0,2
+1795622211925,5657,Login Admin,200,OK,Thread Group 1-31,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5657,0,1
+1795622211974,5748,Login Admin,200,OK,Thread Group 1-32,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5747,0,1
+1795622212024,5822,Login Admin,200,OK,Thread Group 1-33,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5821,0,1
+1795622212073,5901,Login Admin,200,OK,Thread Group 1-34,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,5901,0,1
+1795622212123,6159,Login Admin,200,OK,Thread Group 1-35,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,6159,0,0
+1795622212174,6237,Login Admin,200,OK,Thread Group 1-36,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,6236,0,1
+1795622212224,6302,Login Admin,200,OK,Thread Group 1-37,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,6302,0,1
+1795622212273,6392,Login Admin,200,OK,Thread Group 1-38,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,6391,0,1
+1795622212325,6558,Login Admin,200,OK,Thread Group 1-39,text,true,,20083,254,100,100,http://localhost:3000/officemsga/login,6557,0,0
+1795622212372,6753,Kelola Produk (Admin),200,OK,Thread Group 1-7,text,true,,33053,189,100,100,http://localhost:3000/officemsga/produk,6752,0,0
+1795622212257,7019,Kelola Produk (Admin),200,OK,Thread Group 1-8,text,true,,33053,189,99,99,http://localhost:3000/officemsga/produk,7019,0,0
+1795622212124,7283,Kelola Produk (Admin),200,OK,Thread Group 1-2,text,true,,33053,189,98,98,http://localhost:3000/officemsga/produk,7283,0,0
+1795622212953,6568,Kelola Produk (Admin),200,OK,Thread Group 1-6,text,true,,33053,189,97,97,http://localhost:3000/officemsga/produk,6568,0,0
+1795622212374,7258,Login Admin,200,OK,Thread Group 1-40,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7258,0,2
+1795622212424,7304,Login Admin,200,OK,Thread Group 1-41,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7304,0,2
+1795622212475,7389,Login Admin,200,OK,Thread Group 1-42,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7388,0,2
+1795622212575,7380,Login Admin,200,OK,Thread Group 1-44,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7380,0,1
+1795622212525,7594,Login Admin,200,OK,Thread Group 1-43,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7594,0,3
+1795622212626,7589,Login Admin,200,OK,Thread Group 1-45,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7588,0,2
+1795622212679,7671,Login Admin,200,OK,Thread Group 1-46,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7670,0,3
+1795622212727,7759,Login Admin,200,OK,Thread Group 1-47,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7758,0,1
+1795622212776,7896,Login Admin,200,OK,Thread Group 1-48,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7895,0,2
+1795622212827,7978,Login Admin,200,OK,Thread Group 1-49,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,7978,0,1
+1795622212873,8059,Login Admin,200,OK,Thread Group 1-50,text,true,,20083,254,96,96,http://localhost:3000/officemsga/login,8059,0,2
+1795622213270,7822,Kelola Produk (Admin),200,OK,Thread Group 1-3,text,true,,33053,189,96,96,http://localhost:3000/officemsga/produk,7822,0,0
+1795622212977,8243,Login Admin,200,OK,Thread Group 1-52,text,true,,20083,254,95,95,http://localhost:3000/officemsga/login,8241,0,1
+1795622212976,8361,Login Admin,200,OK,Thread Group 1-51,text,true,,20083,254,95,95,http://localhost:3000/officemsga/login,8361,0,2
+1795622213029,8462,Login Admin,200,OK,Thread Group 1-53,text,true,,20083,254,95,95,http://localhost:3000/officemsga/login,8461,0,2
+1795622213079,8521,Login Admin,200,OK,Thread Group 1-54,text,true,,20083,254,95,95,http://localhost:3000/officemsga/login,8521,0,2
+1795622213130,8598,Login Admin,200,OK,Thread Group 1-55,text,true,,20083,254,95,95,http://localhost:3000/officemsga/login,8597,0,2
+1795622213178,8673,Login Admin,200,OK,Thread Group 1-56,text,true,,20083,254,95,95,http://localhost:3000/officemsga/login,8672,0,2
+1795622213228,8740,Login Admin,200,OK,Thread Group 1-57,text,true,,20083,254,95,95,http://localhost:3000/officemsga/login,8740,0,2
+1795622213457,8692,Kelola Produk (Admin),200,OK,Thread Group 1-1,text,true,,33053,189,95,95,http://localhost:3000/officemsga/produk,8691,0,0
+1795622213277,9003,Login Admin,200,OK,Thread Group 1-58,text,true,,20083,254,94,94,http://localhost:3000/officemsga/login,9002,0,2
+1795622213327,9068,Login Admin,200,OK,Thread Group 1-59,text,true,,20083,254,94,94,http://localhost:3000/officemsga/login,9067,0,2
+1795622213376,9144,Login Admin,200,OK,Thread Group 1-60,text,true,,20083,254,94,94,http://localhost:3000/officemsga/login,9143,0,2
+1795622213427,9216,Login Admin,200,OK,Thread Group 1-61,text,true,,20083,254,94,94,http://localhost:3000/officemsga/login,9215,0,2
+1795622213684,9078,Kelola Produk (Admin),200,OK,Thread Group 1-4,text,true,,33053,189,94,94,http://localhost:3000/officemsga/produk,9078,0,0
+1795622213476,9436,Login Admin,200,OK,Thread Group 1-62,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,9436,0,2
+1795622213525,9508,Login Admin,200,OK,Thread Group 1-63,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,9507,0,2
+1795622213576,9585,Login Admin,200,OK,Thread Group 1-64,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,9584,0,2
+1795622213625,9622,Login Admin,200,OK,Thread Group 1-65,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,9622,0,1
+1795622213676,9702,Login Admin,200,OK,Thread Group 1-66,text,true,,20083,254,93,93,http://localhost:3000/officemsga/login,9701,0,3
+1795622213882,9674,Kelola Produk (Admin),200,OK,Thread Group 1-5,text,true,,33053,189,93,93,http://localhost:3000/officemsga/produk,9674,0,0
+1795622213727,9999,Login Admin,200,OK,Thread Group 1-67,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,9999,0,2
+1795622213776,10094,Login Admin,200,OK,Thread Group 1-68,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,10094,0,2
+1795622213825,10179,Login Admin,200,OK,Thread Group 1-69,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,10178,0,2
+1795622213877,10258,Login Admin,200,OK,Thread Group 1-70,text,true,,20083,254,92,92,http://localhost:3000/officemsga/login,10258,0,3
+1795622214063,10270,Kelola Produk (Admin),200,OK,Thread Group 1-9,text,true,,33053,189,92,92,http://localhost:3000/officemsga/produk,10269,0,0
+1795622213925,10556,Login Admin,200,OK,Thread Group 1-71,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,10555,0,1
+1795622213976,10629,Login Admin,200,OK,Thread Group 1-72,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,10629,0,2
+1795622214026,10697,Login Admin,200,OK,Thread Group 1-73,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,10697,0,2
+1795622214076,10816,Login Admin,200,OK,Thread Group 1-74,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,10816,0,2
+1795622214125,10971,Login Admin,200,OK,Thread Group 1-75,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,10971,0,1
+1795622214176,11039,Login Admin,200,OK,Thread Group 1-76,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,11037,0,2
+1795622214227,11113,Login Admin,200,OK,Thread Group 1-77,text,true,,20083,254,91,91,http://localhost:3000/officemsga/login,11113,0,1
+1795622214232,11251,Kelola Produk (Admin),200,OK,Thread Group 1-10,text,true,,33053,189,91,91,http://localhost:3000/officemsga/produk,11250,0,0
+1795622214405,11221,Kelola Produk (Admin),200,OK,Thread Group 1-12,text,true,,33053,189,90,90,http://localhost:3000/officemsga/produk,11221,0,0
+1795622214278,11470,Login Admin,200,OK,Thread Group 1-78,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,11470,0,2
+1795622214326,11577,Login Admin,200,OK,Thread Group 1-79,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,11576,0,1
+1795622214376,11622,Login Admin,200,OK,Thread Group 1-80,text,true,,20083,254,89,89,http://localhost:3000/officemsga/login,11621,0,1
+1795622214574,11574,Kelola Produk (Admin),200,OK,Thread Group 1-11,text,true,,33053,189,89,89,http://localhost:3000/officemsga/produk,11574,0,0
+1795622214428,11849,Login Admin,200,OK,Thread Group 1-81,text,true,,20083,254,88,88,http://localhost:3000/officemsga/login,11848,0,1
+1795622214476,11937,Login Admin,200,OK,Thread Group 1-82,text,true,,20083,254,88,88,http://localhost:3000/officemsga/login,11936,0,3
+1795622214526,11997,Login Admin,200,OK,Thread Group 1-83,text,true,,20083,254,88,88,http://localhost:3000/officemsga/login,11996,0,1
+1795622214744,11892,Kelola Produk (Admin),200,OK,Thread Group 1-13,text,true,,33053,189,88,88,http://localhost:3000/officemsga/produk,11890,0,0
+1795622214576,12203,Login Admin,200,OK,Thread Group 1-84,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,12203,0,2
+1795622214626,12254,Login Admin,200,OK,Thread Group 1-85,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,12254,0,3
+1795622214674,12331,Login Admin,200,OK,Thread Group 1-86,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,12330,0,1
+1795622214725,12468,Login Admin,200,OK,Thread Group 1-87,text,true,,20083,254,87,87,http://localhost:3000/officemsga/login,12467,0,5
+1795622214899,12470,Kelola Produk (Admin),200,OK,Thread Group 1-14,text,true,,33053,189,87,87,http://localhost:3000/officemsga/produk,12469,0,0
+1795622214775,12678,Login Admin,200,OK,Thread Group 1-88,text,true,,20083,254,86,86,http://localhost:3000/officemsga/login,12678,0,2
+1795622214824,12764,Login Admin,200,OK,Thread Group 1-89,text,true,,20083,254,86,86,http://localhost:3000/officemsga/login,12764,0,2
+1795622214874,12867,Login Admin,200,OK,Thread Group 1-90,text,true,,20083,254,86,86,http://localhost:3000/officemsga/login,12865,0,2
+1795622215063,12830,Kelola Produk (Admin),200,OK,Thread Group 1-15,text,true,,33053,189,86,86,http://localhost:3000/officemsga/produk,12830,0,0
+1795622214924,13086,Login Admin,200,OK,Thread Group 1-91,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,13086,0,2
+1795622214980,13157,Login Admin,200,OK,Thread Group 1-92,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,13156,0,1
+1795622215028,13249,Login Admin,200,OK,Thread Group 1-93,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,13247,0,1
+1795622215075,13311,Login Admin,200,OK,Thread Group 1-94,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,13311,0,1
+1795622215177,13340,Login Admin,200,OK,Thread Group 1-96,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,13339,0,2
+1795622215126,13524,Login Admin,200,OK,Thread Group 1-95,text,true,,20083,254,85,85,http://localhost:3000/officemsga/login,13524,0,3
+1795622215223,13567,Kelola Produk (Admin),200,OK,Thread Group 1-16,text,true,,33053,189,85,85,http://localhost:3000/officemsga/produk,13566,0,0
+1795622215384,13555,Kelola Produk (Admin),200,OK,Thread Group 1-17,text,true,,33053,189,84,84,http://localhost:3000/officemsga/produk,13554,0,0
+1795622215273,13783,Login Admin,200,OK,Thread Group 1-98,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,13783,0,1
+1795622215226,13944,Login Admin,200,OK,Thread Group 1-97,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,13944,0,1
+1795622215324,13984,Login Admin,200,OK,Thread Group 1-99,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,13984,0,0
+1795622215375,14059,Login Admin,200,OK,Thread Group 1-100,text,true,,20083,254,83,83,http://localhost:3000/officemsga/login,14059,0,2
+1795622215552,14065,Kelola Produk (Admin),200,OK,Thread Group 1-18,text,true,,33053,189,83,83,http://localhost:3000/officemsga/produk,14065,0,0
+1795622215680,14042,Kelola Produk (Admin),200,OK,Thread Group 1-19,text,true,,33053,189,82,82,http://localhost:3000/officemsga/produk,14042,0,0
+1795622215937,14023,Kelola Produk (Admin),200,OK,Thread Group 1-20,text,true,,33053,189,81,81,http://localhost:3000/officemsga/produk,14022,0,0
+1795622216175,13954,Kelola Produk (Admin),200,OK,Thread Group 1-21,text,true,,33053,189,80,80,http://localhost:3000/officemsga/produk,13954,0,0
+1795622216315,13980,Kelola Produk (Admin),200,OK,Thread Group 1-22,text,true,,33053,189,79,79,http://localhost:3000/officemsga/produk,13979,0,0
+1795622216450,14010,Kelola Produk (Admin),200,OK,Thread Group 1-23,text,true,,33053,189,78,78,http://localhost:3000/officemsga/produk,14010,0,0
+1795622216649,13958,Kelola Produk (Admin),200,OK,Thread Group 1-24,text,true,,33053,189,77,77,http://localhost:3000/officemsga/produk,13958,0,0
+1795622216775,13933,Kelola Produk (Admin),200,OK,Thread Group 1-25,text,true,,33053,189,76,76,http://localhost:3000/officemsga/produk,13932,0,0
+1795622216939,13976,Kelola Produk (Admin),200,OK,Thread Group 1-26,text,true,,33053,189,75,75,http://localhost:3000/officemsga/produk,13976,0,0
+1795622217080,13970,Kelola Produk (Admin),200,OK,Thread Group 1-27,text,true,,33053,189,74,74,http://localhost:3000/officemsga/produk,13970,0,0
+1795622217202,13973,Kelola Produk (Admin),200,OK,Thread Group 1-28,text,true,,33053,189,73,73,http://localhost:3000/officemsga/produk,13972,0,0
+1795622217315,14038,Kelola Produk (Admin),200,OK,Thread Group 1-29,text,true,,33053,189,72,72,http://localhost:3000/officemsga/produk,14038,0,0
+1795622217450,14026,Kelola Produk (Admin),200,OK,Thread Group 1-30,text,true,,33053,189,71,71,http://localhost:3000/officemsga/produk,14026,0,0
+1795622217584,14074,Kelola Produk (Admin),200,OK,Thread Group 1-31,text,true,,33053,189,70,70,http://localhost:3000/officemsga/produk,14073,0,0
+1795622217724,14093,Kelola Produk (Admin),200,OK,Thread Group 1-32,text,true,,33053,189,69,69,http://localhost:3000/officemsga/produk,14092,0,0
+1795622217846,14086,Kelola Produk (Admin),200,OK,Thread Group 1-33,text,true,,33053,189,68,68,http://localhost:3000/officemsga/produk,14086,0,0
+1795622217975,14107,Kelola Produk (Admin),200,OK,Thread Group 1-34,text,true,,33053,189,67,67,http://localhost:3000/officemsga/produk,14107,0,0
+1795622218283,13951,Kelola Produk (Admin),200,OK,Thread Group 1-35,text,true,,33053,189,66,66,http://localhost:3000/officemsga/produk,13951,0,0
+1795622218413,13944,Kelola Produk (Admin),200,OK,Thread Group 1-36,text,true,,33053,189,65,65,http://localhost:3000/officemsga/produk,13944,0,0
+1795622218527,13969,Kelola Produk (Admin),200,OK,Thread Group 1-37,text,true,,33053,189,64,64,http://localhost:3000/officemsga/produk,13969,0,0
+1795622218667,13987,Kelola Produk (Admin),200,OK,Thread Group 1-38,text,true,,33053,189,63,63,http://localhost:3000/officemsga/produk,13987,0,0
+1795622218884,13945,Kelola Produk (Admin),200,OK,Thread Group 1-39,text,true,,33053,189,62,62,http://localhost:3000/officemsga/produk,13945,0,0
+1795622219633,13340,Kelola Produk (Admin),200,OK,Thread Group 1-40,text,true,,33053,189,61,61,http://localhost:3000/officemsga/produk,13339,0,0
+1795622219730,13401,Kelola Produk (Admin),200,OK,Thread Group 1-41,text,true,,33053,189,60,60,http://localhost:3000/officemsga/produk,13401,0,0
+1795622219864,13413,Kelola Produk (Admin),200,OK,Thread Group 1-42,text,true,,33053,189,59,59,http://localhost:3000/officemsga/produk,13412,0,0
+1795622219958,13469,Kelola Produk (Admin),200,OK,Thread Group 1-44,text,true,,33053,189,58,58,http://localhost:3000/officemsga/produk,13468,0,0
+1795622220120,13416,Kelola Produk (Admin),200,OK,Thread Group 1-43,text,true,,33053,189,57,57,http://localhost:3000/officemsga/produk,13416,0,0
+1795622220215,13485,Kelola Produk (Admin),200,OK,Thread Group 1-45,text,true,,33053,189,56,56,http://localhost:3000/officemsga/produk,13484,0,0
+1795622220351,13531,Kelola Produk (Admin),200,OK,Thread Group 1-46,text,true,,33053,189,55,55,http://localhost:3000/officemsga/produk,13531,0,0
+1795622220488,13528,Kelola Produk (Admin),200,OK,Thread Group 1-47,text,true,,33053,189,54,54,http://localhost:3000/officemsga/produk,13528,0,0
+1795622220673,13523,Kelola Produk (Admin),200,OK,Thread Group 1-48,text,true,,33053,189,53,53,http://localhost:3000/officemsga/produk,13522,0,0
+1795622220809,13542,Kelola Produk (Admin),200,OK,Thread Group 1-49,text,true,,33053,189,52,52,http://localhost:3000/officemsga/produk,13541,0,0
+1795622220933,13577,Kelola Produk (Admin),200,OK,Thread Group 1-50,text,true,,33053,189,51,51,http://localhost:3000/officemsga/produk,13576,0,0
+1795622221221,13454,Kelola Produk (Admin),200,OK,Thread Group 1-52,text,true,,33053,189,50,50,http://localhost:3000/officemsga/produk,13453,0,0
+1795622221338,13506,Kelola Produk (Admin),200,OK,Thread Group 1-51,text,true,,33053,189,49,49,http://localhost:3000/officemsga/produk,13506,0,0
+1795622221492,13510,Kelola Produk (Admin),200,OK,Thread Group 1-53,text,true,,33053,189,48,48,http://localhost:3000/officemsga/produk,13509,0,0
+1795622221601,13540,Kelola Produk (Admin),200,OK,Thread Group 1-54,text,true,,33053,189,47,47,http://localhost:3000/officemsga/produk,13539,0,0
+1795622221730,13632,Kelola Produk (Admin),200,OK,Thread Group 1-55,text,true,,33053,189,46,46,http://localhost:3000/officemsga/produk,13632,0,0
+1795622221853,13663,Kelola Produk (Admin),200,OK,Thread Group 1-56,text,true,,33053,189,45,45,http://localhost:3000/officemsga/produk,13663,0,0
+1795622221969,13688,Kelola Produk (Admin),200,OK,Thread Group 1-57,text,true,,33053,189,44,44,http://localhost:3000/officemsga/produk,13688,0,0
+1795622222283,13556,Kelola Produk (Admin),200,OK,Thread Group 1-58,text,true,,33053,189,43,43,http://localhost:3000/officemsga/produk,13556,0,0
+1795622222396,13585,Kelola Produk (Admin),200,OK,Thread Group 1-59,text,true,,33053,189,42,42,http://localhost:3000/officemsga/produk,13584,0,0
+1795622222521,13577,Kelola Produk (Admin),200,OK,Thread Group 1-60,text,true,,33053,189,41,41,http://localhost:3000/officemsga/produk,13576,0,0
+1795622222645,13609,Kelola Produk (Admin),200,OK,Thread Group 1-61,text,true,,33053,189,40,40,http://localhost:3000/officemsga/produk,13608,0,0
+1795622222914,13501,Kelola Produk (Admin),200,OK,Thread Group 1-62,text,true,,33053,189,39,39,http://localhost:3000/officemsga/produk,13500,0,0
+1795622223034,13511,Kelola Produk (Admin),200,OK,Thread Group 1-63,text,true,,33053,189,38,38,http://localhost:3000/officemsga/produk,13511,0,0
+1795622223162,13544,Kelola Produk (Admin),200,OK,Thread Group 1-64,text,true,,33053,189,37,37,http://localhost:3000/officemsga/produk,13544,0,0
+1795622223249,13603,Kelola Produk (Admin),200,OK,Thread Group 1-65,text,true,,33053,189,36,36,http://localhost:3000/officemsga/produk,13595,0,0
+1795622223380,13620,Kelola Produk (Admin),200,OK,Thread Group 1-66,text,true,,33053,189,35,35,http://localhost:3000/officemsga/produk,13620,0,0
+1795622223727,13402,Kelola Produk (Admin),200,OK,Thread Group 1-67,text,true,,33053,189,34,34,http://localhost:3000/officemsga/produk,13402,0,0
+1795622223871,13396,Kelola Produk (Admin),200,OK,Thread Group 1-68,text,true,,33053,189,33,33,http://localhost:3000/officemsga/produk,13395,0,0
+1795622224005,13394,Kelola Produk (Admin),200,OK,Thread Group 1-69,text,true,,33053,189,32,32,http://localhost:3000/officemsga/produk,13393,0,0
+1795622224137,13372,Kelola Produk (Admin),200,OK,Thread Group 1-70,text,true,,33053,189,31,31,http://localhost:3000/officemsga/produk,13372,0,0
+1795622224483,13190,Kelola Produk (Admin),200,OK,Thread Group 1-71,text,true,,33053,189,30,30,http://localhost:3000/officemsga/produk,13189,0,0
+1795622224606,13208,Kelola Produk (Admin),200,OK,Thread Group 1-72,text,true,,33053,189,29,29,http://localhost:3000/officemsga/produk,13207,0,0
+1795622224725,13247,Kelola Produk (Admin),200,OK,Thread Group 1-73,text,true,,33053,189,28,28,http://localhost:3000/officemsga/produk,13247,0,0
+1795622224893,13187,Kelola Produk (Admin),200,OK,Thread Group 1-74,text,true,,33053,189,27,27,http://localhost:3000/officemsga/produk,13186,0,0
+1795622225098,13155,Kelola Produk (Admin),200,OK,Thread Group 1-75,text,true,,33053,189,26,26,http://localhost:3000/officemsga/produk,13154,0,0
+1795622225217,13146,Kelola Produk (Admin),200,OK,Thread Group 1-76,text,true,,33053,189,25,25,http://localhost:3000/officemsga/produk,13145,0,0
+1795622225341,13177,Kelola Produk (Admin),200,OK,Thread Group 1-77,text,true,,33053,189,24,24,http://localhost:3000/officemsga/produk,13176,0,0
+1795622225749,12875,Kelola Produk (Admin),200,OK,Thread Group 1-78,text,true,,33053,189,23,23,http://localhost:3000/officemsga/produk,12874,0,0
+1795622225904,12902,Kelola Produk (Admin),200,OK,Thread Group 1-79,text,true,,33053,189,22,22,http://localhost:3000/officemsga/produk,12902,0,0
+1795622225999,12911,Kelola Produk (Admin),200,OK,Thread Group 1-80,text,true,,33053,189,21,21,http://localhost:3000/officemsga/produk,12910,0,0
+1795622226278,12772,Kelola Produk (Admin),200,OK,Thread Group 1-81,text,true,,33053,189,20,20,http://localhost:3000/officemsga/produk,12772,0,0
+1795622226414,12799,Kelola Produk (Admin),200,OK,Thread Group 1-82,text,true,,33053,189,19,19,http://localhost:3000/officemsga/produk,12798,0,0
+1795622226524,12807,Kelola Produk (Admin),200,OK,Thread Group 1-83,text,true,,33053,189,18,18,http://localhost:3000/officemsga/produk,12807,0,0
+1795622226783,12707,Kelola Produk (Admin),200,OK,Thread Group 1-84,text,true,,33053,189,17,17,http://localhost:3000/officemsga/produk,12706,0,0
+1795622226883,12779,Kelola Produk (Admin),200,OK,Thread Group 1-85,text,true,,33053,189,16,16,http://localhost:3000/officemsga/produk,12779,0,0
+1795622227008,12828,Kelola Produk (Admin),200,OK,Thread Group 1-86,text,true,,33053,189,15,15,http://localhost:3000/officemsga/produk,12827,0,0
+1795622227194,12792,Kelola Produk (Admin),200,OK,Thread Group 1-87,text,true,,33053,189,14,14,http://localhost:3000/officemsga/produk,12792,0,0
+1795622227456,12674,Kelola Produk (Admin),200,OK,Thread Group 1-88,text,true,,33053,189,13,13,http://localhost:3000/officemsga/produk,12674,0,0
+1795622227590,12681,Kelola Produk (Admin),200,OK,Thread Group 1-89,text,true,,33053,189,12,12,http://localhost:3000/officemsga/produk,12681,0,0
+1795622227743,12683,Kelola Produk (Admin),200,OK,Thread Group 1-90,text,true,,33053,189,11,11,http://localhost:3000/officemsga/produk,12676,0,0
+1795622228012,12550,Kelola Produk (Admin),200,OK,Thread Group 1-91,text,true,,33053,189,10,10,http://localhost:3000/officemsga/produk,12549,0,0
+1795622228139,12697,Kelola Produk (Admin),200,OK,Thread Group 1-92,text,true,,33053,189,9,9,http://localhost:3000/officemsga/produk,12697,0,0
+1795622228277,12686,Kelola Produk (Admin),200,OK,Thread Group 1-93,text,true,,33053,189,8,8,http://localhost:3000/officemsga/produk,12686,0,0
+1795622228387,12798,Kelola Produk (Admin),200,OK,Thread Group 1-94,text,true,,33053,189,7,7,http://localhost:3000/officemsga/produk,12798,0,0
+1795622228519,12764,Kelola Produk (Admin),200,OK,Thread Group 1-96,text,true,,33053,189,6,6,http://localhost:3000/officemsga/produk,12764,0,0
+1795622228651,12793,Kelola Produk (Admin),200,OK,Thread Group 1-95,text,true,,33053,189,5,5,http://localhost:3000/officemsga/produk,12793,0,0
+1795622229058,12486,Kelola Produk (Admin),200,OK,Thread Group 1-98,text,true,,33053,189,4,4,http://localhost:3000/officemsga/produk,12486,0,0
+1795622229171,12533,Kelola Produk (Admin),200,OK,Thread Group 1-97,text,true,,33053,189,3,3,http://localhost:3000/officemsga/produk,12532,0,0
+1795622229309,12540,Kelola Produk (Admin),200,OK,Thread Group 1-99,text,true,,33053,189,2,2,http://localhost:3000/officemsga/produk,12539,0,0
+1795622229435,12560,Kelola Produk (Admin),200,OK,Thread Group 1-100,text,true,,33053,189,1,1,http://localhost:3000/officemsga/produk,12559,0,0

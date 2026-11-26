@@ -1,0 +1,201 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795621410116,2021,Login,200,OK,Thread Group 1-9,text,true,,21824,248,49,49,http://localhost:3000/login,2017,0,2
+1795621409852,2492,Login,200,OK,Thread Group 1-4,text,true,,21824,248,53,53,http://localhost:3000/login,2492,0,2
+1795621410511,2110,Login,200,OK,Thread Group 1-17,text,true,,21824,248,59,59,http://localhost:3000/login,2108,0,2
+1795621409717,3103,Login,200,OK,Thread Group 1-1,text,true,,21824,248,63,63,http://localhost:3000/login,3102,0,11
+1795621410268,2726,Login,200,OK,Thread Group 1-12,text,true,,21824,248,66,66,http://localhost:3000/login,2725,0,2
+1795621409903,3349,Login,200,OK,Thread Group 1-5,text,true,,21824,248,72,72,http://localhost:3000/login,3348,0,1
+1795621410311,3226,Login,200,OK,Thread Group 1-13,text,true,,21824,248,77,77,http://localhost:3000/login,3225,0,2
+1795621410377,3402,Login,200,OK,Thread Group 1-14,text,true,,21824,248,82,82,http://localhost:3000/login,3402,0,1
+1795621410095,3887,Login,200,OK,Thread Group 1-7,text,true,,21824,248,86,86,http://localhost:3000/login,3886,0,3
+1795621410215,4000,Login,200,OK,Thread Group 1-10,text,true,,21824,248,91,91,http://localhost:3000/login,3999,0,2
+1795621410410,3971,Login,200,OK,Thread Group 1-15,text,true,,21824,248,94,94,http://localhost:3000/login,3971,0,2
+1795621410218,4376,Login,200,OK,Thread Group 1-11,text,true,,21824,248,98,98,http://localhost:3000/login,4375,0,2
+1795621410461,4310,Login,200,OK,Thread Group 1-16,text,true,,21824,248,100,100,http://localhost:3000/login,4309,0,2
+1795621409766,5188,Login,200,OK,Thread Group 1-2,text,true,,21824,248,100,100,http://localhost:3000/login,5188,0,2
+1795621410067,5042,Login,200,OK,Thread Group 1-8,text,true,,21824,248,100,100,http://localhost:3000/login,5041,0,1
+1795621409804,5474,Login,200,OK,Thread Group 1-3,text,true,,21824,248,100,100,http://localhost:3000/login,5474,0,2
+1795621409962,5475,Login,200,OK,Thread Group 1-6,text,true,,21824,248,100,100,http://localhost:3000/login,5475,0,2
+1795621410564,4996,Login,200,OK,Thread Group 1-18,text,true,,21824,248,100,100,http://localhost:3000/login,4996,0,4
+1795621410640,5052,Login,200,OK,Thread Group 1-19,text,true,,21824,248,100,100,http://localhost:3000/login,5052,0,3
+1795621410673,5151,Login,200,OK,Thread Group 1-20,text,true,,21824,248,100,100,http://localhost:3000/login,5151,0,2
+1795621410712,5346,Login,200,OK,Thread Group 1-21,text,true,,21824,248,100,100,http://localhost:3000/login,5346,0,2
+1795621410763,5443,Login,200,OK,Thread Group 1-22,text,true,,21824,248,100,100,http://localhost:3000/login,5442,0,2
+1795621410811,5537,Login,200,OK,Thread Group 1-23,text,true,,21824,248,100,100,http://localhost:3000/login,5537,0,2
+1795621410860,5613,Login,200,OK,Thread Group 1-24,text,true,,21824,248,100,100,http://localhost:3000/login,5613,0,2
+1795621410909,5659,Login,200,OK,Thread Group 1-25,text,true,,21824,248,100,100,http://localhost:3000/login,5659,0,1
+1795621410952,5764,Login,200,OK,Thread Group 1-26,text,true,,21824,248,100,100,http://localhost:3000/login,5763,0,2
+1795621411008,5867,Login,200,OK,Thread Group 1-27,text,true,,21824,248,100,100,http://localhost:3000/login,5866,0,2
+1795621411058,5947,Login,200,OK,Thread Group 1-28,text,true,,21824,248,100,100,http://localhost:3000/login,5946,0,2
+1795621411107,6034,Login,200,OK,Thread Group 1-29,text,true,,21824,248,100,100,http://localhost:3000/login,6034,0,3
+1795621411156,6155,Login,200,OK,Thread Group 1-30,text,true,,21824,248,100,100,http://localhost:3000/login,6154,0,1
+1795621411206,6253,Login,200,OK,Thread Group 1-31,text,true,,21824,248,100,100,http://localhost:3000/login,6253,0,4
+1795621411261,6326,Login,200,OK,Thread Group 1-32,text,true,,21824,248,100,100,http://localhost:3000/login,6325,0,2
+1795621411306,6436,Login,200,OK,Thread Group 1-33,text,true,,21824,248,100,100,http://localhost:3000/login,6435,0,2
+1795621411355,6523,Login,200,OK,Thread Group 1-34,text,true,,21824,248,100,100,http://localhost:3000/login,6522,0,3
+1795621411405,6589,Login,200,OK,Thread Group 1-35,text,true,,21824,248,100,100,http://localhost:3000/login,6589,0,2
+1795621411455,6699,Login,200,OK,Thread Group 1-36,text,true,,21824,248,100,100,http://localhost:3000/login,6699,0,2
+1795621411525,6747,Login,200,OK,Thread Group 1-37,text,true,,21824,248,100,100,http://localhost:3000/login,6746,0,2
+1795621411574,6818,Login,200,OK,Thread Group 1-38,text,true,,21824,248,100,100,http://localhost:3000/login,6817,0,3
+1795621411625,6903,Login,200,OK,Thread Group 1-39,text,true,,21824,248,100,100,http://localhost:3000/login,6902,0,1
+1795621411673,6995,Login,200,OK,Thread Group 1-40,text,true,,21824,248,100,100,http://localhost:3000/login,6994,0,2
+1795621411700,7114,Login,200,OK,Thread Group 1-41,text,true,,21824,248,100,100,http://localhost:3000/login,7113,0,2
+1795621411753,7176,Login,200,OK,Thread Group 1-42,text,true,,21824,248,100,100,http://localhost:3000/login,7176,0,11
+1795621411817,7267,Login,200,OK,Thread Group 1-43,text,true,,21824,248,100,100,http://localhost:3000/login,7265,0,4
+1795621411858,7376,Login,200,OK,Thread Group 1-44,text,true,,21824,248,100,100,http://localhost:3000/login,7376,0,3
+1795621411902,7463,Login,200,OK,Thread Group 1-45,text,true,,21824,248,100,100,http://localhost:3000/login,7463,0,2
+1795621411954,7541,Login,200,OK,Thread Group 1-46,text,true,,21824,248,100,100,http://localhost:3000/login,7541,0,3
+1795621412003,7632,Login,200,OK,Thread Group 1-47,text,true,,21824,248,100,100,http://localhost:3000/login,7631,0,3
+1795621412054,7726,Login,200,OK,Thread Group 1-48,text,true,,21824,248,100,100,http://localhost:3000/login,7726,0,2
+1795621412104,7826,Login,200,OK,Thread Group 1-49,text,true,,21824,248,100,100,http://localhost:3000/login,7826,0,2
+1795621412150,7925,Login,200,OK,Thread Group 1-50,text,true,,21824,248,100,100,http://localhost:3000/login,7924,0,2
+1795621412208,8004,Login,200,OK,Thread Group 1-51,text,true,,21824,248,100,100,http://localhost:3000/login,8003,0,2
+1795621412257,8099,Login,200,OK,Thread Group 1-52,text,true,,21824,248,100,100,http://localhost:3000/login,8099,0,3
+1795621412306,8207,Login,200,OK,Thread Group 1-53,text,true,,21824,248,100,100,http://localhost:3000/login,8207,0,2
+1795621412347,8333,Beranda dan Katalog Produk,200,OK,Thread Group 1-4,text,true,,36520,172,100,100,http://localhost:3000/,8332,0,0
+1795621412165,8681,Beranda dan Katalog Produk,200,OK,Thread Group 1-9,text,true,,36520,172,99,99,http://localhost:3000/,8680,0,0
+1795621412364,8648,Login,200,OK,Thread Group 1-54,text,true,,21824,248,98,98,http://localhost:3000/login,8648,0,4
+1795621412410,8742,Login,200,OK,Thread Group 1-55,text,true,,21824,248,98,98,http://localhost:3000/login,8742,0,2
+1795621412456,8782,Login,200,OK,Thread Group 1-56,text,true,,21824,248,98,98,http://localhost:3000/login,8781,0,1
+1795621412505,8878,Login,200,OK,Thread Group 1-57,text,true,,21824,248,98,98,http://localhost:3000/login,8878,0,2
+1795621412556,8949,Login,200,OK,Thread Group 1-58,text,true,,21824,248,98,98,http://localhost:3000/login,8948,0,2
+1795621412608,9027,Login,200,OK,Thread Group 1-59,text,true,,21824,248,98,98,http://localhost:3000/login,9026,0,3
+1795621412623,9142,Beranda dan Katalog Produk,200,OK,Thread Group 1-17,text,true,,36520,172,98,98,http://localhost:3000/,9142,0,0
+1795621412658,9259,Login,200,OK,Thread Group 1-60,text,true,,21824,248,97,97,http://localhost:3000/login,9259,0,2
+1795621412700,9338,Login,200,OK,Thread Group 1-61,text,true,,21824,248,97,97,http://localhost:3000/login,9338,0,3
+1795621412755,9416,Login,200,OK,Thread Group 1-62,text,true,,21824,248,97,97,http://localhost:3000/login,9416,0,2
+1795621412805,9483,Login,200,OK,Thread Group 1-63,text,true,,21824,248,97,97,http://localhost:3000/login,9483,0,1
+1795621412821,9590,Beranda dan Katalog Produk,200,OK,Thread Group 1-1,text,true,,36520,172,97,97,http://localhost:3000/,9588,0,0
+1795621412855,9671,Login,200,OK,Thread Group 1-64,text,true,,21824,248,96,96,http://localhost:3000/login,9670,0,1
+1795621412906,9727,Login,200,OK,Thread Group 1-65,text,true,,21824,248,96,96,http://localhost:3000/login,9727,0,2
+1795621412955,9814,Login,200,OK,Thread Group 1-66,text,true,,21824,248,96,96,http://localhost:3000/login,9814,0,2
+1795621412995,9916,Beranda dan Katalog Produk,200,OK,Thread Group 1-12,text,true,,36520,172,96,96,http://localhost:3000/,9916,0,0
+1795621413255,9790,Beranda dan Katalog Produk,200,OK,Thread Group 1-5,text,true,,36520,172,95,95,http://localhost:3000/,9789,0,0
+1795621413005,10154,Login,200,OK,Thread Group 1-67,text,true,,21824,248,94,94,http://localhost:3000/login,10154,0,1
+1795621413056,10219,Login,200,OK,Thread Group 1-68,text,true,,21824,248,94,94,http://localhost:3000/login,10219,0,6
+1795621413107,10379,Login,200,OK,Thread Group 1-69,text,true,,21824,248,94,94,http://localhost:3000/login,10378,0,4
+1795621413157,10416,Login,200,OK,Thread Group 1-70,text,true,,21824,248,94,94,http://localhost:3000/login,10415,0,1
+1795621413206,10474,Login,200,OK,Thread Group 1-71,text,true,,21824,248,94,94,http://localhost:3000/login,10474,0,1
+1795621413249,10550,Login,200,OK,Thread Group 1-72,text,true,,21824,248,94,94,http://localhost:3000/login,10549,0,1
+1795621413538,10412,Beranda dan Katalog Produk,200,OK,Thread Group 1-13,text,true,,36520,172,94,94,http://localhost:3000/,10411,0,0
+1795621413306,10765,Login,200,OK,Thread Group 1-73,text,true,,21824,248,93,93,http://localhost:3000/login,10765,0,1
+1795621413356,10825,Login,200,OK,Thread Group 1-74,text,true,,21824,248,93,93,http://localhost:3000/login,10825,0,2
+1795621413405,10905,Login,200,OK,Thread Group 1-75,text,true,,21824,248,93,93,http://localhost:3000/login,10904,0,1
+1795621413455,10971,Login,200,OK,Thread Group 1-76,text,true,,21824,248,93,93,http://localhost:3000/login,10971,0,2
+1795621413505,11046,Login,200,OK,Thread Group 1-77,text,true,,21824,248,93,93,http://localhost:3000/login,11046,0,2
+1795621413554,11110,Login,200,OK,Thread Group 1-78,text,true,,21824,248,93,93,http://localhost:3000/login,11110,0,2
+1795621413604,11196,Login,200,OK,Thread Group 1-79,text,true,,21824,248,93,93,http://localhost:3000/login,11196,0,2
+1795621413653,11279,Login,200,OK,Thread Group 1-80,text,true,,21824,248,93,93,http://localhost:3000/login,11279,0,1
+1795621413710,11420,Login,200,OK,Thread Group 1-81,text,true,,21824,248,93,93,http://localhost:3000/login,11419,0,2
+1795621413760,11484,Login,200,OK,Thread Group 1-82,text,true,,21824,248,93,93,http://localhost:3000/login,11484,0,1
+1795621413780,11607,Beranda dan Katalog Produk,200,OK,Thread Group 1-14,text,true,,36520,172,93,93,http://localhost:3000/,11607,0,0
+1795621413809,11747,Login,200,OK,Thread Group 1-83,text,true,,21824,248,92,92,http://localhost:3000/login,11746,0,2
+1795621413851,11837,Login,200,OK,Thread Group 1-84,text,true,,21824,248,92,92,http://localhost:3000/login,11836,0,2
+1795621413901,11910,Login,200,OK,Thread Group 1-85,text,true,,21824,248,92,92,http://localhost:3000/login,11909,0,2
+1795621413951,11985,Login,200,OK,Thread Group 1-86,text,true,,21824,248,92,92,http://localhost:3000/login,11984,0,2
+1795621413984,12094,Beranda dan Katalog Produk,200,OK,Thread Group 1-7,text,true,,36520,172,92,92,http://localhost:3000/,12093,0,0
+1795621414001,12204,Login,200,OK,Thread Group 1-87,text,true,,21824,248,91,91,http://localhost:3000/login,12204,0,2
+1795621414051,12289,Login,200,OK,Thread Group 1-88,text,true,,21824,248,91,91,http://localhost:3000/login,12288,0,2
+1795621414102,12398,Login,200,OK,Thread Group 1-89,text,true,,21824,248,91,91,http://localhost:3000/login,12398,0,1
+1795621414151,12452,Login,200,OK,Thread Group 1-90,text,true,,21824,248,91,91,http://localhost:3000/login,12452,0,1
+1795621414205,12519,Login,200,OK,Thread Group 1-91,text,true,,21824,248,91,91,http://localhost:3000/login,12518,0,1
+1795621414216,12664,Beranda dan Katalog Produk,200,OK,Thread Group 1-10,text,true,,36520,172,91,91,http://localhost:3000/,12664,0,0
+1795621414384,12625,Beranda dan Katalog Produk,200,OK,Thread Group 1-15,text,true,,36520,172,90,90,http://localhost:3000/,12624,0,0
+1795621414254,12867,Login,200,OK,Thread Group 1-92,text,true,,21824,248,89,89,http://localhost:3000/login,12867,0,1
+1795621414304,12967,Login,200,OK,Thread Group 1-93,text,true,,21824,248,89,89,http://localhost:3000/login,12967,0,2
+1795621414354,13030,Login,200,OK,Thread Group 1-94,text,true,,21824,248,89,89,http://localhost:3000/login,13030,0,2
+1795621414406,13093,Login,200,OK,Thread Group 1-95,text,true,,21824,248,89,89,http://localhost:3000/login,13091,0,2
+1795621414462,13196,Login,200,OK,Thread Group 1-96,text,true,,21824,248,89,89,http://localhost:3000/login,13195,0,1
+1795621414508,13238,Login,200,OK,Thread Group 1-97,text,true,,21824,248,89,89,http://localhost:3000/login,13237,0,2
+1795621414558,13307,Login,200,OK,Thread Group 1-98,text,true,,21824,248,89,89,http://localhost:3000/login,13307,0,2
+1795621414596,13420,Beranda dan Katalog Produk,200,OK,Thread Group 1-11,text,true,,36520,172,89,89,http://localhost:3000/,13420,0,0
+1795621414772,13392,Beranda dan Katalog Produk,200,OK,Thread Group 1-16,text,true,,36520,172,88,88,http://localhost:3000/,13391,0,0
+1795621414610,13642,Login,200,OK,Thread Group 1-99,text,true,,21824,248,87,87,http://localhost:3000/login,13642,0,2
+1795621414658,13745,Login,200,OK,Thread Group 1-100,text,true,,21824,248,87,87,http://localhost:3000/login,13745,0,1
+1795621414956,13601,Beranda dan Katalog Produk,200,OK,Thread Group 1-2,text,true,,36520,172,87,87,http://localhost:3000/,13601,0,0
+1795621415111,13558,Beranda dan Katalog Produk,200,OK,Thread Group 1-8,text,true,,36520,172,86,86,http://localhost:3000/,13557,0,0
+1795621415280,13534,Beranda dan Katalog Produk,200,OK,Thread Group 1-3,text,true,,36520,172,85,85,http://localhost:3000/,13533,0,0
+1795621415439,13521,Beranda dan Katalog Produk,200,OK,Thread Group 1-6,text,true,,36520,172,84,84,http://localhost:3000/,13520,0,0
+1795621415561,13549,Beranda dan Katalog Produk,200,OK,Thread Group 1-18,text,true,,36520,172,83,83,http://localhost:3000/,13547,0,0
+1795621415694,13585,Beranda dan Katalog Produk,200,OK,Thread Group 1-19,text,true,,36520,172,82,82,http://localhost:3000/,13585,0,0
+1795621415826,13598,Beranda dan Katalog Produk,200,OK,Thread Group 1-20,text,true,,36520,172,81,81,http://localhost:3000/,13597,0,0
+1795621416063,13517,Beranda dan Katalog Produk,200,OK,Thread Group 1-21,text,true,,36520,172,80,80,http://localhost:3000/,13517,0,0
+1795621416209,13537,Beranda dan Katalog Produk,200,OK,Thread Group 1-22,text,true,,36520,172,79,79,http://localhost:3000/,13534,0,0
+1795621416350,13629,Beranda dan Katalog Produk,200,OK,Thread Group 1-23,text,true,,36520,172,78,78,http://localhost:3000/,13628,0,0
+1795621416476,13633,Beranda dan Katalog Produk,200,OK,Thread Group 1-24,text,true,,36520,172,77,77,http://localhost:3000/,13632,0,0
+1795621416570,13711,Beranda dan Katalog Produk,200,OK,Thread Group 1-25,text,true,,36520,172,76,76,http://localhost:3000/,13710,0,0
+1795621416718,13677,Beranda dan Katalog Produk,200,OK,Thread Group 1-26,text,true,,36520,172,75,75,http://localhost:3000/,13676,0,0
+1795621416878,13672,Beranda dan Katalog Produk,200,OK,Thread Group 1-27,text,true,,36520,172,74,74,http://localhost:3000/,13672,0,0
+1795621417007,13682,Beranda dan Katalog Produk,200,OK,Thread Group 1-28,text,true,,36520,172,73,73,http://localhost:3000/,13681,0,0
+1795621417145,13722,Beranda dan Katalog Produk,200,OK,Thread Group 1-29,text,true,,36520,172,72,72,http://localhost:3000/,13722,0,0
+1795621417314,13688,Beranda dan Katalog Produk,200,OK,Thread Group 1-30,text,true,,36520,172,71,71,http://localhost:3000/,13687,0,0
+1795621417460,13690,Beranda dan Katalog Produk,200,OK,Thread Group 1-31,text,true,,36520,172,70,70,http://localhost:3000/,13690,0,0
+1795621417590,13690,Beranda dan Katalog Produk,200,OK,Thread Group 1-32,text,true,,36520,172,69,69,http://localhost:3000/,13688,0,0
+1795621417744,13705,Beranda dan Katalog Produk,200,OK,Thread Group 1-33,text,true,,36520,172,68,68,http://localhost:3000/,13705,0,0
+1795621417880,13674,Beranda dan Katalog Produk,200,OK,Thread Group 1-34,text,true,,36520,172,67,67,http://localhost:3000/,13673,0,0
+1795621417996,13737,Beranda dan Katalog Produk,200,OK,Thread Group 1-35,text,true,,36520,172,66,66,http://localhost:3000/,13737,0,0
+1795621418157,13723,Beranda dan Katalog Produk,200,OK,Thread Group 1-36,text,true,,36520,172,65,65,http://localhost:3000/,13721,0,0
+1795621418273,13746,Beranda dan Katalog Produk,200,OK,Thread Group 1-37,text,true,,36520,172,64,64,http://localhost:3000/,13745,0,0
+1795621418395,13734,Beranda dan Katalog Produk,200,OK,Thread Group 1-38,text,true,,36520,172,63,63,http://localhost:3000/,13733,0,0
+1795621418529,13742,Beranda dan Katalog Produk,200,OK,Thread Group 1-39,text,true,,36520,172,62,62,http://localhost:3000/,13741,0,0
+1795621418669,13774,Beranda dan Katalog Produk,200,OK,Thread Group 1-40,text,true,,36520,172,61,61,http://localhost:3000/,13774,0,0
+1795621418816,13753,Beranda dan Katalog Produk,200,OK,Thread Group 1-41,text,true,,36520,172,60,60,http://localhost:3000/,13752,0,0
+1795621418930,13762,Beranda dan Katalog Produk,200,OK,Thread Group 1-42,text,true,,36520,172,59,59,http://localhost:3000/,13762,0,0
+1795621419088,13804,Beranda dan Katalog Produk,200,OK,Thread Group 1-43,text,true,,36520,172,58,58,http://localhost:3000/,13804,0,0
+1795621419237,13802,Beranda dan Katalog Produk,200,OK,Thread Group 1-44,text,true,,36520,172,57,57,http://localhost:3000/,13802,0,0
+1795621419369,13818,Beranda dan Katalog Produk,200,OK,Thread Group 1-45,text,true,,36520,172,56,56,http://localhost:3000/,13817,0,0
+1795621419499,13819,Beranda dan Katalog Produk,200,OK,Thread Group 1-46,text,true,,36520,172,55,55,http://localhost:3000/,13819,0,0
+1795621419637,13828,Beranda dan Katalog Produk,200,OK,Thread Group 1-47,text,true,,36520,172,54,54,http://localhost:3000/,13827,0,0
+1795621419782,13824,Beranda dan Katalog Produk,200,OK,Thread Group 1-48,text,true,,36520,172,53,53,http://localhost:3000/,13822,0,0
+1795621419932,13805,Beranda dan Katalog Produk,200,OK,Thread Group 1-49,text,true,,36520,172,52,52,http://localhost:3000/,13804,0,0
+1795621420077,13814,Beranda dan Katalog Produk,200,OK,Thread Group 1-50,text,true,,36520,172,51,51,http://localhost:3000/,13813,0,0
+1795621420214,13806,Beranda dan Katalog Produk,200,OK,Thread Group 1-51,text,true,,36520,172,50,50,http://localhost:3000/,13805,0,0
+1795621420359,13836,Beranda dan Katalog Produk,200,OK,Thread Group 1-52,text,true,,36520,172,49,49,http://localhost:3000/,13836,0,0
+1795621420515,13835,Beranda dan Katalog Produk,200,OK,Thread Group 1-53,text,true,,36520,172,48,48,http://localhost:3000/,13834,0,0
+1795621421013,13488,Beranda dan Katalog Produk,200,OK,Thread Group 1-54,text,true,,36520,172,47,47,http://localhost:3000/,13487,0,0
+1795621421153,13503,Beranda dan Katalog Produk,200,OK,Thread Group 1-55,text,true,,36520,172,46,46,http://localhost:3000/,13503,0,0
+1795621421240,13536,Beranda dan Katalog Produk,200,OK,Thread Group 1-56,text,true,,36520,172,45,45,http://localhost:3000/,13536,0,0
+1795621421385,13522,Beranda dan Katalog Produk,200,OK,Thread Group 1-57,text,true,,36520,172,44,44,http://localhost:3000/,13522,0,0
+1795621421508,13570,Beranda dan Katalog Produk,200,OK,Thread Group 1-58,text,true,,36520,172,43,43,http://localhost:3000/,13569,0,0
+1795621421637,13582,Beranda dan Katalog Produk,200,OK,Thread Group 1-59,text,true,,36520,172,42,42,http://localhost:3000/,13582,0,0
+1795621421919,13421,Beranda dan Katalog Produk,200,OK,Thread Group 1-60,text,true,,36520,172,41,41,http://localhost:3000/,13421,0,0
+1795621422040,13571,Beranda dan Katalog Produk,200,OK,Thread Group 1-61,text,true,,36520,172,40,40,http://localhost:3000/,13570,0,0
+1795621422173,13594,Beranda dan Katalog Produk,200,OK,Thread Group 1-62,text,true,,36520,172,39,39,http://localhost:3000/,13594,0,0
+1795621422293,13689,Beranda dan Katalog Produk,200,OK,Thread Group 1-63,text,true,,36520,172,38,38,http://localhost:3000/,13688,0,0
+1795621422529,13587,Beranda dan Katalog Produk,200,OK,Thread Group 1-64,text,true,,36520,172,37,37,http://localhost:3000/,13586,0,0
+1795621422636,13594,Beranda dan Katalog Produk,200,OK,Thread Group 1-65,text,true,,36520,172,36,36,http://localhost:3000/,13594,0,0
+1795621422771,13574,Beranda dan Katalog Produk,200,OK,Thread Group 1-66,text,true,,36520,172,35,35,http://localhost:3000/,13573,0,0
+1795621423162,13339,Beranda dan Katalog Produk,200,OK,Thread Group 1-67,text,true,,36520,172,34,34,http://localhost:3000/,13338,0,0
+1795621423278,13337,Beranda dan Katalog Produk,200,OK,Thread Group 1-68,text,true,,36520,172,33,33,http://localhost:3000/,13336,0,0
+1795621423489,13293,Beranda dan Katalog Produk,200,OK,Thread Group 1-69,text,true,,36520,172,32,32,http://localhost:3000/,13293,0,0
+1795621423576,13325,Beranda dan Katalog Produk,200,OK,Thread Group 1-70,text,true,,36520,172,31,31,http://localhost:3000/,13323,0,0
+1795621423683,13411,Beranda dan Katalog Produk,200,OK,Thread Group 1-71,text,true,,36520,172,30,30,http://localhost:3000/,13411,0,0
+1795621423801,13430,Beranda dan Katalog Produk,200,OK,Thread Group 1-72,text,true,,36520,172,29,29,http://localhost:3000/,13429,0,0
+1795621424074,13255,Beranda dan Katalog Produk,200,OK,Thread Group 1-73,text,true,,36520,172,28,28,http://localhost:3000/,13254,0,0
+1795621424185,13287,Beranda dan Katalog Produk,200,OK,Thread Group 1-74,text,true,,36520,172,27,27,http://localhost:3000/,13287,0,0
+1795621424312,13279,Beranda dan Katalog Produk,200,OK,Thread Group 1-75,text,true,,36520,172,26,26,http://localhost:3000/,13279,0,0
+1795621424429,13281,Beranda dan Katalog Produk,200,OK,Thread Group 1-76,text,true,,36520,172,25,25,http://localhost:3000/,13280,0,0
+1795621424554,13291,Beranda dan Katalog Produk,200,OK,Thread Group 1-77,text,true,,36520,172,24,24,http://localhost:3000/,13289,0,0
+1795621424667,13290,Beranda dan Katalog Produk,200,OK,Thread Group 1-78,text,true,,36520,172,23,23,http://localhost:3000/,13289,0,0
+1795621424803,13286,Beranda dan Katalog Produk,200,OK,Thread Group 1-79,text,true,,36520,172,22,22,http://localhost:3000/,13285,0,0
+1795621424935,13291,Beranda dan Katalog Produk,200,OK,Thread Group 1-80,text,true,,36520,172,21,21,http://localhost:3000/,13290,0,0
+1795621425132,13248,Beranda dan Katalog Produk,200,OK,Thread Group 1-81,text,true,,36520,172,20,20,http://localhost:3000/,13247,0,0
+1795621425246,13253,Beranda dan Katalog Produk,200,OK,Thread Group 1-82,text,true,,36520,172,19,19,http://localhost:3000/,13253,0,0
+1795621425560,13109,Beranda dan Katalog Produk,200,OK,Thread Group 1-83,text,true,,36520,172,18,18,http://localhost:3000/,13109,0,0
+1795621425692,13089,Beranda dan Katalog Produk,200,OK,Thread Group 1-84,text,true,,36520,172,17,17,http://localhost:3000/,13088,0,0
+1795621425813,13118,Beranda dan Katalog Produk,200,OK,Thread Group 1-85,text,true,,36520,172,16,16,http://localhost:3000/,13117,0,0
+1795621425939,13102,Beranda dan Katalog Produk,200,OK,Thread Group 1-86,text,true,,36520,172,15,15,http://localhost:3000/,13101,0,0
+1795621426208,12950,Beranda dan Katalog Produk,200,OK,Thread Group 1-87,text,true,,36520,172,14,14,http://localhost:3000/,12950,0,0
+1795621426342,12955,Beranda dan Katalog Produk,200,OK,Thread Group 1-88,text,true,,36520,172,13,13,http://localhost:3000/,12955,0,0
+1795621426503,12919,Beranda dan Katalog Produk,200,OK,Thread Group 1-89,text,true,,36520,172,12,12,http://localhost:3000/,12919,0,0
+1795621426606,12969,Beranda dan Katalog Produk,200,OK,Thread Group 1-90,text,true,,36520,172,11,11,http://localhost:3000/,12969,0,0
+1795621426733,13004,Beranda dan Katalog Produk,200,OK,Thread Group 1-91,text,true,,36520,172,10,10,http://localhost:3000/,13004,0,0
+1795621427124,12782,Beranda dan Katalog Produk,200,OK,Thread Group 1-92,text,true,,36520,172,9,9,http://localhost:3000/,12781,0,0
+1795621427274,12756,Beranda dan Katalog Produk,200,OK,Thread Group 1-93,text,true,,36520,172,8,8,http://localhost:3000/,12755,0,0
+1795621427386,12820,Beranda dan Katalog Produk,200,OK,Thread Group 1-94,text,true,,36520,172,7,7,http://localhost:3000/,12819,0,0
+1795621427501,12850,Beranda dan Katalog Produk,200,OK,Thread Group 1-95,text,true,,36520,172,6,6,http://localhost:3000/,12849,0,0
+1795621427659,12838,Beranda dan Katalog Produk,200,OK,Thread Group 1-96,text,true,,36520,172,5,5,http://localhost:3000/,12838,0,0
+1795621427747,12930,Beranda dan Katalog Produk,200,OK,Thread Group 1-97,text,true,,36520,172,4,4,http://localhost:3000/,12929,0,0
+1795621427866,12952,Beranda dan Katalog Produk,200,OK,Thread Group 1-98,text,true,,36520,172,3,3,http://localhost:3000/,12951,0,0
+1795621428254,12808,Beranda dan Katalog Produk,200,OK,Thread Group 1-99,text,true,,36520,172,2,2,http://localhost:3000/,12807,0,0
+1795621428404,12771,Beranda dan Katalog Produk,200,OK,Thread Group 1-100,text,true,,36520,172,1,1,http://localhost:3000/,12771,0,0

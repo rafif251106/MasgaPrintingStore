@@ -1,0 +1,631 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795699114972,1268,Login,200,OK,Thread Group 1-6,text,true,,21824,243,31,31,http://localhost:3000/login,1252,0,67
+1795699114972,1363,Login,200,OK,Thread Group 1-1,text,true,,21824,243,33,33,http://localhost:3000/login,1361,0,67
+1795699115159,1280,Login,200,OK,Thread Group 1-10,text,true,,21824,243,35,35,http://localhost:3000/login,1279,0,2
+1795699115009,1653,Login,200,OK,Thread Group 1-7,text,true,,21824,243,40,40,http://localhost:3000/login,1652,0,30
+1795699115109,1720,Login,200,OK,Thread Group 1-9,text,true,,21824,243,43,43,http://localhost:3000/login,1719,0,2
+1795699114972,1998,Login,200,OK,Thread Group 1-5,text,true,,21824,243,46,46,http://localhost:3000/login,1997,0,67
+1795699115207,1965,Login,200,OK,Thread Group 1-11,text,true,,21824,243,50,50,http://localhost:3000/login,1963,0,2
+1795699114972,2381,Login,200,OK,Thread Group 1-3,text,true,,21824,243,53,53,http://localhost:3000/login,2380,0,67
+1795699115258,2238,Login,200,OK,Thread Group 1-12,text,true,,21824,243,56,56,http://localhost:3000/login,2237,0,2
+1795699115307,2327,Login,200,OK,Thread Group 1-13,text,true,,21824,243,59,59,http://localhost:3000/login,2327,0,2
+1795699114972,2801,Login,200,OK,Thread Group 1-4,text,true,,21824,243,62,62,http://localhost:3000/login,2800,0,67
+1795699115059,2842,Login,200,OK,Thread Group 1-8,text,true,,21824,243,64,64,http://localhost:3000/login,2841,0,1
+1795699114972,3087,Login,200,OK,Thread Group 1-2,text,true,,21824,243,68,68,http://localhost:3000/login,3086,0,67
+1795699115359,2861,Login,200,OK,Thread Group 1-14,text,true,,21824,243,71,71,http://localhost:3000/login,2861,0,2
+1795699115412,2962,Login,200,OK,Thread Group 1-15,text,true,,21824,243,74,74,http://localhost:3000/login,2961,0,2
+1795699115457,3034,Login,200,OK,Thread Group 1-16,text,true,,21824,243,76,76,http://localhost:3000/login,3033,0,2
+1795699115510,3133,Login,200,OK,Thread Group 1-17,text,true,,21824,243,79,79,http://localhost:3000/login,3133,0,3
+1795699115558,3221,Login,200,OK,Thread Group 1-18,text,true,,21824,243,82,82,http://localhost:3000/login,3221,0,3
+1795699115606,3297,Login,200,OK,Thread Group 1-19,text,true,,21824,243,84,84,http://localhost:3000/login,3297,0,1
+1795699115658,3401,Login,200,OK,Thread Group 1-20,text,true,,21824,243,88,88,http://localhost:3000/login,3400,0,2
+1795699115709,3470,Login,200,OK,Thread Group 1-21,text,true,,21824,243,90,90,http://localhost:3000/login,3469,0,2
+1795699115756,3570,Login,200,OK,Thread Group 1-22,text,true,,21824,243,93,93,http://localhost:3000/login,3570,0,2
+1795699116321,3227,Screen Keranjang Belanja,200,OK,Thread Group 1-6,text,true,,31595,181,97,97,http://localhost:3000/keranjang,3226,0,0
+1795699116339,3382,Screen Keranjang Belanja,200,OK,Thread Group 1-1,text,true,,31595,181,100,100,http://localhost:3000/keranjang,3382,0,0
+1795699116443,3421,Screen Keranjang Belanja,200,OK,Thread Group 1-10,text,true,,31595,181,100,100,http://localhost:3000/keranjang,3420,0,0
+1795699115808,4177,Login,200,OK,Thread Group 1-23,text,true,,21824,243,100,100,http://localhost:3000/login,4176,0,2
+1795699115858,4252,Login,200,OK,Thread Group 1-24,text,true,,21824,243,100,100,http://localhost:3000/login,4252,0,2
+1795699115907,4310,Login,200,OK,Thread Group 1-25,text,true,,21824,243,100,100,http://localhost:3000/login,4310,0,2
+1795699115960,4379,Login,200,OK,Thread Group 1-26,text,true,,21824,243,100,100,http://localhost:3000/login,4378,0,2
+1795699116009,4463,Login,200,OK,Thread Group 1-27,text,true,,21824,243,100,100,http://localhost:3000/login,4463,0,4
+1795699116058,4535,Login,200,OK,Thread Group 1-28,text,true,,21824,243,100,100,http://localhost:3000/login,4535,0,3
+1795699116109,4603,Login,200,OK,Thread Group 1-29,text,true,,21824,243,100,100,http://localhost:3000/login,4603,0,3
+1795699116158,4644,Login,200,OK,Thread Group 1-30,text,true,,21824,243,100,100,http://localhost:3000/login,4643,0,3
+1795699116206,4695,Login,200,OK,Thread Group 1-31,text,true,,21824,243,100,100,http://localhost:3000/login,4695,0,3
+1795699116257,4732,Login,200,OK,Thread Group 1-32,text,true,,21824,243,100,100,http://localhost:3000/login,4731,0,3
+1795699116305,4801,Login,200,OK,Thread Group 1-33,text,true,,21824,243,100,100,http://localhost:3000/login,4801,0,2
+1795699116357,4858,Login,200,OK,Thread Group 1-34,text,true,,21824,243,100,100,http://localhost:3000/login,4858,0,2
+1795699116407,4929,Login,200,OK,Thread Group 1-35,text,true,,21824,243,100,100,http://localhost:3000/login,4928,0,2
+1795699116664,4790,Screen Keranjang Belanja,200,OK,Thread Group 1-7,text,true,,31595,181,100,100,http://localhost:3000/keranjang,4789,0,0
+1795699116456,5098,Login,200,OK,Thread Group 1-36,text,true,,21824,243,100,100,http://localhost:3000/login,5098,0,2
+1795699116508,5159,Login,200,OK,Thread Group 1-37,text,true,,21824,243,100,100,http://localhost:3000/login,5159,0,3
+1795699116557,5230,Login,200,OK,Thread Group 1-38,text,true,,21824,243,100,100,http://localhost:3000/login,5230,0,3
+1795699116605,5304,Login,200,OK,Thread Group 1-39,text,true,,21824,243,100,100,http://localhost:3000/login,5304,0,2
+1795699116659,5349,Login,200,OK,Thread Group 1-40,text,true,,21824,243,100,100,http://localhost:3000/login,5349,0,2
+1795699116705,5425,Login,200,OK,Thread Group 1-41,text,true,,21824,243,100,100,http://localhost:3000/login,5424,0,2
+1795699116756,5489,Login,200,OK,Thread Group 1-42,text,true,,21824,243,100,100,http://localhost:3000/login,5488,0,2
+1795699116806,5583,Login,200,OK,Thread Group 1-43,text,true,,21824,243,100,100,http://localhost:3000/login,5582,0,2
+1795699116831,5685,Screen Keranjang Belanja,200,OK,Thread Group 1-9,text,true,,31595,181,100,100,http://localhost:3000/keranjang,5685,0,0
+1795699116857,5765,Login,200,OK,Thread Group 1-44,text,true,,21824,243,100,100,http://localhost:3000/login,5764,0,2
+1795699116906,5813,Login,200,OK,Thread Group 1-45,text,true,,21824,243,100,100,http://localhost:3000/login,5812,0,2
+1795699116957,5881,Login,200,OK,Thread Group 1-46,text,true,,21824,243,100,100,http://localhost:3000/login,5880,0,3
+1795699116972,5981,Screen Keranjang Belanja,200,OK,Thread Group 1-5,text,true,,31595,181,100,100,http://localhost:3000/keranjang,5980,0,0
+1795699117175,5923,Screen Keranjang Belanja,200,OK,Thread Group 1-11,text,true,,31595,181,100,100,http://localhost:3000/keranjang,5922,0,0
+1795699117007,6168,Login,200,OK,Thread Group 1-47,text,true,,21824,243,100,100,http://localhost:3000/login,6168,0,2
+1795699117056,6232,Login,200,OK,Thread Group 1-48,text,true,,21824,243,100,100,http://localhost:3000/login,6232,0,2
+1795699117106,6295,Login,200,OK,Thread Group 1-49,text,true,,21824,243,100,100,http://localhost:3000/login,6295,0,3
+1795699117157,6352,Login,200,OK,Thread Group 1-50,text,true,,21824,243,100,100,http://localhost:3000/login,6351,0,3
+1795699117206,6397,Login,200,OK,Thread Group 1-51,text,true,,21824,243,100,100,http://localhost:3000/login,6396,0,4
+1795699117257,6441,Login,200,OK,Thread Group 1-52,text,true,,21824,243,100,100,http://localhost:3000/login,6441,0,3
+1795699117306,6497,Login,200,OK,Thread Group 1-53,text,true,,21824,243,100,100,http://localhost:3000/login,6497,0,2
+1795699117355,6568,Screen Keranjang Belanja,200,OK,Thread Group 1-3,text,true,,31595,181,100,100,http://localhost:3000/keranjang,6568,0,0
+1795699117355,6667,Login,200,OK,Thread Group 1-54,text,true,,21824,243,100,100,http://localhost:3000/login,6667,0,2
+1795699117407,6724,Login,200,OK,Thread Group 1-55,text,true,,21824,243,100,100,http://localhost:3000/login,6724,0,2
+1795699117458,6781,Login,200,OK,Thread Group 1-56,text,true,,21824,243,100,100,http://localhost:3000/login,6781,0,2
+1795699117498,6887,Screen Keranjang Belanja,200,OK,Thread Group 1-12,text,true,,31595,181,100,100,http://localhost:3000/keranjang,6887,0,0
+1795699117509,6989,Login,200,OK,Thread Group 1-57,text,true,,21824,243,100,100,http://localhost:3000/login,6989,0,2
+1795699117560,7053,Login,200,OK,Thread Group 1-58,text,true,,21824,243,100,100,http://localhost:3000/login,7053,0,2
+1795699117609,7087,Login,200,OK,Thread Group 1-59,text,true,,21824,243,100,100,http://localhost:3000/login,7087,0,1
+1795699117636,7220,Screen Keranjang Belanja,200,OK,Thread Group 1-13,text,true,,31595,181,100,100,http://localhost:3000/keranjang,7220,0,0
+1795699117657,7295,Login,200,OK,Thread Group 1-60,text,true,,21824,243,100,100,http://localhost:3000/login,7295,0,3
+1795699117707,7343,Login,200,OK,Thread Group 1-61,text,true,,21824,243,100,100,http://localhost:3000/login,7342,0,2
+1795699117755,7409,Login,200,OK,Thread Group 1-62,text,true,,21824,243,100,100,http://localhost:3000/login,7409,0,2
+1795699117774,7538,Screen Keranjang Belanja,200,OK,Thread Group 1-4,text,true,,31595,181,100,100,http://localhost:3000/keranjang,7537,0,0
+1795699117902,7519,Screen Keranjang Belanja,200,OK,Thread Group 1-8,text,true,,31595,181,100,100,http://localhost:3000/keranjang,7519,0,0
+1795699117807,7737,Login,200,OK,Thread Group 1-63,text,true,,21824,243,100,100,http://localhost:3000/login,7736,0,2
+1795699117855,7812,Login,200,OK,Thread Group 1-64,text,true,,21824,243,100,100,http://localhost:3000/login,7811,0,1
+1795699117907,7868,Login,200,OK,Thread Group 1-65,text,true,,21824,243,100,100,http://localhost:3000/login,7868,0,3
+1795699117956,7948,Login,200,OK,Thread Group 1-66,text,true,,21824,243,100,100,http://localhost:3000/login,7947,0,3
+1795699118005,8007,Login,200,OK,Thread Group 1-67,text,true,,21824,243,100,100,http://localhost:3000/login,8006,0,1
+1795699118056,8052,Login,200,OK,Thread Group 1-68,text,true,,21824,243,100,100,http://localhost:3000/login,8052,0,2
+1795699118061,8198,Screen Keranjang Belanja,200,OK,Thread Group 1-2,text,true,,31595,181,100,100,http://localhost:3000/keranjang,8197,0,0
+1795699118107,8262,Login,200,OK,Thread Group 1-69,text,true,,21824,243,100,100,http://localhost:3000/login,8262,0,2
+1795699118156,8309,Login,200,OK,Thread Group 1-70,text,true,,21824,243,100,100,http://localhost:3000/login,8308,0,3
+1795699118205,8387,Login,200,OK,Thread Group 1-71,text,true,,21824,243,100,100,http://localhost:3000/login,8386,0,1
+1795699118222,8493,Screen Keranjang Belanja,200,OK,Thread Group 1-14,text,true,,31595,181,100,100,http://localhost:3000/keranjang,8493,0,0
+1795699118257,8564,Login,200,OK,Thread Group 1-72,text,true,,21824,243,100,100,http://localhost:3000/login,8564,0,3
+1795699118307,8628,Login,200,OK,Thread Group 1-73,text,true,,21824,243,100,100,http://localhost:3000/login,8627,0,2
+1795699118356,8691,Login,200,OK,Thread Group 1-74,text,true,,21824,243,100,100,http://localhost:3000/login,8691,0,1
+1795699118376,8803,Screen Keranjang Belanja,200,OK,Thread Group 1-15,text,true,,31595,181,100,100,http://localhost:3000/keranjang,8803,0,0
+1795699118406,8900,Login,200,OK,Thread Group 1-75,text,true,,21824,243,100,100,http://localhost:3000/login,8899,0,3
+1795699118457,8995,Login,200,OK,Thread Group 1-76,text,true,,21824,243,100,100,http://localhost:3000/login,8995,0,1
+1795699118491,9059,Screen Keranjang Belanja,200,OK,Thread Group 1-16,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9058,0,0
+1795699118504,9201,Login,200,OK,Thread Group 1-77,text,true,,21824,243,100,100,http://localhost:3000/login,9201,0,3
+1795699118555,9256,Login,200,OK,Thread Group 1-78,text,true,,21824,243,100,100,http://localhost:3000/login,9255,0,2
+1795699118607,9312,Login,200,OK,Thread Group 1-79,text,true,,21824,243,100,100,http://localhost:3000/login,9312,0,2
+1795699118644,9394,Screen Keranjang Belanja,200,OK,Thread Group 1-17,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9393,0,0
+1795699118655,9489,Login,200,OK,Thread Group 1-80,text,true,,21824,243,100,100,http://localhost:3000/login,9488,0,2
+1795699118705,9546,Login,200,OK,Thread Group 1-81,text,true,,21824,243,100,100,http://localhost:3000/login,9546,0,3
+1795699118757,9611,Login,200,OK,Thread Group 1-82,text,true,,21824,243,100,100,http://localhost:3000/login,9611,0,3
+1795699118780,9721,Screen Keranjang Belanja,200,OK,Thread Group 1-18,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9720,0,0
+1795699118805,9825,Login,200,OK,Thread Group 1-83,text,true,,21824,243,100,100,http://localhost:3000/login,9825,0,3
+1795699118853,9892,Login,200,OK,Thread Group 1-84,text,true,,21824,243,100,100,http://localhost:3000/login,9892,0,1
+1795699118904,9973,Screen Keranjang Belanja,200,OK,Thread Group 1-19,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9973,0,0
+1795699118904,10047,Login,200,OK,Thread Group 1-85,text,true,,21824,243,100,100,http://localhost:3000/login,10047,0,2
+1795699118955,10121,Login,200,OK,Thread Group 1-86,text,true,,21824,243,100,100,http://localhost:3000/login,10121,0,3
+1795699119003,10174,Login,200,OK,Thread Group 1-87,text,true,,21824,243,100,100,http://localhost:3000/login,10174,0,2
+1795699119054,10230,Login,200,OK,Thread Group 1-88,text,true,,21824,243,100,100,http://localhost:3000/login,10229,0,1
+1795699119059,10390,Screen Keranjang Belanja,200,OK,Thread Group 1-20,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10389,0,0
+1795699119104,10449,Login,200,OK,Thread Group 1-89,text,true,,21824,243,100,100,http://localhost:3000/login,10449,0,1
+1795699119154,10528,Login,200,OK,Thread Group 1-90,text,true,,21824,243,100,100,http://localhost:3000/login,10528,0,1
+1795699119179,10647,Screen Keranjang Belanja,200,OK,Thread Group 1-21,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10647,0,0
+1795699119205,10735,Login,200,OK,Thread Group 1-91,text,true,,21824,243,100,100,http://localhost:3000/login,10735,0,1
+1795699119254,10790,Login,200,OK,Thread Group 1-92,text,true,,21824,243,100,100,http://localhost:3000/login,10789,0,1
+1795699119303,10870,Login,200,OK,Thread Group 1-93,text,true,,21824,243,100,100,http://localhost:3000/login,10870,0,2
+1795699119326,10967,Screen Keranjang Belanja,200,OK,Thread Group 1-22,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10966,0,0
+1795699119355,11047,Login,200,OK,Thread Group 1-94,text,true,,21824,243,100,100,http://localhost:3000/login,11047,0,2
+1795699119406,11099,Login,200,OK,Thread Group 1-95,text,true,,21824,243,100,100,http://localhost:3000/login,11099,0,2
+1795699119454,11179,Login,200,OK,Thread Group 1-96,text,true,,21824,243,100,100,http://localhost:3000/login,11179,0,1
+1795699119503,11222,Login,200,OK,Thread Group 1-97,text,true,,21824,243,100,100,http://localhost:3000/login,11222,0,1
+1795699119554,11277,Login,200,OK,Thread Group 1-98,text,true,,21824,243,100,100,http://localhost:3000/login,11277,0,2
+1795699119605,11321,Login,200,OK,Thread Group 1-99,text,true,,21824,243,100,100,http://localhost:3000/login,11321,0,1
+1795699119654,11376,Login,200,OK,Thread Group 1-100,text,true,,21824,243,100,100,http://localhost:3000/login,11376,0,2
+1795699119985,11162,Screen Keranjang Belanja,200,OK,Thread Group 1-23,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11162,0,0
+1795699120111,11159,Screen Keranjang Belanja,200,OK,Thread Group 1-24,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11158,0,0
+1795699120218,11193,Screen Keranjang Belanja,200,OK,Thread Group 1-25,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11192,0,0
+1795699120340,11158,Screen Keranjang Belanja,200,OK,Thread Group 1-26,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11158,0,0
+1795699120472,11173,Screen Keranjang Belanja,200,OK,Thread Group 1-27,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11173,0,0
+1795699120593,11147,Screen Keranjang Belanja,200,OK,Thread Group 1-28,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11146,0,0
+1795699120713,11160,Screen Keranjang Belanja,200,OK,Thread Group 1-29,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11159,0,0
+1795699120802,11183,Screen Keranjang Belanja,200,OK,Thread Group 1-30,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11182,0,0
+1795699120902,11216,Screen Keranjang Belanja,200,OK,Thread Group 1-31,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11215,0,0
+1795699120990,11224,Screen Keranjang Belanja,200,OK,Thread Group 1-32,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11224,0,0
+1795699121107,11276,Screen Keranjang Belanja,200,OK,Thread Group 1-33,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11276,0,0
+1795699121216,11300,Screen Keranjang Belanja,200,OK,Thread Group 1-34,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11300,0,0
+1795699121336,11270,Screen Keranjang Belanja,200,OK,Thread Group 1-35,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11269,0,0
+1795699121554,11188,Screen Keranjang Belanja,200,OK,Thread Group 1-36,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11187,0,0
+1795699121668,11185,Screen Keranjang Belanja,200,OK,Thread Group 1-37,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11184,0,0
+1795699121787,11159,Screen Keranjang Belanja,200,OK,Thread Group 1-38,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11158,0,0
+1795699121909,11177,Screen Keranjang Belanja,200,OK,Thread Group 1-39,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11177,0,0
+1795699122008,11186,Screen Keranjang Belanja,200,OK,Thread Group 1-40,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11185,0,0
+1795699122130,11220,Screen Keranjang Belanja,200,OK,Thread Group 1-41,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11219,0,0
+1795699122247,11226,Screen Keranjang Belanja,200,OK,Thread Group 1-42,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11226,0,0
+1795699122390,11168,Screen Keranjang Belanja,200,OK,Thread Group 1-43,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11168,0,0
+1795699122623,11070,Screen Keranjang Belanja,200,OK,Thread Group 1-44,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11070,0,0
+1795699122718,11111,Screen Keranjang Belanja,200,OK,Thread Group 1-45,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11111,0,0
+1795699122838,11086,Screen Keranjang Belanja,200,OK,Thread Group 1-46,text,true,,31595,181,100,100,http://localhost:3000/keranjang,11085,0,0
+1795699123176,10873,Screen Keranjang Belanja,200,OK,Thread Group 1-47,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10873,0,0
+1795699123289,10875,Screen Keranjang Belanja,200,OK,Thread Group 1-48,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10875,0,0
+1795699123401,10873,Screen Keranjang Belanja,200,OK,Thread Group 1-49,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10872,0,0
+1795699123509,10884,Screen Keranjang Belanja,200,OK,Thread Group 1-50,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10884,0,0
+1795699123603,10904,Screen Keranjang Belanja,200,OK,Thread Group 1-51,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10903,0,0
+1795699123698,10917,Screen Keranjang Belanja,200,OK,Thread Group 1-52,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10916,0,0
+1795699123803,10938,Screen Keranjang Belanja,200,OK,Thread Group 1-53,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10937,0,0
+1795699124023,10838,Screen Keranjang Belanja,200,OK,Thread Group 1-54,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10838,0,0
+1795699124132,10854,Screen Keranjang Belanja,200,OK,Thread Group 1-55,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10853,0,0
+1795699124239,10832,Screen Keranjang Belanja,200,OK,Thread Group 1-56,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10832,0,0
+1795699124498,10697,Screen Keranjang Belanja,200,OK,Thread Group 1-57,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10697,0,0
+1795699124613,10727,Screen Keranjang Belanja,200,OK,Thread Group 1-58,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10727,0,0
+1795699124696,10770,Screen Keranjang Belanja,200,OK,Thread Group 1-59,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10769,0,0
+1795699124952,10600,Screen Keranjang Belanja,200,OK,Thread Group 1-60,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10600,0,0
+1795699125050,10615,Screen Keranjang Belanja,200,OK,Thread Group 1-61,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10615,0,0
+1795699125165,10664,Screen Keranjang Belanja,200,OK,Thread Group 1-62,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10663,0,0
+1795699125544,10405,Screen Keranjang Belanja,200,OK,Thread Group 1-63,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10405,0,0
+1795699125667,10384,Screen Keranjang Belanja,200,OK,Thread Group 1-64,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10384,0,0
+1795699125776,10403,Screen Keranjang Belanja,200,OK,Thread Group 1-65,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10402,0,0
+1795699125907,10395,Screen Keranjang Belanja,200,OK,Thread Group 1-66,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10395,0,0
+1795699126012,10383,Screen Keranjang Belanja,200,OK,Thread Group 1-67,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10382,0,0
+1795699126109,10429,Screen Keranjang Belanja,200,OK,Thread Group 1-68,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10429,0,0
+1795699126370,10295,Screen Keranjang Belanja,200,OK,Thread Group 1-69,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10294,0,0
+1795699126465,10315,Screen Keranjang Belanja,200,OK,Thread Group 1-70,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10314,0,0
+1795699126592,10366,Screen Keranjang Belanja,200,OK,Thread Group 1-71,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10365,0,0
+1795699126821,10274,Screen Keranjang Belanja,200,OK,Thread Group 1-72,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10274,0,0
+1795699126935,10251,Screen Keranjang Belanja,200,OK,Thread Group 1-73,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10250,0,0
+1795699127048,10308,Screen Keranjang Belanja,200,OK,Thread Group 1-74,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10308,0,0
+1795699127308,10166,Screen Keranjang Belanja,200,OK,Thread Group 1-75,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10166,0,0
+1795699127453,10121,Screen Keranjang Belanja,200,OK,Thread Group 1-76,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10121,0,0
+1795699127707,9997,Screen Keranjang Belanja,200,OK,Thread Group 1-77,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9996,0,0
+1795699127812,10012,Screen Keranjang Belanja,200,OK,Thread Group 1-78,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10011,0,0
+1795699127921,10001,Screen Keranjang Belanja,200,OK,Thread Group 1-79,text,true,,31595,181,100,100,http://localhost:3000/keranjang,10001,0,0
+1795699128145,9930,Screen Keranjang Belanja,200,OK,Thread Group 1-80,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9930,0,0
+1795699128253,9923,Screen Keranjang Belanja,200,OK,Thread Group 1-81,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9922,0,0
+1795699128369,9912,Screen Keranjang Belanja,200,OK,Thread Group 1-82,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9912,0,0
+1795699128632,9806,Screen Keranjang Belanja,200,OK,Thread Group 1-83,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9806,0,0
+1795699128746,9845,Screen Keranjang Belanja,200,OK,Thread Group 1-84,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9844,0,0
+1795699128952,9766,Screen Keranjang Belanja,200,OK,Thread Group 1-85,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9766,0,0
+1795699129078,9767,Screen Keranjang Belanja,200,OK,Thread Group 1-86,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9767,0,0
+1795699129178,9771,Screen Keranjang Belanja,200,OK,Thread Group 1-87,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9771,0,0
+1795699129285,9772,Screen Keranjang Belanja,200,OK,Thread Group 1-88,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9772,0,0
+1795699129555,9639,Screen Keranjang Belanja,200,OK,Thread Group 1-89,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9639,0,0
+1795699129684,9628,Screen Keranjang Belanja,200,OK,Thread Group 1-90,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9628,0,0
+1795699129942,9488,Screen Keranjang Belanja,200,OK,Thread Group 1-91,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9487,0,0
+1795699130045,9516,Screen Keranjang Belanja,200,OK,Thread Group 1-92,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9516,0,0
+1795699130175,9508,Screen Keranjang Belanja,200,OK,Thread Group 1-93,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9508,0,0
+1795699130403,9398,Screen Keranjang Belanja,200,OK,Thread Group 1-94,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9398,0,0
+1795699130507,9437,Screen Keranjang Belanja,200,OK,Thread Group 1-95,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9436,0,0
+1795699130635,9431,Screen Keranjang Belanja,200,OK,Thread Group 1-96,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9431,0,0
+1795699130726,9449,Screen Keranjang Belanja,200,OK,Thread Group 1-97,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9449,0,0
+1795699130833,9494,Screen Keranjang Belanja,200,OK,Thread Group 1-98,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9494,0,0
+1795699130927,9533,Screen Keranjang Belanja,200,OK,Thread Group 1-99,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9533,0,0
+1795699131032,9534,Screen Keranjang Belanja,200,OK,Thread Group 1-100,text,true,,31595,181,100,100,http://localhost:3000/keranjang,9533,0,0
+1795699119549,22830,Tambah Keranjang,500,Internal Server Error,Thread Group 1-6,text,false,,862740,345,100,100,http://localhost:8000/api/cart,22819,0,1
+1795699119722,24879,Tambah Keranjang,500,Internal Server Error,Thread Group 1-1,text,false,,862740,345,99,99,http://localhost:8000/api/cart,24872,0,2
+1795699119864,26525,Tambah Keranjang,500,Internal Server Error,Thread Group 1-10,text,false,,862740,345,98,98,http://localhost:8000/api/cart,26519,0,2
+1795699121455,26712,Tambah Keranjang,500,Internal Server Error,Thread Group 1-7,text,false,,862740,345,97,97,http://localhost:8000/api/cart,26707,0,3
+1795699122516,27390,Tambah Keranjang,500,Internal Server Error,Thread Group 1-9,text,false,,862740,345,96,96,http://localhost:8000/api/cart,27383,0,1
+1795699122953,28682,Tambah Keranjang,500,Internal Server Error,Thread Group 1-5,text,false,,862740,345,95,95,http://localhost:8000/api/cart,28676,0,1
+1795699123098,30264,Tambah Keranjang,500,Internal Server Error,Thread Group 1-11,text,false,,862740,345,94,94,http://localhost:8000/api/cart,30260,0,1
+1795699123925,31212,Tambah Keranjang,500,Internal Server Error,Thread Group 1-3,text,false,,862740,345,93,93,http://localhost:8000/api/cart,31206,0,2
+1795699124385,32486,Tambah Keranjang,500,Internal Server Error,Thread Group 1-12,text,false,,862740,345,92,92,http://localhost:8000/api/cart,32481,0,2
+1795699124857,33891,Tambah Keranjang,500,Internal Server Error,Thread Group 1-13,text,false,,862740,345,91,91,http://localhost:8000/api/cart,33886,0,2
+1795699125313,35270,Tambah Keranjang,500,Internal Server Error,Thread Group 1-4,text,false,,862740,345,90,90,http://localhost:8000/api/cart,35266,0,1
+1795699130295,30680,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-22,text,false,,2775,0,89,89,http://localhost:8000/api/cart,0,0,1
+1795699138282,22693,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-82,text,false,,2775,0,89,89,http://localhost:8000/api/cart,0,0,2
+1795699134509,26466,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-51,text,false,,2775,0,89,89,http://localhost:8000/api/cart,0,0,1
+1795699138593,22383,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-84,text,false,,2775,0,89,89,http://localhost:8000/api/cart,0,0,1
+1795699140068,20909,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-96,text,false,,2775,0,89,89,http://localhost:8000/api/cart,0,0,3
+1795699135073,25902,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-56,text,false,,2775,0,89,89,http://localhost:8000/api/cart,0,0,3
+1795699137097,23878,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-72,text,false,,2775,0,89,89,http://localhost:8000/api/cart,0,0,1
+1795699133087,27891,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-39,text,false,,2775,0,89,89,http://localhost:8000/api/cart,0,0,2
+1795699136666,24314,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-69,text,false,,2775,0,82,82,http://localhost:8000/api/cart,0,0,2
+1795699129827,31154,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-21,text,false,,2775,0,80,80,http://localhost:8000/api/cart,0,0,2
+1795699136396,24586,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-67,text,false,,2775,0,79,79,http://localhost:8000/api/cart,0,0,1
+1795699137358,23625,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-74,text,false,,2775,0,79,79,http://localhost:8000/api/cart,0,0,2
+1795699140177,20806,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-97,text,false,,2775,0,79,79,http://localhost:8000/api/cart,0,0,1
+1795699132854,28130,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-37,text,false,,2775,0,78,78,http://localhost:8000/api/cart,0,0,2
+1795699131875,29111,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-29,text,false,,2775,0,75,75,http://localhost:8000/api/cart,0,0,2
+1795699127179,33806,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-15,text,false,,2775,0,75,75,http://localhost:8000/api/cart,0,0,2
+1795699138847,22140,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-86,text,false,,2775,0,73,73,http://localhost:8000/api/cart,0,0,1
+1795699133475,27513,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-42,text,false,,2775,0,73,73,http://localhost:8000/api/cart,0,0,1
+1795699132384,28605,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-33,text,false,,2775,0,71,71,http://localhost:8000/api/cart,0,0,2
+1795699126260,34729,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-2,text,false,,2775,0,71,71,http://localhost:8000/api/cart,0,0,2
+1795699131412,29578,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-25,text,false,,2775,0,71,71,http://localhost:8000/api/cart,0,0,2
+1795699134874,26117,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-54,text,false,,2775,0,69,69,http://localhost:8000/api/cart,0,0,1
+1795699138077,22915,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-80,text,false,,2775,0,67,67,http://localhost:8000/api/cart,0,0,1
+1795699139802,21190,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-94,text,false,,2775,0,67,67,http://localhost:8000/api/cart,0,0,1
+1795699135341,25652,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-58,text,false,,2775,0,67,67,http://localhost:8000/api/cart,0,0,2
+1795699135197,25798,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-57,text,false,,2775,0,64,64,http://localhost:8000/api/cart,0,0,1
+1795699136180,24815,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-65,text,false,,2775,0,64,64,http://localhost:8000/api/cart,0,0,1
+1795699140567,20428,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-100,text,false,,2775,0,64,64,http://localhost:8000/api/cart,0,0,1
+1795699134742,26254,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-53,text,false,,2775,0,63,63,http://localhost:8000/api/cart,0,0,1
+1795699128878,32118,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-19,text,false,,2775,0,60,60,http://localhost:8000/api/cart,0,0,1
+1795699129450,31548,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-20,text,false,,2775,0,60,60,http://localhost:8000/api/cart,0,0,1
+1795699137476,23522,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-75,text,false,,2775,0,59,59,http://localhost:8000/api/cart,0,0,1
+1795699131149,29850,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-23,text,false,,2775,0,59,59,http://localhost:8000/api/cart,0,0,1
+1795699133830,27168,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-45,text,false,,2775,0,58,58,http://localhost:8000/api/cart,0,0,2
+1795699137576,23424,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-76,text,false,,2775,0,56,56,http://localhost:8000/api/cart,0,0,2
+1795699134987,26014,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-55,text,false,,2775,0,54,54,http://localhost:8000/api/cart,0,0,1
+1795699131272,29729,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-24,text,false,,2775,0,54,54,http://localhost:8000/api/cart,0,0,2
+1795699134616,26385,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-52,text,false,,2775,0,54,54,http://localhost:8000/api/cart,0,0,1
+1795699133195,27807,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-40,text,false,,2775,0,52,52,http://localhost:8000/api/cart,0,0,1
+1795699138177,22826,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-81,text,false,,2775,0,51,51,http://localhost:8000/api/cart,0,0,1
+1795699138719,22284,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-85,text,false,,2775,0,49,49,http://localhost:8000/api/cart,0,0,2
+1795699140461,20544,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-99,text,false,,2775,0,49,49,http://localhost:8000/api/cart,0,0,2
+1795699128039,32966,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-17,text,false,,2775,0,49,49,http://localhost:8000/api/cart,0,0,1
+1795699139058,21947,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-88,text,false,,2775,0,49,49,http://localhost:8000/api/cart,0,0,2
+1795699131986,29021,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-30,text,false,,2775,0,45,45,http://localhost:8000/api/cart,0,0,2
+1795699126716,34290,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-14,text,false,,2775,0,45,45,http://localhost:8000/api/cart,0,0,2
+1795699135554,25455,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-60,text,false,,2775,0,45,45,http://localhost:8000/api/cart,0,0,1
+1795699137924,23086,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-79,text,false,,2775,0,42,42,http://localhost:8000/api/cart,0,0,2
+1795699138440,22570,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-83,text,false,,2775,0,42,42,http://localhost:8000/api/cart,0,0,2
+1795699132215,28794,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-32,text,false,,2775,0,41,41,http://localhost:8000/api/cart,0,0,2
+1795699131647,29364,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-27,text,false,,2775,0,41,41,http://localhost:8000/api/cart,0,0,1
+1795699133925,27085,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-46,text,false,,2775,0,41,41,http://localhost:8000/api/cart,0,0,1
+1795699135666,25345,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-61,text,false,,2775,0,41,41,http://localhost:8000/api/cart,0,0,2
+1795699134394,26618,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-50,text,false,,2775,0,36,36,http://localhost:8000/api/cart,0,0,2
+1795699134165,26848,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-48,text,false,,2775,0,36,36,http://localhost:8000/api/cart,0,0,1
+1795699139313,21700,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-90,text,false,,2775,0,35,35,http://localhost:8000/api/cart,0,0,2
+1795699135467,25546,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-59,text,false,,2775,0,35,35,http://localhost:8000/api/cart,0,0,2
+1795699131741,29273,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-28,text,false,,2775,0,33,33,http://localhost:8000/api/cart,0,0,2
+1795699139562,21453,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-92,text,false,,2775,0,31,31,http://localhost:8000/api/cart,0,0,2
+1795699135950,25065,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-63,text,false,,2775,0,31,31,http://localhost:8000/api/cart,0,0,1
+1795699136539,24477,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-68,text,false,,2775,0,29,29,http://localhost:8000/api/cart,0,0,2
+1795699134275,26741,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-49,text,false,,2775,0,29,29,http://localhost:8000/api/cart,0,0,1
+1795699136304,24713,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-66,text,false,,2775,0,29,29,http://localhost:8000/api/cart,0,0,1
+1795699128503,32515,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-18,text,false,,2775,0,26,26,http://localhost:8000/api/cart,0,0,1
+1795699132608,28410,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-35,text,false,,2775,0,26,26,http://localhost:8000/api/cart,0,0,2
+1795699133351,27667,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-41,text,false,,2775,0,26,26,http://localhost:8000/api/cart,0,0,2
+1795699137187,23832,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-73,text,false,,2775,0,26,26,http://localhost:8000/api/cart,0,0,1
+1795699132517,28503,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-34,text,false,,2775,0,22,22,http://localhost:8000/api/cart,0,0,1
+1795699127552,33468,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-16,text,false,,2775,0,22,22,http://localhost:8000/api/cart,0,0,2
+1795699139196,21825,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-89,text,false,,2775,0,22,22,http://localhost:8000/api/cart,0,0,1
+1795699132947,28074,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-38,text,false,,2775,0,22,22,http://localhost:8000/api/cart,0,0,1
+1795699131500,29522,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-26,text,false,,2775,0,18,18,http://localhost:8000/api/cart,0,0,2
+1795699132743,28280,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-36,text,false,,2775,0,18,18,http://localhost:8000/api/cart,0,0,1
+1795699137825,23200,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-78,text,false,,2775,0,16,16,http://localhost:8000/api/cart,0,0,1
+1795699133559,27466,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-43,text,false,,2775,0,16,16,http://localhost:8000/api/cart,0,0,2
+1795699133694,27333,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-44,text,false,,2775,0,14,14,http://localhost:8000/api/cart,0,0,2
+1795699139685,21344,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-93,text,false,,2775,0,14,14,http://localhost:8000/api/cart,0,0,2
+1795699139431,21598,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-91,text,false,,2775,0,14,14,http://localhost:8000/api/cart,0,0,2
+1795699139945,21086,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-95,text,false,,2775,0,11,11,http://localhost:8000/api/cart,0,0,2
+1795699132119,28912,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-31,text,false,,2775,0,11,11,http://localhost:8000/api/cart,0,0,2
+1795699136960,24071,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-71,text,false,,2775,0,11,11,http://localhost:8000/api/cart,0,0,1
+1795699140329,20703,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-98,text,false,,2775,0,11,11,http://localhost:8000/api/cart,0,0,2
+1795699137705,23327,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-77,text,false,,2775,0,11,11,http://localhost:8000/api/cart,0,0,2
+1795699135830,25203,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-62,text,false,,2775,0,10,10,http://localhost:8000/api/cart,0,0,1
+1795699136781,24252,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-70,text,false,,2775,0,10,10,http://localhost:8000/api/cart,0,0,2
+1795699136052,24981,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-64,text,false,,2775,0,10,10,http://localhost:8000/api/cart,0,0,2
+1795699125422,35613,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-8,text,false,,2775,0,3,3,http://localhost:8000/api/cart,0,0,3
+1795699138950,22086,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-87,text,false,,2775,0,3,3,http://localhost:8000/api/cart,0,0,1
+1795699134050,26988,Tambah Keranjang,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-47,text,false,,2775,0,3,3,http://localhost:8000/api/cart,0,0,1
+1795699207365,448,Login,200,OK,Thread Group 1-2,text,true,,21824,243,10,10,http://localhost:3000/login,447,0,1
+1795699207318,601,Login,200,OK,Thread Group 1-1,text,true,,21824,243,13,13,http://localhost:3000/login,600,0,6
+1795699207416,658,Login,200,OK,Thread Group 1-3,text,true,,21824,243,16,16,http://localhost:3000/login,657,0,1
+1795699207466,845,Login,200,OK,Thread Group 1-4,text,true,,21824,243,20,20,http://localhost:3000/login,845,0,1
+1795699207518,939,Login,200,OK,Thread Group 1-5,text,true,,21824,243,23,23,http://localhost:3000/login,938,0,1
+1795699207566,1032,Login,200,OK,Thread Group 1-6,text,true,,21824,243,26,26,http://localhost:3000/login,1031,0,2
+1795699207814,989,Screen Keranjang Belanja,200,OK,Thread Group 1-2,text,true,,31595,181,30,30,http://localhost:3000/keranjang,988,0,0
+1795699207920,1047,Screen Keranjang Belanja,200,OK,Thread Group 1-1,text,true,,31595,181,33,33,http://localhost:3000/keranjang,1046,0,0
+1795699207615,1492,Login,200,OK,Thread Group 1-7,text,true,,21824,243,34,34,http://localhost:3000/login,1492,0,2
+1795699207665,1573,Login,200,OK,Thread Group 1-8,text,true,,21824,243,37,37,http://localhost:3000/login,1573,0,2
+1795699207716,1646,Login,200,OK,Thread Group 1-9,text,true,,21824,243,39,39,http://localhost:3000/login,1646,0,2
+1795699207766,1728,Login,200,OK,Thread Group 1-10,text,true,,21824,243,42,42,http://localhost:3000/login,1728,0,1
+1795699207816,1805,Login,200,OK,Thread Group 1-11,text,true,,21824,243,45,45,http://localhost:3000/login,1805,0,1
+1795699207866,1876,Login,200,OK,Thread Group 1-12,text,true,,21824,243,47,47,http://localhost:3000/login,1876,0,1
+1795699207916,1971,Login,200,OK,Thread Group 1-13,text,true,,21824,243,50,50,http://localhost:3000/login,1971,0,1
+1795699208076,1994,Screen Keranjang Belanja,200,OK,Thread Group 1-3,text,true,,31595,181,54,54,http://localhost:3000/keranjang,1994,0,0
+1795699207966,2230,Login,200,OK,Thread Group 1-14,text,true,,21824,243,55,55,http://localhost:3000/login,2230,0,2
+1795699208017,2313,Login,200,OK,Thread Group 1-15,text,true,,21824,243,58,58,http://localhost:3000/login,2313,0,1
+1795699208069,2378,Login,200,OK,Thread Group 1-16,text,true,,21824,243,60,60,http://localhost:3000/login,2377,0,2
+1795699208115,2458,Login,200,OK,Thread Group 1-17,text,true,,21824,243,63,63,http://localhost:3000/login,2457,0,2
+1795699208313,2407,Screen Keranjang Belanja,200,OK,Thread Group 1-4,text,true,,31595,181,66,66,http://localhost:3000/keranjang,2407,0,0
+1795699208165,2669,Login,200,OK,Thread Group 1-18,text,true,,21824,243,67,67,http://localhost:3000/login,2668,0,1
+1795699208216,2744,Login,200,OK,Thread Group 1-19,text,true,,21824,243,69,69,http://localhost:3000/login,2743,0,1
+1795699208268,2861,Login,200,OK,Thread Group 1-20,text,true,,21824,243,73,73,http://localhost:3000/login,2861,0,2
+1795699208459,2800,Screen Keranjang Belanja,200,OK,Thread Group 1-5,text,true,,31595,181,75,75,http://localhost:3000/keranjang,2800,0,0
+1795699208600,2799,Screen Keranjang Belanja,200,OK,Thread Group 1-6,text,true,,31595,181,77,77,http://localhost:3000/keranjang,2799,0,0
+1795699208319,3231,Login,200,OK,Thread Group 1-21,text,true,,21824,243,79,79,http://localhost:3000/login,3231,0,2
+1795699208365,3304,Login,200,OK,Thread Group 1-22,text,true,,21824,243,82,82,http://localhost:3000/login,3304,0,3
+1795699208415,3366,Login,200,OK,Thread Group 1-23,text,true,,21824,243,84,84,http://localhost:3000/login,3366,0,1
+1795699208465,3466,Login,200,OK,Thread Group 1-24,text,true,,21824,243,87,87,http://localhost:3000/login,3465,0,1
+1795699208517,3570,Login,200,OK,Thread Group 1-25,text,true,,21824,243,90,90,http://localhost:3000/login,3569,0,1
+1795699208567,3654,Login,200,OK,Thread Group 1-26,text,true,,21824,243,93,93,http://localhost:3000/login,3654,0,0
+1795699208616,3711,Login,200,OK,Thread Group 1-27,text,true,,21824,243,94,94,http://localhost:3000/login,3711,0,1
+1795699208667,3767,Login,200,OK,Thread Group 1-28,text,true,,21824,243,94,94,http://localhost:3000/login,3767,0,2
+1795699208717,3830,Login,200,OK,Thread Group 1-29,text,true,,21824,243,94,94,http://localhost:3000/login,3830,0,2
+1795699208765,3898,Login,200,OK,Thread Group 1-30,text,true,,21824,243,94,94,http://localhost:3000/login,3897,0,1
+1795699209241,3441,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-8,text,false,,2775,0,94,94,http://localhost:3000/keranjang,0,0,0
+1795699209817,2865,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-51,text,false,,2775,0,94,94,http://localhost:3000/login,0,0,1
+1795699211568,1115,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-86,text,false,,2775,0,94,94,http://localhost:3000/login,0,0,1
+1795699211616,1067,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-87,text,false,,2775,0,94,94,http://localhost:3000/login,0,0,1
+1795699210198,2487,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-14,text,false,,2775,0,90,90,http://localhost:3000/keranjang,0,0,0
+1795699212328,357,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-27,text,false,,2775,0,90,90,http://localhost:3000/keranjang,0,0,0
+1795699209139,3546,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-7,text,false,,2775,0,90,90,http://localhost:3000/keranjang,0,0,0
+1795699212119,567,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-97,text,false,,2775,0,89,89,http://localhost:3000/login,0,0,1
+1795699210317,2369,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-61,text,false,,2775,0,88,88,http://localhost:3000/login,0,0,1
+1795699211671,1015,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-22,text,false,,2775,0,87,87,http://localhost:3000/keranjang,0,0,0
+1795699211868,819,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-92,text,false,,2775,0,85,85,http://localhost:3000/login,0,0,1
+1795699211168,1519,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-78,text,false,,2775,0,84,84,http://localhost:3000/login,0,0,1
+1795699212267,421,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-100,text,false,,2775,0,83,83,http://localhost:3000/login,0,0,1
+1795699211131,1557,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-20,text,false,,2775,0,81,81,http://localhost:3000/keranjang,0,0,0
+1795699210332,2356,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-15,text,false,,2775,0,81,81,http://localhost:3000/keranjang,0,0,0
+1795699209717,2972,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-49,text,false,,2775,0,80,80,http://localhost:3000/login,0,0,1
+1795699209636,3053,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-11,text,false,,2775,0,78,78,http://localhost:3000/keranjang,0,0,0
+1795699211933,756,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-24,text,false,,2775,0,78,78,http://localhost:3000/keranjang,0,0,0
+1795699208815,3875,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-31,text,false,,2775,0,77,77,http://localhost:3000/login,0,0,3
+1795699209566,3124,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-46,text,false,,2775,0,76,76,http://localhost:3000/login,0,0,2
+1795699212663,28,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-30,text,false,,2775,0,75,75,http://localhost:3000/keranjang,0,0,0
+1795699210449,2242,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-16,text,false,,2775,0,75,75,http://localhost:3000/keranjang,0,0,0
+1795699211118,1575,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-77,text,false,,2775,0,73,73,http://localhost:3000/login,0,0,2
+1795699209066,3627,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-36,text,false,,2775,0,73,73,http://localhost:3000/login,0,0,1
+1795699210817,1876,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-71,text,false,,2775,0,73,73,http://localhost:3000/login,0,0,1
+1795699209115,3578,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-37,text,false,,2775,0,73,73,http://localhost:3000/login,0,0,2
+1795699211918,775,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-93,text,false,,2775,0,72,72,http://localhost:3000/login,0,0,1
+1795699209017,3677,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-35,text,false,,2775,0,68,68,http://localhost:3000/login,0,0,2
+1795699211783,912,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-23,text,false,,2775,0,66,66,http://localhost:3000/keranjang,0,0,0
+1795699208866,3829,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-32,text,false,,2775,0,66,66,http://localhost:3000/login,0,0,2
+1795699210017,2679,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-55,text,false,,2775,0,65,65,http://localhost:3000/login,0,0,1
+1795699210667,2029,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-68,text,false,,2775,0,65,65,http://localhost:3000/login,0,0,1
+1795699210218,2479,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-59,text,false,,2775,0,62,62,http://localhost:3000/login,0,0,1
+1795699211517,1180,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-85,text,false,,2775,0,62,62,http://localhost:3000/login,0,0,1
+1795699211765,934,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-90,text,false,,2775,0,60,60,http://localhost:3000/login,0,0,2
+1795699209266,3434,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-40,text,false,,2775,0,59,59,http://localhost:3000/login,0,0,2
+1795699209616,3086,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-47,text,false,,2775,0,58,58,http://localhost:3000/login,0,0,1
+1795699210067,2636,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-56,text,false,,2775,0,58,58,http://localhost:3000/login,0,0,1
+1795699211718,985,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-89,text,false,,2775,0,58,58,http://localhost:3000/login,0,0,2
+1795699210618,2086,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-67,text,false,,2775,0,55,55,http://localhost:3000/login,0,0,2
+1795699210869,1836,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-72,text,false,,2775,0,55,55,http://localhost:3000/login,0,0,1
+1795699209666,3039,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-48,text,false,,2775,0,53,53,http://localhost:3000/login,0,0,2
+1795699210417,2288,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-63,text,false,,2775,0,52,52,http://localhost:3000/login,0,0,1
+1795699211067,1640,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-76,text,false,,2775,0,52,52,http://localhost:3000/login,0,0,2
+1795699210716,1991,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-69,text,false,,2775,0,52,52,http://localhost:3000/login,0,0,2
+1795699210366,2342,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-62,text,false,,2775,0,51,51,http://localhost:3000/login,0,0,1
+1795699211552,1158,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-21,text,false,,2775,0,49,49,http://localhost:3000/keranjang,0,0,0
+1795699210917,1793,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-73,text,false,,2775,0,49,49,http://localhost:3000/login,0,0,1
+1795699211217,1493,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-79,text,false,,2775,0,49,49,http://localhost:3000/login,0,0,1
+1795699209417,3294,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-43,text,false,,2775,0,47,47,http://localhost:3000/login,0,0,2
+1795699210766,1946,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-70,text,false,,2775,0,46,46,http://localhost:3000/login,0,0,1
+1795699212217,495,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-99,text,false,,2775,0,46,46,http://localhost:3000/login,0,0,1
+1795699209889,2823,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-13,text,false,,2775,0,44,44,http://localhost:3000/keranjang,0,0,0
+1795699210268,2444,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-60,text,false,,2775,0,44,44,http://localhost:3000/login,0,0,1
+1795699209166,3547,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-38,text,false,,2775,0,44,44,http://localhost:3000/login,0,0,2
+1795699212088,627,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-25,text,false,,2775,0,39,39,http://localhost:3000/keranjang,0,0,0
+1795699211669,1046,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-88,text,false,,2775,0,39,39,http://localhost:3000/login,0,0,1
+1795699209967,2748,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-54,text,false,,2775,0,39,39,http://localhost:3000/login,0,0,3
+1795699210962,1753,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-19,text,false,,2775,0,39,39,http://localhost:3000/keranjang,0,0,0
+1795699209744,2972,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-12,text,false,,2775,0,35,35,http://localhost:3000/keranjang,0,0,0
+1795699210468,2248,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-64,text,false,,2775,0,35,35,http://localhost:3000/login,0,0,1
+1795699209467,3250,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-44,text,false,,2775,0,33,33,http://localhost:3000/login,0,0,1
+1795699210970,1747,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-74,text,false,,2775,0,33,33,http://localhost:3000/login,0,0,2
+1795699209496,3221,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-10,text,false,,2775,0,32,32,http://localhost:3000/keranjang,0,0,0
+1795699211367,1351,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-82,text,false,,2775,0,30,30,http://localhost:3000/login,0,0,1
+1795699212168,550,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-98,text,false,,2775,0,30,30,http://localhost:3000/login,0,0,1
+1795699209368,3350,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-42,text,false,,2775,0,30,30,http://localhost:3000/login,0,0,1
+1795699212221,498,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-26,text,false,,2775,0,27,27,http://localhost:3000/keranjang,0,0,0
+1795699208966,3753,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-34,text,false,,2775,0,27,27,http://localhost:3000/login,0,0,2
+1795699209316,3404,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-41,text,false,,2775,0,26,26,http://localhost:3000/login,0,0,2
+1795699210168,2552,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-58,text,false,,2775,0,24,24,http://localhost:3000/login,0,0,1
+1795699212068,652,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-96,text,false,,2775,0,24,24,http://localhost:3000/login,0,0,1
+1795699209917,2803,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-53,text,false,,2775,0,24,24,http://localhost:3000/login,0,0,2
+1795699211968,753,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-94,text,false,,2775,0,23,23,http://localhost:3000/login,0,0,2
+1795699210518,2203,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-65,text,false,,2775,0,21,21,http://localhost:3000/login,0,0,1
+1795699211418,1303,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-83,text,false,,2775,0,19,19,http://localhost:3000/login,0,0,1
+1795699210836,1886,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-18,text,false,,2775,0,19,19,http://localhost:3000/keranjang,0,0,0
+1795699210117,2605,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-57,text,false,,2775,0,18,18,http://localhost:3000/login,0,0,2
+1795699208917,3805,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-33,text,false,,2775,0,17,17,http://localhost:3000/login,0,0,2
+1795699209216,3507,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-39,text,false,,2775,0,16,16,http://localhost:3000/login,0,0,1
+1795699211469,1254,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-84,text,false,,2775,0,16,16,http://localhost:3000/login,0,0,2
+1795699209867,2856,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-52,text,false,,2775,0,14,14,http://localhost:3000/login,0,0,2
+1795699212435,289,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-28,text,false,,2775,0,12,12,http://localhost:3000/keranjang,0,0,0
+1795699212548,177,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-29,text,false,,2775,0,12,12,http://localhost:3000/keranjang,0,0,0
+1795699212017,707,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-95,text,false,,2775,0,12,12,http://localhost:3000/login,0,0,1
+1795699211314,1410,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-81,text,false,,2775,0,12,12,http://localhost:3000/login,0,0,1
+1795699210567,2158,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-66,text,false,,2775,0,11,11,http://localhost:3000/login,0,0,1
+1795699209364,3362,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-9,text,false,,2775,0,7,7,http://localhost:3000/keranjang,0,0,0
+1795699210575,2151,Screen Keranjang Belanja,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-17,text,false,,2775,0,7,7,http://localhost:3000/keranjang,0,0,0
+1795699211268,1458,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-80,text,false,,2775,0,6,6,http://localhost:3000/login,0,0,1
+1795699211017,1710,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-75,text,false,,2775,0,4,4,http://localhost:3000/login,0,0,1
+1795699209767,2960,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-50,text,false,,2775,0,4,4,http://localhost:3000/login,0,0,2
+1795699211819,909,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-91,text,false,,2775,0,4,4,http://localhost:3000/login,0,0,1
+1795699209518,3210,Login,Non HTTP response code: java.net.SocketException,Non HTTP response message: Socket closed,Thread Group 1-45,text,false,,2775,0,2,2,http://localhost:3000/login,0,0,1
+1795699219271,99,Login,200,OK,Thread Group 1-1,text,true,,21824,243,3,3,http://localhost:3000/login,98,0,3
+1795699219318,191,Login,200,OK,Thread Group 1-2,text,true,,21824,243,5,5,http://localhost:3000/login,190,0,1
+1795699219368,238,Login,200,OK,Thread Group 1-3,text,true,,21824,243,7,7,http://localhost:3000/login,238,0,1
+1795699219371,326,Screen Keranjang Belanja,200,OK,Thread Group 1-1,text,true,,31595,181,9,9,http://localhost:3000/keranjang,326,0,0
+1795699219467,387,Login,200,OK,Thread Group 1-5,text,true,,21824,243,11,11,http://localhost:3000/login,387,0,1
+1795699219417,563,Login,200,OK,Thread Group 1-4,text,true,,21824,243,14,14,http://localhost:3000/login,563,0,2
+1795699219510,575,Screen Keranjang Belanja,200,OK,Thread Group 1-2,text,true,,31595,181,16,16,http://localhost:3000/keranjang,575,0,0
+1795699219607,669,Screen Keranjang Belanja,200,OK,Thread Group 1-3,text,true,,31595,181,19,19,http://localhost:3000/keranjang,668,0,0
+1795699219519,900,Login,200,OK,Thread Group 1-6,text,true,,21824,243,21,21,http://localhost:3000/login,900,0,1
+1795699219568,968,Login,200,OK,Thread Group 1-7,text,true,,21824,243,23,23,http://localhost:3000/login,968,0,1
+1795699219618,1033,Login,200,OK,Thread Group 1-8,text,true,,21824,243,25,25,http://localhost:3000/login,1033,0,1
+1795699219667,1092,Login,200,OK,Thread Group 1-9,text,true,,21824,243,27,27,http://localhost:3000/login,1092,0,1
+1795699219718,1163,Login,200,OK,Thread Group 1-10,text,true,,21824,243,30,30,http://localhost:3000/login,1162,0,1
+1795699219855,1184,Screen Keranjang Belanja,200,OK,Thread Group 1-5,text,true,,31595,181,33,33,http://localhost:3000/keranjang,1183,0,0
+1795699219768,1358,Login,200,OK,Thread Group 1-11,text,true,,21824,243,34,34,http://localhost:3000/login,1358,0,2
+1795699219817,1442,Login,200,OK,Thread Group 1-12,text,true,,21824,243,36,36,http://localhost:3000/login,1441,0,1
+1795699219981,1464,Screen Keranjang Belanja,200,OK,Thread Group 1-4,text,true,,31595,181,40,40,http://localhost:3000/keranjang,1464,0,0
+1795699219867,1712,Login,200,OK,Thread Group 1-13,text,true,,21824,243,42,42,http://localhost:3000/login,1712,0,1
+1795699219917,1800,Login,200,OK,Thread Group 1-14,text,true,,21824,243,45,45,http://localhost:3000/login,1800,0,2
+1795699219969,1857,Login,200,OK,Thread Group 1-15,text,true,,21824,243,47,47,http://localhost:3000/login,1857,0,1
+1795699220018,1928,Login,200,OK,Thread Group 1-16,text,true,,21824,243,49,49,http://localhost:3000/login,1927,0,1
+1795699220068,2012,Login,200,OK,Thread Group 1-17,text,true,,21824,243,52,52,http://localhost:3000/login,2012,0,1
+1795699220119,2089,Login,200,OK,Thread Group 1-18,text,true,,21824,243,54,54,http://localhost:3000/login,2088,0,2
+1795699220168,2161,Login,200,OK,Thread Group 1-19,text,true,,21824,243,57,57,http://localhost:3000/login,2161,0,2
+1795699220217,2265,Login,200,OK,Thread Group 1-20,text,true,,21824,243,60,60,http://localhost:3000/login,2264,0,1
+1795699220268,2332,Login,200,OK,Thread Group 1-21,text,true,,21824,243,62,62,http://localhost:3000/login,2332,0,2
+1795699220420,2323,Screen Keranjang Belanja,200,OK,Thread Group 1-6,text,true,,31595,181,65,65,http://localhost:3000/keranjang,2323,0,0
+1795699220317,2564,Login,200,OK,Thread Group 1-22,text,true,,21824,243,67,67,http://localhost:3000/login,2564,0,1
+1795699220366,2635,Login,200,OK,Thread Group 1-23,text,true,,21824,243,69,69,http://localhost:3000/login,2635,0,1
+1795699220417,2711,Login,200,OK,Thread Group 1-24,text,true,,21824,243,72,72,http://localhost:3000/login,2711,0,1
+1795699220537,2793,Screen Keranjang Belanja,200,OK,Thread Group 1-7,text,true,,31595,181,76,76,http://localhost:3000/keranjang,2792,0,0
+1795699220468,2979,Login,200,OK,Thread Group 1-25,text,true,,21824,243,77,77,http://localhost:3000/login,2979,0,1
+1795699220518,3044,Login,200,OK,Thread Group 1-26,text,true,,21824,243,79,79,http://localhost:3000/login,3044,0,1
+1795699220618,3065,Login,200,OK,Thread Group 1-28,text,true,,21824,243,82,82,http://localhost:3000/login,3065,0,2
+1795699220567,3245,Login,200,OK,Thread Group 1-27,text,true,,21824,243,84,84,http://localhost:3000/login,3245,0,1
+1795699220653,3310,Screen Keranjang Belanja,200,OK,Thread Group 1-8,text,true,,31595,181,87,87,http://localhost:3000/keranjang,3309,0,0
+1795699220760,3361,Screen Keranjang Belanja,200,OK,Thread Group 1-9,text,true,,31595,181,90,90,http://localhost:3000/keranjang,3360,0,0
+1795699220668,3586,Login,200,OK,Thread Group 1-29,text,true,,21824,243,91,91,http://localhost:3000/login,3586,0,1
+1795699220717,3667,Login,200,OK,Thread Group 1-30,text,true,,21824,243,91,91,http://localhost:3000/login,3667,0,1
+1795699220881,3620,Screen Keranjang Belanja,200,OK,Thread Group 1-10,text,true,,31595,181,91,91,http://localhost:3000/keranjang,3620,0,0
+1795699220767,3841,Login,200,OK,Thread Group 1-31,text,true,,21824,243,90,90,http://localhost:3000/login,3841,0,1
+1795699220816,3909,Login,200,OK,Thread Group 1-32,text,true,,21824,243,90,90,http://localhost:3000/login,3908,0,2
+1795699220866,3976,Login,200,OK,Thread Group 1-33,text,true,,21824,243,90,90,http://localhost:3000/login,3976,0,1
+1795699220917,4041,Login,200,OK,Thread Group 1-34,text,true,,21824,243,90,90,http://localhost:3000/login,4041,0,2
+1795699220968,4099,Login,200,OK,Thread Group 1-35,text,true,,21824,243,90,90,http://localhost:3000/login,4099,0,1
+1795699221018,4158,Login,200,OK,Thread Group 1-36,text,true,,21824,243,90,90,http://localhost:3000/login,4158,0,1
+1795699221068,4265,Login,200,OK,Thread Group 1-37,text,true,,21824,243,90,90,http://localhost:3000/login,4264,0,1
+1795699221119,4315,Login,200,OK,Thread Group 1-38,text,true,,21824,243,90,90,http://localhost:3000/login,4315,0,1
+1795699221127,4430,Screen Keranjang Belanja,200,OK,Thread Group 1-11,text,true,,31595,181,90,90,http://localhost:3000/keranjang,4429,0,0
+1795699221261,4422,Screen Keranjang Belanja,200,OK,Thread Group 1-12,text,true,,31595,181,89,89,http://localhost:3000/keranjang,4421,0,0
+1795699221168,4626,Login,200,OK,Thread Group 1-39,text,true,,21824,243,88,88,http://localhost:3000/login,4625,0,2
+1795699221218,4678,Login,200,OK,Thread Group 1-40,text,true,,21824,243,88,88,http://localhost:3000/login,4678,0,1
+1795699221267,4729,Login,200,OK,Thread Group 1-41,text,true,,21824,243,88,88,http://localhost:3000/login,4729,0,2
+1795699221318,4780,Login,200,OK,Thread Group 1-42,text,true,,21824,243,88,88,http://localhost:3000/login,4780,0,1
+1795699221368,4805,Login,200,OK,Thread Group 1-43,text,true,,21824,243,88,88,http://localhost:3000/login,4804,0,1
+1795699221419,4942,Login,200,OK,Thread Group 1-44,text,true,,21824,243,88,88,http://localhost:3000/login,4941,0,2
+1795699221580,4887,Screen Keranjang Belanja,200,OK,Thread Group 1-13,text,true,,31595,181,88,88,http://localhost:3000/keranjang,4887,0,0
+1795699221467,5100,Login,200,OK,Thread Group 1-45,text,true,,21824,243,87,87,http://localhost:3000/login,5099,0,2
+1795699221517,5151,Login,200,OK,Thread Group 1-46,text,true,,21824,243,87,87,http://localhost:3000/login,5150,0,2
+1795699221568,5179,Login,200,OK,Thread Group 1-47,text,true,,21824,243,87,87,http://localhost:3000/login,5179,0,1
+1795699221718,5153,Screen Keranjang Belanja,200,OK,Thread Group 1-14,text,true,,31595,181,87,87,http://localhost:3000/keranjang,5153,0,0
+1795699221617,5361,Login,200,OK,Thread Group 1-48,text,true,,21824,243,86,86,http://localhost:3000/login,5360,0,2
+1795699221668,5439,Login,200,OK,Thread Group 1-49,text,true,,21824,243,86,86,http://localhost:3000/login,5439,0,1
+1795699221718,5466,Login,200,OK,Thread Group 1-50,text,true,,21824,243,86,86,http://localhost:3000/login,5465,0,1
+1795699221767,5515,Login,200,OK,Thread Group 1-51,text,true,,21824,243,86,86,http://localhost:3000/login,5515,0,1
+1795699221818,5606,Login,200,OK,Thread Group 1-52,text,true,,21824,243,86,86,http://localhost:3000/login,5605,0,1
+1795699221827,5688,Screen Keranjang Belanja,200,OK,Thread Group 1-15,text,true,,31595,181,86,86,http://localhost:3000/keranjang,5687,0,0
+1795699221947,5681,Screen Keranjang Belanja,200,OK,Thread Group 1-16,text,true,,31595,181,85,85,http://localhost:3000/keranjang,5681,0,0
+1795699221869,5868,Login,200,OK,Thread Group 1-53,text,true,,21824,243,84,84,http://localhost:3000/login,5868,0,1
+1795699221916,5928,Login,200,OK,Thread Group 1-54,text,true,,21824,243,84,84,http://localhost:3000/login,5928,0,1
+1795699221968,5980,Login,200,OK,Thread Group 1-55,text,true,,21824,243,84,84,http://localhost:3000/login,5979,0,1
+1795699222018,6029,Login,200,OK,Thread Group 1-56,text,true,,21824,243,84,84,http://localhost:3000/login,6029,0,1
+1795699222068,6068,Login,200,OK,Thread Group 1-57,text,true,,21824,243,84,84,http://localhost:3000/login,6068,0,1
+1795699222081,6181,Screen Keranjang Belanja,200,OK,Thread Group 1-17,text,true,,31595,181,84,84,http://localhost:3000/keranjang,6180,0,0
+1795699222208,6147,Screen Keranjang Belanja,200,OK,Thread Group 1-18,text,true,,31595,181,83,83,http://localhost:3000/keranjang,6147,0,0
+1795699222117,6333,Login,200,OK,Thread Group 1-58,text,true,,21824,243,82,82,http://localhost:3000/login,6333,0,1
+1795699222168,6379,Login,200,OK,Thread Group 1-59,text,true,,21824,243,82,82,http://localhost:3000/login,6379,0,1
+1795699222330,6333,Screen Keranjang Belanja,200,OK,Thread Group 1-19,text,true,,31595,181,82,82,http://localhost:3000/keranjang,6333,0,0
+1795699222218,6557,Login,200,OK,Thread Group 1-60,text,true,,21824,243,81,81,http://localhost:3000/login,6556,0,2
+1795699222268,6601,Login,200,OK,Thread Group 1-61,text,true,,21824,243,81,81,http://localhost:3000/login,6601,0,1
+1795699222318,6673,Login,200,OK,Thread Group 1-62,text,true,,21824,243,81,81,http://localhost:3000/login,6673,0,1
+1795699222368,6739,Login,200,OK,Thread Group 1-63,text,true,,21824,243,81,81,http://localhost:3000/login,6738,0,2
+1795699222419,6797,Login,200,OK,Thread Group 1-64,text,true,,21824,243,81,81,http://localhost:3000/login,6797,0,3
+1795699222469,6873,Login,200,OK,Thread Group 1-65,text,true,,21824,243,81,81,http://localhost:3000/login,6873,0,1
+1795699222483,6967,Screen Keranjang Belanja,200,OK,Thread Group 1-20,text,true,,31595,181,81,81,http://localhost:3000/keranjang,6966,0,0
+1795699222601,7051,Screen Keranjang Belanja,200,OK,Thread Group 1-21,text,true,,31595,181,80,80,http://localhost:3000/keranjang,7051,0,0
+1795699222518,7228,Login,200,OK,Thread Group 1-66,text,true,,21824,243,79,79,http://localhost:3000/login,7228,0,1
+1795699222567,7284,Login,200,OK,Thread Group 1-67,text,true,,21824,243,79,79,http://localhost:3000/login,7284,0,1
+1795699222617,7340,Login,200,OK,Thread Group 1-68,text,true,,21824,243,79,79,http://localhost:3000/login,7340,0,1
+1795699222667,7399,Login,200,OK,Thread Group 1-69,text,true,,21824,243,79,79,http://localhost:3000/login,7399,0,2
+1795699222718,7452,Login,200,OK,Thread Group 1-70,text,true,,21824,243,79,79,http://localhost:3000/login,7452,0,2
+1795699222882,7417,Screen Keranjang Belanja,200,OK,Thread Group 1-22,text,true,,31595,181,79,79,http://localhost:3000/keranjang,7417,0,0
+1795699222766,7636,Login,200,OK,Thread Group 1-71,text,true,,21824,243,78,78,http://localhost:3000/login,7636,0,1
+1795699222816,7680,Login,200,OK,Thread Group 1-72,text,true,,21824,243,78,78,http://localhost:3000/login,7680,0,2
+1795699222866,7732,Login,200,OK,Thread Group 1-73,text,true,,21824,243,78,78,http://localhost:3000/login,7731,0,2
+1795699223002,7695,Screen Keranjang Belanja,200,OK,Thread Group 1-23,text,true,,31595,181,78,78,http://localhost:3000/keranjang,7695,0,0
+1795699222917,7893,Login,200,OK,Thread Group 1-74,text,true,,21824,243,77,77,http://localhost:3000/login,7893,0,1
+1795699222967,7932,Login,200,OK,Thread Group 1-75,text,true,,21824,243,77,77,http://localhost:3000/login,7932,0,2
+1795699223017,7989,Login,200,OK,Thread Group 1-76,text,true,,21824,243,77,77,http://localhost:3000/login,7988,0,2
+1795699223066,8012,Login,200,OK,Thread Group 1-77,text,true,,21824,243,77,77,http://localhost:3000/login,8012,0,2
+1795699223117,8073,Login,200,OK,Thread Group 1-78,text,true,,21824,243,77,77,http://localhost:3000/login,8072,0,1
+1795699223129,8151,Screen Keranjang Belanja,200,OK,Thread Group 1-24,text,true,,31595,181,77,77,http://localhost:3000/keranjang,8150,0,0
+1795699223168,8213,Login,200,OK,Thread Group 1-79,text,true,,21824,243,76,76,http://localhost:3000/login,8212,0,1
+1795699223217,8260,Login,200,OK,Thread Group 1-80,text,true,,21824,243,76,76,http://localhost:3000/login,8260,0,2
+1795699223268,8319,Login,200,OK,Thread Group 1-81,text,true,,21824,243,76,76,http://localhost:3000/login,8319,0,2
+1795699223317,8364,Login,200,OK,Thread Group 1-82,text,true,,21824,243,76,76,http://localhost:3000/login,8363,0,2
+1795699223448,8339,Screen Keranjang Belanja,200,OK,Thread Group 1-25,text,true,,31595,181,76,76,http://localhost:3000/keranjang,8339,0,0
+1795699223367,8539,Login,200,OK,Thread Group 1-83,text,true,,21824,243,75,75,http://localhost:3000/login,8539,0,1
+1795699223417,8566,Login,200,OK,Thread Group 1-84,text,true,,21824,243,75,75,http://localhost:3000/login,8565,0,2
+1795699223468,8620,Login,200,OK,Thread Group 1-85,text,true,,21824,243,75,75,http://localhost:3000/login,8620,0,1
+1795699223519,8684,Login,200,OK,Thread Group 1-86,text,true,,21824,243,75,75,http://localhost:3000/login,8684,0,2
+1795699223564,8763,Screen Keranjang Belanja,200,OK,Thread Group 1-26,text,true,,31595,181,75,75,http://localhost:3000/keranjang,8762,0,0
+1795699223685,8762,Screen Keranjang Belanja,200,OK,Thread Group 1-28,text,true,,31595,181,74,74,http://localhost:3000/keranjang,8762,0,0
+1795699223567,9005,Login,200,OK,Thread Group 1-87,text,true,,21824,243,73,73,http://localhost:3000/login,9005,0,2
+1795699223619,9023,Login,200,OK,Thread Group 1-88,text,true,,21824,243,73,73,http://localhost:3000/login,9023,0,1
+1795699223668,9147,Login,200,OK,Thread Group 1-89,text,true,,21824,243,73,73,http://localhost:3000/login,9147,0,1
+1795699223814,9109,Screen Keranjang Belanja,200,OK,Thread Group 1-27,text,true,,31595,181,73,73,http://localhost:3000/keranjang,9108,0,0
+1795699223718,9300,Login,200,OK,Thread Group 1-90,text,true,,21824,243,72,72,http://localhost:3000/login,9300,0,1
+1795699223769,9350,Login,200,OK,Thread Group 1-91,text,true,,21824,243,72,72,http://localhost:3000/login,9350,0,1
+1795699223818,9404,Login,200,OK,Thread Group 1-92,text,true,,21824,243,72,72,http://localhost:3000/login,9403,0,1
+1795699223869,9473,Login,200,OK,Thread Group 1-93,text,true,,21824,243,72,72,http://localhost:3000/login,9473,0,1
+1795699223918,9516,Login,200,OK,Thread Group 1-94,text,true,,21824,243,72,72,http://localhost:3000/login,9516,0,1
+1795699223968,9581,Login,200,OK,Thread Group 1-95,text,true,,21824,243,72,72,http://localhost:3000/login,9580,0,1
+1795699224019,9612,Login,200,OK,Thread Group 1-96,text,true,,21824,243,72,72,http://localhost:3000/login,9612,0,1
+1795699224069,9661,Login,200,OK,Thread Group 1-97,text,true,,21824,243,72,72,http://localhost:3000/login,9661,0,1
+1795699224119,9715,Login,200,OK,Thread Group 1-98,text,true,,21824,243,72,72,http://localhost:3000/login,9715,0,1
+1795699224256,9705,Screen Keranjang Belanja,200,OK,Thread Group 1-29,text,true,,31595,181,72,72,http://localhost:3000/keranjang,9705,0,0
+1795699224168,9898,Login,200,OK,Thread Group 1-99,text,true,,21824,243,71,71,http://localhost:3000/login,9898,0,2
+1795699224218,9958,Login,200,OK,Thread Group 1-100,text,true,,21824,243,71,71,http://localhost:3000/login,9957,0,1
+1795699224386,9932,Screen Keranjang Belanja,200,OK,Thread Group 1-30,text,true,,31595,181,71,71,http://localhost:3000/keranjang,9932,0,0
+1795699224610,9829,Screen Keranjang Belanja,200,OK,Thread Group 1-31,text,true,,31595,181,70,70,http://localhost:3000/keranjang,9829,0,0
+1795699224726,9833,Screen Keranjang Belanja,200,OK,Thread Group 1-32,text,true,,31595,181,69,69,http://localhost:3000/keranjang,9833,0,0
+1795699224844,9841,Screen Keranjang Belanja,200,OK,Thread Group 1-33,text,true,,31595,181,68,68,http://localhost:3000/keranjang,9841,0,0
+1795699224960,9837,Screen Keranjang Belanja,200,OK,Thread Group 1-34,text,true,,31595,181,67,67,http://localhost:3000/keranjang,9836,0,0
+1795699225069,9848,Screen Keranjang Belanja,200,OK,Thread Group 1-35,text,true,,31595,181,66,66,http://localhost:3000/keranjang,9848,0,0
+1795699225178,9826,Screen Keranjang Belanja,200,OK,Thread Group 1-36,text,true,,31595,181,65,65,http://localhost:3000/keranjang,9826,0,0
+1795699225335,9786,Screen Keranjang Belanja,200,OK,Thread Group 1-37,text,true,,31595,181,64,64,http://localhost:3000/keranjang,9786,0,0
+1795699225436,9816,Screen Keranjang Belanja,200,OK,Thread Group 1-38,text,true,,31595,181,63,63,http://localhost:3000/keranjang,9815,0,0
+1795699225796,9590,Screen Keranjang Belanja,200,OK,Thread Group 1-39,text,true,,31595,181,62,62,http://localhost:3000/keranjang,9590,0,0
+1795699225898,9575,Screen Keranjang Belanja,200,OK,Thread Group 1-40,text,true,,31595,181,61,61,http://localhost:3000/keranjang,9575,0,0
+1795699225998,9597,Screen Keranjang Belanja,200,OK,Thread Group 1-41,text,true,,31595,181,60,60,http://localhost:3000/keranjang,9597,0,0
+1795699226100,9603,Screen Keranjang Belanja,200,OK,Thread Group 1-42,text,true,,31595,181,59,59,http://localhost:3000/keranjang,9603,0,0
+1795699226174,9634,Screen Keranjang Belanja,200,OK,Thread Group 1-43,text,true,,31595,181,58,58,http://localhost:3000/keranjang,9634,0,0
+1795699226363,9565,Screen Keranjang Belanja,200,OK,Thread Group 1-44,text,true,,31595,181,57,57,http://localhost:3000/keranjang,9565,0,0
+1795699226569,9480,Screen Keranjang Belanja,200,OK,Thread Group 1-45,text,true,,31595,181,56,56,http://localhost:3000/keranjang,9479,0,0
+1795699226669,9567,Screen Keranjang Belanja,200,OK,Thread Group 1-46,text,true,,31595,181,55,55,http://localhost:3000/keranjang,9566,0,0
+1795699226749,9582,Screen Keranjang Belanja,200,OK,Thread Group 1-47,text,true,,31595,181,54,54,http://localhost:3000/keranjang,9582,0,0
+1795699226979,9495,Screen Keranjang Belanja,200,OK,Thread Group 1-48,text,true,,31595,181,53,53,http://localhost:3000/keranjang,9494,0,0
+1795699227185,9390,Screen Keranjang Belanja,200,OK,Thread Group 1-50,text,true,,31595,181,52,52,http://localhost:3000/keranjang,9390,0,0
+1795699227109,9588,Screen Keranjang Belanja,200,OK,Thread Group 1-49,text,true,,31595,181,51,51,http://localhost:3000/keranjang,9587,0,0
+1795699227283,9517,Screen Keranjang Belanja,200,OK,Thread Group 1-51,text,true,,31595,181,50,50,http://localhost:3000/keranjang,9516,0,0
+1795699227425,9484,Screen Keranjang Belanja,200,OK,Thread Group 1-52,text,true,,31595,181,49,49,http://localhost:3000/keranjang,9484,0,0
+1795699227739,9289,Screen Keranjang Belanja,200,OK,Thread Group 1-53,text,true,,31595,181,48,48,http://localhost:3000/keranjang,9288,0,0
+1795699227846,9296,Screen Keranjang Belanja,200,OK,Thread Group 1-54,text,true,,31595,181,47,47,http://localhost:3000/keranjang,9296,0,0
+1795699227950,9305,Screen Keranjang Belanja,200,OK,Thread Group 1-55,text,true,,31595,181,46,46,http://localhost:3000/keranjang,9305,0,0
+1795699228049,9331,Screen Keranjang Belanja,200,OK,Thread Group 1-56,text,true,,31595,181,45,45,http://localhost:3000/keranjang,9330,0,0
+1795699228138,9348,Screen Keranjang Belanja,200,OK,Thread Group 1-57,text,true,,31595,181,44,44,http://localhost:3000/keranjang,9347,0,0
+1795699228452,9171,Screen Keranjang Belanja,200,OK,Thread Group 1-58,text,true,,31595,181,43,43,http://localhost:3000/keranjang,9170,0,0
+1795699228549,9201,Screen Keranjang Belanja,200,OK,Thread Group 1-59,text,true,,31595,181,42,42,http://localhost:3000/keranjang,9200,0,0
+1795699228776,9103,Screen Keranjang Belanja,200,OK,Thread Group 1-60,text,true,,31595,181,41,41,http://localhost:3000/keranjang,9103,0,0
+1795699228870,9108,Screen Keranjang Belanja,200,OK,Thread Group 1-61,text,true,,31595,181,40,40,http://localhost:3000/keranjang,9107,0,0
+1795699228992,9108,Screen Keranjang Belanja,200,OK,Thread Group 1-62,text,true,,31595,181,39,39,http://localhost:3000/keranjang,9108,0,0
+1795699229108,9099,Screen Keranjang Belanja,200,OK,Thread Group 1-63,text,true,,31595,181,38,38,http://localhost:3000/keranjang,9099,0,0
+1795699229217,9109,Screen Keranjang Belanja,200,OK,Thread Group 1-64,text,true,,31595,181,37,37,http://localhost:3000/keranjang,9108,0,0
+1795699229343,9101,Screen Keranjang Belanja,200,OK,Thread Group 1-65,text,true,,31595,181,36,36,http://localhost:3000/keranjang,9101,0,0
+1795699229747,8815,Screen Keranjang Belanja,200,OK,Thread Group 1-66,text,true,,31595,181,35,35,http://localhost:3000/keranjang,8814,0,0
+1795699229852,8795,Screen Keranjang Belanja,200,OK,Thread Group 1-67,text,true,,31595,181,34,34,http://localhost:3000/keranjang,8794,0,0
+1795699229958,8809,Screen Keranjang Belanja,200,OK,Thread Group 1-68,text,true,,31595,181,33,33,http://localhost:3000/keranjang,8808,0,0
+1795699230067,8814,Screen Keranjang Belanja,200,OK,Thread Group 1-69,text,true,,31595,181,32,32,http://localhost:3000/keranjang,8814,0,0
+1795699230171,8827,Screen Keranjang Belanja,200,OK,Thread Group 1-70,text,true,,31595,181,31,31,http://localhost:3000/keranjang,8827,0,0
+1795699230402,8693,Screen Keranjang Belanja,200,OK,Thread Group 1-71,text,true,,31595,181,30,30,http://localhost:3000/keranjang,8692,0,0
+1795699230497,8721,Screen Keranjang Belanja,200,OK,Thread Group 1-72,text,true,,31595,181,29,29,http://localhost:3000/keranjang,8721,0,0
+1795699230598,8753,Screen Keranjang Belanja,200,OK,Thread Group 1-73,text,true,,31595,181,28,28,http://localhost:3000/keranjang,8753,0,0
+1795699230810,8674,Screen Keranjang Belanja,200,OK,Thread Group 1-74,text,true,,31595,181,27,27,http://localhost:3000/keranjang,8673,0,0
+1795699230900,8675,Screen Keranjang Belanja,200,OK,Thread Group 1-75,text,true,,31595,181,26,26,http://localhost:3000/keranjang,8675,0,0
+1795699231007,8697,Screen Keranjang Belanja,200,OK,Thread Group 1-76,text,true,,31595,181,25,25,http://localhost:3000/keranjang,8697,0,0
+1795699231079,8755,Screen Keranjang Belanja,200,OK,Thread Group 1-77,text,true,,31595,181,24,24,http://localhost:3000/keranjang,8755,0,0
+1795699231190,8751,Screen Keranjang Belanja,200,OK,Thread Group 1-78,text,true,,31595,181,23,23,http://localhost:3000/keranjang,8751,0,0
+1795699231381,8666,Screen Keranjang Belanja,200,OK,Thread Group 1-79,text,true,,31595,181,22,22,http://localhost:3000/keranjang,8666,0,0
+1795699231477,8687,Screen Keranjang Belanja,200,OK,Thread Group 1-80,text,true,,31595,181,21,21,http://localhost:3000/keranjang,8686,0,0
+1795699231588,8768,Screen Keranjang Belanja,200,OK,Thread Group 1-81,text,true,,31595,181,20,20,http://localhost:3000/keranjang,8767,0,0
+1795699231681,8769,Screen Keranjang Belanja,200,OK,Thread Group 1-82,text,true,,31595,181,19,19,http://localhost:3000/keranjang,8768,0,0
+1795699231907,8659,Screen Keranjang Belanja,200,OK,Thread Group 1-83,text,true,,31595,181,18,18,http://localhost:3000/keranjang,8659,0,0
+1795699231983,8691,Screen Keranjang Belanja,200,OK,Thread Group 1-84,text,true,,31595,181,17,17,http://localhost:3000/keranjang,8691,0,0
+1795699232089,8706,Screen Keranjang Belanja,200,OK,Thread Group 1-85,text,true,,31595,181,16,16,http://localhost:3000/keranjang,8706,0,0
+1795699232203,8692,Screen Keranjang Belanja,200,OK,Thread Group 1-86,text,true,,31595,181,15,15,http://localhost:3000/keranjang,8691,0,0
+1795699232572,8451,Screen Keranjang Belanja,200,OK,Thread Group 1-87,text,true,,31595,181,14,14,http://localhost:3000/keranjang,8450,0,0
+1795699232642,8515,Screen Keranjang Belanja,200,OK,Thread Group 1-88,text,true,,31595,181,13,13,http://localhost:3000/keranjang,8515,0,0
+1795699232815,8433,Screen Keranjang Belanja,200,OK,Thread Group 1-89,text,true,,31595,181,12,12,http://localhost:3000/keranjang,8433,0,0
+1795699233018,8348,Screen Keranjang Belanja,200,OK,Thread Group 1-90,text,true,,31595,181,11,11,http://localhost:3000/keranjang,8347,0,0
+1795699233119,8361,Screen Keranjang Belanja,200,OK,Thread Group 1-91,text,true,,31595,181,10,10,http://localhost:3000/keranjang,8361,0,0
+1795699233221,8363,Screen Keranjang Belanja,200,OK,Thread Group 1-92,text,true,,31595,181,9,9,http://localhost:3000/keranjang,8362,0,0
+1795699233342,8349,Screen Keranjang Belanja,200,OK,Thread Group 1-93,text,true,,31595,181,8,8,http://localhost:3000/keranjang,8349,0,0
+1795699233434,8369,Screen Keranjang Belanja,200,OK,Thread Group 1-94,text,true,,31595,181,7,7,http://localhost:3000/keranjang,8369,0,0
+1795699233548,8368,Screen Keranjang Belanja,200,OK,Thread Group 1-95,text,true,,31595,181,6,6,http://localhost:3000/keranjang,8368,0,0
+1795699233631,8377,Screen Keranjang Belanja,200,OK,Thread Group 1-96,text,true,,31595,181,5,5,http://localhost:3000/keranjang,8377,0,0
+1795699233729,8411,Screen Keranjang Belanja,200,OK,Thread Group 1-97,text,true,,31595,181,4,4,http://localhost:3000/keranjang,8410,0,0
+1795699233834,8418,Screen Keranjang Belanja,200,OK,Thread Group 1-98,text,true,,31595,181,3,3,http://localhost:3000/keranjang,8418,0,0
+1795699234066,8286,Screen Keranjang Belanja,200,OK,Thread Group 1-99,text,true,,31595,181,2,2,http://localhost:3000/keranjang,8286,0,0
+1795699234175,8294,Screen Keranjang Belanja,200,OK,Thread Group 1-100,text,true,,31595,181,1,1,http://localhost:3000/keranjang,8294,0,0
