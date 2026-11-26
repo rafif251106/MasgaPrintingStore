@@ -48,6 +48,9 @@ class OrderNotificationService
             'created_at' => Carbon::now(),
         ]);
 
+        // Notify every seller immediately, even while the order is waiting for payment.
+        $this->sendIncomingOrderToSellers($order);
+
         if (! $this->emailEnabled('email_new_order_enabled')) {
             return;
         }
@@ -162,18 +165,28 @@ class OrderNotificationService
         $now = Carbon::now();
 
         User::query()->where('role', 'penjual')->each(function (User $seller) use ($order, $now): void {
-            Notification::create([
-                'user_id' => $seller->id,
-                'order_id' => $order->id,
-                'type' => 'new_order',
-                'channel' => 'in_app',
-                'title' => "Pesanan Baru Siap Diproses: {$order->order_number}",
-                'message' => "Pembayaran pesanan dari {$order->user->name} telah terverifikasi. Pesanan siap dikemas.",
-                'status' => 'sent',
-                'is_read' => false,
-                'sent_at' => $now,
-                'created_at' => $now,
-            ]);
+            $paymentConfirmed = in_array($order->status, ['paid', 'dikemas', 'dikirim', 'selesai'], true);
+
+            Notification::query()->updateOrCreate(
+                [
+                    'user_id' => $seller->id,
+                    'order_id' => $order->id,
+                    'type' => 'new_order',
+                    'channel' => 'in_app',
+                ],
+                [
+                    'title' => $paymentConfirmed
+                        ? "Pesanan Siap Diproses: {$order->order_number}"
+                        : "Pesanan Baru: {$order->order_number}",
+                    'message' => $paymentConfirmed
+                        ? "Pembayaran pesanan dari {$order->user->name} telah terverifikasi. Pesanan siap dikemas."
+                        : "Pesanan baru dari {$order->user->name} menunggu pembayaran.",
+                    'status' => 'sent',
+                    'is_read' => false,
+                    'sent_at' => $now,
+                    'created_at' => $now,
+                ]
+            );
         });
     }
 
