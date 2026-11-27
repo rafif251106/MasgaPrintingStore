@@ -430,6 +430,49 @@ Endpoint pelanggan admin berada di bawah middleware Sanctum dan role `penjual`:
 - `GET /api/admin/customers/{id}` menampilkan data kontak dan ringkasan transaksi pelanggan beserta daftar pesanan paginasi (`per_page` default 10). Tiap pesanan memuat item, pengiriman, pembayaran, dan log perubahan status.
 - Pelanggan tidak dapat mengubah data dari endpoint ini; akun non-pembeli dan ID yang tidak ditemukan menghasilkan 404.
 
+### Integrasi dengan `fe-masga`
+
+Frontend admin menggunakan endpoint berikut pada halaman `/officemsga/pelanggan`:
+
+| Kebutuhan | Endpoint | Parameter |
+|---|---|---|
+| Daftar pelanggan | `GET /api/admin/customers` | `search` (opsional), `page` (opsional), `per_page` (opsional, maksimum 100) |
+| Detail pelanggan dan riwayat | `GET /api/admin/customers/{id}` | `page` (opsional), `per_page` (opsional, maksimum 100) |
+
+Kedua endpoint memerlukan header `Authorization: Bearer <token-admin>` yang diperoleh melalui `POST /api/admin/login`. Request daftar dan detail menggunakan envelope JSON yang sama:
+
+```json
+{
+  "status": "success",
+  "message": "Daftar pelanggan berhasil diambil.",
+  "data": {
+    "current_page": 1,
+    "data": [],
+    "last_page": 1,
+    "per_page": 12,
+    "total": 0,
+    "from": null,
+    "to": null
+  }
+}
+```
+
+Pada endpoint detail, `data` berisi objek `customer` dan paginator `orders`. Setiap pesanan menyertakan `items`, `shipment`, `payment`, dan `status_logs`. Pagination dapat diminta dengan query string, misalnya `?page=2&per_page=5`.
+
+Contoh pemanggilan setelah memperoleh token admin:
+
+```bash
+curl -H "Accept: application/json" \
+  -H "Authorization: Bearer <token-admin>" \
+  "http://127.0.0.1:8000/api/admin/customers?search=andi&page=1&per_page=12"
+
+curl -H "Accept: application/json" \
+  -H "Authorization: Bearer <token-admin>" \
+  "http://127.0.0.1:8000/api/admin/customers/1?page=1&per_page=5"
+```
+
+Atur `NEXT_PUBLIC_API_URL` pada environment frontend agar mengarah ke URL API backend, contohnya `http://127.0.0.1:8000/api`. Pastikan backend berjalan dan database sudah dimigrasikan sebelum membuka halaman pelanggan admin.
+
 ---
 
 ## PPL-15: Backend & API Notifikasi Pesanan Masuk & Email Transaksional (Distributed Queue & Mailer)
