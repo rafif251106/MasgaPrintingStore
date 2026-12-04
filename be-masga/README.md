@@ -14,7 +14,7 @@ Dokumentasi REST API dihasilkan secara otomatis oleh **[Scramble](https://scramb
 
 Dokumentasi selalu sinkron dengan kode karena di-generate otomatis dari route, form request (validasi), dan return type controller.
 
-Untuk memperbarui spesifikasi setelah perubahan endpoint:
+Untuk memperbarui spesifikasi setelah perubahan endpoint: 
 ```bash
 php artisan scramble:export
 ```
