@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Design Tokens — Palet Gradasi Biru Masga Print Store */
+  /* Design Tokens — Palet Gradasi Biru Masga Printing Store */
   --primary: #1677FF;
   --primary-hover: #0F6AF0;
   --primary-dark: #0B57CC;
@@ -44,6 +44,11 @@
   --color-border-subtle: var(--border-subtle);
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
 body {
   background-color: var(--blue-bg);
   color: var(--text-main);
@@ -51,6 +56,11 @@ body {
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
+}
+
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear {
+  display: none;
 }
 
 /* Custom scrollbar halus */

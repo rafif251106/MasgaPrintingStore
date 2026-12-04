@@ -10,7 +10,8 @@ interface AddressEnvelope<T> {
 
 function unwrap<T>(response: ApiResponse<AddressEnvelope<T>>): T {
   if (!response.success || !response.data) {
-    throw new Error(response.error || 'Permintaan alamat gagal.');
+    const validationMessage = Object.values(response.errors ?? {}).flat()[0];
+    throw new Error(validationMessage || response.error || 'Permintaan alamat gagal.');
   }
 
   return response.data.data;

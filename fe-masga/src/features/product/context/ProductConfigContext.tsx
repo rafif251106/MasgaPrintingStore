@@ -4,7 +4,6 @@ import React, { createContext, useContext, useState, useMemo, useCallback, React
 import {
   ProductDetailData,
   ProductVariant,
-  MaterialOption,
   DesignType,
   DesignTemplate,
   UploadedFileState,
@@ -12,6 +11,8 @@ import {
   ProductConfigActions,
 } from '../types';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
+import { designUploadService } from '../services/designUploadService';
 import { formatRupiah } from '@/lib/api';
 
 export interface ProductConfigContextType extends ProductConfigState, ProductConfigActions {
@@ -30,15 +31,14 @@ interface ProductConfigProviderProps {
 
 export function ProductConfigProvider({ product, children }: ProductConfigProviderProps) {
   const { addToCart } = useCart();
+  const { isAuthenticated, token } = useAuth();
 
-  // 1. Initial State: Pilih varian aktif pertama secara cerdas
+  // Pilih otomatis hanya jika tepat satu varian yang bisa dibeli.
   const defaultVariant = useMemo(() => {
-    return product.variants.find((v) => v.is_active && v.stock > 0) || product.variants[0] || null;
+    if (product.variants.length !== 1) return null;
+    const onlyVariant = product.variants[0];
+    return onlyVariant.is_active && onlyVariant.stock > 0 ? onlyVariant : null;
   }, [product.variants]);
-
-  const defaultMaterial = useMemo(() => {
-    return product.materials[0] || null;
-  }, [product.materials]);
 
   const defaultDesignType = useMemo(() => {
     // Prioritaskan 'template' jika produk memiliki template tersedia,
@@ -51,7 +51,6 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
   }, [product.design_templates]);
 
   const [selectedVariant, setSelectedVariantState] = useState<ProductVariant | null>(defaultVariant);
-  const [selectedMaterial, setSelectedMaterialState] = useState<MaterialOption | null>(defaultMaterial);
   const [designType, setDesignTypeState] = useState<DesignType>(defaultDesignType);
   const [selectedTemplate, setSelectedTemplateState] = useState<DesignTemplate | null>(defaultTemplate);
   const [uploadedFile, setUploadedFileState] = useState<UploadedFileState | null>(null);
@@ -70,10 +69,8 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
 
   // 2. Kalkulasi Reaktif Real-Time
   const unitPrice = useMemo(() => {
-    const base = selectedVariant ? selectedVariant.price : product.price_min || 0;
-    const extra = selectedMaterial ? selectedMaterial.extraPrice : 0;
-    return base + extra;
-  }, [selectedVariant, selectedMaterial, product.price_min]);
+    return selectedVariant ? selectedVariant.price : 0;
+  }, [selectedVariant, product.price_min]);
 
   const totalPrice = useMemo(() => {
     return unitPrice * Math.max(1, quantity);
@@ -86,7 +83,7 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
   const isInStock = stockRemaining > 0;
 
   // 3. Action Handlers
-  const setSelectedVariant = useCallback((variant: ProductVariant) => {
+  const setSelectedVariant = useCallback((variant: ProductVariant | null) => {
     setSelectedVariantState(variant);
     setValidationErrors((prev) => {
       const next = { ...prev };
@@ -94,10 +91,6 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
       delete next.quantity;
       return next;
     });
-  }, []);
-
-  const setSelectedMaterial = useCallback((material: MaterialOption) => {
-    setSelectedMaterialState(material);
   }, []);
 
   const setDesignType = useCallback((type: DesignType) => {
@@ -215,34 +208,76 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
     const isValid = validateConfig();
     if (!isValid) return false;
 
+    const productForCart = {
+      id: product.id,
+      name: product.name,
+      slug: product.slug,
+      category: product.category,
+      price: unitPrice,
+      priceFormatted: unitPriceFormatted,
+      imageUrl: product.imageUrl,
+      stock: selectedVariant?.stock,
+    };
+
+    // Let the cart action redirect unauthenticated shoppers before uploading any file.
+    if (!isAuthenticated) {
+      await addToCart(productForCart, quantity, {
+        variantId: selectedVariant?.id,
+        designType,
+        designTemplateId: designType === 'template' ? selectedTemplate?.id : null,
+        variant: selectedVariant,
+      });
+      return false;
+    }
+
     setIsAddingToCart(true);
 
     try {
-      // Siapkan item cart dengan konfigurasi lengkap & integrasi API
+      let fileForCart = uploadedFile;
+      if (designType === 'custom' && uploadedFile && !uploadedFile.serverFileId) {
+        if (!token) {
+          setValidationErrors((current) => ({ ...current, design: 'Sesi login tidak ditemukan. Silakan masuk kembali.' }));
+          setIsAddingToCart(false);
+          return false;
+        }
+
+        setUploadedFileState({ ...uploadedFile, uploadStatus: 'uploading', errorMessage: undefined });
+        const uploadResult = await designUploadService.uploadFile(uploadedFile.file, token);
+        if (!uploadResult.success || !uploadResult.data) {
+          const message = uploadResult.error || 'File desain gagal diunggah.';
+          setUploadedFileState({ ...uploadedFile, uploadStatus: 'idle', errorMessage: message });
+          setValidationErrors((current) => ({ ...current, design: message }));
+          setIsAddingToCart(false);
+          return false;
+        }
+
+        fileForCart = {
+          ...uploadedFile,
+          uploadStatus: 'uploaded',
+          uploadProgress: 100,
+          serverFileId: uploadResult.data.id,
+          serverUrl: uploadResult.data.file_url ?? uploadResult.data.file_path,
+          errorMessage: undefined,
+        };
+        setUploadedFileState(fileForCart);
+      }
+
       const success = await addToCart(
-        {
-          id: product.id,
-          name: product.name,
-          slug: product.slug,
-          category: product.category,
-          price: unitPrice,
-          priceFormatted: unitPriceFormatted,
-          imageUrl: product.imageUrl,
-          stock: selectedVariant?.stock,
-        },
+        productForCart,
         quantity,
         {
           variantId: selectedVariant?.id,
           designType,
           designTemplateId: designType === 'template' ? selectedTemplate?.id : null,
-          designFileId: designType === 'custom' ? (uploadedFile?.serverFileId ?? null) : null,
+          designFileId: designType === 'custom' ? (fileForCart?.serverFileId ?? null) : null,
           variant: selectedVariant,
           designTemplate: selectedTemplate,
-          designFile: uploadedFile ? {
-            original_name: uploadedFile.name,
-            file_path: uploadedFile.previewUrl || uploadedFile.serverUrl || '',
-            file_type: uploadedFile.extension,
-            file_size_kb: Math.round(uploadedFile.sizeBytes / 1024),
+          designFile: designType === 'custom' && fileForCart ? {
+            id: fileForCart.serverFileId,
+            original_name: fileForCart.name,
+            file_path: fileForCart.serverUrl || fileForCart.previewUrl || '',
+            file_type: fileForCart.file.type || fileForCart.extension,
+            file_size_kb: Math.round(fileForCart.sizeBytes / 1024),
           } : null,
         }
       );
@@ -252,10 +287,6 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
       if (success) {
         const summaryMsg = `Berhasil menambahkan ${quantity} pcs "${product.name}" (${selectedVariant?.size_label}) ke keranjang!`;
         setSuccessNotification(summaryMsg);
-        // Auto clear toast setelah 4 detik
-        setTimeout(() => {
-          setSuccessNotification(null);
-        }, 4000);
       }
 
       return success;
@@ -267,6 +298,8 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
   }, [
     validateConfig,
     addToCart,
+    isAuthenticated,
+    token,
     product,
     selectedVariant,
     unitPrice,
@@ -286,7 +319,6 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
       value={{
         product,
         selectedVariant,
-        selectedMaterial,
         designType,
         selectedTemplate,
         uploadedFile,
@@ -303,7 +335,6 @@ export function ProductConfigProvider({ product, children }: ProductConfigProvid
         successNotification,
         clearSuccessNotification,
         setSelectedVariant,
-        setSelectedMaterial,
         setDesignType,
         setSelectedTemplate,
         setUploadedFile,

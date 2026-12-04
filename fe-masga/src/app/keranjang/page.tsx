@@ -121,40 +121,83 @@ export default function KeranjangPage() {
     [selectedItems]
   );
 
+  // Total harga sebelum diskon
   const selectedSubtotal = useMemo(
     () =>
       selectedItems.reduce((acc, curr) => {
         const unitPrice =
           curr.unit_price ??
           (curr.variant?.price !== undefined ? Number(curr.variant.price) : 0);
-        return acc + unitPrice * (curr.quantity || 0);
+  
+        const originalSubtotal =
+          curr.pricing?.original_subtotal ??
+          unitPrice * (curr.quantity || 0);
+  
+        return acc + originalSubtotal;
       }, 0),
     [selectedItems]
   );
 
-  const totalWeightGram = useMemo(
-    () =>
-      selectedItems.reduce((acc, curr) => {
-        const weight = curr.variant?.weight_gram ? Number(curr.variant.weight_gram) : 2;
-        return acc + weight * (curr.quantity || 0);
-      }, 0),
-    [selectedItems]
-  );
+// Total potongan diskon
+const selectedDiscountTotal = useMemo(
+  () =>
+    selectedItems.reduce(
+      (acc, curr) => acc + (curr.pricing?.discount_amount ?? 0),
+      0
+    ),
+  [selectedItems]
+);
+
+// Total harga setelah diskon
+const selectedGrandTotal = useMemo(
+  () =>
+    selectedItems.reduce((acc, curr) => {
+      const unitPrice =
+        curr.unit_price ??
+        (curr.variant?.price !== undefined ? Number(curr.variant.price) : 0);
+
+      const finalSubtotal =
+        curr.pricing?.final_subtotal ?? unitPrice * (curr.quantity || 0);
+
+      return acc + finalSubtotal;
+    }, 0),
+  [selectedItems]
+);
+const totalWeightGram = useMemo(
+  () =>
+    selectedItems.reduce((acc, curr) => {
+      const weight = curr.variant?.weight_gram
+        ? Number(curr.variant.weight_gram)
+        : 2;
+
+      return acc + weight * (curr.quantity || 0);
+    }, 0),
+  [selectedItems]
+);
 
   const isCartEmpty = !cartLoading && items.length === 0;
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] pb-24 sm:pb-16 pt-4 sm:pt-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 1. BREADCRUMBS */}
-        <nav className="flex items-center gap-2 text-xs font-semibold text-[#64748B] mb-6">
-          <Link href="/" className="hover:text-[#1677FF] transition-colors flex items-center gap-1">
-            <ArrowLeft className="w-3.5 h-3.5 sm:hidden" />
-            <span>Beranda</span>
+        {/* 1. TOP-LEFT BACK BUTTON & BREADCRUMBS */}
+        <div className="flex flex-wrap items-center gap-2.5 mb-6 text-xs">
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 font-semibold text-[#0F172A] shadow-2xs transition-colors hover:border-[#9ED9FF] hover:bg-[#EAF4FF] hover:text-[#1677FF]"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Kembali ke Beranda</span>
+            <span className="sm:hidden">Kembali</span>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
-          <span className="text-[#0F172A]">Keranjang Belanja</span>
-        </nav>
+          <nav className="flex items-center gap-1.5 font-medium text-[#64748B]">
+            <Link href="/" className="hover:text-[#1677FF] transition-colors">
+              Beranda
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-[#94A3B8]" />
+            <span className="font-semibold text-[#0F172A]">Keranjang Belanja</span>
+          </nav>
+        </div>
 
         {/* 2. PAGE HEADER TITLE */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -236,13 +279,16 @@ export default function KeranjangPage() {
 
             {/* Right Column: Order Summary (Desktop) */}
             <div className="lg:col-span-4 hidden lg:block">
-              <CartSummaryCard
-                selectedCount={selectedCount}
-                selectedQuantity={selectedQuantity}
-                selectedSubtotal={selectedSubtotal}
-                totalWeightGram={totalWeightGram}
-                isLoading={cartLoading}
-              />
+            <CartSummaryCard
+  selectedCount={selectedCount}
+  selectedQuantity={selectedQuantity}
+  selectedSubtotal={selectedSubtotal}
+  selectedDiscountTotal={selectedDiscountTotal}
+  selectedGrandTotal={selectedGrandTotal}
+  totalWeightGram={totalWeightGram}
+  selectedItemIds={selectedItemIds}
+  isLoading={cartLoading}
+/>
             </div>
           </div>
         )}
@@ -256,14 +302,22 @@ export default function KeranjangPage() {
                   Total ({selectedCount} item):
                 </span>
                 <span className="text-base sm:text-lg font-black text-[#1677FF]">
-                  {formatRupiah(selectedSubtotal)}
+                {formatRupiah(selectedGrandTotal)}
                 </span>
               </div>
 
               <Button
                 type="button"
                 size="md"
-                onClick={() => router.push('/checkout')}
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem('masga_checkout_item_ids', JSON.stringify(selectedItemIds));
+                  } catch {
+                    // Ignore storage error
+                  }
+                  const query = selectedItemIds.length > 0 ? `?items=${selectedItemIds.join(',')}` : '';
+                  router.push(`/checkout${query}`);
+                }}
                 disabled={selectedCount === 0 || cartLoading}
                 className="rounded-full shadow-md shadow-[#1677FF]/25 font-bold text-xs px-6 py-3"
               >

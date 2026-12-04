@@ -5,9 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\UpdateProfileRequest;
 use App\Http\Requests\UploadPhotoRequest;
 use App\Http\Requests\VerifyEmailRequest;
+use App\Mail\EmailVerificationCodeMail;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 class ProfileController extends Controller
@@ -188,7 +192,7 @@ class ProfileController extends Controller
 
     /**
      * POST /api/profile/send-verification
-     * Mengirim (simulasi) email verifikasi ke pengguna.
+     * Mengirim kode verifikasi email kepada pengguna.
      */
     public function sendVerificationEmail(Request $request): JsonResponse
     {
@@ -201,19 +205,21 @@ class ProfileController extends Controller
             ], 409);
         }
 
-        // Generate token verifikasi unik (64 karakter hex)
-        $token = bin2hex(random_bytes(32));
-        $user->update(['email_verification_token' => $token]);
+        $rateLimitKey = 'email-verification-send:hourly:'.$user->id;
+        if (RateLimiter::tooManyAttempts($rateLimitKey, 3)) {
+            return response()->json(['status' => 'error', 'message' => 'Maksimal 3 permintaan kode verifikasi dalam satu jam. Silakan coba lagi nanti.'], 429);
+        }
+        RateLimiter::hit($rateLimitKey, 3600);
+        $code = (string) random_int(100000, 999999);
+        $user->update([
+            'email_verification_token' => Hash::make($code),
+            'email_verification_expires_at' => now()->addMinutes(10),
+        ]);
+        Mail::to($user->email)->send(new EmailVerificationCodeMail($user->name, $code));
 
-        // Di implementasi nyata: kirim email menggunakan Mail::to($user)->send(new VerifyEmailMail($token))
-        // Untuk saat ini token dikembalikan di response (hanya untuk development/testing)
         return response()->json([
             'status'  => 'success',
-            'message' => 'Email verifikasi telah dikirimkan ke ' . $user->email,
-            'data'    => [
-                // Hapus baris ini di production — hanya untuk keperluan testing
-                'verification_token' => $token,
-            ],
+            'message' => 'Kode verifikasi 6 digit telah dikirim ke alamat email Anda.',
         ]);
     }
 
@@ -225,6 +231,11 @@ class ProfileController extends Controller
     {
         $user = $request->user();
         $token = $request->validated()['token'];
+        $rateLimitKey = 'email-verification-check:'.$user->id;
+
+        if (RateLimiter::tooManyAttempts($rateLimitKey, 5)) {
+            return response()->json(['status' => 'error', 'message' => 'Terlalu banyak percobaan. Minta kode baru dan coba lagi nanti.'], 429);
+        }
 
         if ($user->isEmailVerified()) {
             return response()->json([
@@ -233,7 +244,11 @@ class ProfileController extends Controller
             ], 409);
         }
 
-        if (! $user->email_verification_token || ! hash_equals($user->email_verification_token, $token)) {
+        if (! $user->email_verification_token
+            || ! $user->email_verification_expires_at
+            || $user->email_verification_expires_at->isPast()
+            || ! Hash::check($token, $user->email_verification_token)) {
+            RateLimiter::hit($rateLimitKey, 600);
             return response()->json([
                 'status'  => 'error',
                 'message' => 'Token verifikasi tidak valid atau sudah kadaluarsa.',
@@ -243,7 +258,9 @@ class ProfileController extends Controller
         $user->update([
             'email_verified_at'         => now(),
             'email_verification_token'  => null,
+            'email_verification_expires_at' => null,
         ]);
+        RateLimiter::clear($rateLimitKey);
 
         return response()->json([
             'status'  => 'success',

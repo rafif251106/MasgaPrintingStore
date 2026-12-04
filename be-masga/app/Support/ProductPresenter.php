@@ -69,6 +69,7 @@ class ProductPresenter
             'price_min' => $prices->isEmpty() ? null : $prices->min(),
             'price_max' => $prices->isEmpty() ? null : $prices->max(),
             'total_stock' => $totalStock,
+            'quantity_sold' => (int) ($product->quantity_sold ?? 0),
             'is_in_stock' => $totalStock > 0,
             'default_variant_id' => $firstVariant?->id,
             'default_template_id' => $firstTemplate?->id,
@@ -94,12 +95,37 @@ class ProductPresenter
             ? $product->designTemplates
             : collect();
 
-        $data['design_types'] = $templates->isEmpty()
-            ? ['custom']
-            : ['template', 'custom'];
+        $discountRules = $product->relationLoaded('discountRules')
+            ? $product->discountRules->where('is_active', true)
+            : collect();
+
+        $designTypes = [];
+        if ($templates->isNotEmpty()) {
+            $designTypes[] = 'template';
+        }
+        if ((bool) ($product->allow_custom_design ?? true)) {
+            $designTypes[] = 'custom';
+        }
+        if ($designTypes === []) {
+            $designTypes[] = 'custom';
+        }
+
+        $data['design_types'] = $designTypes;
 
         $data['design_templates'] = $templates
             ->map(fn (DesignTemplate $template) => self::template($template))
+            ->values()
+            ->all();
+
+        $data['discount_rules'] = $discountRules
+            ->map(fn ($r) => [
+                'id'              => $r->id,
+                'name'            => $r->name,
+                'condition_type'  => $r->condition_type,
+                'condition_value' => (float) $r->condition_value,
+                'discount_type'   => $r->discount_type,
+                'discount_value'  => (float) $r->discount_value,
+            ])
             ->values()
             ->all();
 

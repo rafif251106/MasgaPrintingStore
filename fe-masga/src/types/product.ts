@@ -17,7 +17,6 @@ export interface Product {
   price: number;
   priceFormatted: string;
   imageUrl: string;
-  rating?: number;
   soldCount?: number;
   description?: string;
   stock?: number;

@@ -1,0 +1,201 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795699557990,813,Login,200,OK,Thread Group 1-1,text,true,,21824,243,17,17,http://localhost:3000/login,812,0,7
+1795699558034,993,Login,200,OK,Thread Group 1-2,text,true,,21824,243,21,21,http://localhost:3000/login,992,0,2
+1795699558085,1243,Login,200,OK,Thread Group 1-3,text,true,,21824,243,27,27,http://localhost:3000/login,1242,0,1
+1795699558134,1400,Login,200,OK,Thread Group 1-4,text,true,,21824,243,32,32,http://localhost:3000/login,1399,0,1
+1795699558192,1492,Login,200,OK,Thread Group 1-5,text,true,,21824,243,35,35,http://localhost:3000/login,1490,0,4
+1795699558236,1691,Login,200,OK,Thread Group 1-6,text,true,,21824,243,39,39,http://localhost:3000/login,1690,0,3
+1795699558285,1921,Login,200,OK,Thread Group 1-7,text,true,,21824,243,45,45,http://localhost:3000/login,1921,0,1
+1795699558334,2066,Login,200,OK,Thread Group 1-8,text,true,,21824,243,49,49,http://localhost:3000/login,2065,0,1
+1795699558385,2214,Login,200,OK,Thread Group 1-9,text,true,,21824,243,53,53,http://localhost:3000/login,2213,0,1
+1795699558435,2318,Login,200,OK,Thread Group 1-10,text,true,,21824,243,56,56,http://localhost:3000/login,2318,0,2
+1795699558806,2130,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-1,text,true,,23252,189,60,60,http://localhost:3000/checkout?items=10,2130,0,0
+1795699558486,2633,Login,200,OK,Thread Group 1-11,text,true,,21824,243,62,62,http://localhost:3000/login,2632,0,1
+1795699558535,2749,Login,200,OK,Thread Group 1-12,text,true,,21824,243,66,66,http://localhost:3000/login,2748,0,2
+1795699558584,2866,Login,200,OK,Thread Group 1-13,text,true,,21824,243,69,69,http://localhost:3000/login,2866,0,2
+1795699558634,2977,Login,200,OK,Thread Group 1-14,text,true,,21824,243,72,72,http://localhost:3000/login,2977,0,1
+1795699558685,3093,Login,200,OK,Thread Group 1-15,text,true,,21824,243,75,75,http://localhost:3000/login,3093,0,2
+1795699558734,3237,Login,200,OK,Thread Group 1-16,text,true,,21824,243,79,79,http://localhost:3000/login,3236,0,2
+1795699558785,3339,Login,200,OK,Thread Group 1-17,text,true,,21824,243,82,82,http://localhost:3000/login,3337,0,2
+1795699558836,3438,Login,200,OK,Thread Group 1-18,text,true,,21824,243,85,85,http://localhost:3000/login,3438,0,2
+1795699558886,3541,Login,200,OK,Thread Group 1-19,text,true,,21824,243,88,88,http://localhost:3000/login,3541,0,2
+1795699558987,3583,Login,200,OK,Thread Group 1-21,text,true,,21824,243,91,91,http://localhost:3000/login,3583,0,3
+1795699558936,3784,Login,200,OK,Thread Group 1-20,text,true,,21824,243,94,94,http://localhost:3000/login,3784,0,3
+1795699559028,3881,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-2,text,true,,23252,189,98,98,http://localhost:3000/checkout?items=10,3880,0,0
+1795699559329,3718,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-3,text,true,,23252,189,98,98,http://localhost:3000/checkout?items=10,3718,0,0
+1795699559036,4162,Login,200,OK,Thread Group 1-22,text,true,,21824,243,97,97,http://localhost:3000/login,4161,0,1
+1795699559084,4351,Login,200,OK,Thread Group 1-23,text,true,,21824,243,97,97,http://localhost:3000/login,4351,0,2
+1795699559135,4428,Login,200,OK,Thread Group 1-24,text,true,,21824,243,97,97,http://localhost:3000/login,4428,0,2
+1795699559185,4495,Login,200,OK,Thread Group 1-25,text,true,,21824,243,97,97,http://localhost:3000/login,4495,0,2
+1795699559234,4579,Login,200,OK,Thread Group 1-26,text,true,,21824,243,97,97,http://localhost:3000/login,4578,0,2
+1795699559284,4721,Login,200,OK,Thread Group 1-27,text,true,,21824,243,97,97,http://localhost:3000/login,4720,0,1
+1795699559536,4580,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-4,text,true,,23252,189,97,97,http://localhost:3000/checkout?items=10,4580,0,0
+1795699559685,4594,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-5,text,true,,23252,189,96,96,http://localhost:3000/checkout?items=10,4593,0,0
+1795699559334,5064,Login,200,OK,Thread Group 1-28,text,true,,21824,243,95,95,http://localhost:3000/login,5063,0,2
+1795699559384,5125,Login,200,OK,Thread Group 1-29,text,true,,21824,243,95,95,http://localhost:3000/login,5124,0,1
+1795699559434,5186,Login,200,OK,Thread Group 1-30,text,true,,21824,243,95,95,http://localhost:3000/login,5185,0,2
+1795699559484,5265,Login,200,OK,Thread Group 1-31,text,true,,21824,243,95,95,http://localhost:3000/login,5264,0,1
+1795699559534,5332,Login,200,OK,Thread Group 1-32,text,true,,21824,243,95,95,http://localhost:3000/login,5332,0,2
+1795699559583,5414,Login,200,OK,Thread Group 1-33,text,true,,21824,243,95,95,http://localhost:3000/login,5414,0,2
+1795699559633,5450,Login,200,OK,Thread Group 1-34,text,true,,21824,243,95,95,http://localhost:3000/login,5450,0,2
+1795699559683,5502,Login,200,OK,Thread Group 1-35,text,true,,21824,243,95,95,http://localhost:3000/login,5502,0,3
+1795699559784,5524,Login,200,OK,Thread Group 1-37,text,true,,21824,243,95,95,http://localhost:3000/login,5523,0,2
+1795699559735,5655,Login,200,OK,Thread Group 1-36,text,true,,21824,243,95,95,http://localhost:3000/login,5654,0,2
+1795699559834,5680,Login,200,OK,Thread Group 1-38,text,true,,21824,243,95,95,http://localhost:3000/login,5680,0,2
+1795699559883,5739,Login,200,OK,Thread Group 1-39,text,true,,21824,243,95,95,http://localhost:3000/login,5739,0,1
+1795699559928,5831,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-6,text,true,,23252,189,95,95,http://localhost:3000/checkout?items=10,5831,0,0
+1795699560208,5667,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-7,text,true,,23252,189,94,94,http://localhost:3000/checkout?items=10,5667,0,0
+1795699559934,6048,Login,200,OK,Thread Group 1-40,text,true,,21824,243,93,93,http://localhost:3000/login,6048,0,3
+1795699559984,6140,Login,200,OK,Thread Group 1-41,text,true,,21824,243,93,93,http://localhost:3000/login,6139,0,2
+1795699560036,6277,Login,200,OK,Thread Group 1-42,text,true,,21824,243,93,93,http://localhost:3000/login,6276,0,2
+1795699560085,6382,Login,200,OK,Thread Group 1-43,text,true,,21824,243,93,93,http://localhost:3000/login,6382,0,1
+1795699560135,6459,Login,200,OK,Thread Group 1-44,text,true,,21824,243,93,93,http://localhost:3000/login,6459,0,2
+1795699560184,6508,Login,200,OK,Thread Group 1-45,text,true,,21824,243,93,93,http://localhost:3000/login,6508,0,2
+1795699560401,6438,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-8,text,true,,23252,189,93,93,http://localhost:3000/checkout?items=10,6437,0,0
+1795699560233,6721,Login,200,OK,Thread Group 1-46,text,true,,21824,243,92,92,http://localhost:3000/login,6721,0,2
+1795699560284,6866,Login,200,OK,Thread Group 1-47,text,true,,21824,243,92,92,http://localhost:3000/login,6866,0,2
+1795699560336,6971,Login,200,OK,Thread Group 1-48,text,true,,21824,243,92,92,http://localhost:3000/login,6970,0,1
+1795699560385,7031,Login,200,OK,Thread Group 1-49,text,true,,21824,243,92,92,http://localhost:3000/login,7030,0,1
+1795699560599,6990,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-9,text,true,,23252,189,92,92,http://localhost:3000/checkout?items=10,6990,0,0
+1795699560435,7277,Login,200,OK,Thread Group 1-50,text,true,,21824,243,91,91,http://localhost:3000/login,7277,0,1
+1795699560485,7343,Login,200,OK,Thread Group 1-51,text,true,,21824,243,91,91,http://localhost:3000/login,7343,0,1
+1795699560534,7417,Login,200,OK,Thread Group 1-52,text,true,,21824,243,91,91,http://localhost:3000/login,7417,0,1
+1795699560583,7489,Login,200,OK,Thread Group 1-53,text,true,,21824,243,91,91,http://localhost:3000/login,7489,0,2
+1795699560635,7550,Login,200,OK,Thread Group 1-54,text,true,,21824,243,91,91,http://localhost:3000/login,7549,0,2
+1795699560684,7613,Login,200,OK,Thread Group 1-55,text,true,,21824,243,91,91,http://localhost:3000/login,7613,0,2
+1795699560733,7668,Login,200,OK,Thread Group 1-56,text,true,,21824,243,91,91,http://localhost:3000/login,7667,0,2
+1795699560754,7764,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-10,text,true,,23252,189,91,91,http://localhost:3000/checkout?items=10,7764,0,0
+1795699560784,7854,Login,200,OK,Thread Group 1-57,text,true,,21824,243,90,90,http://localhost:3000/login,7854,0,2
+1795699560834,7915,Login,200,OK,Thread Group 1-58,text,true,,21824,243,90,90,http://localhost:3000/login,7914,0,1
+1795699560885,7957,Login,200,OK,Thread Group 1-59,text,true,,21824,243,90,90,http://localhost:3000/login,7957,0,1
+1795699560933,8070,Login,200,OK,Thread Group 1-60,text,true,,21824,243,90,90,http://localhost:3000/login,8070,0,2
+1795699560984,8148,Login,200,OK,Thread Group 1-61,text,true,,21824,243,90,90,http://localhost:3000/login,8148,0,2
+1795699561035,8216,Login,200,OK,Thread Group 1-62,text,true,,21824,243,90,90,http://localhost:3000/login,8215,0,2
+1795699561085,8296,Login,200,OK,Thread Group 1-63,text,true,,21824,243,90,90,http://localhost:3000/login,8296,0,1
+1795699561120,8378,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-11,text,true,,23252,189,90,90,http://localhost:3000/checkout?items=10,8378,0,0
+1795699561285,8340,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-12,text,true,,23252,189,89,89,http://localhost:3000/checkout?items=10,8338,0,0
+1795699561136,8598,Login,200,OK,Thread Group 1-64,text,true,,21824,243,88,88,http://localhost:3000/login,8597,0,2
+1795699561234,8613,Login,200,OK,Thread Group 1-66,text,true,,21824,243,88,88,http://localhost:3000/login,8612,0,2
+1795699561184,8773,Login,200,OK,Thread Group 1-65,text,true,,21824,243,88,88,http://localhost:3000/login,8772,0,1
+1795699561284,8774,Login,200,OK,Thread Group 1-67,text,true,,21824,243,88,88,http://localhost:3000/login,8774,0,2
+1795699561452,8744,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-13,text,true,,23252,189,88,88,http://localhost:3000/checkout?items=10,8744,0,0
+1795699561333,8988,Login,200,OK,Thread Group 1-68,text,true,,21824,243,87,87,http://localhost:3000/login,8987,0,2
+1795699561385,9033,Login,200,OK,Thread Group 1-69,text,true,,21824,243,87,87,http://localhost:3000/login,9033,0,1
+1795699561435,9126,Login,200,OK,Thread Group 1-70,text,true,,21824,243,87,87,http://localhost:3000/login,9126,0,2
+1795699561485,9267,Login,200,OK,Thread Group 1-71,text,true,,21824,243,87,87,http://localhost:3000/login,9267,0,1
+1795699561533,9375,Login,200,OK,Thread Group 1-72,text,true,,21824,243,87,87,http://localhost:3000/login,9374,0,2
+1795699561584,9506,Login,200,OK,Thread Group 1-73,text,true,,21824,243,87,87,http://localhost:3000/login,9506,0,1
+1795699561612,9580,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-14,text,true,,23252,189,87,87,http://localhost:3000/checkout?items=10,9580,0,0
+1795699561636,9634,Login,200,OK,Thread Group 1-74,text,true,,21824,243,86,86,http://localhost:3000/login,9633,0,2
+1795699561685,9700,Login,200,OK,Thread Group 1-75,text,true,,21824,243,86,86,http://localhost:3000/login,9700,0,2
+1795699561735,9746,Login,200,OK,Thread Group 1-76,text,true,,21824,243,86,86,http://localhost:3000/login,9746,0,3
+1795699561780,9791,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-15,text,true,,23252,189,86,86,http://localhost:3000/checkout?items=10,9790,0,0
+1795699561787,9855,Login,200,OK,Thread Group 1-77,text,true,,21824,243,85,85,http://localhost:3000/login,9855,0,2
+1795699561834,9931,Login,200,OK,Thread Group 1-78,text,true,,21824,243,85,85,http://localhost:3000/login,9931,0,1
+1795699561885,9995,Login,200,OK,Thread Group 1-79,text,true,,21824,243,85,85,http://localhost:3000/login,9995,0,1
+1795699561935,10075,Login,200,OK,Thread Group 1-80,text,true,,21824,243,85,85,http://localhost:3000/login,10074,0,2
+1795699561972,10194,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-16,text,true,,23252,189,85,85,http://localhost:3000/checkout?items=10,10194,0,0
+1795699562125,10181,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-17,text,true,,23252,189,84,84,http://localhost:3000/checkout?items=10,10181,0,0
+1795699561984,10437,Login,200,OK,Thread Group 1-81,text,true,,21824,243,83,83,http://localhost:3000/login,10436,0,1
+1795699562034,10513,Login,200,OK,Thread Group 1-82,text,true,,21824,243,83,83,http://localhost:3000/login,10512,0,2
+1795699562083,10584,Login,200,OK,Thread Group 1-83,text,true,,21824,243,83,83,http://localhost:3000/login,10583,0,2
+1795699562275,10493,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-18,text,true,,23252,189,83,83,http://localhost:3000/checkout?items=10,10492,0,0
+1795699562136,10752,Login,200,OK,Thread Group 1-84,text,true,,21824,243,82,82,http://localhost:3000/login,10752,0,3
+1795699562184,10825,Login,200,OK,Thread Group 1-85,text,true,,21824,243,82,82,http://localhost:3000/login,10825,0,1
+1795699562234,10910,Login,200,OK,Thread Group 1-86,text,true,,21824,243,82,82,http://localhost:3000/login,10910,0,2
+1795699562284,10993,Login,200,OK,Thread Group 1-87,text,true,,21824,243,82,82,http://localhost:3000/login,10993,0,1
+1795699562334,11059,Login,200,OK,Thread Group 1-88,text,true,,21824,243,82,82,http://localhost:3000/login,11056,0,3
+1795699562383,11124,Login,200,OK,Thread Group 1-89,text,true,,21824,243,82,82,http://localhost:3000/login,11123,0,1
+1795699562428,11200,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-19,text,true,,23252,189,82,82,http://localhost:3000/checkout?items=10,11200,0,0
+1795699562484,11254,Login,200,OK,Thread Group 1-91,text,true,,21824,243,81,81,http://localhost:3000/login,11254,0,2
+1795699562435,11487,Login,200,OK,Thread Group 1-90,text,true,,21824,243,81,81,http://localhost:3000/login,11486,0,2
+1795699562534,11534,Login,200,OK,Thread Group 1-92,text,true,,21824,243,81,81,http://localhost:3000/login,11534,0,1
+1795699562572,11602,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-21,text,true,,23252,189,81,81,http://localhost:3000/checkout?items=10,11602,0,0
+1795699562722,11579,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-20,text,true,,23252,189,80,80,http://localhost:3000/checkout?items=10,11579,0,0
+1795699562585,11839,Login,200,OK,Thread Group 1-93,text,true,,21824,243,79,79,http://localhost:3000/login,11839,0,3
+1795699562633,11965,Login,200,OK,Thread Group 1-94,text,true,,21824,243,79,79,http://localhost:3000/login,11965,0,2
+1795699562684,12068,Login,200,OK,Thread Group 1-95,text,true,,21824,243,79,79,http://localhost:3000/login,12068,0,1
+1795699562734,12114,Login,200,OK,Thread Group 1-96,text,true,,21824,243,79,79,http://localhost:3000/login,12114,0,1
+1795699562786,12164,Login,200,OK,Thread Group 1-97,text,true,,21824,243,79,79,http://localhost:3000/login,12164,0,1
+1795699562835,12218,Login,200,OK,Thread Group 1-98,text,true,,21824,243,79,79,http://localhost:3000/login,12218,0,3
+1795699562885,12273,Login,200,OK,Thread Group 1-99,text,true,,21824,243,79,79,http://localhost:3000/login,12272,0,1
+1795699562934,12333,Login,200,OK,Thread Group 1-100,text,true,,21824,243,79,79,http://localhost:3000/login,12333,0,1
+1795699563198,12197,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-22,text,true,,23252,189,79,79,http://localhost:3000/checkout?items=10,12197,0,0
+1795699563436,12084,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-23,text,true,,23252,189,78,78,http://localhost:3000/checkout?items=10,12084,0,0
+1795699563564,12074,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-24,text,true,,23252,189,77,77,http://localhost:3000/checkout?items=10,12073,0,0
+1795699563681,12085,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-25,text,true,,23252,189,76,76,http://localhost:3000/checkout?items=10,12084,0,0
+1795699563815,12075,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-26,text,true,,23252,189,75,75,http://localhost:3000/checkout?items=10,12075,0,0
+1795699564006,11983,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-27,text,true,,23252,189,74,74,http://localhost:3000/checkout?items=10,11983,0,0
+1795699564398,11691,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-28,text,true,,23252,189,73,73,http://localhost:3000/checkout?items=10,11691,0,0
+1795699564509,11699,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-29,text,true,,23252,189,72,72,http://localhost:3000/checkout?items=10,11698,0,0
+1795699564621,11714,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-30,text,true,,23252,189,71,71,http://localhost:3000/checkout?items=10,11714,0,0
+1795699564750,11701,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-31,text,true,,23252,189,70,70,http://localhost:3000/checkout?items=10,11701,0,0
+1795699564867,11691,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-32,text,true,,23252,189,69,69,http://localhost:3000/checkout?items=10,11690,0,0
+1795699565084,11580,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-34,text,true,,23252,189,68,68,http://localhost:3000/checkout?items=10,11580,0,0
+1795699564998,11779,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-33,text,true,,23252,189,67,67,http://localhost:3000/checkout?items=10,11779,0,0
+1795699565186,11701,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-35,text,true,,23252,189,66,66,http://localhost:3000/checkout?items=10,11701,0,0
+1795699565309,11689,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-37,text,true,,23252,189,65,65,http://localhost:3000/checkout?items=10,11689,0,0
+1795699565391,11706,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-36,text,true,,23252,189,64,64,http://localhost:3000/checkout?items=10,11706,0,0
+1795699565515,11738,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-38,text,true,,23252,189,63,63,http://localhost:3000/checkout?items=10,11738,0,0
+1795699565624,11715,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-39,text,true,,23252,189,62,62,http://localhost:3000/checkout?items=10,11715,0,0
+1795699565983,11491,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-40,text,true,,23252,189,61,61,http://localhost:3000/checkout?items=10,11491,0,0
+1795699566125,11444,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-41,text,true,,23252,189,60,60,http://localhost:3000/checkout?items=10,11443,0,0
+1795699566315,11418,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-42,text,true,,23252,189,59,59,http://localhost:3000/checkout?items=10,11418,0,0
+1795699566468,11379,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-43,text,true,,23252,189,58,58,http://localhost:3000/checkout?items=10,11379,0,0
+1795699566595,11394,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-44,text,true,,23252,189,57,57,http://localhost:3000/checkout?items=10,11394,0,0
+1795699566693,11415,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-45,text,true,,23252,189,56,56,http://localhost:3000/checkout?items=10,11415,0,0
+1795699566956,11276,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-46,text,true,,23252,189,55,55,http://localhost:3000/checkout?items=10,11276,0,0
+1795699567151,11280,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-47,text,true,,23252,189,54,54,http://localhost:3000/checkout?items=10,11280,0,0
+1795699567308,11235,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-48,text,true,,23252,189,53,53,http://localhost:3000/checkout?items=10,11235,0,0
+1795699567417,11250,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-49,text,true,,23252,189,52,52,http://localhost:3000/checkout?items=10,11250,0,0
+1795699567713,11072,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-50,text,true,,23252,189,51,51,http://localhost:3000/checkout?items=10,11072,0,0
+1795699567829,11074,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-51,text,true,,23252,189,50,50,http://localhost:3000/checkout?items=10,11073,0,0
+1795699567952,11060,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-52,text,true,,23252,189,49,49,http://localhost:3000/checkout?items=10,11060,0,0
+1795699568073,11065,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-53,text,true,,23252,189,48,48,http://localhost:3000/checkout?items=10,11064,0,0
+1795699568185,11088,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-54,text,true,,23252,189,47,47,http://localhost:3000/checkout?items=10,11087,0,0
+1795699568298,11141,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-55,text,true,,23252,189,46,46,http://localhost:3000/checkout?items=10,11141,0,0
+1795699568401,11150,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-56,text,true,,23252,189,45,45,http://localhost:3000/checkout?items=10,11150,0,0
+1795699568639,11018,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-57,text,true,,23252,189,44,44,http://localhost:3000/checkout?items=10,11018,0,0
+1795699568749,11056,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-58,text,true,,23252,189,43,43,http://localhost:3000/checkout?items=10,11055,0,0
+1795699568843,11089,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-59,text,true,,23252,189,42,42,http://localhost:3000/checkout?items=10,11088,0,0
+1795699569005,11085,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-60,text,true,,23252,189,41,41,http://localhost:3000/checkout?items=10,11085,0,0
+1795699569133,11073,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-61,text,true,,23252,189,40,40,http://localhost:3000/checkout?items=10,11072,0,0
+1795699569252,11107,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-62,text,true,,23252,189,39,39,http://localhost:3000/checkout?items=10,11107,0,0
+1795699569382,11091,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-63,text,true,,23252,189,38,38,http://localhost:3000/checkout?items=10,11090,0,0
+1795699569734,10877,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-64,text,true,,23252,189,37,37,http://localhost:3000/checkout?items=10,10876,0,0
+1795699569848,10958,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-66,text,true,,23252,189,36,36,http://localhost:3000/checkout?items=10,10958,0,0
+1795699569958,10925,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-65,text,true,,23252,189,35,35,http://localhost:3000/checkout?items=10,10925,0,0
+1795699570059,10955,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-67,text,true,,23252,189,34,34,http://localhost:3000/checkout?items=10,10954,0,0
+1795699570322,10816,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-68,text,true,,23252,189,33,33,http://localhost:3000/checkout?items=10,10816,0,0
+1795699570419,10808,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-69,text,true,,23252,189,32,32,http://localhost:3000/checkout?items=10,10808,0,0
+1795699570562,10809,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-70,text,true,,23252,189,31,31,http://localhost:3000/checkout?items=10,10809,0,0
+1795699570754,10748,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-71,text,true,,23252,189,30,30,http://localhost:3000/checkout?items=10,10747,0,0
+1795699570910,10706,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-72,text,true,,23252,189,29,29,http://localhost:3000/checkout?items=10,10705,0,0
+1795699571091,10643,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-73,text,true,,23252,189,28,28,http://localhost:3000/checkout?items=10,10642,0,0
+1795699571272,10598,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-74,text,true,,23252,189,27,27,http://localhost:3000/checkout?items=10,10598,0,0
+1795699571386,10590,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-75,text,true,,23252,189,26,26,http://localhost:3000/checkout?items=10,10590,0,0
+1795699571482,10638,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-76,text,true,,23252,189,25,25,http://localhost:3000/checkout?items=10,10637,0,0
+1795699571643,10606,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-77,text,true,,23252,189,24,24,http://localhost:3000/checkout?items=10,10606,0,0
+1795699571766,10610,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-78,text,true,,23252,189,23,23,http://localhost:3000/checkout?items=10,10610,0,0
+1795699571881,10624,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-79,text,true,,23252,189,22,22,http://localhost:3000/checkout?items=10,10623,0,0
+1795699572010,10587,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-80,text,true,,23252,189,21,21,http://localhost:3000/checkout?items=10,10586,0,0
+1795699572422,10420,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-81,text,true,,23252,189,20,20,http://localhost:3000/checkout?items=10,10419,0,0
+1795699572548,10400,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-82,text,true,,23252,189,19,19,http://localhost:3000/checkout?items=10,10399,0,0
+1795699572668,10421,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-83,text,true,,23252,189,18,18,http://localhost:3000/checkout?items=10,10420,0,0
+1795699572889,10320,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-84,text,true,,23252,189,17,17,http://localhost:3000/checkout?items=10,10320,0,0
+1795699573010,10320,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-85,text,true,,23252,189,16,16,http://localhost:3000/checkout?items=10,10319,0,0
+1795699573145,10278,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-86,text,true,,23252,189,15,15,http://localhost:3000/checkout?items=10,10277,0,0
+1795699573278,10266,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-87,text,true,,23252,189,14,14,http://localhost:3000/checkout?items=10,10266,0,0
+1795699573396,10291,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-88,text,true,,23252,189,13,13,http://localhost:3000/checkout?items=10,10291,0,0
+1795699573508,10270,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-89,text,true,,23252,189,12,12,http://localhost:3000/checkout?items=10,10270,0,0
+1795699573740,10162,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-91,text,true,,23252,189,11,11,http://localhost:3000/checkout?items=10,10162,0,0
+1795699573923,10093,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-90,text,true,,23252,189,10,10,http://localhost:3000/checkout?items=10,10092,0,0
+1795699574070,10073,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-92,text,true,,23252,189,9,9,http://localhost:3000/checkout?items=10,10073,0,0
+1795699574425,9851,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-93,text,true,,23252,189,8,8,http://localhost:3000/checkout?items=10,9851,0,0
+1795699574599,9779,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-94,text,true,,23252,189,7,7,http://localhost:3000/checkout?items=10,9779,0,0
+1795699574753,9747,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-95,text,true,,23252,189,6,6,http://localhost:3000/checkout?items=10,9747,0,0
+1795699574849,9757,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-96,text,true,,23252,189,5,5,http://localhost:3000/checkout?items=10,9756,0,0
+1795699574951,9775,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-97,text,true,,23252,189,4,4,http://localhost:3000/checkout?items=10,9774,0,0
+1795699575054,9786,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-98,text,true,,23252,189,3,3,http://localhost:3000/checkout?items=10,9785,0,0
+1795699575158,9797,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-99,text,true,,23252,189,2,2,http://localhost:3000/checkout?items=10,9797,0,0
+1795699575268,9787,"Screen Checkout, Catatan Pesanan & Ongkos Kirim",200,OK,Thread Group 1-100,text,true,,23252,189,1,1,http://localhost:3000/checkout?items=10,9786,0,0

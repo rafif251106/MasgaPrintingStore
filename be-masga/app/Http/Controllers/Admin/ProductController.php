@@ -48,6 +48,7 @@ class ProductController extends Controller
         $query = Product::query()->with([
             'category:id,name,slug',
             'variants' => fn ($variants) => $variants->orderBy('price'),
+            'designTemplates' => fn ($templates) => $templates->orderBy('name'),
         ]);
 
         $this->applySearch($query, $validated['q'] ?? null);
@@ -506,6 +507,8 @@ class ProductController extends Controller
             $this->variantAttributes($request->validated())
         );
 
+        app(StockAlertController::class)->generateIfNeeded($variant, $product);
+
         return response()->json([
             'status' => 'success',
             'message' => 'Varian produk berhasil ditambahkan.',
@@ -540,6 +543,8 @@ class ProductController extends Controller
         }
 
         $variant->update($this->variantAttributes($request->validated(), false));
+
+        app(StockAlertController::class)->generateIfNeeded($variant->fresh(), $product);
 
         return response()->json([
             'status' => 'success',
@@ -621,6 +626,57 @@ class ProductController extends Controller
             'status' => 'success',
             'message' => 'Stok varian berhasil diperbarui.',
             'data' => AdminProductPresenter::variant($variant->fresh(), (int) $product->low_stock_threshold),
+        ]);
+    }
+
+    /**
+     * PATCH /api/admin/products/{id}/variants/{variantId}/restock
+     * Tambahkan jumlah stok ke stok aktual secara atomik.
+     */
+    public function restockVariant(
+        Request $request,
+        StockAlertController $stockAlertController,
+        int $id,
+        int $variantId
+    ): JsonResponse {
+        $validated = $request->validate([
+            'quantity' => ['required', 'integer', 'min:1', 'max:1000000'],
+        ]);
+
+        $product = Product::query()->find($id);
+
+        if (! $product) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Produk tidak ditemukan.',
+            ], 404);
+        }
+
+        $variant = DB::transaction(function () use ($product, $variantId, $validated): ?ProductVariant {
+            $variant = $product->variants()->whereKey($variantId)->lockForUpdate()->first();
+
+            if (! $variant) {
+                return null;
+            }
+
+            $variant->increment('stock', (int) $validated['quantity']);
+
+            return $variant->fresh();
+        });
+
+        if (! $variant) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Varian produk tidak ditemukan.',
+            ], 404);
+        }
+
+        $stockAlertController->generateIfNeeded($variant, $product);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Stok varian berhasil ditambahkan.',
+            'data' => AdminProductPresenter::variant($variant, (int) $product->low_stock_threshold),
         ]);
     }
 
@@ -829,6 +885,7 @@ class ProductController extends Controller
             'gallery_images',
             'low_stock_threshold',
             'is_active',
+            'allow_custom_design',
         ]);
 
         if (array_key_exists('name', $attributes)) {
@@ -846,6 +903,7 @@ class ProductController extends Controller
     {
         $attributes = Arr::only($payload, [
             'size_label',
+            'option1_name', 'option1_value', 'option2_name', 'option2_value',
             'width_mm',
             'height_mm',
             'weight_gram',
@@ -866,6 +924,7 @@ class ProductController extends Controller
     private function templateAttributes(array $payload): array
     {
         $attributes = Arr::only($payload, ['name', 'image_url', 'is_active']);
+        $attributes['image_url'] = trim((string) ($attributes['image_url'] ?? ''));
         $attributes['is_active'] = $attributes['is_active'] ?? true;
 
         return $attributes;

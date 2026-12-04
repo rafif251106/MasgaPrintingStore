@@ -7,7 +7,6 @@ import {
   AlertCircle,
   CheckCircle2,
   Calendar,
-  Sparkles,
 } from 'lucide-react';
 import type { ShippingCourier, CourierOption, ShippingCalculationResult } from '@/types/checkout';
 
@@ -76,6 +75,8 @@ interface ShippingSectionProps {
   calculationResult: ShippingCalculationResult | null;
   isCalculating: boolean;
   error?: string | null;
+  enabledCouriers?: string[];
+  originLabel?: string;
 }
 
 export const ShippingSection: React.FC<ShippingSectionProps> = ({
@@ -88,9 +89,11 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
   calculationResult,
   isCalculating,
   error,
+  enabledCouriers,
+  originLabel = 'Bandung (40135)',
 }) => {
-  const currentCourierData = AVAILABLE_COURIERS.find((c) => c.code === selectedCourier) || AVAILABLE_COURIERS[0];
-  const isSameCity = destinationCity.trim().toLowerCase() === 'bandung';
+  const courierOptions = enabledCouriers?.length ? AVAILABLE_COURIERS.filter((courier) => enabledCouriers.includes(courier.code)) : AVAILABLE_COURIERS;
+  const currentCourierData = courierOptions.find((c) => c.code === selectedCourier) || courierOptions[0];
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-md transition-shadow">
@@ -103,7 +106,7 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
           <div>
             <h2 className="text-base font-bold text-slate-900">Opsi & Ongkos Kirim</h2>
             <p className="text-xs text-slate-500">
-              Dikirim dari Workshop Masga: <span className="font-semibold text-slate-700">Bandung (40135)</span>
+              Dikirim dari toko: <span className="font-semibold text-slate-700">{originLabel}</span>
             </p>
           </div>
         </div>
@@ -116,16 +119,6 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
         </div>
       </div>
 
-      {/* Same City Discount Badge */}
-      {isSameCity && (
-        <div className="mb-4 bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center gap-2.5 text-emerald-800">
-          <Sparkles className="w-5 h-5 text-emerald-600 shrink-0" />
-          <p className="text-xs">
-            <span className="font-bold">Promo Pengiriman Sesama Bandung!</span> Anda mendapatkan potongan khusus ongkir hemat 20% langsung dari workshop.
-          </p>
-        </div>
-      )}
-
       {/* Holiday Warning Notice */}
       {calculationResult?.is_holiday && (
         <div className="mb-4 bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start gap-2.5 text-amber-800">
@@ -133,7 +126,7 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
           <div>
             <span className="text-xs font-bold block">Pemberitahuan Hari Libur Toko</span>
             <p className="text-xs mt-0.5">
-              {calculationResult.holiday_message || 'Saat ini workshop percetakan sedang libur operasional. Estimasi pengiriman disesuaikan (+2 hari).'}
+              {calculationResult.holiday_message || 'Saat ini toko sedang libur. Estimasi pengiriman disesuaikan (+2 hari).'}
             </p>
           </div>
         </div>
@@ -146,7 +139,7 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
             Pilih Ekspedisi Pengiriman
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            {AVAILABLE_COURIERS.map((courier) => {
+            {courierOptions.map((courier) => {
               const isSelected = selectedCourier === courier.code;
               return (
                 <button
@@ -236,6 +229,9 @@ export const ShippingSection: React.FC<ShippingSectionProps> = ({
                   <span className="text-[11px] text-slate-500 flex items-center sm:justify-end gap-1">
                     <Clock className="w-3 h-3 text-slate-400" />
                     Estimasi tiba: {calculationResult.estimated_days} hari kerja
+                  </span>
+                  <span className="text-[10px] text-slate-400 block sm:text-right mt-0.5">
+                    {calculationResult.provider === 'rajaongkir' ? 'Tarif dari RajaOngkir' : 'Estimasi tarif cadangan'}
                   </span>
                 </div>
               ) : error ? (

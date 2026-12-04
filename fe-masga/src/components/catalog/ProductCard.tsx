@@ -1,42 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { Product } from '@/types/product';
-import { useCart } from '@/context/CartContext';
-import { ShoppingCart, Star, Check, Loader2 } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useCart();
-  const [isAdding, setIsAdding] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-
-  const handleCartClick = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (isAdding) return;
-
-    setIsAdding(true);
-    try {
-      const success = await addToCart(product, 1, {
-        variantId: product.defaultVariantId,
-        designType: 'template',
-        designTemplateId: product.defaultTemplateId,
-      });
-
-      if (success) {
-        setIsSuccess(true);
-        setTimeout(() => setIsSuccess(false), 1800);
-      }
-    } finally {
-      setIsAdding(false);
-    }
-  };
 
   /**
    * Rendering visual stiker fisik die-cut berkualitas tinggi
@@ -50,7 +23,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <div className="absolute inset-0 opacity-25 bg-[radial-gradient(#1677FF_1px,transparent_1px)] [background-size:12px_12px]" />
 
           {/* Die Cut Astronaut Sticker */}
-          <div className="relative z-10 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-1">
+          <div className="relative z-10">
             <svg
               viewBox="0 0 160 160"
               className="w-32 h-32 drop-shadow-[0_10px_16px_rgba(22,119,255,0.18)]"
@@ -128,7 +101,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <div className="absolute w-56 h-56 rounded-full border border-[#1677FF]/5 pointer-events-none" />
 
           {/* Die Cut Round Sticker Stack */}
-          <div className="relative z-10 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-2deg]">
+          <div className="relative z-10">
             {/* Background stacked shadow sticker */}
             <div className="absolute -inset-1 rounded-full bg-white/60 blur-[1px] translate-y-1" />
 
@@ -175,7 +148,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       return (
         <div className="w-full h-full bg-gradient-to-b from-[#FFF7ED] to-[#FFE8D1] flex items-center justify-center p-4 relative overflow-hidden select-none">
           {/* Pop art sticker bundle visual */}
-          <div className="relative z-10 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-2">
+          <div className="relative z-10">
             <div className="relative">
               {/* Sticker 1: "GOOD VIBES" with bold yellow-orange vinyl & thick white outline */}
               <div className="w-32 h-24 rounded-2xl bg-gradient-to-tr from-[#FFAA00] to-[#FFC44D] p-2.5 shadow-[0_12px_22px_rgba(245,158,11,0.22)] border-4 border-white flex flex-col items-center justify-center text-center rotate-[-3deg]">
@@ -206,7 +179,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       return (
         <div className="w-full h-full bg-gradient-to-b from-[#FBF5ED] to-[#F1E5D3] flex items-center justify-center p-4 relative overflow-hidden select-none">
           {/* Vintage Brown Box & Kraft Label simulation */}
-          <div className="relative z-10 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative z-10">
             {/* Box package silhouette */}
             <div className="w-32 h-26 rounded-xl bg-[#D6A77A] border-2 border-[#BC8857] shadow-[0_10px_20px_rgba(146,64,14,0.14)] p-2.5 flex flex-col items-center justify-center relative">
               {/* Inner Label Sticker with rustic serrated edge look */}
@@ -247,15 +220,15 @@ export default function ProductCard({ product }: ProductCardProps) {
     <div className="group bg-white rounded-3xl border border-[#E2E8F0] hover:border-[#9ED9FF] overflow-hidden shadow-xs hover:shadow-[0_16px_36px_rgba(22,119,255,0.12)] transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
       
       {/* Clickable Image & Content Area */}
-      <Link href={`/produk/${product.id}`} className="block p-3.5 sm:p-4">
+      <Link href={`/produk/${product.id}`} className="block p-2.5 sm:p-4">
         {/* Product Visual Box */}
-        <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-3.5 border border-[#F1F5F9] relative bg-white">
+        <div className="w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden mb-2.5 sm:mb-3.5 border border-[#F1F5F9] relative bg-white">
           {product.imageUrl ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
               src={product.imageUrl}
               alt={product.name}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              className="w-full h-full object-cover"
               loading="lazy"
             />
           ) : (
@@ -265,59 +238,43 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Category Chip Tag */}
         <div className="flex items-center gap-2 mb-1">
-          <span className="text-[10px] font-semibold text-[#1677FF] bg-[#EAF4FF] px-2 py-0.5 rounded-full">
+          <span className="text-[9px] sm:text-[10px] font-semibold text-[#1677FF] bg-[#EAF4FF] px-1.5 sm:px-2 py-0.5 rounded-full truncate">
             {product.category}
           </span>
-          <div className="flex items-center text-amber-500 text-[11px] gap-0.5 font-bold ml-auto">
-            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-            <span>{product.rating || 4.9}</span>
+          <div className="ml-auto text-[10px] font-semibold text-slate-500 sm:text-[11px]">
+            {product.soldCount ?? 0} terjual
           </div>
         </div>
 
         {/* Product Title */}
-        <h3 className="font-bold text-sm text-[#0F172A] group-hover:text-[#1677FF] transition-colors line-clamp-1 leading-snug">
+        <h3 className="font-bold text-xs sm:text-sm text-[#0F172A] group-hover:text-[#1677FF] transition-colors line-clamp-1 leading-snug">
           {product.name}
         </h3>
 
         {/* Short description */}
-        <p className="text-[11px] text-[#64748B] mt-1 line-clamp-2 leading-relaxed">
+        <p className="text-[10px] sm:text-[11px] text-[#64748B] mt-1 line-clamp-2 leading-relaxed">
           {product.description}
         </p>
       </Link>
 
       {/* Price & Action Button Area */}
-      <div className="px-3.5 sm:px-4 pb-4 pt-2 border-t border-[#F8FAFC] flex items-center justify-between mt-auto">
+      <div className="px-2.5 sm:px-4 pb-3 sm:pb-4 pt-2 border-t border-[#F8FAFC] flex items-center justify-between gap-1 mt-auto">
         <div>
-          <span className="text-[10px] text-[#94A3B8] block leading-none">Mulai dari</span>
-          <span className="text-base sm:text-lg font-black text-[#1677FF] tracking-tight">
+          <span className="text-[9px] sm:text-[10px] text-[#94A3B8] block leading-none">Mulai dari</span>
+          <span className="text-xs sm:text-lg font-black text-[#1677FF] tracking-tight">
             {product.priceFormatted}
           </span>
         </div>
 
         {/* Cart Icon Button with dynamic status feedback */}
-        <button
-          type="button"
-          onClick={handleCartClick}
-          disabled={isAdding}
-          className={`h-10 px-3.5 rounded-full border transition-all cursor-pointer shadow-xs active:scale-95 flex items-center justify-center gap-1.5 text-xs font-semibold ${
-            isSuccess
-              ? 'bg-emerald-600 text-white border-emerald-600'
-              : 'border-[#1183BA]/30 bg-[#E7F8FF] text-[#1183BA] hover:bg-[#1183BA] hover:text-white'
-          } ${isAdding ? 'opacity-80 cursor-wait' : ''}`}
-          title={isSuccess ? 'Berhasil Ditambahkan ke Keranjang' : 'Tambah ke Keranjang'}
-          aria-label={`Tambah ${product.name} ke keranjang`}
+        <Link
+          href={`/produk/${product.id}`}
+          className="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full border border-[#1677FF]/30 bg-[#EAF4FF] text-[#1677FF] hover:bg-[#1677FF] hover:text-white transition-all cursor-pointer shadow-xs active:scale-95 flex items-center justify-center gap-1.5 text-xs font-semibold shrink-0"
+          title={`Lihat detail ${product.name}`}
+          aria-label={`Lihat produk ${product.name}`}
         >
-          {isAdding ? (
-            <Loader2 className="w-4 h-4 animate-spin text-[#1183BA]" />
-          ) : isSuccess ? (
-            <>
-              <Check className="w-4 h-4 stroke-[3]" />
-              <span className="hidden sm:inline">Masuk</span>
-            </>
-          ) : (
-            <ShoppingCart className="w-4 h-4" />
-          )}
-        </button>
+          <ShoppingCart className="w-4 h-4" />
+        </Link>
       </div>
 
     </div>

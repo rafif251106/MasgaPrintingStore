@@ -11,7 +11,10 @@ interface CartSummaryCardProps {
   selectedCount: number;
   selectedQuantity: number;
   selectedSubtotal: number;
+  selectedDiscountTotal: number;
+  selectedGrandTotal: number;
   totalWeightGram: number;
+  selectedItemIds?: number[];
   isLoading?: boolean;
 }
 
@@ -19,14 +22,23 @@ export default function CartSummaryCard({
   selectedCount,
   selectedQuantity,
   selectedSubtotal,
+  selectedDiscountTotal,
+  selectedGrandTotal,
   totalWeightGram,
+  selectedItemIds = [],
   isLoading = false,
 }: CartSummaryCardProps) {
   const router = useRouter();
 
   const handleProceedCheckout = () => {
     if (selectedCount === 0) return;
-    router.push('/checkout');
+    try {
+      sessionStorage.setItem('masga_checkout_item_ids', JSON.stringify(selectedItemIds));
+    } catch {
+      // Ignore sessionStorage error
+    }
+    const query = selectedItemIds.length > 0 ? `?items=${selectedItemIds.join(',')}` : '';
+    router.push(`/checkout${query}`);
   };
 
   return (
@@ -56,17 +68,26 @@ export default function CartSummaryCard({
         </div>
 
         <div className="flex items-center justify-between text-[#64748B]">
-          <span>Total Harga Barang</span>
-          <span className="font-bold text-[#0F172A]">
-            {formatRupiah(selectedSubtotal)}
-          </span>
-        </div>
+  <span>Harga Sebelum Diskon</span>
+  <span className="font-bold text-[#0F172A]">
+    {formatRupiah(selectedSubtotal)}
+  </span>
+</div>
+
+{selectedDiscountTotal > 0 && (
+  <div className="flex items-center justify-between text-emerald-600">
+    <span>Diskon Otomatis</span>
+    <span className="font-bold">
+      -{formatRupiah(selectedDiscountTotal)}
+    </span>
+  </div>
+)}
 
         {/* Info box regarding shipping & discount */}
         <div className="p-3 rounded-2xl bg-[#F0F7FF] border border-[#C5E8FF] text-[11px] text-[#1677FF] flex items-start gap-2">
           <Info className="w-4 h-4 shrink-0 mt-0.5" />
           <span className="leading-relaxed">
-            Ongkos kirim dan promo diskon otomatis akan dihitung pada tahap checkout sesuai alamat pengiriman Anda.
+          Ongkos kirim akan dihitung pada tahap checkout sesuai alamat pengiriman Anda.
           </span>
         </div>
       </div>
@@ -77,7 +98,7 @@ export default function CartSummaryCard({
           <span className="text-xs font-bold text-[#64748B]">Total Belanja:</span>
           <div className="text-right">
             <span className="text-xl sm:text-2xl font-black text-[#1677FF] tracking-tight">
-              {formatRupiah(selectedSubtotal)}
+            {formatRupiah(selectedGrandTotal)}
             </span>
           </div>
         </div>

@@ -38,6 +38,20 @@ export interface CartItemDesignFile {
   uploaded_at?: string;
 }
 
+export interface CartItemPricing {
+  has_discount: boolean;
+  original_unit_price: number;
+  discounted_unit_price: number;
+  original_subtotal: number;
+  discount_amount: number;
+  final_subtotal: number;
+  discount_percentage: number;
+  applied_rule?: {
+    id?: number;
+    name?: string;
+  } | null;
+}
+
 export interface CartItem {
   id: number;
   cart_id?: number;
@@ -49,6 +63,7 @@ export interface CartItem {
   variant?: CartItemVariant;
   design_template?: CartItemDesignTemplate | null;
   design_file?: CartItemDesignFile | null;
+  pricing?: CartItemPricing;
   // Fallbacks for display
   product_name?: string;
   product_image?: string;
@@ -69,9 +84,9 @@ export interface UpdateCartItemPayload {
 }
 
 export interface CartSummary {
-  totalItems: number;
-  totalQuantity: number;
-  totalWeightGram: number;
   subtotal: number;
+  discount_total: number;
+  grand_total: number;
+  has_discount: boolean;
 }
 

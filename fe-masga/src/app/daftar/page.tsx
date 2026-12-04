@@ -5,8 +5,8 @@ import RegisterForm from '@/components/auth/RegisterForm';
 import { Loader2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Daftar Akun Pembeli — Masga Print Store',
-  description: 'Daftar akun baru di Masga Print Store untuk kemudahan memesan stiker custom.',
+  title: 'Daftar Akun Pembeli | Masga Printing Store',
+  description: 'Daftar akun baru di Masga Printing Store untuk kemudahan memesan stiker custom.',
 };
 
 export default function DaftarPage() {

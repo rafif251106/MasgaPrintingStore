@@ -54,22 +54,9 @@ export const designUploadService = {
         status: res.status,
       };
     } catch {
-      // Offline fallback: jika backend belum menyala, sediakan mock response sukses agar UX tetap berjalan mulus
-      const objectUrl = URL.createObjectURL(file);
-      const mockResponse: UploadDesignResponse = {
-        id: Date.now(),
-        original_name: file.name,
-        file_url: objectUrl,
-        file_path: objectUrl,
-        file_type: file.type || 'application/octet-stream',
-        file_size_kb: Math.ceil(file.size / 1024),
-        uploaded_at: new Date().toISOString(),
-      };
-
       return {
-        success: true,
-        data: mockResponse,
-        status: 201,
+        success: false,
+        error: 'Gagal mengunggah file desain. Periksa koneksi internet lalu coba lagi.',
       };
     }
   },

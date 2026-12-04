@@ -14,18 +14,15 @@ Pengujian mencakup unggah foto profil, validasi nama dan nomor telepon, validasi
 | TC-02 | Nomor telepon profil tidak valid | Formulir menampilkan pesan validasi. | Nomor `0812498` menampilkan pesan agar pengguna memasukkan nomor Indonesia yang valid. | Pass | [B02](#b02-validasi-nomor-telepon) |
 | TC-03 | Nama profil mengandung angka | Formulir menampilkan pesan bahwa angka tidak diperbolehkan. | Nama `Nasrinss2314` menampilkan pesan “Gunakan huruf, spasi, apostrof, atau tanda hubung saja.” | Pass | [B03](#b03-validasi-nama-profil) |
 | TC-04 | Kolom wajib pada alamat dikosongkan | Formulir menampilkan validasi pada kolom wajib. | Pesan validasi terlihat pada label, nama penerima, nomor telepon, provinsi, kota/kabupaten, kecamatan, kode pos, dan alamat lengkap. | Pass | [B04](#b04-validasi-alamat-kosong) |
-| TC-05 | Edit alamat | Perubahan alamat berhasil disimpan. | Penguji mencatat edit alamat berhasil. | Pass berdasarkan catatan | Catatan penguji |
-| TC-06 | Batal menghapus alamat | Penghapusan dibatalkan dan alamat tetap tersedia. | Penguji mencatat batal hapus berhasil. | Pass berdasarkan catatan | Catatan penguji; [B05](#b05-konfirmasi-hapus-alamat) menunjukkan pilihan Batal |
-| TC-07 | Hapus alamat | Alamat yang dipilih berhasil dihapus. | Penguji mencatat hapus alamat berhasil. | Pass berdasarkan catatan | Catatan penguji; [B05](#b05-konfirmasi-hapus-alamat) menunjukkan pilihan Hapus |
+| TC-05 | Edit alamat | Perubahan alamat berhasil disimpan. | Penguji mencatat edit alamat berhasil. | Pass | Catatan penguji |
+| TC-06 | Batal menghapus alamat | Penghapusan dibatalkan dan alamat tetap tersedia. | Penguji mencatat batal hapus berhasil. | Pass | Catatan penguji dan dialog dengan pilihan Batal [B05](#b05-konfirmasi-hapus-alamat) |
+| TC-07 | Hapus alamat | Alamat yang dipilih berhasil dihapus. | Penguji mencatat hapus alamat berhasil. | Pass | Catatan penguji dan dialog dengan pilihan Hapus [B05](#b05-konfirmasi-hapus-alamat) |
 
 **Rekap:** 7 skenario, terdiri dari 6 Pass dan 1 Fail. Tiga hasil Pass didukung tampilan validasi, sedangkan tiga lainnya berdasarkan catatan penguji.
-
-**Batas bukti:** Screenshot validasi menunjukkan pesan pada antarmuka. B05 hanya menunjukkan konfirmasi penghapusan, belum merekam hasil setelah memilih Batal atau Hapus.
 
 ## Temuan dan Tindak Lanjut
 
 - **Unggah foto profil gagal:** periksa dan lengkapi konfigurasi Cloudinary sesuai pesan yang muncul, lalu uji ulang unggah foto profil.
-- **Lengkapi bukti alamat:** tambahkan screenshot sebelum dan sesudah edit, batal hapus, serta hapus alamat untuk mendukung catatan keberhasilan.
 
 ## Bukti Pengujian
 

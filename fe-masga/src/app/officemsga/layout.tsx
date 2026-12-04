@@ -3,7 +3,6 @@
 import React from 'react';
 import { usePathname } from 'next/navigation';
 import AdminSidebar from '@/components/admin/AdminSidebar';
-import { ShieldCheck } from 'lucide-react';
 
 export default function OfficemsgaLayout({
   children,
@@ -17,37 +16,37 @@ export default function OfficemsgaLayout({
     return <>{children}</>;
   }
 
+  const getPageTitle = (path: string) => {
+    if (path === '/officemsga') return 'Ringkasan';
+    if (path.startsWith('/officemsga/produk')) return 'Produk';
+    if (path.startsWith('/officemsga/pesanan')) return 'Pesanan';
+    if (path.startsWith('/officemsga/pelanggan')) return 'Pelanggan';
+    if (path.startsWith('/officemsga/peringatan-stok')) return 'Stok';
+    if (path.startsWith('/officemsga/pengaturan-toko')) return 'Pengaturan toko';
+    if (path.startsWith('/officemsga/laporan')) return 'Laporan';
+    if (path.startsWith('/officemsga/diskon')) return 'Diskon';
+    if (path.startsWith('/officemsga/email')) return 'Email pelanggan';
+    return 'Panel admin';
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
       {/* 1. Clean Left Sidebar */}
       <AdminSidebar />
 
       {/* 2. Main Content Area */}
-      <div className="lg:pl-64 flex flex-col min-h-screen">
+      <div className="min-w-0 w-full overflow-x-hidden lg:pl-64 flex flex-col min-h-screen">
         
         {/* Simple & Clean Top Minimal Bar (Bukan Header Ganda) */}
-        <header className="hidden lg:flex items-center justify-between px-8 py-3.5 bg-white/80 backdrop-blur-md border-b border-[#E2E8F0] sticky top-0 z-30 shadow-2xs">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-bold text-[#0F172A] tracking-tight">
-              Toko: UMKM Masga Printing
-            </span>
-            <span className="text-[#CBD5E1]">|</span>
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Status: Menerima Pesanan</span>
-            </div>
+        <header className="hidden lg:flex h-14 items-center justify-between px-8 bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
+          <div>
+            <h1 className="text-sm font-semibold text-[#0F172A]">{getPageTitle(pathname)}</h1>
           </div>
-
-          <div className="flex items-center gap-3 text-xs text-[#64748B]">
-            <div className="flex items-center gap-1.5 font-medium">
-              <ShieldCheck className="w-4 h-4 text-[#1677FF]" />
-              <span>Akses Khusus Pengelola</span>
-            </div>
-          </div>
+          <div id="admin-navbar-actions" className="flex h-full items-center" />
         </header>
 
         {/* Page Main View */}
-        <div className="flex-1">
+        <div className="min-w-0 w-full flex-1">
           {children}
         </div>
 

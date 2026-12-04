@@ -1,35 +1,5 @@
-import { ProductDetailData, ProductVariant, MaterialOption, DesignTemplate } from '../types';
+import { ProductDetailData, ProductVariant, DesignTemplate } from '../types';
 import { request, ApiResponse, resolveApiAssetUrl } from '@/services/apiClient';
-
-export const DEFAULT_MATERIALS: MaterialOption[] = [
-  {
-    id: 'vinyl-glossy',
-    name: 'Vinyl Glossy',
-    description: 'Permukaan mengkilap, tahan air, warna sangat cerah dan kontras.',
-    extraPrice: 0,
-    badge: 'Terlaris',
-  },
-  {
-    id: 'vinyl-matte',
-    name: 'Vinyl Doff / Matte',
-    description: 'Permukaan lembut anti-pantulan cahaya, sentuhan elegan dan premium.',
-    extraPrice: 2000,
-    badge: 'Premium',
-  },
-  {
-    id: 'kraft-vintage',
-    name: 'Kertas Kraft Cokelat',
-    description: 'Nuansa vintage natural ramah lingkungan, cocok untuk packaging toples & box kue.',
-    extraPrice: 0,
-  },
-  {
-    id: 'hologram-rainbow',
-    name: 'Hologram Rainbow',
-    description: 'Efek pantulan spektrum pelangi mewah untuk segel keamanan & branding unik.',
-    extraPrice: 5000,
-    badge: 'Eksklusif',
-  },
-];
 
 interface BackendProductDetail {
   status: string;
@@ -44,6 +14,7 @@ interface BackendProductDetail {
   price_min?: number;
   price_max?: number;
   total_stock?: number;
+  quantity_sold?: number;
   is_in_stock?: boolean;
   variants?: ProductVariant[];
   design_types?: ('custom' | 'template')[];
@@ -69,8 +40,7 @@ export const productDetailService = {
           bData.description ||
           'Stiker berkualitas cetak tinggi dengan ketahanan air dan lem yang kuat. Cocok untuk kebutuhan kemasan produk UMKM Anda.',
         category: (bData.category?.name as 'Stiker Die Cut' | 'Stiker Label' | 'Stiker Vinyl' | 'Label Kemasan' | 'Stiker Hologram' | 'Stiker Transparan') || 'Stiker Label',
-        rating: 4.9,
-        soldCount: 320,
+        soldCount: Number(bData.quantity_sold ?? 0),
         imageUrl: resolveApiAssetUrl(bData.image_url),
         galleryImages: Array.isArray(bData.gallery_images) && bData.gallery_images.length > 0
           ? bData.gallery_images.map((img: string) => resolveApiAssetUrl(img))
@@ -80,7 +50,6 @@ export const productDetailService = {
         total_stock: bData.total_stock ?? 0,
         is_in_stock: bData.is_in_stock ?? true,
         variants: bData.variants || [],
-        materials: DEFAULT_MATERIALS,
         design_types: bData.design_types || ['custom', 'template'],
         design_templates: bData.design_templates || [],
         upload_config: {

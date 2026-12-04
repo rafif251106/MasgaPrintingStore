@@ -15,6 +15,8 @@ class StoreProductVariantRequest extends FormRequest
     {
         return [
             'size_label' => ['required', 'string', 'max:50'],
+            'option1_name' => ['nullable', 'string', 'max:50'], 'option1_value' => ['nullable', 'string', 'max:80'],
+            'option2_name' => ['nullable', 'string', 'max:50'], 'option2_value' => ['nullable', 'string', 'max:80'],
             'width_mm' => ['required', 'integer', 'min:1', 'max:100000'],
             'height_mm' => ['required', 'integer', 'min:1', 'max:100000'],
             'weight_gram' => ['required', 'integer', 'min:1', 'max:1000000'],

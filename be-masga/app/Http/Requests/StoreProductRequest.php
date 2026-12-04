@@ -22,9 +22,14 @@ class StoreProductRequest extends FormRequest
             'gallery_images.*' => ['required', 'string', 'max:2048'],
             'low_stock_threshold' => ['nullable', 'integer', 'min:0', 'max:100000'],
             'is_active' => ['sometimes', 'boolean'],
+            'allow_custom_design' => ['sometimes', 'boolean'],
 
             'variants' => ['required', 'array', 'min:1'],
             'variants.*.size_label' => ['required', 'string', 'max:50', 'distinct'],
+            'variants.*.option1_name' => ['nullable', 'string', 'max:50'],
+            'variants.*.option1_value' => ['nullable', 'string', 'max:80'],
+            'variants.*.option2_name' => ['nullable', 'string', 'max:50'],
+            'variants.*.option2_value' => ['nullable', 'string', 'max:80'],
             'variants.*.width_mm' => ['required', 'integer', 'min:1', 'max:100000'],
             'variants.*.height_mm' => ['required', 'integer', 'min:1', 'max:100000'],
             'variants.*.weight_gram' => ['required', 'integer', 'min:1', 'max:1000000'],
@@ -35,7 +40,7 @@ class StoreProductRequest extends FormRequest
 
             'design_templates' => ['nullable', 'array'],
             'design_templates.*.name' => ['required', 'string', 'max:100', 'distinct'],
-            'design_templates.*.image_url' => ['required', 'string', 'max:2048'],
+            'design_templates.*.image_url' => ['nullable', 'string', 'max:2048'],
             'design_templates.*.is_active' => ['sometimes', 'boolean'],
         ];
     }

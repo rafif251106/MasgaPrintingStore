@@ -318,13 +318,13 @@ Mengembangkan antarmuka pengguna halaman Kelola Produk Admin (`/officemsga/produ
 | 50 | 1.3.2.5 | PPL-08-05 | Menguji Checkout, Catatan & Ongkos Kirim | Tinggi | 1 | 13 Nov 2026 | 13 Nov 2026 | Moh. Rafif Zaki |
 | 51 | 1.3.3.1 | PPL-09-01 | Mendesain UI/UX Pembayaran | Tinggi | 2 | 10 Nov 2026 | 11 Nov 2026 | Moh Nashrun Yasir |
 | 52 | 1.3.3.2 | PPL-09-02 | Mengembangkan Backend & API Pembayaran | Tinggi | 1 | 10 Nov 2026 | 10 Nov 2026 | Saiful Rijal |
-| 53 | 1.3.3.3 | PPL-09-03 | Mengintegrasikan Database Pembayaran | Tinggi | 1 | 12 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
-| 54 | 1.3.3.4 | PPL-09-04 | Mengembangkan Frontend Pembayaran | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Moh Nashrun Yasir |
+| 53 | 1.3.3.3 | PPL-09-03 | Mengembangkan Frontend Pembayaran | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Mohammad Jefri Yusuf |
+| 54 | 1.3.3.4 | PPL-09-04 | Mengintegrasikan Database Pembayaran | Tinggi | 1 | 12 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
 | 55 | 1.3.3.5 | PPL-09-05 | Menguji Pembayaran | Tinggi | 1 | 14 Nov 2026 | 14 Nov 2026 | Moh. Rafif Zaki |
 | 56 | 1.6.1.1 | PPL-17-01 | Mendesain UI/UX Peringatan Stok Menipis | Tinggi | 1 | 11 Nov 2026 | 11 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 57 | 1.6.1.2 | PPL-17-02 | Mengembangkan Backend & API Peringatan Stok Menipis | Tinggi | 2 | 11 Nov 2026 | 12 Nov 2026 | Saiful Rijal |
-| 58 | 1.6.1.3 | PPL-17-03 | Mengintegrasikan Database Peringatan Stok Menipis | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Saiful Rijal |
-| 59 | 1.6.1.4 | PPL-17-04 | Mengembangkan Frontend Peringatan Stok Menipis | Tinggi | 1 | 14 Nov 2026 | 14 Nov 2026 | Mohammad Jefri Yusuf |
+| 58 | 1.6.1.3 | PPL-17-03 | Mengembangkan Frontend Peringatan Stok Menipis | Tinggi | 2 | 12 Nov 2026 | 13 Nov 2026 | Mohammad Jefri Yusuf |
+| 59 | 1.6.1.4 | PPL-17-04 | Mengintegrasikan Database Peringatan Stok Menipis | Tinggi | 1 | 14 Nov 2026 | 14 Nov 2026 | Saiful Rijal |
 | 60 | 1.6.1.5 | PPL-17-05 | Menguji Peringatan Stok Menipis | Tinggi | 1 | 15 Nov 2026 | 15 Nov 2026 | Moh. Rafif Zaki |
 | 61 | 1.6.2.1 | PPL-18-01 | Mendesain UI/UX Diskon Otomatis | Sedang | 1 | 11 Nov 2026 | 11 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 62 | 1.6.2.2 | PPL-18-02 | Mengembangkan Backend & API Diskon Otomatis | Sedang | 1 | 12 Nov 2026 | 12 Nov 2026 | Moh. Rafif Zaki |
@@ -366,6 +366,67 @@ Mengembangkan antarmuka pengguna halaman Checkout Pesanan (`/checkout`) pada pla
 - `src/services/checkoutService.ts` — Lapisan service API checkout (`POST /checkout`, `POST /checkout/shipping-cost`, `POST /checkout/{id}/note`, dll).
 - `src/types/checkout.ts` — Definisi tipe data TypeScript modul checkout & pengiriman.
 
+#### Rincian Pelaksanaan Task: PPL-17-03 — Mengembangkan Frontend Peringatan Stok Menipis
+
+- **Kode & WBS:** PPL-17-03 / 1.6.1.3
+- **Modul:** Modul 6 — Rule-Based System (Stok & Diskon)
+- **User Story Induk:** PPL-17A (Peringatan Stok Menipis, 5 SP)
+- **PIC:** Mohammad Jefri Yusuf
+- **Jadwal Pelaksanaan:** 12 Nov 2026 – 13 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna sistem peringatan stok menipis (`/officemsga/peringatan-stok`) pada panel admin penjual Masga Print Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Fitur mencakup pemantauan varian stiker yang berada di bawah ambang batas stok (`low_stock_threshold`), filter status (semua, belum dibaca, sudah dibaca), pencarian live berdasarkan nama produk stiker, aksi massal tandai dibaca, serta modal restok cepat (`PATCH /api/admin/products/{id}/variants/{variantId}/stock`) yang secara langsung menyinkronkan stok fisik bahan cetak.
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Daftar Peringatan Stok Menipis:** Mengambil dan menyajikan data dari `GET /api/admin/stock-alerts` dengan informasi lengkap: nama produk stiker, label varian ukuran, sisa stok tercatat, ambang batas minimum, tanggal peringatan, dan status dibaca. *(Status: Terpenuhi)*
+2. **Indikator Keparahan Stok (Severity Badges):** Menampilkan badge status kritis merah mencolok untuk varian dengan stok habis total (0 pcs) dan badge amber untuk stok menipis di bawah ambang batas. *(Status: Terpenuhi)*
+3. **Penyaringan & Pencarian Reaktif:** Filter tab status (Semua, Belum Dibaca, Sudah Dibaca), input pencarian teks live nama produk stiker, dan kontrol pagination jika data melebihi 25 item. *(Status: Terpenuhi)*
+4. **Tandai Telah Dibaca:** Mendukung penandaan satu peringatan (`PATCH /api/admin/stock-alerts/{id}/read`) dan penandaan seluruh peringatan belum dibaca secara massal (`PATCH /api/admin/stock-alerts/read-all`) dengan feedback notifikasi toast. *(Status: Terpenuhi)*
+5. **Modal Restok Cepat (Quick Restock):** Dialog interaktif modal untuk memperbarui stok varian (`PATCH /api/admin/products/{id}/variants/{variantId}/stock`) dilengkapi tombol pintasan preset (+25, +50, +100, +200 pcs) dan kalkulasi live stok akhir setelah ditambah. *(Status: Terpenuhi)*
+6. **Integrasi Sidebar & Dashboard Admin:** Menu navigasi baru "Peringatan Stok" pada `AdminSidebar.tsx` serta kartu ringkasan peringatan stok pada `AdminDashboardPage` (`/officemsga`) yang langsung menavigasikan admin ke halaman peringatan stok. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/officemsga/peringatan-stok/page.tsx` — Halaman utama manajemen peringatan stok menipis admin.
+- `src/components/admin/stock/StockAlertList.tsx` — Komponen daftar peringatan stok dengan pencarian dan filter status.
+- `src/components/admin/stock/StockAlertStats.tsx` — Komponen kartu metrik statistik peringatan stok (stok habis, menipis, belum dibaca, total).
+- `src/components/admin/stock/RestockModal.tsx` — Komponen modal dialog restok cepat varian produk stiker.
+- `src/services/stockAlertService.ts` — Lapisan service API peringatan stok (`GET /admin/stock-alerts`, `PATCH /admin/stock-alerts/{id}/read`, `PATCH /admin/stock-alerts/read-all`, `PATCH /admin/products/{id}/variants/{variantId}/stock`).
+- `src/types/stockAlert.ts` — Definisi tipe data TypeScript modul peringatan stok.
+- `src/components/admin/AdminSidebar.tsx` — Pembaruan navigasi menu sidebar admin untuk rute `/officemsga/peringatan-stok`.
+- `src/app/officemsga/page.tsx` — Integrasi tautan kartu dashboard ringkasan toko ke halaman peringatan stok.
+- `src/app/officemsga/produk/page.tsx` — Integrasi tautan kartu metrik produk stok menipis ke halaman peringatan stok.
+
+#### Rincian Pelaksanaan Task: PPL-09-03 — Mengembangkan Frontend Pembayaran
+
+- **Kode & WBS:** PPL-09-03 / 1.3.3.3
+- **Modul:** Modul 3 — Keranjang, Checkout & Pembayaran
+- **User Story Induk:** PPL-09A (Pembayaran QRIS & Virtual Account Sandbox, 8 SP)
+- **PIC (Penanggung Jawab):** Mohammad Jefri Yusuf (Frontend Developer)
+- **Jadwal Pelaksanaan:** 12 Nov 2026 – 13 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna halaman pembayaran pesanan (`/pembayaran/[orderId]`) pada aplikasi Masga Print Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Halaman ini menyediakan visualisasi status pembayaran dinamis (menunggu pembayaran, menunggu verifikasi, berhasil, batal/kadaluarsa), countdown timer real-time batas waktu pembayaran (24 jam), instruksi pembayaran QRIS lengkap dengan tautan Midtrans Snap redirect dan daftar e-wallet yang didukung, instruksi Virtual Account bank (BCA, BNI, Mandiri, BRI) dengan fitur salin nomor VA ke clipboard, ringkasan rincian pesanan dan ongkos kirim, serta tombol pengecekan status pembayaran manual secara reaktif melalui API backend (`GET /api/payment/status/{orderNumber}`).
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Banner Status Pembayaran & Countdown Timer:** Menampilkan banner status dengan kode warna dan ikon semantik (biru untuk menunggu pembayaran, kuning untuk verifikasi, hijau untuk berhasil, merah untuk batal). Menghitung sisa waktu pembayaran countdown timer (jam, menit, detik) secara presisi. *(Status: Terpenuhi)*
+2. **Instruksi Pembayaran QRIS:** Menampilkan panduan langkah pembayaran dompet digital (GoPay, OVO, DANA, ShopeePay, LinkAja) serta tombol interaktif untuk membuka jendela transaksi Midtrans Snap. *(Status: Terpenuhi)*
+3. **Instruksi Virtual Account Bank:** Menampilkan identitas bank tujuan (BCA, BNI, Mandiri, BRI), nomor VA yang jelas, tombol "Salin" nomor VA dengan umpan balik visual instan, serta panduan transfer via mobile banking. *(Status: Terpenuhi)*
+4. **Pengecekan Status Pembayaran (Reaktif):** Tombol "Cek Status Pembayaran" yang memanggil endpoint `GET /api/payment/status/{orderNumber}` secara langsung dan memperbarui status tampilan pesanan secara otomatis tanpa perlu me-reload halaman. *(Status: Terpenuhi)*
+5. **Ringkasan Pesanan & Pengiriman:** Menyajikan rincian item produk yang dipesan, penerima paket, alamat lengkap, kurir pilihan, subtotal, potongan diskon, dan total tagihan akhir. *(Status: Terpenuhi)*
+6. **Alur Checkout Terpadu:** Modal sukses pada halaman checkout (`/checkout`) langsung mengarahkan pembeli ke rute `/pembayaran/[orderId]` untuk mempermudah penyelesaian transaksi. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/pembayaran/[orderId]/page.tsx` — Halaman utama pembayaran pesanan pembeli dengan dynamic route parameter.
+- `src/features/payment/components/PaymentStatusBanner.tsx` — Komponen banner status pesanan & countdown timer pembayaran.
+- `src/features/payment/components/PaymentMethodCard.tsx` — Komponen kartu instruksi pembayaran QRIS dan Virtual Account per bank.
+- `src/features/payment/components/OrderSummaryCard.tsx` — Komponen kartu ringkasan produk pesanan, rincian biaya, dan data pengiriman.
+- `src/features/payment/components/CheckPaymentButton.tsx` — Komponen tombol pengecekan status transaksi pembayaran ke server.
+- `src/services/paymentService.ts` — Lapisan service API pembayaran (`GET /checkout/{id}`, `GET /payment/status/{orderNumber}`).
+- `src/types/payment.ts` — Definisi tipe data TypeScript modul pembayaran dan detail pesanan.
+- `src/features/checkout/components/OrderSuccessModal.tsx` — Pembaruan tautan tombol navigasi checkout langsung ke halaman pembayaran pesanan.
+
 ### Sprint 3 - Manajemen Pesanan: Pembeli & Penjual
 
 - **Periode:** 16 Nov 2026 – 22 Nov 2026
@@ -376,21 +437,21 @@ Mengembangkan antarmuka pengguna halaman Checkout Pesanan (`/checkout`) pada pla
 |---|---|---|---|---|---|---|---|---|
 | 67 | 1.4.1.1 | PPL-10-01 | Mendesain UI/UX Riwayat Pesanan | Tinggi | 1 | 16 Nov 2026 | 16 Nov 2026 | Moh Nashrun Yasir |
 | 68 | 1.4.1.2 | PPL-10-02 | Mengembangkan Backend & API Riwayat Pesanan | Tinggi | 1 | 16 Nov 2026 | 16 Nov 2026 | Saiful Rijal |
-| 69 | 1.4.1.3 | PPL-10-03 | Mengintegrasikan Database Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Saiful Rijal |
-| 70 | 1.4.1.4 | PPL-10-04 | Mengembangkan Frontend Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Mohammad Jefri Yusuf |
+| 69 | 1.4.1.3 | PPL-10-03 | Mengembangkan Frontend Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Mohammad Jefri Yusuf |
+| 70 | 1.4.1.4 | PPL-10-04 | Mengintegrasikan Database Riwayat Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Saiful Rijal |
 | 71 | 1.4.1.5 | PPL-10-05 | Menguji Riwayat Pesanan | Tinggi | 1 | 18 Nov 2026 | 18 Nov 2026 | M. Andhika Erdy Rabbani |
 | 72 | 1.4.2.1 | PPL-11-01 | Mendesain UI/UX Detail Pesanan Pembeli | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Moh Nashrun Yasir |
 | 73 | 1.4.2.2 | PPL-11-02 | Mengembangkan Backend & API Detail Pesanan Pembeli | Tinggi | 2 | 19 Nov 2026 | 20 Nov 2026 | Saiful Rijal |
-| 74 | 1.4.2.3 | PPL-11-03 | Mengintegrasikan Database Detail Pesanan Pembeli | Tinggi | 1 | 21 Nov 2026 | 21 Nov 2026 | Saiful Rijal |
-| 75 | 1.4.2.4 | PPL-11-04 | Mengembangkan Frontend Detail Pesanan Pembeli | Tinggi | 2 | 20 Nov 2026 | 21 Nov 2026 | Mohammad Jefri Yusuf |
+| 74 | 1.4.2.3 | PPL-11-03 | Mengembangkan Frontend Detail Pesanan Pembeli | Tinggi | 2 | 20 Nov 2026 | 21 Nov 2026 | Mohammad Jefri Yusuf |
+| 75 | 1.4.2.4 | PPL-11-04 | Mengintegrasikan Database Detail Pesanan Pembeli | Tinggi | 1 | 21 Nov 2026 | 21 Nov 2026 | Saiful Rijal |
 | 76 | 1.4.2.5 | PPL-11-05 | Menguji Detail Pesanan Pembeli | Tinggi | 1 | 22 Nov 2026 | 22 Nov 2026 | Moh. Rafif Zaki |
 | 77 | 1.4.3.1 | PPL-12-01 | Mengembangkan Backend & API Notifikasi Email Pesanan | Sedang | 2 | 16 Nov 2026 | 17 Nov 2026 | Moh. Rafif Zaki |
 | 78 | 1.4.3.2 | PPL-12-02 | Mengintegrasikan Database Notifikasi Email Pesanan | Sedang | 1 | 18 Nov 2026 | 18 Nov 2026 | Moh. Rafif Zaki |
 | 79 | 1.4.3.3 | PPL-12-03 | Menguji Notifikasi Email Pesanan | Sedang | 1 | 19 Nov 2026 | 19 Nov 2026 | M. Andhika Erdy Rabbani |
 | 80 | 1.5.1.1 | PPL-13-01 | Mendesain UI/UX Daftar Pesanan (Tab Status) | Tinggi | 2 | 16 Nov 2026 | 17 Nov 2026 | Moh Nashrun Yasir |
 | 81 | 1.5.1.2 | PPL-13-02 | Mengembangkan Backend & API Daftar Pesanan (Tab Status) | Tinggi | 2 | 17 Nov 2026 | 18 Nov 2026 | Saiful Rijal |
-| 82 | 1.5.1.3 | PPL-13-03 | Mengintegrasikan Database Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Saiful Rijal |
-| 83 | 1.5.1.4 | PPL-13-04 | Mengembangkan Frontend Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Mohammad Jefri Yusuf |
+| 82 | 1.5.1.3 | PPL-13-03 | Mengembangkan Frontend Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Mohammad Jefri Yusuf |
+| 83 | 1.5.1.4 | PPL-13-04 | Mengintegrasikan Database Daftar Pesanan (Tab Status) | Tinggi | 2 | 18 Nov 2026 | 19 Nov 2026 | Saiful Rijal |
 | 84 | 1.5.1.5 | PPL-13-05 | Menguji Daftar Pesanan (Tab Status) | Tinggi | 1 | 20 Nov 2026 | 20 Nov 2026 | M. Andhika Erdy Rabbani |
 | 85 | 1.5.2.1 | PPL-14-01 | Mendesain UI/UX Fitur Toko Libur | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 86 | 1.5.2.2 | PPL-14-02 | Mengembangkan Backend & API Fitur Toko Libur | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Moh. Rafif Zaki |
@@ -404,6 +465,166 @@ Mengembangkan antarmuka pengguna halaman Checkout Pesanan (`/checkout`) pada pla
 | 94 | 1.5.4.2 | PPL-16-02 | Mengintegrasikan Database Auto-Cancel Pesanan | Tinggi | 1 | 17 Nov 2026 | 17 Nov 2026 | Moh. Rafif Zaki |
 | 95 | 1.5.4.3 | PPL-16-03 | Menguji Auto-Cancel Pesanan | Tinggi | 1 | 18 Nov 2026 | 18 Nov 2026 | M. Andhika Erdy Rabbani |
 | 96 | – | PPL-00-12 | Code Review, Integrasi & Sprint Review Sprint 3 | – | 1 | 22 Nov 2026 | 22 Nov 2026 | Seluruh Tim |
+
+#### Rincian Pelaksanaan Task: PPL-10-03 — Mengembangkan Frontend Riwayat Pesanan
+
+- **Kode & WBS:** PPL-10-03 / 1.4.1.3
+- **Modul:** Modul 4 — Manajemen Pesanan (Pembeli)
+- **User Story Induk:** PPL-10A (Pemantauan Status Riwayat Pesanan Pembeli, 3 SP)
+- **PIC (Penanggung Jawab):** Mohammad Jefri Yusuf (Frontend Developer)
+- **Jadwal Pelaksanaan:** 17 Nov 2026 – 17 Nov 2026 (Durasi: 1 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka pengguna Screen Riwayat Pesanan (`/pesanan`) pada aplikasi Masga Printing Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Fitur ini memungkinkan pelanggan melihat riwayat pesanan yang telah dibuat, memantau tahapan proses cetak (Belum Bayar, Dikemas, Dikirim, Selesai, Dibatalkan), melakukan penyaringan pesanan berdasarkan status dan pencarian nomor pesanan, melihat rincian item produk cetak beserta ukuran dan subtotal, melihat kurir ekspedisi dan nomor resi pengiriman, mengakses tautan pembayaran langsung (`/pembayaran/[orderId]`), serta melakukan aksi mandiri pembatalan pesanan yang belum dibayar (`POST /api/checkout/{id}/cancel`).
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Navigasi Tab 5 Tahapan Status (PPL-10A):** Tab filter status yang interaktif mencakup tab "Semua", "Belum Bayar" (belum bayar & menunggu verifikasi), "Dikemas" (pesanan dibayar & diproses percetakan), "Dikirim" (dalam perjalanan logistik ekspedisi), "Selesai" (pesanan sukses sampai), dan "Dibatalkan". *(Status: Terpenuhi)*
+2. **Pencarian Reaktif & Debounced:** Input form pencarian nomor pesanan (`order_number`) dilengkapi tombol reset dan submit cepat yang otomatis mengembalikan pagination ke halaman 1. *(Status: Terpenuhi)*
+3. **Kartu Pesanan Interaktif (Order Card):** Menampilkan nomor pesanan (dengan fitur salin ke clipboard), tanggal pemesanan berformat bahasa Indonesia, badge status semantik berwarna, rincian produk stiker (nama, varian ukuran, kuantitas, harga satuan, jenis desain), kurir ekspedisi pengiriman, nomor resi (dengan fitur salin), dan grand total biaya. *(Status: Terpenuhi)*
+4. **Riwayat Perjalanan Pesanan (Status Timeline Accordion):** Accordion collapsible yang menyajikan urutan histori status pesanan (`status_logs`) beserta waktu perubahan dan catatan sistem/admin percetakan. *(Status: Terpenuhi)*
+5. **Aksi Cepat Pembeli:** Tombol "Bayar Sekarang" yang mengarahkan pembeli langsung ke halaman detail instruksi pembayaran (`/pembayaran/[orderId]`), serta tombol konfirmasi modal "Batalkan Pesanan" dengan pilihan alasan pembatalan jika pesanan belum dibayar. *(Status: Terpenuhi)*
+6. **Penanganan State Kosong & Loading Skeleton:** Komponen `OrderHistorySkeleton` saat data sedang dimuat dan `OrderHistoryEmpty` saat tidak ada data atau hasil pencarian nihil dengan CTA belanja kembali ke beranda. *(Status: Terpenuhi)*
+7. **Integrasi Navigasi Global:** Tautan menu navbar pembeli ("Riwayat Pesanan") telah diarahkan ke rute `/pesanan`. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/pesanan/page.tsx` — Halaman utama riwayat pesanan pembeli dengan route guard, pagination, filter tab, dan pencarian.
+- `src/features/order-history/components/OrderTabs.tsx` — Komponen baris navigasi tab status pesanan (Semua, Belum Bayar, Dikemas, Dikirim, Selesai, Dibatalkan).
+- `src/features/order-history/components/OrderSearchBar.tsx` — Komponen input pencarian nomor pesanan dengan tombol cari dan reset.
+- `src/features/order-history/components/OrderCard.tsx` — Komponen kartu pesanan komprehensif (header status, item produk, ekspedisi/resi, timeline status log, footer grand total & aksi).
+- `src/features/order-history/components/CancelOrderModal.tsx` — Komponen modal dialog konfirmasi pembatalan pesanan mandiri sebelum dibayar.
+- `src/features/order-history/components/OrderHistorySkeleton.tsx` — Komponen placeholder animasi loading kartu pesanan.
+- `src/features/order-history/components/OrderHistoryEmpty.tsx` — Komponen empty state riwayat pesanan dengan tombol CTA belanja.
+- `src/services/orderHistoryService.ts` — Pembaruan lapisan service API untuk mendukung pembatalan pesanan pembeli (`POST /api/checkout/{id}/cancel`).
+- `src/types/orderHistory.ts` — Perluasan definisi tipe data TypeScript modul riwayat pesanan (pembayaran, catatan, status logs).
+- `src/components/ui/Navbar.tsx` — Pembaruan tautan navigasi dropdown pengguna dan mobile menu ke `/pesanan`.
+
+#### Rincian Pelaksanaan Task: PPL-11-03 — Mengembangkan Frontend Detail Pesanan Pembeli
+
+- **Kode & WBS:** PPL-11-03 / 1.4.2.3
+- **Modul:** Modul 4 — Manajemen Pesanan (Pembeli)
+- **User Story Induk:** PPL-11A (Pemantauan Informasi Rinci & Status Pesanan Pembeli, 3 SP)
+- **PIC (Penanggung Jawab):** Mohammad Jefri Yusuf (Frontend Developer)
+- **Jadwal Pelaksanaan:** 20 Nov 2026 – 21 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan halaman antarmuka pengguna Screen Detail Pesanan Pembeli (`/pesanan/[id]`) pada aplikasi Masga Printing Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Fitur ini memungkinkan pelanggan melihat informasi lengkap dan transparan mengenai pesanan stiker tertentu yang telah dibuat, mencakup nomor pesanan, tanggal pemesanan, stepper tahapan pengerjaan visual (Pesanan Dibuat → Pembayaran Diterima → Sedang Dikemas → Sedang Dikirim → Pesanan Selesai), countdown waktu pembayaran belum lunas, rincian produk stiker (varian ukuran, kuantitas, harga, jenis desain kustom/template, diskon), informasi ekspedisi pengiriman beserta nomor resi yang dapat disalin, rincian pembayaran (VA / QRIS / Transfer), catatan pesanan, log riwayat perubahan status perjalanan pesanan (`status_logs`), aksi pembayaran instan, aksi pembatalan pesanan mandiri sebelum dibayar, serta tombol konfirmasi pesanan telah diterima dengan aman (`POST /api/checkout/{id}/complete`).
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Navigasi & Header Pesanan:** Dilengkapi tombol kembali ke `/pesanan`, penampil nomor pesanan monospace dengan tombol salin (copy to clipboard), tanggal pemesanan format bahasa Indonesia, badge status semantik berwarna, dan tombol cetak bukti pesanan (*print invoice*). *(Status: Terpenuhi)*
+2. **Visual Tracker Alur Pengerjaan (Stepper):** Indikator tahapan visual 5 langkah yang responsif untuk memantau progres pesanan dari dibuat hingga selesai, serta banner khusus pembatalan jika pesanan berstatus batal (menampilkan aktor pembatal dan alasan pembatalan). *(Status: Terpenuhi)*
+3. **Countdown Pembayaran Belum Lunas:** Widget penghitung waktu mundur otomatis (*countdown timer*) yang dinamis pada pesanan yang belum dibayar agar pembeli segera menyelesaikan transaksi sebelum kedaluwarsa. *(Status: Terpenuhi)*
+4. **Daftar Rincian Produk Dipesan:** Menampilkan seluruh item produk stiker dengan spesifikasi varian ukuran, kuantitas pcs, jenis desain (custom/template), unit price, label penghematan diskon, subtotal harga, dan catatan pesanan untuk percetakan. *(Status: Terpenuhi)*
+5. **Informasi Pengiriman & Ekspedisi:** Menampilkan nama kurir dan paket layanan ekspedisi, nama penerima, nomor telepon, alamat lengkap pengiriman, nomor resi pengiriman dengan tombol salin, serta tanggal pengiriman. *(Status: Terpenuhi)*
+6. **Informasi Pembayaran:** Menyajikan metode pembayaran yang dipilih (QRIS, VA Bank, Transfer), status pelunasan, nomor rekening VA dengan tombol salin cepat, dan tautan langsung untuk melanjutkan pembayaran (`/pembayaran/[orderId]`). *(Status: Terpenuhi)*
+7. **Log Riwayat Status Pesanan (Audit Trail):** Garis waktu (*timeline*) interaktif yang mencatat riwayat perubahan status pengerjaan pesanan beserta waktu dan catatan dari penjual/sistem. *(Status: Terpenuhi)*
+8. **Aksi Konfirmasi Pesanan Diterima:** Tombol konfirmasi penerimaan pesanan dengan modal dialog konfirmasi bagi pembeli saat pesanan dalam status `dikirim` yang terintegrasi dengan endpoint `POST /api/checkout/{id}/complete`. *(Status: Terpenuhi)*
+9. **Penanganan State Kosong & Loading Skeleton:** Komponen `OrderDetailSkeleton` saat pemuatan data berlangsung serta penanganan pesan error yang ramah pengguna apabila pesanan tidak ditemukan. *(Status: Terpenuhi)*
+10. **Integrasi Kartu Riwayat Pesanan:** Tautan navigasi "Lihat Detail" dan klik nomor pesanan dari daftar riwayat (`/pesanan`) langsung mengarahkan pengguna ke halaman detail pesanan (`/pesanan/[id]`). *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/pesanan/[id]/page.tsx` — Halaman utama detail pesanan pembeli dengan route guard, fetching data dinamis, countdown timer, dan modal handler.
+- `src/features/order-detail/components/OrderDetailHeader.tsx` — Header detail pesanan dengan nomor order, tombol salin, badge status, dan cetak invoice.
+- `src/features/order-detail/components/OrderStatusStepper.tsx` — Stepper progres pengerjaan pesanan visual dan widget countdown timer.
+- `src/features/order-detail/components/OrderDetailItems.tsx` — Rincian item produk cetak, kuantitas, harga, varian, dan catatan pembeli.
+- `src/features/order-detail/components/OrderDetailShipping.tsx` — Informasi ekspedisi pengiriman, nomor resi kurir, dan alamat penerima.
+- `src/features/order-detail/components/OrderDetailPayment.tsx` — Informasi metode pembayaran, rekening VA/QRIS, dan status pembayaran.
+- `src/features/order-detail/components/OrderDetailTimeline.tsx` — Timeline collapsible audit log riwayat perjalanan pesanan.
+- `src/features/order-detail/components/OrderDetailSummary.tsx` — Rincian ringkasan biaya transaksi (subtotal, diskon, ongkir, grand total) beserta tombol aksi kontekstual.
+- `src/features/order-detail/components/CompleteOrderModal.tsx` — Modal konfirmasi penerimaan barang oleh pembeli.
+- `src/features/order-detail/components/OrderDetailSkeleton.tsx` — Placeholder skeleton loader animasi saat data pesanan sedang dimuat.
+- `src/features/order-history/components/OrderCard.tsx` — Penambahan tombol "Lihat Detail" dan tautan nomor pesanan ke `/pesanan/[id]`.
+- `src/services/orderHistoryService.ts` — Penambahan method `getDetail`, `completeOrder`, dan `updateNote`.
+- `src/types/orderHistory.ts` — Perluasan tipe `OrderHistoryOrder` (`cancellation_reason`) dan `OrderHistoryItem` (`discount_amount`).
+
+#### Rincian Pelaksanaan Task: PPL-13-03 — Mengembangkan Frontend Daftar Pesanan (Tab Status)
+
+- **Kode & WBS:** PPL-13-03 / 1.5.1.3
+- **Modul:** Modul 5 — Manajemen Pesanan (Penjual)
+- **User Story Induk:** PPL-13A (Pemantauan & Pengelolaan Daftar Pesanan Toko, 3 SP)
+- **PIC (Penanggung Jawab):** Mohammad Jefri Yusuf (Frontend Developer)
+- **Jadwal Pelaksanaan:** 18 Nov 2026 – 19 Nov 2026 (Durasi: 2 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan antarmuka admin pengelolaan daftar pesanan toko (`/officemsga/pesanan`) pada aplikasi Masga Printing Store berbasis Next.js App Router, TypeScript, dan Tailwind CSS. Fitur ini memungkinkan penjual/admin melihat seluruh pesanan yang masuk dari pembeli, memfilter pesanan berdasarkan tab status (Semua, Belum Bayar, Menunggu Verifikasi, Dibayar / Perlu Diproses, Dikemas, Dikirim, Selesai, Dibatalkan) lengkap dengan badge jumlah pesanan per status, melakukan pencarian berdasarkan nomor pesanan/nama/email pembeli, memperbarui tahapan status pesanan secara berurutan (Dibayar → Dikemas → Dikirim → Selesai) dengan modal catatan progres pengerjaan, membatalkan pesanan dari sisi admin dengan modal alasan pembatalan wajib beserta opsi alasan cepat, melihat informasi pengiriman dan resi (dengan fitur salin resi), melihat riwayat log tahapan status (`status_logs`), serta navigasi pagination.
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Navigasi Tab 8 Status Pesanan (PPL-13A):** Tab filter status yang interaktif mencakup tab "Semua", "Belum Bayar", "Verifikasi", "Perlu Diproses" (pesanan dibayar yang menunggu dikemas), "Dikemas" (dalam pengerjaan cetak), "Dikirim" (dalam perjalanan ekspedisi), "Selesai" (pesanan selesai), dan "Dibatalkan", masing-masing menampilkan pill badge jumlah pesanan dinamis dari metadata API. *(Status: Terpenuhi)*
+2. **Ringkasan KPI Operasional Toko:** Kartu metrik cepat di bagian atas halaman yang merangkum Total Pesanan, Perlu Diproses, Dalam Pengiriman, dan Pesanan Selesai untuk pemantauan cepat penjual. *(Status: Terpenuhi)*
+3. **Pencarian Pesanan Admin:** Input form pencarian berdasarkan nomor pesanan, nama pembeli, atau email pembeli dengan tombol cari, tombol reset cepat, dan indikator status pencarian aktif yang otomatis mereset pagination ke halaman 1. *(Status: Terpenuhi)*
+4. **Kartu Pesanan Admin (Order Card):** Menampilkan nomor pesanan (dengan fitur salin ke clipboard), badge status semantik berwarna, data pembeli (nama & email), tanggal pemesanan berformat bahasa Indonesia, rincian produk stiker (nama, varian ukuran, kuantitas, harga satuan, subtotal, jenis desain), informasi alamat pengiriman, kurir ekspedisi, nomor resi (dengan tombol salin resi), catatan pembeli, dan grand total biaya. *(Status: Terpenuhi)*
+5. **Riwayat Perjalanan Pesanan (Audit Trail Status Log Accordion):** Accordion collapsible yang menyajikan histori tahapan pesanan (`status_logs`) beserta waktu perubahan, aktor pengubah (`penjual`, `pembeli`, `sistem`), dan catatan progres cetak. *(Status: Terpenuhi)*
+6. **Aksi Update Status Progresif Admin:** Tombol aksi dinamis ("Mulai Dikemas", "Tandai Dikirim", "Selesaikan Pesanan") yang membuka modal konfirmasi pembaruan status dengan opsi penambahan catatan progres pengerjaan melalui API `PATCH /api/admin/orders/{id}/status`. *(Status: Terpenuhi)*
+7. **Pembatalan Pesanan oleh Admin:** Modal dialog pembatalan pesanan admin dengan input alasan pembatalan wajib, pill alasan cepat siap pilih, serta integrasi API `POST /api/admin/orders/{id}/cancel` untuk pesanan yang belum selesai atau belum dibatalkan. *(Status: Terpenuhi)*
+8. **Pagination & Responsivitas:** Navigasi halaman sebelumnya/berikutnya lengkap dengan informasi halaman aktif dan total pesanan, tata letak kartu yang responsif di desktop maupun mobile. *(Status: Terpenuhi)*
+9. **Penanganan State Kosong & Loading Skeleton:** Komponen animated pulse loading skeleton saat data dimuat dan empty state kontekstual untuk setiap tab status dengan tombol reset pencarian jika relevan. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Frontend
+- `src/app/officemsga/pesanan/page.tsx` — Halaman komprehensif daftar pesanan admin dengan navigasi tab status, widget KPI ringkasan, pencarian, kartu pesanan lengkap, modal pembaruan status dengan catatan, modal pembatalan pesanan admin, accordion log status, dan pagination.
+- `src/services/orderHistoryService.ts` — Penambahan method `listAdminWithCounts` (dengan ekstraksi `meta.status_counts`), method `adminCancelOrder` (`POST /api/admin/orders/{id}/cancel`), serta interface `AdminOrdersResponse` dan `AdminOrdersMeta`.
+
+#### Rincian Pelaksanaan Task: PPL-14-02 — Mengembangkan Backend & API Fitur Toko Libur
+
+- **Kode & WBS:** PPL-14-02 / 1.5.2.2
+- **Modul:** Modul 5 — Manajemen Pesanan (Penjual)
+- **User Story Induk:** PPL-14A (Pengaturan Status Toko Libur & Proteksi Pesanan Baru, 2 SP)
+- **PIC (Penanggung Jawab):** Moh. Rafif Zaki (Senior Backend Architect / Backend Developer)
+- **Jadwal Pelaksanaan:** 20 Nov 2026 – 20 Nov 2026 (Durasi: 1 hari kerja)
+- **Status:** **Selesai (Done)**
+
+##### Deskripsi & Tujuan
+Mengembangkan infrastruktur backend dan RESTful API terstandarisasi untuk Fitur Toko Libur (*Store Vacation Mode / Holiday Mode*) pada platform e-commerce Masga Printing Store berbasis Laravel 11. Arsitektur ini dirancang untuk menangani beban konkurensi tinggi dengan strategi *Cache-Aside* (Redis/In-Memory Cache) guna meminimalkan query database saat pengecekan status toko di halaman beranda, katalog produk, keranjang belanja, dan tahapan checkout. Sistem menyediakan mekanisme proteksi transaksi pesanan masuk secara *fail-fast* melalui middleware `EnsureStoreIsOpen`, sehingga pembeli tidak dapat membuat pesanan (`POST /api/checkout`) ketika workshop percetakan sedang libur, menjaga isi keranjang belanja tetap aman, mengembalikan respon terstandarisasi dengan kode error `STORE_ON_HOLIDAY`, serta menyediakan API manajemen bagi penjual/admin untuk mengubah status libur, menyetel pesan pengumuman kustom, menjadwalkan rentang tanggal libur, dan melihat ringkasan pesanan aktif yang sedang diproses.
+
+##### Kriteria Penerimaan & Status Implementasi
+1. **Endpoint Status Toko Publik & Caching (PPL-14A):** Menyediakan endpoint publik `GET /api/store/status` dan alias `GET /api/store-settings/holiday` dengan header `Cache-Control: public, max-age=60` yang mengembalikan flag `is_holiday`, `is_open`, `can_checkout`, `holiday_message`, `holiday_start`, `holiday_end`, dan pesan notifikasi operasional toko. Dilengkapi strategi *automatic cache invalidation* saat ada perubahan data. *(Status: Terpenuhi)*
+2. **Proteksi Checkout Toko Libur (Fail-Fast Guard):** Request pembuatan pesanan baru `POST /api/checkout` dilindungi oleh middleware `EnsureStoreIsOpen` (`'store.open'`) dan controller defense. Jika toko sedang libur, transaksi langsung ditolak dengan status HTTP 422 Unprocessable Entity, kode error `STORE_ON_HOLIDAY`, dan pesan kustom libur. Pesanan tidak terbentuk di database dan item keranjang belanja pembeli tidak terhapus. *(Status: Terpenuhi)*
+3. **API Manajemen Admin (Otentikasi & Otorisasi RBAC):** Endpoint `GET /api/admin/store-settings/holiday`, `PUT /api/admin/store-settings/holiday`, dan `POST /api/admin/store-settings/holiday/toggle` terproteksi middleware Sanctum dan `EnsureUserIsAdmin` (role `penjual`). Akses tanpa token ditolak (401), dan akses customer ditolak (403). *(Status: Terpenuhi)*
+4. **Ringkasan Pesanan Aktif untuk Penjual:** Respon GET admin menyertakan objek `active_orders_summary` (jumlah pesanan `unpaid`, `needs_processing`, `packaging`, dan `shipping`) agar penjual mengetahui beban kerja pengerjaan cetak sebelum mengaktifkan mode libur. *(Status: Terpenuhi)*
+5. **Toggle Cepat Status Toko:** Endpoint `POST /api/admin/store-settings/holiday/toggle` memungkinkan admin mengaktifkan atau menonaktifkan status libur toko secara instan hanya dengan satu klik pada dashboard pengelola toko. *(Status: Terpenuhi)*
+6. **Penjadwalan Tanggal Libur Terpadu:** Mendukung pengaturan jadwal mulai (`holiday_start`) dan akhir (`holiday_end`) dengan validasi tanggal konsisten (`holiday_end >= holiday_start`). Logika domain model `StoreSetting::isCurrentlyHoliday()` secara otomatis mengevaluasi jendela libur aktif. *(Status: Terpenuhi)*
+7. **Integrasi Estimasi Pengiriman & Beranda:** Endpoint kalkulasi ongkir (`POST /api/checkout/shipping-cost`) dan beranda (`GET /api/home`) terintegrasi penuh dengan `StoreHolidayService`, menyertakan flag `is_holiday` serta buffer penyesuaian estimasi pengiriman (+2 hari kerja). *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Backend & API
+- `app/Services/StoreHolidayService.php` — Core service layer untuk pengelolaan status libur, caching, toggle, ringkasan pesanan aktif, dan invalidasi cache.
+- `app/Http/Middleware/EnsureStoreIsOpen.php` — Fail-fast middleware pelindung rute checkout dari pesanan masuk saat toko libur.
+- `app/Http/Requests/Admin/UpdateHolidaySettingRequest.php` — Form request validasi pembaruan konfigurasi toko libur berbahasa Indonesia.
+- `app/Http/Controllers/StoreHolidayController.php` — RESTful controller publik untuk penyajian status operasional toko (`GET /api/store/status`).
+- `app/Http/Controllers/Admin/StoreHolidayController.php` — RESTful controller admin untuk konfigurasi, update, dan toggle status toko libur.
+- `app/Models/StoreSetting.php` — Eloquent model dengan metode domain `isCurrentlyHoliday()`, `canAcceptOrders()`, dan `getEffectiveHolidayMessage()`.
+- `database/migrations/2026_11_20_000001_add_holiday_schedule_to_store_settings_table.php` — Migrasi database penambahan kolom `holiday_start` dan `holiday_end`.
+- `routes/api.php` — Registrasi rute API publik dan admin, serta penambahan middleware `store.open` pada `POST /api/checkout`.
+- `bootstrap/app.php` — Registrasi alias middleware `'store.open' => EnsureStoreIsOpen::class`.
+- `tests/Feature/StoreHolidayTest.php` — Test suite komprehensif 13 skenario pengujian unit & fitur komprehensif (**100% Passed, 42 Assertions**).
+
+#### Rincian Pelaksanaan Task: PPL-14-03 — Mengintegrasikan Database Fitur Toko Libur
+
+- **Modul:** Modul 5 — Manajemen Pesanan (Penjual)
+- **User Story Induk:** PPL-14A (Pengaturan Status Toko Libur & Proteksi Pesanan Baru, 2 SP)
+- **PIC (Penanggung Jawab):** Moh. Rafif Zaki
+- **Tanggal Pengerjaan:** 21 November 2026
+- **Status:** ✅ Selesai
+
+##### Deskripsi Task
+
+Task ini mengintegrasikan basis data untuk fitur toko libur dengan melakukan augmentasi skema tabel, optimasi indeks performa, dan pengujian integrasi komprehensif terhadap seluruh domain logic serta strategi caching yang telah diimplementasikan pada task PPL-14-02.
+
+##### Kriteria Penerimaan & Status Implementasi
+
+1. **Augmentasi Skema Tabel `store_settings` (Kolom Audit):** Menambahkan kolom `holiday_activated_count` (INT UNSIGNED DEFAULT 0) untuk mencatat berapa kali mode libur telah diaktifkan oleh penjual, mendukung kebutuhan analitik frekuensi operasional toko di dashboard. *(Status: Terpenuhi)*
+2. **Indeks Performa `idx_store_settings_holiday_schedule`:** Menambahkan indeks komposit `(is_holiday, holiday_start, holiday_end)` untuk mempercepat evaluasi deteksi jadwal libur otomatis `StoreSetting::isCurrentlyHoliday()` pada saat *cache miss* ($O(\log N)$). *(Status: Terpenuhi)*
+3. **Indeks Performa `idx_orders_status_active_summary`:** Menambahkan indeks komposit `(status, created_at)` pada tabel `orders` untuk mempercepat query agregasi `StoreHolidayService::getActiveOrdersSummary()` yang digunakan admin sebelum mengaktifkan mode libur. *(Status: Terpenuhi)*
+4. **Seed Record Default `store_settings`:** Migrasi menyisipkan satu record default toko buka jika tabel masih kosong, memastikan `GET /api/store/status` selalu mengembalikan data valid tanpa error null. *(Status: Terpenuhi)*
+5. **Validasi Domain Logic Database:** Seluruh metode domain model `StoreSetting::isCurrentlyHoliday()`, `canAcceptOrders()`, dan `getEffectiveHolidayMessage()` tervalidasi bekerja konsisten dalam 4 skenario waktu kritis di basis data. *(Status: Terpenuhi)*
+6. **Validasi Cache-Aside terhadap Database:** `StoreHolidayService::getHolidayStatus()`, `updateHolidaySetting()`, dan `toggleHoliday()` tervalidasi menerapkan pola *Cache-Aside* dengan benar — cache diisi pada *miss*, diinvalidasi instan pada setiap perubahan data. *(Status: Terpenuhi)*
+7. **Integritas Transaksi ACID:** Pembaruan konfigurasi libur yang gagal di tengah `DB::transaction()` terbukti di-rollback penuh tanpa merusak konsistensi data di database. *(Status: Terpenuhi)*
+
+##### Deliverables Komponen Integrasi Database PPL-14-03
+
+- `database/migrations/2026_11_21_000001_integrate_database_store_holiday.php` — Migrasi integrasi database: kolom audit `holiday_activated_count`, indeks `idx_store_settings_holiday_schedule`, dan indeks `idx_orders_status_active_summary`.
+- `app/Models/StoreSetting.php` — Penambahan kolom `holiday_activated_count` pada `$fillable` dan `$casts`.
+- `tests/Feature/StoreHolidayDatabaseIntegrationTest.php` — Test suite integrasi database 18 skenario pengujian komprehensif (**100% Passed, 67 Assertions**).
 
 ### Sprint 4 - Dashboard, Penyempurnaan & Luaran Proyek
 

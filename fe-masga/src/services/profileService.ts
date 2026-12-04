@@ -55,4 +55,12 @@ export const profileService = {
   async deletePhoto(token: string): Promise<ApiResponse<unknown>> {
     return request('/profile/photo', { method: 'DELETE' }, token);
   },
+
+  async sendVerificationCode(token: string): Promise<ApiResponse<ProfileEnvelope<unknown>>> {
+    return request('/profile/send-verification', { method: 'POST' }, token);
+  },
+
+  async verifyEmailCode(token: string, code: string): Promise<ApiResponse<ProfileEnvelope<unknown>>> {
+    return request('/profile/verify-email', { method: 'POST', body: JSON.stringify({ token: code }) }, token);
+  },
 };

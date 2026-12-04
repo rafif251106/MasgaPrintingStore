@@ -7,11 +7,11 @@ import Navbar from '@/components/ui/Navbar';
 import Footer from '@/components/ui/Footer';
 
 export const metadata: Metadata = {
-  title: 'Masga Print Store — Custom Sticker, Lebih Mudah, Lebih Dekat dengan Anda',
+  title: 'Masga Printing Store | Custom Sticker, Lebih Mudah, Lebih Dekat dengan Anda',
   description:
-    'Platform e-commerce resmi Masga Print Store untuk pemesanan stiker custom die cut, label kemasan, dan vinyl berkualitas tinggi UMKM.',
+    'Platform e-commerce resmi Masga Printing Store untuk pemesanan stiker custom die cut, label kemasan, dan vinyl berkualitas tinggi UMKM.',
   icons: {
-    icon: '/images/logo.webp',
+    icon: '/images/masga-favicon.png?v=2',
   },
 };
 

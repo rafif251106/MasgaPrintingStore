@@ -32,7 +32,14 @@ export const CheckoutItemsReview: React.FC<CheckoutItemsReviewProps> = ({ items 
           const variant = item.variant;
           const productName = variant?.product?.name || item.product_name || 'Stiker Custom Masga';
           const price = Number(variant?.price || item.unit_price || 0);
-          const lineTotal = price * item.quantity;
+const hasDiscount = Boolean(item.pricing?.has_discount);
+const finalUnitPrice = hasDiscount
+  ? Number(item.pricing?.discounted_unit_price ?? price)
+  : price;
+const lineTotal = hasDiscount
+  ? Number(item.pricing?.final_subtotal ?? finalUnitPrice * item.quantity)
+  : price * item.quantity;
+const discountPercentage = Number(item.pricing?.discount_percentage ?? 0);
           const imageSrc = resolveApiAssetUrl(
             variant?.product?.image_url || item.product_image || item.design_template?.image_url
           );
@@ -89,13 +96,26 @@ export const CheckoutItemsReview: React.FC<CheckoutItemsReviewProps> = ({ items 
 
               {/* Price & Quantity */}
               <div className="text-right shrink-0">
-                <span className="text-xs text-slate-500 block">
-                  {item.quantity} x Rp {price.toLocaleString('id-ID')}
-                </span>
-                <span className="text-sm font-bold text-slate-900 block mt-0.5">
-                  Rp {lineTotal.toLocaleString('id-ID')}
-                </span>
-              </div>
+  {hasDiscount && (
+    <span className="text-xs text-slate-400 line-through block">
+      Rp {(price * item.quantity).toLocaleString('id-ID')}
+    </span>
+  )}
+
+  <span className="text-xs text-slate-500 block">
+    {item.quantity} x Rp {finalUnitPrice.toLocaleString('id-ID')}
+  </span>
+
+  <span className="text-sm font-bold text-slate-900 block mt-0.5">
+    Rp {lineTotal.toLocaleString('id-ID')}
+  </span>
+
+  {hasDiscount && (
+    <span className="text-[10px] font-semibold text-emerald-600 block mt-1">
+      Diskon {discountPercentage}%
+    </span>
+  )}
+</div>
             </div>
           );
         })}

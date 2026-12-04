@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 
 interface Slide {
   id: number;
@@ -19,7 +21,7 @@ const SLIDES: Slide[] = [
     titleBefore: 'Stiker Custom, Bikin Brand ',
     titleHighlight: 'Makin Berkesan',
     subtitle: 'Pesan stiker custom dengan mudah, kualitas terbaik, dan harga bersahabat!',
-    ctaText: 'Jelajahi Katalog →',
+    ctaText: 'Jelajahi Katalog',
     ctaLink: '#katalog',
   },
   {
@@ -28,7 +30,7 @@ const SLIDES: Slide[] = [
     titleBefore: 'Potong Sempurna ',
     titleHighlight: 'Die Cut & Kiss Cut',
     subtitle: 'Bahan vinyl waterproof premium anti pudar untuk segala kemasan produk UMKM Anda.',
-    ctaText: 'Lihat Pilihan Stiker →',
+    ctaText: 'Lihat Pilihan Stiker',
     ctaLink: '#katalog',
   },
   {
@@ -37,7 +39,7 @@ const SLIDES: Slide[] = [
     titleBefore: 'Unggah Desain Mudah, ',
     titleHighlight: 'Ongkir Otomatis',
     subtitle: 'Kalkulasi ongkir real-time otomatis dan pembayaran instan via QRIS / Virtual Account.',
-    ctaText: 'Mulai Pesan Sekarang →',
+    ctaText: 'Mulai Pesan Sekarang',
     ctaLink: '#katalog',
   },
 ];
@@ -55,46 +57,47 @@ export default function HeroCarousel() {
   const slide = SLIDES[currentSlide];
 
   return (
-    <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-      <div className="relative overflow-hidden rounded-[32px] sm:rounded-[40px] bg-gradient-to-br from-[#EAF4FF] via-[#F4F9FF] to-[#E3F2FD] border border-[#C5E8FF]/80 shadow-[0_16px_40px_rgba(22,119,255,0.07)] min-h-[380px] sm:min-h-[440px] flex items-center">
+    <div className="relative w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-6">
+      <div className="relative flex min-h-0 items-center overflow-hidden rounded-3xl border border-[#C5E8FF]/80 bg-gradient-to-br from-[#EAF4FF] via-[#F4F9FF] to-[#E3F2FD] shadow-[0_12px_28px_rgba(22,119,255,0.07)] sm:min-h-[300px] sm:rounded-[32px] lg:min-h-[340px]">
         
         {/* Subtle Checkered Graphic on the Right Side (Matching Mockup) */}
         <div className="absolute right-0 top-0 bottom-0 w-full lg:w-1/2 pointer-events-none opacity-40 bg-[linear-gradient(to_right,#C5E8FF_1px,transparent_1px),linear-gradient(to_bottom,#C5E8FF_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_60%_at_70%_50%,#000_70%,transparent_100%)]" />
 
-        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-12 lg:p-16">
+        <div className="relative z-10 grid w-full grid-cols-1 items-center gap-2.5 p-4 sm:gap-5 sm:p-8 lg:grid-cols-12 lg:gap-8 lg:p-10">
           
           {/* Left Text Column */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
+          <div className="space-y-2.5 text-left sm:space-y-4 lg:col-span-7 lg:space-y-5">
             
             {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#9ED9FF] text-xs font-bold text-[#1677FF] shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-[#1677FF] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#9ED9FF] text-[10px] sm:text-xs font-bold text-[#1677FF] shadow-2xs">
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#1677FF] animate-pulse" />
               <span>{slide.badge}</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F172A] tracking-tight leading-[1.16]">
+            <h1 className="text-xl font-black leading-tight tracking-tight text-[#0F172A] sm:text-3xl sm:leading-[1.16] lg:text-4xl">
               {slide.titleBefore}
               <span className="text-[#1677FF] inline-block drop-shadow-xs">{slide.titleHighlight}</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-sm sm:text-base text-[#64748B] max-w-lg leading-relaxed font-normal">
+            <p className="max-w-lg text-[11px] font-normal leading-relaxed text-[#64748B] sm:text-sm lg:text-base">
               {slide.subtitle}
             </p>
 
             {/* CTA Button */}
-            <div className="pt-2">
+            <div className="pt-0 sm:pt-1">
               <a
                 href={slide.ctaLink}
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#1677FF] hover:bg-[#0F6AF0] active:scale-[0.98] text-white font-semibold text-sm rounded-full shadow-[0_8px_24px_rgba(22,119,255,0.35)] hover:shadow-[0_10px_28px_rgba(22,119,255,0.45)] transition-all cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#1677FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(22,119,255,0.35)] transition-all hover:bg-[#0F6AF0] hover:shadow-[0_10px_28px_rgba(22,119,255,0.45)] active:scale-[0.98] sm:px-6 sm:py-3 sm:text-sm"
               >
                 <span>{slide.ctaText}</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
             </div>
 
             {/* Carousel Dot Indicators */}
-            <div className="flex items-center gap-2 pt-4">
+            <div className="flex items-center gap-2 pt-0.5 sm:pt-2">
               {SLIDES.map((_, idx) => (
                 <button
                   key={idx}
@@ -112,8 +115,8 @@ export default function HeroCarousel() {
           </div>
 
           {/* Right Sticker Collage Graphic (Mascot & Sticker Pack Mockup matching Image 1) */}
-          <div className="lg:col-span-5 flex justify-center items-center relative select-none">
-            <div className="relative w-full max-w-[360px] h-[280px] sm:h-[320px]">
+          <div className="relative hidden select-none items-center justify-center lg:col-span-5 lg:flex">
+            <div className="relative h-[260px] w-full max-w-[320px]">
               
               {/* Sticker 1: "GOOD VIBES" Die-Cut Typography */}
               <div className="absolute top-2 right-6 bg-white rounded-2xl p-2.5 shadow-[0_10px_25px_rgba(34,166,255,0.22)] border-3 border-white rotate-6 hover:rotate-0 transition-all duration-300 z-20 cursor-pointer">
@@ -165,32 +168,16 @@ export default function HeroCarousel() {
                 </div>
               </div>
 
-              {/* Sticker 4: Round "masga print store" Circular Sticker (Center Right) */}
+              {/* Sticker 4: Round "Masga Printing Store" logo (Center Right) */}
               <div className="absolute bottom-2 right-8 bg-white rounded-full p-3 shadow-[0_20px_40px_rgba(22,119,255,0.2)] border-4 border-white rotate-4 hover:scale-105 transition-all duration-300 z-30 cursor-pointer">
                 <div className="w-30 h-30 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#EAF4FF] border-2 border-[#1677FF]/30 flex flex-col items-center justify-center p-2 text-center ring-1 ring-[#C5E8FF]">
-                  <div className="w-11 h-11 mb-1">
-                    <svg viewBox="0 0 48 48" fill="none" className="w-full h-full">
-                      <defs>
-                        <linearGradient id="heroLogoGrad" x1="8" y1="16" x2="40" y2="36" gradientUnits="userSpaceOnUse">
-                          <stop stopColor="#22A6FF" />
-                          <stop offset="1" stopColor="#1677FF" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M8 36 C8 36 8 16 16 16 C22 16 23 28 24 30 C25 28 26 16 32 16 C40 16 40 36 40 36"
-                        stroke="url(#heroLogoGrad)"
-                        strokeWidth="9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                  <span className="text-xs font-black text-[#0F172A] leading-tight">
-                    masga
-                  </span>
-                  <span className="text-[8px] font-bold text-[#1677FF] uppercase tracking-wider">
-                    print store
-                  </span>
+                  <Image
+                    src="/images/masga-teks-center.png"
+                    alt="Logo Masga Printing Store"
+                    width={3000}
+                    height={1270}
+                    className="h-auto w-[5.5rem] object-contain"
+                  />
                 </div>
               </div>
 

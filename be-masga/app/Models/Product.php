@@ -17,12 +17,14 @@ class Product extends Model
         'gallery_images',
         'low_stock_threshold',
         'is_active',
+        'allow_custom_design',
     ];
 
     protected $casts = [
         'gallery_images' => 'array',
         'low_stock_threshold' => 'integer',
         'is_active' => 'boolean',
+        'allow_custom_design' => 'boolean',
     ];
 
     public function category(): BelongsTo
@@ -53,5 +55,18 @@ class Product extends Model
     public function scopeActive(Builder $query): void
     {
         $query->where('is_active', true);
+    }
+
+    public function scopeWithQuantitySold(Builder $query): Builder
+    {
+        $quantitySold = OrderItem::query()
+            ->selectRaw('COALESCE(SUM(order_items.quantity), 0)')
+            ->join('product_variants', 'product_variants.id', '=', 'order_items.variant_id')
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->whereColumn('product_variants.product_id', 'products.id')
+            ->whereIn('orders.status', ['paid', 'dikemas', 'dikirim', 'selesai'])
+            ->whereNotNull('orders.paid_at');
+
+        return $query->addSelect(['quantity_sold' => $quantitySold]);
     }
 }

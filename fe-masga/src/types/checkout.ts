@@ -30,24 +30,21 @@ export interface ShippingCalculationResult {
   service: string;
   origin_city: string;
   destination_city: string;
+  destination_postal_code: string;
   weight_gram: number;
   estimated_cost: number;
   estimated_days: number;
   is_holiday: boolean;
   holiday_message?: string | null;
   note?: string | null;
+  provider: 'rajaongkir' | 'fallback';
 }
 
 export interface StoreCheckoutPayload {
-  recipient_name: string;
-  recipient_phone: string;
-  shipping_address: string;
-  city: string;
-  province: string;
-  postal_code: string;
+  address_id: number;
+  item_ids?: number[] | null;
   courier: ShippingCourier;
   service: string;
-  shipping_cost?: number;
   note?: string | null;
   payment_method: PaymentMethod;
   payment_bank?: PaymentBank | null;
@@ -60,6 +57,8 @@ export interface CheckoutPaymentData {
   gateway_ref?: string | null;
   snap_token?: string | null;
   redirect_url?: string | null;
+  client_key?: string | null;
+  is_sandbox?: boolean;
   midtrans_order_id?: string | null;
   bank?: string | null;
   va_number?: string | null;
