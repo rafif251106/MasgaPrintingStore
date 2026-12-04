@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 338" width="374" height="338">
+<title>Masga Printing</title>
+<defs>
+  <linearGradient id="tlegL" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2C7CF0"/><stop offset="1" stop-color="#1D68E4"/></linearGradient>
+  <linearGradient id="tbandL" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2373EE"/><stop offset="1" stop-color="#2F8AF5"/></linearGradient>
+  <linearGradient id="tbandR" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="#2E8FF6"/><stop offset="1" stop-color="#40A6FA"/></linearGradient>
+  <linearGradient id="tlegR" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2F93F6"/><stop offset="1" stop-color="#5DBBFB"/></linearGradient>
+  <linearGradient id="tfold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#9AD4FD"/><stop offset="1" stop-color="#5DB6FA"/></linearGradient>
+  <linearGradient id="tshadeL" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0B3FA8" stop-opacity=".45"/><stop offset="1" stop-color="#0B3FA8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="tshadeR" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0B4FB0" stop-opacity=".4"/><stop offset="1" stop-color="#0B4FB0" stop-opacity="0"/></linearGradient>
+</defs>
+
+  <!-- left leg -->
+  <rect x="0" y="0" width="90" height="338" rx="16" fill="#FFFFFF"/>
+  <!-- shadow cast by left band onto left leg -->
+  <path d="M0 63 L90 153 L90 205 L0 115 Z" fill="url(#tshadeL)" opacity="0"/>
+  <!-- left diagonal band -->
+  <path d="M16 0 H86 Q92 0 97 5 L190 98 V247 L187 250 L0 63 V16 Q0 0 16 0 Z" fill="#FFFFFF"/>
+  <!-- right leg -->
+  <path d="M283 64 H373 V322 Q373 338 357 338 H299 Q283 338 283 322 Z" fill="#FFFFFF"/>
+  <!-- shadow cast by right band onto right leg -->
+  <path d="M283 154 L373 64 V116 L283 206 Z" fill="url(#tshadeR)" opacity="0"/>
+  <!-- right diagonal band with folded corner -->
+  <path d="M187 95 L277 5 Q282 0 289 0 H343 L373 30 V64 L187 250 Z" fill="#FFFFFF"/>
+  <!-- folded corner -->
+  <path d="M343 0 L373 30 H352 Q343 30 343 21 Z" fill="#FFFFFF" opacity=".55"/>
+</svg>

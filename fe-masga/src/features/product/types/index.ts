@@ -81,7 +81,6 @@ export interface ProductDetailData {
   slug: string;
   description: string;
   category: ProductCategory;
-  rating: number;
   soldCount: number;
   imageUrl: string;
   galleryImages?: string[];

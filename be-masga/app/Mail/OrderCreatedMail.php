@@ -18,7 +18,7 @@ class OrderCreatedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Pesanan Dibuat: {$this->order->order_number} - Masga Print Store",
+            subject: "Pesanan Dibuat: {$this->order->order_number} | Masga Printing Store",
         );
     }
 

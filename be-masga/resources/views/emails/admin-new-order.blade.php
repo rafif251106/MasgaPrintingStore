@@ -42,7 +42,7 @@
             <p style="font-size: 12px; color: #64748b;">Silakan pantau dan kelola antrean cetak melalui panel pengelola toko.</p>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Masga Print Store Internal Notification</p>
+            <p>&copy; {{ date('Y') }} Masga Printing Store Internal Notification</p>
         </div>
     </div>
 </body>

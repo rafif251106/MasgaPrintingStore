@@ -21,7 +21,7 @@ class OrderCancelledMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Pesanan Dibatalkan: {$this->order->order_number} - Masga Print Store",
+            subject: "Pesanan Dibatalkan: {$this->order->order_number} | Masga Printing Store",
         );
     }
 

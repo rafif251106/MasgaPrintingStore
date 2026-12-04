@@ -42,6 +42,7 @@ class ProductController extends Controller
 
         $query = Product::query()
             ->active()
+            ->withQuantitySold()
             ->with([
                 'category:id,name,slug',
                 'variants' => fn ($variants) => $variants
@@ -97,6 +98,7 @@ class ProductController extends Controller
     {
         $product = Product::query()
             ->active()
+            ->withQuantitySold()
             ->with([
                 'category:id,name,slug',
                 'variants' => fn ($variants) => $variants
@@ -119,6 +121,7 @@ class ProductController extends Controller
 
         $relatedProducts = Product::query()
             ->active()
+            ->withQuantitySold()
             ->where('category_id', $product->category_id)
             ->whereKeyNot($product->getKey())
             ->with([

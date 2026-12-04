@@ -37,6 +37,7 @@ class HomeController extends Controller
 
         $baseQuery = Product::query()
             ->active()
+            ->withQuantitySold()
             ->with([
                 'category:id,name,slug',
                 'variants' => fn ($variants) => $variants

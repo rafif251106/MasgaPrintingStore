@@ -10,16 +10,12 @@ interface AuthLayoutProps {
 
 export default function AuthLayout({ children, isAdmin = false }: AuthLayoutProps) {
   return (
-    <div className={`min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 lg:p-8 relative overflow-hidden ${isAdmin ? 'bg-[#F8FAFC]' : 'bg-gradient-to-b from-[#EAF4FF] via-[#F0F7FF] to-[#F8FAFC]'}`}>
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#EAF4FF] via-[#F0F7FF] to-[#F8FAFC] p-4 sm:p-6 lg:p-8">
       
       {/* Decorative Background Curved Shapes */}
-      {!isAdmin && (
-        <>
-          <div className="absolute top-0 left-0 right-0 h-72 bg-gradient-to-b from-[#C5E8FF]/40 to-transparent pointer-events-none" />
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#9ED9FF]/30 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-[#C5E8FF]/40 rounded-full blur-3xl pointer-events-none" />
-        </>
-      )}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[#C5E8FF]/40 to-transparent" />
+      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#9ED9FF]/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-[#C5E8FF]/40 blur-3xl" />
 
       {/* Main Container */}
       <div className={`relative z-10 w-full flex items-center justify-center gap-10 ${isAdmin ? 'max-w-md' : 'max-w-4xl'}`}>
@@ -64,19 +60,19 @@ export default function AuthLayout({ children, isAdmin = false }: AuthLayoutProp
         )}
 
         {/* Center / Right Auth Card */}
-        <div className={`w-full max-w-md bg-white overflow-hidden relative ${isAdmin ? 'rounded-2xl border border-[#E2E8F0] shadow-sm' : 'rounded-[28px] sm:rounded-[32px] shadow-[0_16px_48px_rgba(22,119,255,0.1)] border border-[#E2E8F0]'}`}>
+        <div className="relative w-full max-w-md overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-white shadow-[0_16px_48px_rgba(22,119,255,0.1)] sm:rounded-[32px]">
           {children}
         </div>
 
       </div>
 
       {/* Return to Catalog Footer Link */}
-      <div className={`relative z-10 text-center ${isAdmin ? 'mt-5' : 'mt-6'}`}>
+      <div className="relative z-10 mt-6 text-center">
         <Link
           href="/"
-          className={`inline-flex items-center justify-center px-4 py-2 text-xs font-medium text-[#64748B] transition-colors hover:text-[#1677FF] ${isAdmin ? 'rounded-lg' : 'rounded-full bg-white border border-[#E2E8F0] hover:border-[#9ED9FF] hover:bg-[#EAF4FF] shadow-sm'}`}
+          className="inline-flex items-center justify-center rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-medium text-[#64748B] shadow-sm transition-colors hover:border-[#9ED9FF] hover:bg-[#EAF4FF] hover:text-[#1677FF]"
         >
-          Kembali ke Beranda Masga Print Store
+          Kembali ke Beranda Masga Printing Store
         </Link>
       </div>
 

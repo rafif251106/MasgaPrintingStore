@@ -17,15 +17,26 @@ class OrderStatusChangedMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: "Pembaruan Pesanan {$this->order->order_number}");
+        $subject = match ($this->status) {
+            'dikemas' => 'Pesanan Sedang Dikemas',
+            'dikirim' => 'Pesanan Telah Dikirim',
+            'selesai' => 'Pesanan Telah Tiba',
+            default => 'Pembaruan Pesanan',
+        };
+
+        return new Envelope(subject: "{$subject}: {$this->order->order_number} | Masga Printing Store");
     }
 
     public function content(): Content
     {
         return new Content(view: 'emails.order-status-changed', with: [
             'order' => $this->order->loadMissing(['shipment', 'user']),
+            'status' => $this->status,
             'statusLabel' => match ($this->status) {
-                'dikemas' => 'Sedang dikemas', 'dikirim' => 'Sedang dikirim', 'selesai' => 'Selesai', default => $this->status,
+                'dikemas' => 'Sedang dikemas',
+                'dikirim' => 'Sedang dikirim',
+                'selesai' => 'Telah tiba dan selesai',
+                default => $this->status,
             },
         ]);
     }

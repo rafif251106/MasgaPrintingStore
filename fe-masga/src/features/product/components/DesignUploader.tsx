@@ -21,6 +21,13 @@ import { useProductConfig } from '../hooks/useProductConfig';
 type CropRatio = 'original' | '1:1' | '4:3' | '3:4';
 type CropShape = 'square' | 'circle';
 
+function getCropTargetRatio(ratio: CropRatio, shape: CropShape, sourceRatio: number) {
+  if (shape === 'circle' || ratio === '1:1') return 1;
+  if (ratio === '4:3') return 4 / 3;
+  if (ratio === '3:4') return 3 / 4;
+  return sourceRatio;
+}
+
 function cropFile(file: File, ratio: CropRatio, shape: CropShape, positionX: number, positionY: number, zoom: number): Promise<File> {
   if (file.type === 'application/pdf') return Promise.resolve(file);
   if (ratio === 'original' && shape === 'square' && zoom === 1 && positionX === 0.5 && positionY === 0.5) return Promise.resolve(file);
@@ -31,7 +38,7 @@ function cropFile(file: File, ratio: CropRatio, shape: CropShape, positionX: num
     image.onload = () => {
       URL.revokeObjectURL(sourceUrl);
       const sourceRatio = image.naturalWidth / image.naturalHeight;
-      const targetRatio = shape === 'circle' ? 1 : ratio === '4:3' ? 4 / 3 : ratio === '3:4' ? 3 / 4 : sourceRatio;
+      const targetRatio = getCropTargetRatio(ratio, shape, sourceRatio);
       const baseCropWidth = sourceRatio > targetRatio ? image.naturalHeight * targetRatio : image.naturalWidth;
       const baseCropHeight = sourceRatio > targetRatio ? image.naturalHeight : image.naturalWidth / targetRatio;
       const cropWidth = baseCropWidth / zoom;
@@ -233,13 +240,7 @@ export default function DesignUploader({
     removeFile();
   };
 
-  const cropTargetRatio = draftShape === 'circle'
-    ? 1
-    : draftRatio === '4:3'
-      ? 4 / 3
-      : draftRatio === '3:4'
-        ? 3 / 4
-        : sourceAspectRatio;
+  const cropTargetRatio = getCropTargetRatio(draftRatio, draftShape, sourceAspectRatio);
   const cropImageWidthPercent = Math.max(1, sourceAspectRatio / cropTargetRatio) * draftZoom * 100;
   const cropImageHeightPercent = Math.max(1, cropTargetRatio / sourceAspectRatio) * draftZoom * 100;
 
@@ -374,7 +375,7 @@ export default function DesignUploader({
               <div className="flex items-center justify-center rounded-2xl bg-slate-100 p-4">
                 <div
                   className={`relative aspect-square w-full max-w-64 touch-none select-none overflow-hidden bg-white shadow-md ${draftShape === 'circle' ? 'rounded-full' : 'rounded-xl'}`}
-                  style={{ aspectRatio: draftShape === 'circle' ? '1 / 1' : draftRatio === '4:3' ? '4 / 3' : draftRatio === '3:4' ? '3 / 4' : sourceAspectRatio, touchAction: 'none' }}
+                  style={{ aspectRatio: cropTargetRatio, touchAction: 'none' }}
                   onPointerDown={(event) => {
                     event.currentTarget.setPointerCapture(event.pointerId);
                     dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, positionX: draftPosition.x, positionY: draftPosition.y };

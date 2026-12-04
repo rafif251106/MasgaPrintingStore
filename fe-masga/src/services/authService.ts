@@ -21,6 +21,25 @@ export const authService = {
     });
   },
 
+  async requestPasswordReset(email: string): Promise<ApiResponse<{ status: string; message: string }>> {
+    return request<{ status: string; message: string }>('/password/forgot', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  },
+
+  async resetPassword(payload: {
+    email: string;
+    code: string;
+    password: string;
+    password_confirmation: string;
+  }): Promise<ApiResponse<{ status: string; message: string }>> {
+    return request<{ status: string; message: string }>('/password/reset', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
   /**
    * PPL-01-04: Registrasi Pembeli
    * Endpoint: POST /api/register
