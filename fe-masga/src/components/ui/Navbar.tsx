@@ -301,7 +301,7 @@ export default function Navbar() {
           
           {/* 1. Left: Logo Brand */}
           <div className="shrink-0 flex items-center">
-            <Logo size="md" className="[&_span]:hidden md:[&_span]:inline" />
+            <Logo size="md" />
           </div>
 
           <form
@@ -313,12 +313,12 @@ export default function Navbar() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Cari produk"
-              className="w-full min-w-0 rounded-full border border-slate-300 bg-[#F8FAFC] py-2 pl-3 pr-9 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#1183BA] focus:bg-white focus:ring-2 focus:ring-[#1183BA]/15"
+              className="w-full min-w-0 rounded-full border border-slate-300 bg-[#F8FAFC] py-2 pl-3 pr-9 text-xs text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#1677FF] focus:bg-white focus:ring-2 focus:ring-[#1677FF]/15"
               aria-label="Cari produk"
             />
             <button
               type="submit"
-              className="absolute right-2 flex h-7 w-7 items-center justify-center rounded-full text-[#64748B] transition hover:text-[#1183BA]"
+              className="absolute right-2 flex h-7 w-7 items-center justify-center rounded-full text-[#64748B] transition hover:text-[#1677FF]"
               aria-label="Cari produk stiker"
             >
               <Search className="h-4 w-4" />
@@ -331,9 +331,9 @@ export default function Navbar() {
               ref={berandaRef}
               href="/"
               onClick={handleHomeClick}
-              className={`py-2 transition-colors duration-200 hover:text-[#1183BA] cursor-pointer ${
+              className={`py-2 transition-colors duration-200 hover:text-[#1677FF] cursor-pointer ${
                 activeSection === 'beranda'
-                  ? 'text-[#1183BA] font-bold'
+                  ? 'text-[#1677FF] font-bold'
                   : 'text-[#64748B]'
               }`}
             >
@@ -344,9 +344,9 @@ export default function Navbar() {
               ref={katalogRef}
               href="/#katalog"
               onClick={handleKatalogClick}
-              className={`py-2 transition-colors duration-200 hover:text-[#1183BA] cursor-pointer ${
+              className={`py-2 transition-colors duration-200 hover:text-[#1677FF] cursor-pointer ${
                 activeSection === 'katalog'
-                  ? 'text-[#1183BA] font-bold'
+                  ? 'text-[#1677FF] font-bold'
                   : 'text-[#64748B]'
               }`}
             >
@@ -357,9 +357,9 @@ export default function Navbar() {
               ref={caraPesanRef}
               href="/#cara-pesan"
               onClick={handleCaraPesanClick}
-              className={`py-2 transition-colors duration-200 hover:text-[#1183BA] cursor-pointer ${
+              className={`py-2 transition-colors duration-200 hover:text-[#1677FF] cursor-pointer ${
                 activeSection === 'cara-pesan'
-                  ? 'text-[#1183BA] font-bold'
+                  ? 'text-[#1677FF] font-bold'
                   : 'text-[#64748B]'
               }`}
             >
@@ -368,7 +368,7 @@ export default function Navbar() {
 
             {/* Smooth Sliding Underline Bar */}
             <span
-              className="absolute bottom-0 h-[2.5px] bg-[#1183BA] rounded-full pointer-events-none transition-all duration-300 ease-out"
+              className="absolute bottom-0 h-[2.5px] bg-[#1677FF] rounded-full pointer-events-none transition-all duration-300 ease-out"
               style={{
                 left: `${indicatorStyle.left}px`,
                 width: `${indicatorStyle.width}px`,
@@ -387,11 +387,11 @@ export default function Navbar() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari produk..."
-              className="w-full rounded-full border border-slate-300 bg-[#F8FAFC] py-2 pl-4 pr-10 text-xs text-[#0F172A] transition-all placeholder:text-[#94A3B8] hover:bg-[#F1F5F9] focus:border-[#1183BA] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#1183BA]/20 sm:text-sm"
+              className="w-full rounded-full border border-slate-300 bg-[#F8FAFC] py-2 pl-4 pr-10 text-xs text-[#0F172A] transition-all placeholder:text-[#94A3B8] hover:bg-[#F1F5F9] focus:border-[#1677FF] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#1677FF]/20 sm:text-sm"
             />
             <button
               type="submit"
-              className="absolute right-3 text-[#94A3B8] hover:text-[#1183BA] transition-colors cursor-pointer"
+              className="absolute right-3 text-[#94A3B8] hover:text-[#1677FF] transition-colors cursor-pointer"
               aria-label="Cari produk stiker"
             >
               <Search className="w-4 h-4" />
@@ -403,7 +403,7 @@ export default function Navbar() {
             {/* Cart Icon with Red Badge */}
             <Link
               href="/keranjang"
-              className="relative p-2.5 text-[#0F172A] hover:text-[#1183BA] transition-colors rounded-full hover:bg-[#E7F8FF] cursor-pointer"
+              className="relative p-2.5 text-[#0F172A] hover:text-[#1677FF] transition-colors rounded-full hover:bg-[#E7F8FF] cursor-pointer"
               aria-label="Keranjang belanja stiker"
             >
               <ShoppingCart className="w-5 h-5" />
@@ -420,9 +420,9 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E7F8FF] hover:bg-[#C5E8FF]/60 border border-[#9ED9FF] text-[#1183BA] font-semibold text-xs transition-colors cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E7F8FF] hover:bg-[#C5E8FF]/60 border border-[#9ED9FF] text-[#1677FF] font-semibold text-xs transition-colors cursor-pointer"
                 >
-                  <div className="w-6 h-6 rounded-full bg-[#1183BA] text-white flex items-center justify-center text-xs font-bold">
+                  <div className="w-6 h-6 rounded-full bg-[#1677FF] text-white flex items-center justify-center text-xs font-bold">
                     {user.profile_photo_url || user.profile_photo_path ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img src={user.profile_photo_url || user.profile_photo_path || ''} alt="" className="h-full w-full rounded-full object-cover" />
@@ -451,7 +451,7 @@ export default function Navbar() {
                       <Link
                         href="/officemsga"
                         onClick={() => setUserDropdownOpen(false)}
-                        className="flex items-center gap-2 px-4 py-2 text-xs text-[#1183BA] hover:bg-[#E7F8FF] font-medium"
+                        className="flex items-center gap-2 px-4 py-2 text-xs text-[#1677FF] hover:bg-[#E7F8FF] font-medium"
                       >
                         <Shield className="w-3.5 h-3.5" />
                         <span>Panel Admin</span>
@@ -484,7 +484,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="rounded-full bg-[#1183BA] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(17,131,186,0.3)] transition-all hover:bg-[#0F73A5] hover:shadow-[0_6px_20px_rgba(17,131,186,0.4)] sm:px-6 sm:py-2.5 sm:text-sm"
+                className="rounded-full bg-[#1677FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(22,119,255,0.3)] transition-all hover:bg-[#0F6AF0] hover:shadow-[0_6px_20px_rgba(22,119,255,0.4)] sm:px-6 sm:py-2.5 sm:text-sm"
               >
                 Masuk
               </Link>
@@ -518,7 +518,7 @@ export default function Navbar() {
                 }}
                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
                   activeSection === 'beranda'
-                    ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                    ? 'bg-[#E7F8FF] text-[#1677FF] font-bold border-l-4 border-[#1677FF]'
                     : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`}
               >
@@ -534,7 +534,7 @@ export default function Navbar() {
                 }}
                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
                   activeSection === 'katalog'
-                    ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                    ? 'bg-[#E7F8FF] text-[#1677FF] font-bold border-l-4 border-[#1677FF]'
                     : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`}
               >
@@ -550,7 +550,7 @@ export default function Navbar() {
                 }}
                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
                   activeSection === 'cara-pesan'
-                    ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                    ? 'bg-[#E7F8FF] text-[#1677FF] font-bold border-l-4 border-[#1677FF]'
                     : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`}
               >
@@ -563,7 +563,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all ${
                   pathname === '/keranjang'
-                    ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                    ? 'bg-[#E7F8FF] text-[#1677FF] font-bold border-l-4 border-[#1677FF]'
                     : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`}
               >
@@ -587,7 +587,7 @@ export default function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
                       pathname.startsWith('/pesanan')
-                        ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                        ? 'bg-[#E7F8FF] text-[#1677FF] font-bold border-l-4 border-[#1677FF]'
                         : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                     }`}
                   >
@@ -600,11 +600,11 @@ export default function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
                       pathname.startsWith('/profil')
-                        ? 'bg-[#E7F8FF] text-[#1183BA] font-bold border-l-4 border-[#1183BA]'
+                        ? 'bg-[#E7F8FF] text-[#1677FF] font-bold border-l-4 border-[#1677FF]'
                         : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                     }`}
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1183BA] text-[11px] font-bold text-white">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1677FF] text-[11px] font-bold text-white">
                       {user.profile_photo_url || user.profile_photo_path ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img src={user.profile_photo_url || user.profile_photo_path || ''} alt="" className="h-full w-full object-cover" />
@@ -617,7 +617,7 @@ export default function Navbar() {
                     <Link
                       href="/officemsga"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#1183BA] bg-[#E7F8FF]/70 font-semibold hover:bg-[#E7F8FF] transition-all"
+                      className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[#1677FF] bg-[#E7F8FF]/70 font-semibold hover:bg-[#E7F8FF] transition-all"
                     >
                       <Shield className="w-4 h-4" />
                       <span>Panel Admin</span>

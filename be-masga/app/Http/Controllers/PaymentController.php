@@ -152,13 +152,16 @@ class PaymentController extends Controller
             'new_payment_status' => $newPaymentStatus,
         ]);
 
-        // Kirim notifikasi email perubahan status pembayaran
-        if ($oldOrderStatus !== $newOrderStatus) {
+        // Kirim email hanya saat pembayaran benar-benar berubah menjadi lunas
+        // atau pesanan baru berubah menjadi batal, agar webhook berulang tidak duplikasi.
+        $paymentWasConfirmed = $oldPaymentStatus !== 'paid' && $newPaymentStatus === 'paid';
+        $orderWasCancelled = $oldOrderStatus !== 'batal' && $newOrderStatus === 'batal';
+        if ($paymentWasConfirmed || $orderWasCancelled) {
             try {
                 $notificationService = app(\App\Services\OrderNotificationService::class);
-                if ($newOrderStatus === 'paid') {
+                if ($paymentWasConfirmed) {
                     $notificationService->sendPaymentConfirmed($order);
-                } elseif ($newOrderStatus === 'batal') {
+                } elseif ($orderWasCancelled) {
                     $notificationService->sendOrderCancelled($order, 'sistem', 'Pembayaran tidak berhasil / kedaluwarsa.');
                 }
             } catch (\Throwable $e) {
@@ -250,14 +253,15 @@ class PaymentController extends Controller
                     $paymentType
                 );
 
-                DB::transaction(function () use ($order, $payment, $gatewayStatus, $transactionStatus, $fraudStatus, $paymentType, $newOrderStatus, $newPaymentStatus, $paidAt): void {
+                $transition = DB::transaction(function () use ($order, $payment, $gatewayStatus, $transactionStatus, $fraudStatus, $paymentType, $newOrderStatus, $newPaymentStatus, $paidAt): ?array {
                     $lockedOrder = Order::whereKey($order->id)->lockForUpdate()->first();
                     $lockedPayment = $lockedOrder?->payment()->lockForUpdate()->first();
                     if (! $lockedOrder || ! $lockedPayment || $lockedPayment->status === 'paid') {
-                        return;
+                        return null;
                     }
 
                     $oldStatus = $lockedOrder->status;
+                    $oldPaymentStatus = $lockedPayment->status;
                     $lockedOrder->update([
                         'status' => $newOrderStatus,
                         'paid_at' => $paidAt ?: $lockedOrder->paid_at,
@@ -284,10 +288,36 @@ class PaymentController extends Controller
                             'created_at' => Carbon::now(),
                         ]);
                     }
+
+                    return [
+                        'old_order_status' => $oldStatus,
+                        'old_payment_status' => $oldPaymentStatus,
+                        'new_order_status' => $newOrderStatus,
+                        'new_payment_status' => $newPaymentStatus,
+                    ];
                 });
 
                 $order->refresh();
                 $payment = $order->payment;
+
+                if ($transition && (
+                    ($transition['old_payment_status'] !== 'paid' && $transition['new_payment_status'] === 'paid')
+                    || ($transition['old_order_status'] !== 'batal' && $transition['new_order_status'] === 'batal')
+                )) {
+                    try {
+                        $notificationService = app(\App\Services\OrderNotificationService::class);
+                        if ($transition['old_payment_status'] !== 'paid' && $transition['new_payment_status'] === 'paid') {
+                            $notificationService->sendPaymentConfirmed($order);
+                        } elseif ($transition['old_order_status'] !== 'batal' && $transition['new_order_status'] === 'batal') {
+                            $notificationService->sendOrderCancelled($order, 'sistem', 'Pembayaran tidak berhasil / kedaluwarsa.');
+                        }
+                    } catch (\Throwable $e) {
+                        Log::warning('Gagal mengirimkan notifikasi dari pemeriksaan status Midtrans', [
+                            'order_id' => $order->id,
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
+                }
             }
         }
 

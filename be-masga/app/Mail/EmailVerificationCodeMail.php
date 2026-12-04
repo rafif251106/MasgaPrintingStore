@@ -16,7 +16,7 @@ class EmailVerificationCodeMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Kode verifikasi email Masga Printing');
+        return new Envelope(subject: 'Kode verifikasi email | Masga Printing Store');
     }
 
     public function content(): Content

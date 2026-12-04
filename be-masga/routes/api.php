@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DiscountRuleController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\StockAlertController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DesignFileController;
@@ -27,6 +28,8 @@ Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
 Route::post('admin/login', [AuthController::class, 'adminLogin']);
 Route::post('auth/google', [AuthController::class, 'googleLogin']);
+Route::post('password/forgot', [PasswordResetController::class, 'sendCode'])->middleware('throttle:3,1');
+Route::post('password/reset', [PasswordResetController::class, 'reset'])->middleware('throttle:10,1');
 
 /*
 |--------------------------------------------------------------------------

@@ -9,6 +9,7 @@ interface BackendProduct {
   category: { id: number; name: string; slug: string } | null;
   price_min: number | null;
   total_stock: number;
+  quantity_sold?: number;
   default_variant_id?: number | null;
   default_template_id?: number | null;
   variants?: Array<{ id: number; size_label?: string; price: number; stock: number; is_active: boolean }>;
@@ -54,6 +55,7 @@ function toProduct(item: BackendProduct): Product {
     imageUrl: resolveApiAssetUrl(item.image_url),
     description: item.description || '',
     stock: Number(item.total_stock || 0),
+    soldCount: Number(item.quantity_sold ?? 0),
     defaultVariantId: item.default_variant_id ?? firstActiveVariant?.id,
     defaultTemplateId: item.default_template_id ?? firstTemplate?.id,
   };

@@ -1,5 +1,5 @@
 /**
- * Design Tokens untuk Masga Print Store
+ * Design Tokens untuk Masga Printing Store
  * Berdasarkan panduan visual mockup & palet warna gradasi biru (Image reference)
  */
 

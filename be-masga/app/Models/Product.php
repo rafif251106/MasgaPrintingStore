@@ -56,4 +56,17 @@ class Product extends Model
     {
         $query->where('is_active', true);
     }
+
+    public function scopeWithQuantitySold(Builder $query): Builder
+    {
+        $quantitySold = OrderItem::query()
+            ->selectRaw('COALESCE(SUM(order_items.quantity), 0)')
+            ->join('product_variants', 'product_variants.id', '=', 'order_items.variant_id')
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->whereColumn('product_variants.product_id', 'products.id')
+            ->whereIn('orders.status', ['paid', 'dikemas', 'dikirim', 'selesai'])
+            ->whereNotNull('orders.paid_at');
+
+        return $query->addSelect(['quantity_sold' => $quantitySold]);
+    }
 }

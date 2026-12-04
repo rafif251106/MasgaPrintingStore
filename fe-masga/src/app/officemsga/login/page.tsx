@@ -4,7 +4,7 @@ import AuthLayout from '@/components/auth/AuthLayout';
 import AdminLoginForm from '@/components/auth/AdminLoginForm';
 
 export const metadata: Metadata = {
-  title: 'Login Admin Penjual — Masga Print Store',
+  title: 'Login Admin Penjual | Masga Printing Store',
   description: 'Halaman masuk khusus pengelola toko dan admin UMKM Masga Printing.',
 };
 

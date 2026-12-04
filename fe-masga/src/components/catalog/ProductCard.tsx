@@ -1,42 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { Product } from '@/types/product';
-import { useCart } from '@/context/CartContext';
-import { ShoppingCart, Star, Check, Loader2 } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useCart();
-  const [isAdding, setIsAdding] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-
-  const handleCartClick = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (isAdding) return;
-
-    setIsAdding(true);
-    try {
-      const success = await addToCart(product, 1, {
-        variantId: product.defaultVariantId,
-        designType: 'template',
-        designTemplateId: product.defaultTemplateId,
-      });
-
-      if (success) {
-        setIsSuccess(true);
-        setTimeout(() => setIsSuccess(false), 1800);
-      }
-    } finally {
-      setIsAdding(false);
-    }
-  };
 
   /**
    * Rendering visual stiker fisik die-cut berkualitas tinggi
@@ -268,9 +241,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           <span className="text-[9px] sm:text-[10px] font-semibold text-[#1677FF] bg-[#EAF4FF] px-1.5 sm:px-2 py-0.5 rounded-full truncate">
             {product.category}
           </span>
-          <div className="flex items-center text-amber-500 text-[11px] gap-0.5 font-bold ml-auto">
-            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-            <span>{product.rating || 4.9}</span>
+          <div className="ml-auto text-[10px] font-semibold text-slate-500 sm:text-[11px]">
+            {product.soldCount ?? 0} terjual
           </div>
         </div>
 
@@ -295,29 +267,14 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Cart Icon Button with dynamic status feedback */}
-        <button
-          type="button"
-          onClick={handleCartClick}
-          disabled={isAdding}
-          className={`h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full border transition-all cursor-pointer shadow-xs active:scale-95 flex items-center justify-center gap-1.5 text-xs font-semibold shrink-0 ${
-            isSuccess
-              ? 'bg-emerald-600 text-white border-emerald-600'
-              : 'border-[#1183BA]/30 bg-[#E7F8FF] text-[#1183BA] hover:bg-[#1183BA] hover:text-white'
-          } ${isAdding ? 'opacity-80 cursor-wait' : ''}`}
-          title={isSuccess ? 'Berhasil Ditambahkan ke Keranjang' : 'Tambah ke Keranjang'}
-          aria-label={`Tambah ${product.name} ke keranjang`}
+        <Link
+          href={`/produk/${product.id}`}
+          className="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full border border-[#1677FF]/30 bg-[#EAF4FF] text-[#1677FF] hover:bg-[#1677FF] hover:text-white transition-all cursor-pointer shadow-xs active:scale-95 flex items-center justify-center gap-1.5 text-xs font-semibold shrink-0"
+          title={`Lihat detail ${product.name}`}
+          aria-label={`Lihat produk ${product.name}`}
         >
-          {isAdding ? (
-            <Loader2 className="w-4 h-4 animate-spin text-[#1183BA]" />
-          ) : isSuccess ? (
-            <>
-              <Check className="w-4 h-4 stroke-[3]" />
-              <span className="hidden sm:inline">Masuk</span>
-            </>
-          ) : (
-            <ShoppingCart className="w-4 h-4" />
-          )}
-        </button>
+          <ShoppingCart className="w-4 h-4" />
+        </Link>
       </div>
 
     </div>

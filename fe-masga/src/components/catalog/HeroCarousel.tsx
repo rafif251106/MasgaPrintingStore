@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 
 interface Slide {
   id: number;
@@ -19,7 +21,7 @@ const SLIDES: Slide[] = [
     titleBefore: 'Stiker Custom, Bikin Brand ',
     titleHighlight: 'Makin Berkesan',
     subtitle: 'Pesan stiker custom dengan mudah, kualitas terbaik, dan harga bersahabat!',
-    ctaText: 'Jelajahi Katalog →',
+    ctaText: 'Jelajahi Katalog',
     ctaLink: '#katalog',
   },
   {
@@ -28,7 +30,7 @@ const SLIDES: Slide[] = [
     titleBefore: 'Potong Sempurna ',
     titleHighlight: 'Die Cut & Kiss Cut',
     subtitle: 'Bahan vinyl waterproof premium anti pudar untuk segala kemasan produk UMKM Anda.',
-    ctaText: 'Lihat Pilihan Stiker →',
+    ctaText: 'Lihat Pilihan Stiker',
     ctaLink: '#katalog',
   },
   {
@@ -37,7 +39,7 @@ const SLIDES: Slide[] = [
     titleBefore: 'Unggah Desain Mudah, ',
     titleHighlight: 'Ongkir Otomatis',
     subtitle: 'Kalkulasi ongkir real-time otomatis dan pembayaran instan via QRIS / Virtual Account.',
-    ctaText: 'Mulai Pesan Sekarang →',
+    ctaText: 'Mulai Pesan Sekarang',
     ctaLink: '#katalog',
   },
 ];
@@ -87,9 +89,10 @@ export default function HeroCarousel() {
             <div className="pt-0 sm:pt-1">
               <a
                 href={slide.ctaLink}
-                className="inline-flex items-center gap-2 rounded-full bg-[#1677FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(22,119,255,0.35)] transition-all hover:bg-[#0F6AF0] hover:shadow-[0_10px_28px_rgba(22,119,255,0.45)] active:scale-[0.98] sm:px-6 sm:py-3 sm:text-sm"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#1677FF] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(22,119,255,0.35)] transition-all hover:bg-[#0F6AF0] hover:shadow-[0_10px_28px_rgba(22,119,255,0.45)] active:scale-[0.98] sm:px-6 sm:py-3 sm:text-sm"
               >
                 <span>{slide.ctaText}</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
             </div>
 
@@ -165,32 +168,16 @@ export default function HeroCarousel() {
                 </div>
               </div>
 
-              {/* Sticker 4: Round "masga print store" Circular Sticker (Center Right) */}
+              {/* Sticker 4: Round "Masga Printing Store" logo (Center Right) */}
               <div className="absolute bottom-2 right-8 bg-white rounded-full p-3 shadow-[0_20px_40px_rgba(22,119,255,0.2)] border-4 border-white rotate-4 hover:scale-105 transition-all duration-300 z-30 cursor-pointer">
                 <div className="w-30 h-30 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#EAF4FF] border-2 border-[#1677FF]/30 flex flex-col items-center justify-center p-2 text-center ring-1 ring-[#C5E8FF]">
-                  <div className="w-11 h-11 mb-1">
-                    <svg viewBox="0 0 48 48" fill="none" className="w-full h-full">
-                      <defs>
-                        <linearGradient id="heroLogoGrad" x1="8" y1="16" x2="40" y2="36" gradientUnits="userSpaceOnUse">
-                          <stop stopColor="#22A6FF" />
-                          <stop offset="1" stopColor="#1677FF" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M8 36 C8 36 8 16 16 16 C22 16 23 28 24 30 C25 28 26 16 32 16 C40 16 40 36 40 36"
-                        stroke="url(#heroLogoGrad)"
-                        strokeWidth="9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                  <span className="text-xs font-black text-[#0F172A] leading-tight">
-                    masga
-                  </span>
-                  <span className="text-[8px] font-bold text-[#1677FF] uppercase tracking-wider">
-                    print store
-                  </span>
+                  <Image
+                    src="/images/masga-teks-center.png"
+                    alt="Logo Masga Printing Store"
+                    width={3000}
+                    height={1270}
+                    className="h-auto w-[5.5rem] object-contain"
+                  />
                 </div>
               </div>
 

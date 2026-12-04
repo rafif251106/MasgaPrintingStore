@@ -205,11 +205,11 @@ class ProfileController extends Controller
             ], 409);
         }
 
-        $rateLimitKey = 'email-verification-send:'.$user->id;
+        $rateLimitKey = 'email-verification-send:hourly:'.$user->id;
         if (RateLimiter::tooManyAttempts($rateLimitKey, 3)) {
-            return response()->json(['status' => 'error', 'message' => 'Terlalu banyak permintaan kode. Coba lagi sebentar.'], 429);
+            return response()->json(['status' => 'error', 'message' => 'Maksimal 3 permintaan kode verifikasi dalam satu jam. Silakan coba lagi nanti.'], 429);
         }
-        RateLimiter::hit($rateLimitKey, 60);
+        RateLimiter::hit($rateLimitKey, 3600);
         $code = (string) random_int(100000, 999999);
         $user->update([
             'email_verification_token' => Hash::make($code),

@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useId } from 'react';
+import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 
 interface LogoProps {
   size?: 'sm' | 'md' | 'lg';
   showText?: boolean;
+  mobileFull?: boolean;
   clickable?: boolean;
   className?: string;
 }
@@ -13,89 +15,64 @@ interface LogoProps {
 export default function Logo({
   size = 'md',
   showText = true,
+  mobileFull = false,
   clickable = true,
   className = '',
 }: LogoProps) {
-  // useId mencegah tabrakan ID gradient SVG di multi-instance render
-  const rawId = useId();
-  const gradId1 = `logoGrad1_${rawId.replace(/:/g, '')}`;
-  const gradId2 = `logoGrad2_${rawId.replace(/:/g, '')}`;
-
   const iconSizes = {
-    sm: 'w-7 h-7',
-    md: 'w-9 h-9',
-    lg: 'w-12 h-12',
+    sm: 'h-7 w-7',
+    md: 'h-9 w-9',
+    lg: 'h-12 w-12',
   };
 
-  const textSizes = {
-    sm: 'text-sm',
-    md: 'text-base',
-    lg: 'text-xl',
-  };
-
-  const subtextSizes = {
-    sm: 'text-[9px]',
-    md: 'text-[11px]',
-    lg: 'text-xs',
+  const fullLogoSizes = {
+    sm: 'h-7 w-28',
+    md: 'h-9 w-36',
+    lg: 'h-12 w-48',
   };
 
   const content = (
-    <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      {/* Stylized Gradient "M" Logo */}
-      <div className={`relative ${iconSizes[size]} shrink-0 flex items-center justify-center`}>
-        <svg
-          viewBox="0 0 48 48"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full drop-shadow-xs"
-        >
-          <defs>
-            <linearGradient id={gradId1} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#22A6FF" />
-              <stop offset="100%" stopColor="#1677FF" />
-            </linearGradient>
-            <linearGradient id={gradId2} x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0F6AF0" />
-              <stop offset="100%" stopColor="#4DB3FF" />
-            </linearGradient>
-          </defs>
-
-          {/* Rounded "M" shapes matching mockup */}
-          <path
-            d="M8 36 C8 36 8 16 16 16 C22 16 23 28 24 30 C25 28 26 16 32 16 C40 16 40 36 40 36"
-            stroke={`url(#${gradId1})`}
-            strokeWidth="9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+    <span className={`inline-flex shrink-0 items-center ${className}`}>
+      {showText && mobileFull ? (
+        <Image
+          src="/images/masga-logo-horizontal.png"
+          alt="Masga Printing Store"
+          width={600}
+          height={160}
+          className={`${fullLogoSizes[size]} object-contain`}
+        />
+      ) : showText ? (
+        <>
+          <Image
+            src="/images/masga-logo-horizontal.png"
+            alt="Masga Printing Store"
+            width={600}
+            height={160}
+            className={`${fullLogoSizes[size]} object-contain max-sm:hidden`}
           />
-          <path
-            d="M12 34 C12 34 14 20 18 20 C22 20 23.5 28 24 30"
-            stroke={`url(#${gradId2})`}
-            strokeWidth="5"
-            strokeLinecap="round"
-            opacity="0.85"
+          <Image
+            src="/images/masga-ikon.png"
+            alt="Masga Printing Store"
+            width={160}
+            height={160}
+            className={`${iconSizes[size]} object-contain sm:hidden`}
           />
-        </svg>
-      </div>
-
-      {showText && (
-        <div className="flex flex-col leading-none">
-          <span className={`font-black tracking-tight text-[#0F172A] ${textSizes[size]}`}>
-            masga
-          </span>
-          <span
-            className={`font-bold tracking-wider text-[#1677FF] uppercase mt-0.5 ${subtextSizes[size]}`}
-          >
-            print store
-          </span>
-        </div>
+        </>
+      ) : (
+        <Image
+          src="/images/masga-ikon.png"
+          alt="Masga Printing Store"
+          width={160}
+          height={160}
+          className={`${iconSizes[size]} object-contain`}
+        />
       )}
-    </div>
+    </span>
   );
 
   if (clickable) {
     return (
-      <Link href="/" className="hover:opacity-95 transition-opacity inline-flex items-center">
+      <Link href="/" aria-label="Masga Printing Store beranda" className="inline-flex items-center transition-opacity hover:opacity-90">
         {content}
       </Link>
     );

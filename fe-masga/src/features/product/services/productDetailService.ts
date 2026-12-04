@@ -14,6 +14,7 @@ interface BackendProductDetail {
   price_min?: number;
   price_max?: number;
   total_stock?: number;
+  quantity_sold?: number;
   is_in_stock?: boolean;
   variants?: ProductVariant[];
   design_types?: ('custom' | 'template')[];
@@ -39,8 +40,7 @@ export const productDetailService = {
           bData.description ||
           'Stiker berkualitas cetak tinggi dengan ketahanan air dan lem yang kuat. Cocok untuk kebutuhan kemasan produk UMKM Anda.',
         category: (bData.category?.name as 'Stiker Die Cut' | 'Stiker Label' | 'Stiker Vinyl' | 'Label Kemasan' | 'Stiker Hologram' | 'Stiker Transparan') || 'Stiker Label',
-        rating: 4.9,
-        soldCount: 320,
+        soldCount: Number(bData.quantity_sold ?? 0),
         imageUrl: resolveApiAssetUrl(bData.image_url),
         galleryImages: Array.isArray(bData.gallery_images) && bData.gallery_images.length > 0
           ? bData.gallery_images.map((img: string) => resolveApiAssetUrl(img))

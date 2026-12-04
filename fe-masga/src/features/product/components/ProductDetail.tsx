@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
-  Loader2,
   ChevronRight,
   ArrowLeft,
   Truck,
@@ -12,7 +11,6 @@ import {
   Layers,
   FileCheck2,
   ShoppingCart,
-  Star,
   ChevronDown,
 } from 'lucide-react';
 import { ProductDetailProps, ProductDetailData } from '../types';
@@ -23,6 +21,7 @@ import ProductGallery from './ProductGallery';
 import VariantSelector from './VariantSelector';
 import DesignUploader from './DesignUploader';
 import ProductPriceSummary from './ProductPriceSummary';
+import ProductDetailSkeleton from './ProductDetailSkeleton';
 import Button from '@/components/ui/Button';
 
 /**
@@ -100,8 +99,7 @@ function ProductDetailInner() {
                 {product.category}
               </span>
               <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600 sm:text-xs">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                {product.rating} <span className="text-slate-400">· {product.soldCount}+ terjual</span>
+                {product.soldCount} terjual
               </span>
             </div>
             <div className="pt-1">
@@ -288,15 +286,7 @@ export default function ProductDetail({ productId, initialData }: ProductDetailP
 
   // Loading Skeleton State
   if (loading) {
-    return (
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-9 h-9 animate-spin text-[#1677FF] mb-3" />
-        <p className="text-xs sm:text-sm font-semibold text-[#0F172A]">
-          Memuat konfigurator detail produk...
-        </p>
-        <p className="text-[11px] text-[#64748B]">Menyiapkan varian ukuran dan studio unggah desain</p>
-      </div>
-    );
+    return <ProductDetailSkeleton />;
   }
 
   // Error State
@@ -308,7 +298,7 @@ export default function ProductDetail({ productId, initialData }: ProductDetailP
         </div>
         <h2 className="text-lg font-bold text-[#0F172A] mb-2">Produk Tidak Ditemukan</h2>
         <p className="text-xs text-[#64748B] mb-6">
-          {error || 'Produk dengan ID ini tidak tersedia di katalog Masga Print Store saat ini.'}
+          {error || 'Produk dengan ID ini tidak tersedia di katalog Masga Printing Store saat ini.'}
         </p>
         <Link
           href="/#katalog"

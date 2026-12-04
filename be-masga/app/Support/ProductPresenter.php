@@ -69,6 +69,7 @@ class ProductPresenter
             'price_min' => $prices->isEmpty() ? null : $prices->min(),
             'price_max' => $prices->isEmpty() ? null : $prices->max(),
             'total_stock' => $totalStock,
+            'quantity_sold' => (int) ($product->quantity_sold ?? 0),
             'is_in_stock' => $totalStock > 0,
             'default_variant_id' => $firstVariant?->id,
             'default_template_id' => $firstTemplate?->id,

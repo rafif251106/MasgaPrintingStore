@@ -18,7 +18,7 @@ class PaymentConfirmedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Pembayaran Diterima: {$this->order->order_number} - Masga Print Store",
+            subject: "Pembayaran Diterima: {$this->order->order_number} | Masga Printing Store",
         );
     }
 

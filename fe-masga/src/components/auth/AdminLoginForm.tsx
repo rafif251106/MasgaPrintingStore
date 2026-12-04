@@ -6,6 +6,8 @@ import { useAuth } from '@/context/AuthContext';
 import TextInput from '@/components/ui/TextInput';
 import PasswordInput from '@/components/ui/PasswordInput';
 import Button from '@/components/ui/Button';
+import Logo from '@/components/ui/Logo';
+import AuthFormSkeleton from '@/components/auth/AuthFormSkeleton';
 import { Shield, Mail, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export default function AdminLoginForm() {
@@ -28,11 +30,9 @@ export default function AdminLoginForm() {
     }
   }, [isAdmin, isAuthenticated, isLoading, router, successMsg]);
 
-  const fillDefaultAdmin = () => {
-    setEmail('admin@masgaprinting.test');
-    setPassword('admin12345');
-    setServerError(null);
-  };
+  if (isLoading) {
+    return <AuthFormSkeleton title="Memuat akses admin..." />;
+  }
 
   const validate = () => {
     let valid = true;
@@ -82,44 +82,48 @@ export default function AdminLoginForm() {
   };
 
   return (
-    <div className="relative">
-      <div className="p-6 sm:p-8 space-y-6">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-md bg-[#EFF6FF] px-2.5 py-1 text-xs font-medium text-[#1D4ED8]">
+    <div className="p-6 sm:p-8">
+      <div className="space-y-5">
+        <div className="flex justify-center">
+          <Logo size="md" mobileFull />
+        </div>
+
+        <div className="text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C5E8FF] bg-[#EAF4FF] px-3 py-1.5 text-[11px] font-semibold text-[#1677FF]">
             <Shield className="h-3.5 w-3.5" aria-hidden="true" />
             Admin Masga
           </div>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#0F172A]">
-            Masuk ke panel admin
+          <h2 className="mt-4 text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+            Masuk ke Panel Admin
           </h2>
-          <p className="mt-1 text-sm text-[#64748B]">
-            Kelola toko dan pesanan Masga Print Store.
+          <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-[#64748B] sm:text-sm">
+            Kelola katalog, pesanan, dan pengaturan Masga Printing Store.
           </p>
         </div>
 
         {/* Alerts */}
         {serverError && (
-          <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{serverError}</span>
           </div>
         )}
 
         {successMsg && (
-          <div role="status" className="flex items-start gap-2 rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-700">
+          <div role="status" className="flex items-start gap-2 rounded-xl border border-[#9ED9FF] bg-blue-50 p-3 text-xs text-[#1677FF]">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
           
           {/* Email Admin */}
           <TextInput
-            label="Email"
+            label="Email Anda"
             type="email"
-            placeholder="nama@contoh.com"
+            placeholder="Email Anda"
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
@@ -133,7 +137,7 @@ export default function AdminLoginForm() {
           {/* Password */}
           <PasswordInput
             label="Password"
-            placeholder="Masukkan password"
+            placeholder="Password"
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);
@@ -143,25 +147,16 @@ export default function AdminLoginForm() {
             autoComplete="current-password"
           />
 
-          <div className="flex items-center justify-between pt-0.5">
+          <div className="flex items-center pt-0.5">
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded border-[#CBD5E1] text-[#1677FF] focus:ring-[#1677FF]"
+                className="h-4 w-4 rounded border-[#CBD5E1] accent-[#1677FF] focus:ring-[#1677FF]"
               />
-              <span className="text-sm text-[#475569]">Ingat saya</span>
+              <span className="text-xs text-[#475569]">Ingat saya</span>
             </label>
-
-            <button
-              type="button"
-              onClick={fillDefaultAdmin}
-              className="text-xs font-medium text-[#475569] underline-offset-4 hover:text-[#1677FF] hover:underline"
-              title="Isi kredensial default admin seeder"
-            >
-              Isi akun demo
-            </button>
           </div>
 
           {/* Tombol Primer "Masuk sebagai Admin" */}
@@ -170,7 +165,6 @@ export default function AdminLoginForm() {
             variant="primary"
             size="md"
             fullWidth
-            pill={false}
             isLoading={isLoading}
             className="mt-1 py-3"
           >
@@ -178,8 +172,10 @@ export default function AdminLoginForm() {
           </Button>
         </form>
 
-        <div className="border-t border-[#E2E8F0] pt-4 text-xs text-[#64748B]">
-          Akses khusus pengelola toko.
+        <div className="mt-5 border-t border-[#E2E8F0] pt-4 text-center">
+          <p className="text-[11px] text-[#64748B]">
+            Halaman ini khusus untuk pengelola toko.
+          </p>
         </div>
 
       </div>

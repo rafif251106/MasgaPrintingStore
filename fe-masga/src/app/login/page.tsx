@@ -5,8 +5,8 @@ import LoginForm from '@/components/auth/LoginForm';
 import { Loader2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Login Pembeli — Masga Print Store',
-  description: 'Masuk ke akun Masga Print Store untuk melanjutkan belanja dan memantau pesanan stiker Anda.',
+  title: 'Login Pembeli | Masga Printing Store',
+  description: 'Masuk ke akun Masga Printing Store untuk melanjutkan belanja dan memantau pesanan stiker Anda.',
 };
 
 export default function LoginPage() {

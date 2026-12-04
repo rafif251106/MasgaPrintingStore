@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pesanan Dibuat - Masga Print Store</title>
+    <title>Pesanan Dibuat - Masga Printing Store</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; margin: 0; padding: 20px; color: #334155; }
         .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border: 1px solid #e2e8f0; }
@@ -33,7 +33,7 @@
     <div class="container">
         <div class="header">
             <h1>Pesanan Berhasil Dibuat</h1>
-            <p>Terima kasih telah memesan stiker custom di Masga Print Store</p>
+            <p>Terima kasih telah memesan stiker custom di Masga Printing Store</p>
         </div>
         <div class="content">
             <div class="alert-box">
@@ -110,7 +110,7 @@
             </div>
         </div>
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Masga Print Store · Solusi Percetakan Stiker Berkualitas</p>
+            <p>&copy; {{ date('Y') }} Masga Printing Store · Solusi Percetakan Stiker Berkualitas</p>
             <p>Email ini dikirim secara otomatis oleh sistem notifikasi.</p>
         </div>
     </div>
