@@ -16,7 +16,9 @@ return [
         explode(',', (string) $allowedOrigins)
     ))),
 
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => [
+        '/^https:\/\/masga-printing-store(-.*)?\.vercel\.app$/',
+    ],
 
     'allowed_headers' => ['*'],
 
