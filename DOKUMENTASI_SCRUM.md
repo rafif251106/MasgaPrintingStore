@@ -1,6 +1,6 @@
 # Dokumentasi Scrum — Masga Print Store
 
-Dokumentasi proses Scrum untuk proyek **Aplikasi E-Commerce Masga Printing (Masga Print Store)**, platform pemesanan stiker custom untuk UMKM Masga Printing. Dokumen ini disusun dari file `Final_Project_PPL_Masga_Printing.xlsx` dan mencakup stakeholder, user story, product backlog, sprint planning, sprint backlog, serta jadwal (Gantt).
+Dokumentasi proses Scrum untuk proyek **Aplikasi E-Commerce Masga Printing (Masga Print Store)**, platform pemesanan stiker custom untuk UMKM Masga Printing. Dokumen ini merangkum stakeholder, user story, product backlog, sprint planning, sprint backlog, jadwal (Gantt), dan pemetaan implementasi yang ada saat ini di folder `fe-masga` dan `be-masga`.
 
 ## Ringkasan Proyek
 
@@ -149,6 +149,35 @@ Ringkasan: 27 user story · 103 SP · Tinggi 19, Sedang 7, Rendah 1.
 | PPL-19A | Sebagai penjual, saya ingin melihat dashboard penjualan hari ini, produk terlaris, produk paling untung, dan grafik pendapatan, agar saya dapat mengetahui produk mana yang perlu difokuskan. | Dashboard menampilkan total penjualan harian, ranking produk terlaris & paling untung, grafik pendapatan mingguan. | Sedang | 5 |
 | PPL-20A | Sebagai penjual, saya ingin melihat riwayat dan data pelanggan yang pernah berbelanja, agar saya dapat mengenali pelanggan tetap dan melayani mereka dengan lebih baik. | Admin dapat melihat daftar pelanggan beserta jumlah transaksi dan riwayat pesanannya; data kontak dasar pelanggan terlihat tanpa mengubah data milik pelanggan. | Rendah | 3 |
 
+## Pemetaan Implementasi Saat Ini
+
+Pemetaan berikut merujuk pada halaman Frontend dan controller/service Backend yang tersedia di repository saat ini. Nilai estimasi, periode, dan pembagian task tetap mengikuti catatan perencanaan pada Sprint Backlog.
+
+| Backlog | Frontend | Backend utama |
+|---|---|---|
+| PPL-01 — Login & registrasi pembeli | `fe-masga/src/app/login`, `fe-masga/src/app/daftar`, `fe-masga/src/components/auth` | `AuthController`, `PasswordResetController` |
+| PPL-02 — Profil & alamat pembeli | `fe-masga/src/app/profil`, `fe-masga/src/features/account` | `ProfileController`, `AddressController` |
+| PPL-03 — Login admin | `fe-masga/src/app/officemsga/login` | `AuthController::adminLogin`, `EnsureUserIsAdmin` |
+| PPL-04 — Beranda & katalog | `fe-masga/src/app/page.tsx`, `fe-masga/src/components/catalog`, `fe-masga/src/services/productService.ts` | `HomeController`, `ProductController` (API kategori dan katalog publik) |
+| PPL-05 — Detail produk & unggah desain | `fe-masga/src/app/produk/[id]`, `fe-masga/src/features/product` | `ProductController`, `DesignFileController` |
+| PPL-06 — Kelola produk admin | `fe-masga/src/app/officemsga/produk`, `fe-masga/src/components/admin` | `Admin\ProductController`, `Admin\CategoryController` |
+| PPL-07 — Keranjang | `fe-masga/src/app/keranjang`, `fe-masga/src/services/cartService.ts` | `CartController` |
+| PPL-08 — Checkout & ongkos kirim | `fe-masga/src/app/checkout`, `fe-masga/src/features/checkout` | `CheckoutController`, `RajaOngkirService` |
+| PPL-09 — Pembayaran | `fe-masga/src/app/pembayaran/[orderId]`, `fe-masga/src/features/payment` | `PaymentController`, `MidtransService` |
+| PPL-10 — Riwayat pesanan pembeli | `fe-masga/src/app/pesanan` | `OrderHistoryController` |
+| PPL-11 — Detail pesanan pembeli | `fe-masga/src/app/pesanan/[id]`, `fe-masga/src/features/order-detail` | `OrderHistoryController`, `CheckoutController` (pembatalan dan penyelesaian pesanan) |
+| PPL-12 — Notifikasi pesanan pembeli | Email dikirim oleh Backend; API notifikasi pembeli tersedia | `OrderNotificationService`, `SendOrderEmailJob`, mailables, `NotificationController` |
+| PPL-13 — Daftar pesanan admin | `fe-masga/src/app/officemsga/pesanan` | `Admin\OrderController` |
+| PPL-14 — Toko libur | `fe-masga/src/app/officemsga/pengaturan-toko`, `fe-masga/src/services/storeHolidayService.ts` | `Admin\StoreHolidayController`, `StoreHolidayService`, `EnsureStoreIsOpen` |
+| PPL-15 — Notifikasi pesanan masuk & email admin | `fe-masga/src/app/officemsga/email`, `fe-masga/src/components/admin/AdminSidebar.tsx` | `Admin\NotificationController`, `OrderNotificationService`, `SendOrderEmailJob` |
+| PPL-16 — Auto-cancel pesanan | Pengaturan batas waktu di `fe-masga/src/app/officemsga/pengaturan-toko` | `Admin\OrderController`, `CancelExpiredOrdersCommand` |
+| PPL-17 — Peringatan stok | `fe-masga/src/app/officemsga/peringatan-stok`, `fe-masga/src/services/stockAlertService.ts` | `Admin\StockAlertController`, `StockAlertService` |
+| PPL-18 — Diskon otomatis | `fe-masga/src/app/officemsga/diskon`, `fe-masga/src/services/adminDiscountService.ts` | `Admin\DiscountRuleController`, `DiscountService`; API kode promo juga tersedia di Backend |
+| PPL-19 — Dashboard & laporan penjualan | `fe-masga/src/app/officemsga`, `fe-masga/src/app/officemsga/laporan` | `Admin\SalesDashboardController` |
+| PPL-20 — Data & riwayat pelanggan | `fe-masga/src/app/officemsga/pelanggan`, `fe-masga/src/services/adminCustomerService.ts` | `Admin\CustomerController` |
+
+Katalog pada Frontend saat ini mengambil kategori dan produk melalui API Backend; tidak menggunakan fallback katalog statis. Pengelolaan promo code tersedia sebagai API Backend, sedangkan halaman admin diskon yang ada saat ini mengelola aturan diskon otomatis.
+
 ## Sprint Planning
 
 ### Ringkasan Sprint
@@ -268,7 +297,7 @@ Mengembangkan antarmuka pengguna (Frontend) untuk halaman Beranda dan Katalog Pr
 - `src/components/catalog/HeroCarousel.tsx` — Hero slider 3 banner dengan kolase stiker Masga Printing.
 - `src/components/catalog/CategoryChips.tsx` — Bar kategori pill dan dropdown pengurutan.
 - `src/components/catalog/ProductCard.tsx` — Kartu stiker dengan preview visual presisi, harga Rupiah, dan tombol keranjang.
-- `src/services/productService.ts` — Lapisan service katalog dengan fallback data terstruktur.
+- `src/services/productService.ts` — Lapisan service untuk mengambil kategori, daftar, dan detail produk dari API Backend.
 
 #### Rincian Pelaksanaan Task: PPL-06-04 — Mengembangkan Frontend Kelola Produk (Admin)
 
@@ -293,8 +322,9 @@ Mengembangkan antarmuka pengguna halaman Kelola Produk Admin (`/officemsga/produ
 
 ##### Deliverables Komponen Frontend
 - `src/app/officemsga/produk/page.tsx` — Halaman utama manajemen katalog produk admin.
-- `src/components/admin/AdminHeader.tsx` — Header terpadu panel admin Masga Printing dengan tab navigasi.
+- `src/components/admin/AdminSidebar.tsx` — Navigasi panel admin dan menu notifikasi pesanan masuk.
 - `src/components/admin/ProductFormModal.tsx` — Modal pop-up formulir tambah dan edit produk beserta varian dinamis.
+- `src/components/admin/CategoryFormModal.tsx` — Modal tambah dan edit kategori produk.
 - `src/services/adminProductService.ts` — Service API kelola produk admin (CRUD, stats, categories, toggle-active).
 - `src/types/adminProduct.ts` — Definisi tipe data TypeScript modul produk admin.
 
@@ -328,8 +358,8 @@ Mengembangkan antarmuka pengguna halaman Kelola Produk Admin (`/officemsga/produ
 | 60 | 1.6.1.5 | PPL-17-05 | Menguji Peringatan Stok Menipis | Tinggi | 1 | 15 Nov 2026 | 15 Nov 2026 | Moh. Rafif Zaki |
 | 61 | 1.6.2.1 | PPL-18-01 | Mendesain UI/UX Diskon Otomatis | Sedang | 1 | 11 Nov 2026 | 11 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 62 | 1.6.2.2 | PPL-18-02 | Mengembangkan Backend & API Diskon Otomatis | Sedang | 1 | 12 Nov 2026 | 12 Nov 2026 | Moh. Rafif Zaki |
-| 63 | 1.6.2.3 | PPL-18-03 | Mengintegrasikan Database Diskon Otomatis | Sedang | 2 | 13 Nov 2026 | 14 Nov 2026 | Moh. Rafif Zaki |
-| 64 | 1.6.2.4 | PPL-18-04 | Mengembangkan Frontend Diskon Otomatis | Sedang | 2 | 13 Nov 2026 | 14 Nov 2026 | Moh Nashrun Yasir |
+| 63 | 1.6.2.3 | PPL-18-03 | Mengembangkan Frontend Diskon Otomatis | Sedang | 2 | 13 Nov 2026 | 14 Nov 2026 | Moh Nashrun Yasir |
+| 64 | 1.6.2.4 | PPL-18-04 | Mengintegrasikan Database Diskon Otomatis | Sedang | 2 | 13 Nov 2026 | 14 Nov 2026 | Moh. Rafif Zaki |
 | 65 | 1.6.2.5 | PPL-18-05 | Menguji Diskon Otomatis | Sedang | 1 | 15 Nov 2026 | 15 Nov 2026 | M. Andhika Erdy Rabbani |
 | 66 | – | PPL-00-11 | Code Review, Integrasi & Sprint Review Sprint 2 | – | 1 | 15 Nov 2026 | 15 Nov 2026 | Seluruh Tim |
 
@@ -455,8 +485,8 @@ Mengembangkan antarmuka pengguna halaman pembayaran pesanan (`/pembayaran/[order
 | 84 | 1.5.1.5 | PPL-13-05 | Menguji Daftar Pesanan (Tab Status) | Tinggi | 1 | 20 Nov 2026 | 20 Nov 2026 | M. Andhika Erdy Rabbani |
 | 85 | 1.5.2.1 | PPL-14-01 | Mendesain UI/UX Fitur Toko Libur | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 86 | 1.5.2.2 | PPL-14-02 | Mengembangkan Backend & API Fitur Toko Libur | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Moh. Rafif Zaki |
-| 87 | 1.5.2.3 | PPL-14-03 | Mengintegrasikan Database Fitur Toko Libur | Sedang | 1 | 21 Nov 2026 | 21 Nov 2026 | Moh. Rafif Zaki |
-| 88 | 1.5.2.4 | PPL-14-04 | Mengembangkan Frontend Fitur Toko Libur | Sedang | 1 | 21 Nov 2026 | 21 Nov 2026 | Moh Nashrun Yasir |
+| 87 | 1.5.2.3 | PPL-14-03 | Mengembangkan Frontend Fitur Toko Libur | Sedang | 1 | 21 Nov 2026 | 21 Nov 2026 | Moh Nashrun Yasir |
+| 88 | 1.5.2.4 | PPL-14-04 | Mengintegrasikan Database Fitur Toko Libur | Sedang | 1 | 21 Nov 2026 | 21 Nov 2026 | Moh. Rafif Zaki |
 | 89 | 1.5.2.5 | PPL-14-05 | Menguji Fitur Toko Libur | Sedang | 1 | 22 Nov 2026 | 22 Nov 2026 | M. Andhika Erdy Rabbani |
 | 90 | 1.5.3.1 | PPL-15-01 | Mengembangkan Backend & API Notifikasi Pesanan Masuk | Sedang | 1 | 19 Nov 2026 | 19 Nov 2026 | Saiful Rijal |
 | 91 | 1.5.3.2 | PPL-15-02 | Mengintegrasikan Database Notifikasi Pesanan Masuk | Sedang | 1 | 20 Nov 2026 | 20 Nov 2026 | Saiful Rijal |
@@ -598,7 +628,7 @@ Mengembangkan infrastruktur backend dan RESTful API terstandarisasi untuk Fitur 
 - `bootstrap/app.php` — Registrasi alias middleware `'store.open' => EnsureStoreIsOpen::class`.
 - `tests/Feature/StoreHolidayTest.php` — Test suite komprehensif 13 skenario pengujian unit & fitur komprehensif (**100% Passed, 42 Assertions**).
 
-#### Rincian Pelaksanaan Task: PPL-14-03 — Mengintegrasikan Database Fitur Toko Libur
+#### Rincian Pelaksanaan Task: PPL-14-04 — Mengintegrasikan Database Fitur Toko Libur
 
 - **Modul:** Modul 5 — Manajemen Pesanan (Penjual)
 - **User Story Induk:** PPL-14A (Pengaturan Status Toko Libur & Proteksi Pesanan Baru, 2 SP)
@@ -620,7 +650,7 @@ Task ini mengintegrasikan basis data untuk fitur toko libur dengan melakukan aug
 6. **Validasi Cache-Aside terhadap Database:** `StoreHolidayService::getHolidayStatus()`, `updateHolidaySetting()`, dan `toggleHoliday()` tervalidasi menerapkan pola *Cache-Aside* dengan benar — cache diisi pada *miss*, diinvalidasi instan pada setiap perubahan data. *(Status: Terpenuhi)*
 7. **Integritas Transaksi ACID:** Pembaruan konfigurasi libur yang gagal di tengah `DB::transaction()` terbukti di-rollback penuh tanpa merusak konsistensi data di database. *(Status: Terpenuhi)*
 
-##### Deliverables Komponen Integrasi Database PPL-14-03
+##### Deliverables Komponen Integrasi Database PPL-14-04
 
 - `database/migrations/2026_11_21_000001_integrate_database_store_holiday.php` — Migrasi integrasi database: kolom audit `holiday_activated_count`, indeks `idx_store_settings_holiday_schedule`, dan indeks `idx_orders_status_active_summary`.
 - `app/Models/StoreSetting.php` — Penambahan kolom `holiday_activated_count` pada `$fillable` dan `$casts`.
@@ -636,13 +666,13 @@ Task ini mengintegrasikan basis data untuk fitur toko libur dengan melakukan aug
 |---|---|---|---|---|---|---|---|---|
 | 97 | 1.7.1.1 | PPL-19-01 | Mendesain UI/UX Dashboard Penjualan | Sedang | 2 | 23 Nov 2026 | 24 Nov 2026 | Moh Nashrun Yasir |
 | 98 | 1.7.1.2 | PPL-19-02 | Mengembangkan Backend & API Dashboard Penjualan | Sedang | 2 | 23 Nov 2026 | 24 Nov 2026 | Saiful Rijal |
-| 99 | 1.7.1.3 | PPL-19-03 | Mengintegrasikan Database Dashboard Penjualan | Sedang | 1 | 25 Nov 2026 | 25 Nov 2026 | Saiful Rijal |
-| 100 | 1.7.1.4 | PPL-19-04 | Mengembangkan Frontend Dashboard Penjualan | Sedang | 2 | 25 Nov 2026 | 26 Nov 2026 | Mohammad Jefri Yusuf |
+| 99 | 1.7.1.3 | PPL-19-03 | Mengembangkan Frontend Dashboard Penjualan | Sedang | 2 | 25 Nov 2026 | 26 Nov 2026 | Mohammad Jefri Yusuf |
+| 100 | 1.7.1.4 | PPL-19-04 | Mengintegrasikan Database Dashboard Penjualan | Sedang | 1 | 25 Nov 2026 | 25 Nov 2026 | Saiful Rijal |
 | 101 | 1.7.1.5 | PPL-19-05 | Menguji Dashboard Penjualan | Sedang | 1 | 27 Nov 2026 | 27 Nov 2026 | Moh. Rafif Zaki |
 | 102 | 1.7.2.1 | PPL-20-01 | Mendesain UI/UX Riwayat & Data Pelanggan | Rendah | 1 | 25 Nov 2026 | 25 Nov 2026 | Moh. Ainur Ilyas Akbar |
 | 103 | 1.7.2.2 | PPL-20-02 | Mengembangkan Backend & API Riwayat & Data Pelanggan | Rendah | 1 | 26 Nov 2026 | 26 Nov 2026 | Saiful Rijal |
-| 104 | 1.7.2.3 | PPL-20-03 | Mengintegrasikan Database Riwayat & Data Pelanggan | Rendah | 1 | 27 Nov 2026 | 27 Nov 2026 | Saiful Rijal |
-| 105 | 1.7.2.4 | PPL-20-04 | Mengembangkan Frontend Riwayat & Data Pelanggan | Rendah | 1 | 27 Nov 2026 | 27 Nov 2026 | Mohammad Jefri Yusuf |
+| 104 | 1.7.2.3 | PPL-20-03 | Mengembangkan Frontend Riwayat & Data Pelanggan | Rendah | 1 | 27 Nov 2026 | 27 Nov 2026 | Mohammad Jefri Yusuf |
+| 105 | 1.7.2.4 | PPL-20-04 | Mengintegrasikan Database Riwayat & Data Pelanggan | Rendah | 1 | 27 Nov 2026 | 27 Nov 2026 | Saiful Rijal |
 | 106 | 1.7.2.5 | PPL-20-05 | Menguji Riwayat & Data Pelanggan | Rendah | 1 | 28 Nov 2026 | 28 Nov 2026 | M. Andhika Erdy Rabbani |
 | 107 | – | PPL-00-13 | Code Review, Integrasi & Sprint Review Sprint 4 | – | 1 | 28 Nov 2026 | 28 Nov 2026 | Mohammad Jefri Yusuf |
 | 108 | – | PPL-00-14 | Pengujian Modul Sprint 1–3 | – | 4 | 23 Nov 2026 | 26 Nov 2026 | Moh. Rafif Zaki |
@@ -671,7 +701,7 @@ gantt
     Dashboard, Penyempurnaan & Luaran Proyek :2026-11-23, 2026-11-30
 ```
 
-Gantt per task tersedia pada sheet `Gantt Chart` di file Excel sumber.
+Gantt merangkum rentang setiap sprint; jadwal mulai dan selesai per task tercantum pada tabel Sprint Backlog.
 
 ## Beban Kerja per Anggota Tim
 

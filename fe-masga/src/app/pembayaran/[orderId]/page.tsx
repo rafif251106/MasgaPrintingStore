@@ -3,10 +3,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, AlertCircle, Loader2, ExternalLink } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { paymentService } from '@/services/paymentService';
-import type { OrderDetail, OrderStatus, PaymentStatus } from '@/types/payment';
+import type { OrderDetail, OrderPayment, OrderStatus, PaymentStatus } from '@/types/payment';
 import { PaymentStatusBanner } from '@/features/payment/components/PaymentStatusBanner';
 import { PaymentMethodCard } from '@/features/payment/components/PaymentMethodCard';
 import { OrderSummaryCard } from '@/features/payment/components/OrderSummaryCard';
@@ -16,6 +16,93 @@ interface TimeLeft {
   hours: number;
   minutes: number;
   seconds: number;
+}
+
+const MIDTRANS_SIMULATOR_BASE = 'https://simulator.sandbox.midtrans.com';
+
+interface SimulatorForm {
+  action: string;
+  fields: Record<string, string>;
+  journeyIdPrefix?: string;
+}
+
+function getPaymentSimulatorForm(payment: OrderPayment): SimulatorForm | null {
+  if (payment.method === 'qris') {
+    if (!payment.qr_string) return null;
+
+    return {
+      action: `${MIDTRANS_SIMULATOR_BASE}/v2/qris/payment`,
+      fields: { qrCodeUrl: payment.qr_string },
+      journeyIdPrefix: 'qris-mpm',
+    };
+  }
+
+  const bank = (payment.bank || 'bca').toLowerCase();
+
+  if (bank === 'bca' || bank === 'bni') {
+    if (!payment.va_number) return null;
+
+    return {
+      action: `${MIDTRANS_SIMULATOR_BASE}/${bank}/va/inquiry`,
+      fields: { va_number: payment.va_number },
+    };
+  }
+
+  if (bank === 'bri') {
+    if (!payment.va_number) return null;
+
+    return {
+      action: `${MIDTRANS_SIMULATOR_BASE}/openapi/va/inquiry?bank=bri`,
+      fields: { bank: 'BRI', vaNumber: payment.va_number },
+    };
+  }
+
+  if (bank === 'mandiri') {
+    const [billerCode, ...billKeyParts] = (payment.va_number || '').trim().split(/\s+/);
+    const billKey = billKeyParts.join('');
+    if (!billerCode || !billKey) return null;
+
+    return {
+      action: `${MIDTRANS_SIMULATOR_BASE}/openapi/va/inquiry?bank=mandiri`,
+      fields: {
+        bank: 'MANDIRI',
+        billerCode,
+        billKey,
+        vaNumber: `${billerCode}${billKey}`,
+      },
+    };
+  }
+
+  return null;
+}
+
+function submitSimulatorForm(simulatorForm: SimulatorForm): void {
+  const form = document.createElement('form');
+  form.method = 'POST';
+  let action = simulatorForm.action;
+  if (simulatorForm.journeyIdPrefix) {
+    const uuid = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    const journeyId = `${simulatorForm.journeyIdPrefix}-${uuid}`;
+    action = `${action}?journeyId=${encodeURIComponent(journeyId)}`;
+  }
+  form.action = action;
+  form.target = '_blank';
+  form.setAttribute('rel', 'noopener noreferrer');
+  form.style.display = 'none';
+
+  for (const [name, value] of Object.entries(simulatorForm.fields)) {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = name;
+    input.value = value;
+    form.appendChild(input);
+  }
+
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
 }
 
 function computeTimeLeft(expiresAt: string | null | undefined): TimeLeft | null {
@@ -236,6 +323,7 @@ export default function PaymentPage({ params }: PaymentPageProps) {
     currentPaymentStatus !== 'paid';
   const isPaid = currentOrderStatus === 'paid' || currentPaymentStatus === 'paid';
   const isCancelled = currentOrderStatus === 'batal' || currentPaymentStatus === 'failed';
+  const paymentSimulatorForm = order.payment ? getPaymentSimulatorForm(order.payment) : null;
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
@@ -289,6 +377,17 @@ export default function PaymentPage({ params }: PaymentPageProps) {
             {/* Payment method card — only show when pending */}
             {order.payment && isPending && (
               <PaymentMethodCard payment={order.payment} onPaymentResult={handleCheckStatus} />
+            )}
+
+            {order.payment && isPending && order.payment.is_sandbox && paymentSimulatorForm && (
+              <button
+                type="button"
+                onClick={() => submitSimulatorForm(paymentSimulatorForm)}
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700"
+              >
+                <ExternalLink className="h-4 w-4" />
+                Lakukan Pembayaran (Simulasi)
+              </button>
             )}
 
             {/* Paid state */}
