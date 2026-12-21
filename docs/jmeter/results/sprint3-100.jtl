@@ -1,0 +1,801 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1797855565379,618,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-1,text,true,,30709,143,6,6,https://masga-printing-store.vercel.app/pesanan,608,0,540
+1797855565493,506,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-3,text,true,,30709,143,6,6,https://masga-printing-store.vercel.app/pesanan,490,0,427
+1797855565791,207,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-5,text,true,,30709,143,6,6,https://masga-printing-store.vercel.app/pesanan,192,0,129
+1797855565380,618,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-2,text,true,,30709,143,6,6,https://masga-printing-store.vercel.app/pesanan,603,0,540
+1797855565641,362,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-4,text,true,,30709,143,6,6,https://masga-printing-store.vercel.app/pesanan,359,0,279
+1797855566002,43,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-2,text,true,,38575,154,6,6,https://masga-printing-store.vercel.app/officemsga/pesanan,40,0,0
+1797855566002,46,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-1,text,true,,38575,154,6,6,https://masga-printing-store.vercel.app/officemsga/pesanan,43,0,0
+1797855566002,47,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-3,text,true,,38575,154,6,6,https://masga-printing-store.vercel.app/officemsga/pesanan,45,0,0
+1797855566003,63,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-4,text,true,,38575,154,6,6,https://masga-printing-store.vercel.app/officemsga/pesanan,62,0,0
+1797855565943,135,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-6,text,true,,30709,143,6,6,https://masga-printing-store.vercel.app/pesanan,134,0,89
+1797855566045,45,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-2,text,true,,26589,162,6,6,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,44,0,0
+1797855566049,44,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-3,text,true,,26589,162,7,7,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,43,0,0
+1797855566048,45,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-1,text,true,,26589,162,7,7,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,44,0,0
+1797855566002,114,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-5,text,true,,38575,154,7,7,https://masga-printing-store.vercel.app/officemsga/pesanan,113,0,0
+1797855566079,40,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-6,text,true,,38575,154,7,7,https://masga-printing-store.vercel.app/officemsga/pesanan,38,0,0
+1797855566090,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-2,text,true,,26546,152,7,7,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855566094,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-1,text,true,,26546,152,7,7,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855566067,69,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-4,text,true,,26589,162,7,7,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,67,0,0
+1797855566093,49,FE - Email Pelanggan (PPL-15),200,OK,Users 1-3,text,true,,26546,152,7,7,https://masga-printing-store.vercel.app/officemsga/email,48,0,0
+1797855566117,40,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-5,text,true,,26589,162,7,7,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855566119,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-6,text,true,,26589,162,7,7,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,42,0,0
+1797855566137,51,FE - Email Pelanggan (PPL-15),200,OK,Users 1-4,text,true,,26546,152,7,7,https://masga-printing-store.vercel.app/officemsga/email,50,0,0
+1797855566158,40,FE - Email Pelanggan (PPL-15),200,OK,Users 1-5,text,true,,26546,152,7,7,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855566162,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-6,text,true,,26546,152,7,7,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855566091,126,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-7,text,true,,30709,143,7,7,https://masga-printing-store.vercel.app/pesanan,125,0,80
+1797855566218,48,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-7,text,true,,38575,154,8,8,https://masga-printing-store.vercel.app/officemsga/pesanan,46,0,0
+1797855566136,132,API - Status Toko Libur (PPL-14),200,OK,Users 1-1,text,true,,681,142,8,8,https://bemasga.linsofc.my.id/api/store/status,132,0,83
+1797855566130,140,API - Status Toko Libur (PPL-14),200,OK,Users 1-2,text,true,,681,142,8,8,https://bemasga.linsofc.my.id/api/store/status,140,0,88
+1797855566143,130,API - Status Toko Libur (PPL-14),200,OK,Users 1-3,text,true,,681,142,8,8,https://bemasga.linsofc.my.id/api/store/status,130,0,79
+1797855566189,115,API - Status Toko Libur (PPL-14),200,OK,Users 1-4,text,true,,681,142,8,8,https://bemasga.linsofc.my.id/api/store/status,115,0,73
+1797855566266,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-7,text,true,,26589,162,8,8,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,38,0,0
+1797855566307,40,FE - Email Pelanggan (PPL-15),200,OK,Users 1-7,text,true,,26546,152,8,8,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855566240,125,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-8,text,true,,30709,143,8,8,https://masga-printing-store.vercel.app/pesanan,123,0,81
+1797855566199,198,API - Status Toko Libur (PPL-14),200,OK,Users 1-5,text,true,,681,142,9,9,https://bemasga.linsofc.my.id/api/store/status,198,0,77
+1797855566366,40,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-8,text,true,,38575,154,9,9,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855566205,214,API - Status Toko Libur (PPL-14),200,OK,Users 1-6,text,true,,681,142,9,9,https://bemasga.linsofc.my.id/api/store/status,214,0,74
+1797855566271,173,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-2,text,true,,57697,245,9,9,https://bemasga.linsofc.my.id/api/admin/orders,138,0,0
+1797855566407,54,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-8,text,true,,26589,162,9,9,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,53,0,0
+1797855566273,192,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-3,text,true,,57719,245,9,9,https://bemasga.linsofc.my.id/api/admin/orders,163,0,0
+1797855566269,208,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-1,text,true,,57719,245,9,9,https://bemasga.linsofc.my.id/api/admin/orders,179,0,0
+1797855566390,126,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-9,text,true,,30709,143,9,9,https://masga-printing-store.vercel.app/pesanan,124,0,79
+1797855566348,169,API - Status Toko Libur (PPL-14),200,OK,Users 1-7,text,true,,681,142,9,9,https://bemasga.linsofc.my.id/api/store/status,169,0,75
+1797855566445,86,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-2,text,true,,484,258,9,9,https://bemasga.linsofc.my.id/api/admin/notifications/stats,86,0,0
+1797855566305,241,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-4,text,true,,57719,245,10,10,https://bemasga.linsofc.my.id/api/admin/orders,212,0,0
+1797855566462,91,FE - Email Pelanggan (PPL-15),200,OK,Users 1-8,text,true,,26546,152,10,10,https://masga-printing-store.vercel.app/officemsga/email,90,0,0
+1797855566478,82,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-1,text,true,,484,258,10,10,https://bemasga.linsofc.my.id/api/admin/notifications/stats,82,0,0
+1797855566465,97,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-3,text,true,,484,258,10,10,https://bemasga.linsofc.my.id/api/admin/notifications/stats,97,0,0
+1797855566516,48,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-9,text,true,,38575,154,10,10,https://masga-printing-store.vercel.app/officemsga/pesanan,46,0,0
+1797855566398,168,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-5,text,true,,57711,245,10,10,https://bemasga.linsofc.my.id/api/admin/orders,139,0,0
+1797855566531,70,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-2,text,true,,499,263,10,10,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,70,0,0
+1797855566547,66,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-4,text,true,,484,258,9,9,https://bemasga.linsofc.my.id/api/admin/notifications/stats,66,0,0
+1797855566564,52,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-9,text,true,,26589,162,9,9,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,51,0,0
+1797855566419,224,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-6,text,true,,57689,245,9,9,https://bemasga.linsofc.my.id/api/admin/orders,195,0,0
+1797855566561,84,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-1,text,true,,499,263,9,9,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,84,0,0
+1797855566616,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-9,text,true,,26546,152,8,8,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855566563,100,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-3,text,true,,499,263,8,8,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,100,0,0
+1797855566540,127,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-10,text,true,,30709,143,7,7,https://masga-printing-store.vercel.app/pesanan,125,0,82
+1797855566554,127,API - Status Toko Libur (PPL-14),200,OK,Users 1-8,text,true,,681,142,7,7,https://bemasga.linsofc.my.id/api/store/status,127,0,70
+1797855566567,123,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-5,text,true,,484,258,8,8,https://bemasga.linsofc.my.id/api/admin/notifications/stats,123,0,0
+1797855566614,81,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-4,text,true,,499,263,8,8,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,81,0,0
+1797855566644,57,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-6,text,true,,484,258,7,7,https://bemasga.linsofc.my.id/api/admin/notifications/stats,57,0,0
+1797855566667,51,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-10,text,true,,38575,154,7,7,https://masga-printing-store.vercel.app/officemsga/pesanan,49,0,0
+1797855566518,215,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-7,text,true,,57719,245,7,7,https://bemasga.linsofc.my.id/api/admin/orders,184,0,0
+1797855566690,56,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-5,text,true,,499,263,7,7,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,56,0,0
+1797855566702,61,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-6,text,true,,499,263,6,6,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,60,0,0
+1797855566718,54,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-10,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,54,0,0
+1797855566658,125,API - Status Toko Libur (PPL-14),200,OK,Users 1-9,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,124,0,74
+1797855566734,56,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-7,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,56,0,0
+1797855566691,119,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-11,text,true,,30709,143,5,5,https://masga-printing-store.vercel.app/pesanan,118,0,76
+1797855566773,56,FE - Email Pelanggan (PPL-15),200,OK,Users 1-10,text,true,,26546,152,5,5,https://masga-printing-store.vercel.app/officemsga/email,56,0,0
+1797855566682,152,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-8,text,true,,57719,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,123,0,0
+1797855566791,51,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-7,text,true,,499,263,6,6,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855566810,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-11,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,43,0,0
+1797855566835,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-8,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855566854,43,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-11,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,42,0,0
+1797855566783,140,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-9,text,true,,57719,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,111,0,0
+1797855566882,46,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-8,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,46,0,0
+1797855566830,105,API - Status Toko Libur (PPL-14),200,OK,Users 1-10,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,105,0,67
+1797855566897,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-11,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855566840,120,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-12,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,119,0,76
+1797855566924,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-9,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855566961,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-12,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855566974,50,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-9,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,50,0,0
+1797855567002,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-12,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855566939,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-11,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,65
+1797855566936,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-10,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,108,0,0
+1797855567044,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-12,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855566990,122,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-13,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,121,0,75
+1797855567072,52,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-10,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,52,0,0
+1797855567113,40,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-13,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,38,0,0
+1797855567124,51,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-10,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855567047,143,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-11,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,115,0,0
+1797855567085,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-12,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,68
+1797855567153,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-13,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855567194,46,FE - Email Pelanggan (PPL-15),200,OK,Users 1-13,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,45,0,0
+1797855567191,52,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-11,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,52,0,0
+1797855567141,117,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-14,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,116,0,79
+1797855567244,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-11,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855567258,53,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-14,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,51,0,0
+1797855567193,134,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-12,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,105,0,0
+1797855567241,105,API - Status Toko Libur (PPL-14),200,OK,Users 1-13,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,105,0,66
+1797855567311,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-14,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855567328,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-12,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855567352,44,FE - Email Pelanggan (PPL-15),200,OK,Users 1-14,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,43,0,0
+1797855567375,53,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-12,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,53,0,0
+1797855567292,137,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-15,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,135,0,79
+1797855567429,42,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-15,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855567347,138,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-13,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,110,0,0
+1797855567397,109,API - Status Toko Libur (PPL-14),200,OK,Users 1-14,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,109,0,70
+1797855567472,44,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-15,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,44,0,0
+1797855567486,48,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-13,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,48,0,0
+1797855567517,42,FE - Email Pelanggan (PPL-15),200,OK,Users 1-15,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,42,0,0
+1797855567441,128,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-16,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,127,0,78
+1797855567534,52,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-13,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,52,0,0
+1797855567570,43,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-16,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855567506,141,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-14,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,112,0,0
+1797855567613,39,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-16,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,38,0,0
+1797855567560,105,API - Status Toko Libur (PPL-14),200,OK,Users 1-15,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,104,0,63
+1797855567653,37,FE - Email Pelanggan (PPL-15),200,OK,Users 1-16,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,37,0,0
+1797855567647,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-14,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855567591,119,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-17,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,118,0,77
+1797855567695,51,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-14,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855567711,48,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-17,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,47,0,0
+1797855567691,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-16,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,67
+1797855567760,40,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-17,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855567665,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-15,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,109,0,0
+1797855567800,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-17,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855567802,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-15,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855567742,136,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-18,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,133,0,74
+1797855567850,44,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-15,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,44,0,0
+1797855567879,50,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-18,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,48,0,0
+1797855567800,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-16,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,108,0,0
+1797855567842,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-17,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,68
+1797855567929,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-18,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855567936,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-16,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855567892,118,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-19,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,117,0,78
+1797855567971,42,FE - Email Pelanggan (PPL-15),200,OK,Users 1-18,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,41,0,0
+1797855567986,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-16,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855568011,49,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-19,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,48,0,0
+1797855567948,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-17,text,true,,57711,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,107,0,0
+1797855568060,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-19,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855568013,114,API - Status Toko Libur (PPL-14),200,OK,Users 1-18,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,114,0,70
+1797855568084,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-17,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,48,0,0
+1797855568101,38,FE - Email Pelanggan (PPL-15),200,OK,Users 1-19,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,37,0,0
+1797855568041,121,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-20,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,120,0,77
+1797855568133,52,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-17,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,52,0,0
+1797855568162,70,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-20,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,69,0,0
+1797855568139,112,API - Status Toko Libur (PPL-14),200,OK,Users 1-19,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,112,0,69
+1797855568127,140,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-18,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,110,0,0
+1797855568232,53,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-20,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,53,0,0
+1797855568192,120,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-21,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,119,0,77
+1797855568268,53,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-18,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,53,0,0
+1797855568286,47,FE - Email Pelanggan (PPL-15),200,OK,Users 1-20,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,47,0,0
+1797855568312,40,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-21,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,40,0,0
+1797855568321,52,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-18,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855568353,43,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-21,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,43,0,0
+1797855568251,149,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-19,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,119,0,0
+1797855568334,109,API - Status Toko Libur (PPL-14),200,OK,Users 1-20,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,109,0,66
+1797855568396,47,FE - Email Pelanggan (PPL-15),200,OK,Users 1-21,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,47,0,0
+1797855568400,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-19,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,51,0,0
+1797855568339,130,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-22,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,129,0,76
+1797855568451,53,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-19,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,53,0,0
+1797855568469,42,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-22,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855568444,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-21,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,104,0,65
+1797855568511,40,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-22,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855568443,137,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-20,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,107,0,0
+1797855568551,45,FE - Email Pelanggan (PPL-15),200,OK,Users 1-22,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,44,0,0
+1797855568490,137,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-23,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,136,0,83
+1797855568581,61,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-20,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,61,0,0
+1797855568627,46,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-23,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,45,0,0
+1797855568548,156,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-21,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,125,0,0
+1797855568643,61,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-20,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,61,0,0
+1797855568597,118,API - Status Toko Libur (PPL-14),200,OK,Users 1-22,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,118,0,81
+1797855568673,45,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-23,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,42,0,0
+1797855568704,56,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-21,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,55,0,0
+1797855568719,42,FE - Email Pelanggan (PPL-15),200,OK,Users 1-23,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,41,0,0
+1797855568760,51,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-21,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855568716,130,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-22,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,103,0,0
+1797855568762,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-23,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,104,0,65
+1797855568709,159,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-24,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,157,0,78
+1797855568847,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-22,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855568868,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-24,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855568789,124,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-25,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,122,0,74
+1797855568893,51,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-22,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855568913,40,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-25,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,38,0,0
+1797855568907,57,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-24,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,57,0,0
+1797855568954,38,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-25,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,38,0,0
+1797855568866,143,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-23,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,114,0,0
+1797855568964,45,FE - Email Pelanggan (PPL-15),200,OK,Users 1-24,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,38,0,0
+1797855568939,119,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-26,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,118,0,78
+1797855569010,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-23,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855568992,80,FE - Email Pelanggan (PPL-15),200,OK,Users 1-25,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,77,0,0
+1797855569059,45,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-26,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,44,0,0
+1797855569060,46,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-23,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,46,0,0
+1797855569010,103,API - Status Toko Libur (PPL-14),200,OK,Users 1-24,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,103,0,65
+1797855569104,43,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-26,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,43,0,0
+1797855569148,40,FE - Email Pelanggan (PPL-15),200,OK,Users 1-26,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855569073,118,API - Status Toko Libur (PPL-14),200,OK,Users 1-25,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,118,0,67
+1797855569090,124,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-27,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,124,0,77
+1797855569113,145,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-24,text,true,,57719,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,112,0,0
+1797855569215,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-27,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,44,0,0
+1797855569189,114,API - Status Toko Libur (PPL-14),200,OK,Users 1-26,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,113,0,74
+1797855569259,44,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-27,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,44,0,0
+1797855569259,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-24,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,51,0,0
+1797855569191,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-25,text,true,,57697,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,108,0,0
+1797855569304,47,FE - Email Pelanggan (PPL-15),200,OK,Users 1-27,text,true,,26546,152,5,5,https://masga-printing-store.vercel.app/officemsga/email,47,0,0
+1797855569310,46,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-24,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,46,0,0
+1797855569239,127,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-28,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,127,0,80
+1797855569328,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-25,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,51,0,0
+1797855569367,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-28,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855569379,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-25,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855569303,144,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-26,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,116,0,0
+1797855569406,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-28,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855569352,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-27,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,67
+1797855569448,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-26,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855569389,125,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-29,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,124,0,77
+1797855569448,70,FE - Email Pelanggan (PPL-15),200,OK,Users 1-28,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,69,0,0
+1797855569498,50,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-26,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,50,0,0
+1797855569514,46,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-29,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,46,0,0
+1797855569461,137,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-27,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,108,0,0
+1797855569561,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-29,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,42,0,0
+1797855569518,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-28,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,67
+1797855569599,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-27,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855569604,42,FE - Email Pelanggan (PPL-15),200,OK,Users 1-29,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,42,0,0
+1797855569539,116,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-30,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,115,0,77
+1797855569655,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-30,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,38,0,0
+1797855569646,53,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-27,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,53,0,0
+1797855569694,45,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-30,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,45,0,0
+1797855569647,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-29,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,68
+1797855569624,143,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-28,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,114,0,0
+1797855569739,44,FE - Email Pelanggan (PPL-15),200,OK,Users 1-30,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,44,0,0
+1797855569691,117,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-31,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,116,0,76
+1797855569768,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-28,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855569808,50,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-31,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,43,0,0
+1797855569818,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-28,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855569755,137,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-29,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,108,0,0
+1797855569784,113,API - Status Toko Libur (PPL-14),200,OK,Users 1-30,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,113,0,75
+1797855569858,43,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-31,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,43,0,0
+1797855569893,52,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-29,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,52,0,0
+1797855569901,45,FE - Email Pelanggan (PPL-15),200,OK,Users 1-31,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,44,0,0
+1797855569840,116,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-32,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,115,0,75
+1797855569946,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-29,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855569956,57,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-32,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,57,0,0
+1797855569897,129,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-30,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,102,0,0
+1797855569947,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-31,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,67
+1797855570015,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-32,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855570027,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-30,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855570056,40,FE - Email Pelanggan (PPL-15),200,OK,Users 1-32,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855569990,117,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-33,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,116,0,74
+1797855570074,51,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-30,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855570107,51,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-33,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,51,0,0
+1797855570054,143,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-31,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,113,0,0
+1797855570158,46,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-33,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,46,0,0
+1797855570097,109,API - Status Toko Libur (PPL-14),200,OK,Users 1-32,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,109,0,67
+1797855570204,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-33,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,38,0,0
+1797855570198,60,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-31,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,60,0,0
+1797855570140,125,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-34,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,125,0,74
+1797855570258,55,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-31,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,55,0,0
+1797855570265,76,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-34,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,75,0,0
+1797855570244,107,API - Status Toko Libur (PPL-14),200,OK,Users 1-33,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,107,0,67
+1797855570206,156,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-32,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,127,0,0
+1797855570341,45,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-34,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,45,0,0
+1797855570290,124,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-35,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,123,0,78
+1797855570362,56,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-32,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,56,0,0
+1797855570386,50,FE - Email Pelanggan (PPL-15),200,OK,Users 1-34,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,49,0,0
+1797855570414,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-35,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855570418,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-32,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855570453,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-35,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855570352,150,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-33,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,122,0,0
+1797855570437,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-34,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,63
+1797855570495,57,FE - Email Pelanggan (PPL-15),200,OK,Users 1-35,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,57,0,0
+1797855570502,53,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-33,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,53,0,0
+1797855570440,121,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-36,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,121,0,77
+1797855570555,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-33,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855570562,51,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-36,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,51,0,0
+1797855570614,43,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-36,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855570553,107,API - Status Toko Libur (PPL-14),200,OK,Users 1-35,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,68
+1797855570546,135,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-34,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,104,0,0
+1797855570657,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-36,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855570589,119,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-37,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,119,0,77
+1797855570681,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-34,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,51,0,0
+1797855570709,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-37,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,40,0,0
+1797855570733,46,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-34,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,46,0,0
+1797855570750,40,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-37,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855570697,101,API - Status Toko Libur (PPL-14),200,OK,Users 1-36,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,101,0,63
+1797855570660,138,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-35,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,111,0,0
+1797855570790,42,FE - Email Pelanggan (PPL-15),200,OK,Users 1-37,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,42,0,0
+1797855570799,53,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-35,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,53,0,0
+1797855570742,153,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-38,text,true,,30709,143,5,5,https://masga-printing-store.vercel.app/pesanan,153,0,73
+1797855570852,44,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-35,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,44,0,0
+1797855570798,134,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-36,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,106,0,0
+1797855570833,105,API - Status Toko Libur (PPL-14),200,OK,Users 1-37,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,105,0,67
+1797855570895,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-38,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,43,0,0
+1797855570932,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-36,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855570939,51,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-38,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,49,0,0
+1797855571040,135,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-40,text,true,,30709,143,5,5,https://masga-printing-store.vercel.app/pesanan,134,0,92
+1797855570939,264,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-37,text,true,,57697,245,6,6,https://bemasga.linsofc.my.id/api/admin/orders,235,0,0
+1797855571175,43,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-40,text,true,,38575,154,6,6,https://masga-printing-store.vercel.app/officemsga/pesanan,42,0,0
+1797855571204,48,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-37,text,true,,484,258,6,6,https://bemasga.linsofc.my.id/api/admin/notifications/stats,48,0,0
+1797855571218,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-40,text,true,,26589,162,6,6,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,42,0,0
+1797855570890,379,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-39,text,true,,30709,143,6,6,https://masga-printing-store.vercel.app/pesanan,378,0,78
+1797855570979,311,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-36,text,true,,499,263,6,6,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,311,0,0
+1797855571252,50,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-37,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,50,0,0
+1797855570990,313,FE - Email Pelanggan (PPL-15),200,OK,Users 1-38,text,true,,26546,152,5,5,https://masga-printing-store.vercel.app/officemsga/email,312,0,0
+1797855571188,124,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-41,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,122,0,76
+1797855571261,51,FE - Email Pelanggan (PPL-15),200,OK,Users 1-40,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,49,0,0
+1797855571269,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-39,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,43,0,0
+1797855571312,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-41,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855571313,40,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-39,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855571353,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-39,text,true,,26546,152,5,5,https://masga-printing-store.vercel.app/officemsga/email,41,0,0
+1797855571303,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-38,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,104,0,64
+1797855571351,61,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-41,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,60,0,0
+1797855571313,102,API - Status Toko Libur (PPL-14),200,OK,Users 1-40,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,102,0,62
+1797855571412,44,FE - Email Pelanggan (PPL-15),200,OK,Users 1-41,text,true,,26546,152,5,5,https://masga-printing-store.vercel.app/officemsga/email,43,0,0
+1797855571339,135,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-42,text,true,,30709,143,5,5,https://masga-printing-store.vercel.app/pesanan,135,0,75
+1797855571395,118,API - Status Toko Libur (PPL-14),200,OK,Users 1-39,text,true,,681,142,6,6,https://bemasga.linsofc.my.id/api/store/status,118,0,64
+1797855571475,49,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-42,text,true,,38575,154,6,6,https://masga-printing-store.vercel.app/officemsga/pesanan,48,0,0
+1797855571524,39,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-42,text,true,,26589,162,6,6,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855571456,110,API - Status Toko Libur (PPL-14),200,OK,Users 1-41,text,true,,681,142,6,6,https://bemasga.linsofc.my.id/api/store/status,110,0,66
+1797855571415,153,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-40,text,true,,57711,245,6,6,https://bemasga.linsofc.my.id/api/admin/orders,125,0,0
+1797855571408,161,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-38,text,true,,57697,245,6,6,https://bemasga.linsofc.my.id/api/admin/orders,132,0,0
+1797855571564,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-42,text,true,,26546,152,6,6,https://masga-printing-store.vercel.app/officemsga/email,41,0,0
+1797855571489,128,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-43,text,true,,30709,143,6,6,https://masga-printing-store.vercel.app/pesanan,128,0,80
+1797855571569,58,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-40,text,true,,484,258,6,6,https://bemasga.linsofc.my.id/api/admin/notifications/stats,58,0,0
+1797855571569,69,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-38,text,true,,484,258,6,6,https://bemasga.linsofc.my.id/api/admin/notifications/stats,69,0,0
+1797855571514,133,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-39,text,true,,57697,245,7,7,https://bemasga.linsofc.my.id/api/admin/orders,105,0,0
+1797855571628,57,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-40,text,true,,499,263,7,7,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,57,0,0
+1797855571638,58,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-38,text,true,,499,263,6,6,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,57,0,0
+1797855571648,52,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-39,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,52,0,0
+1797855571607,100,API - Status Toko Libur (PPL-14),200,OK,Users 1-42,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,100,0,62
+1797855571567,152,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-41,text,true,,57711,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,124,0,0
+1797855571700,48,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-39,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,48,0,0
+1797855571640,119,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-44,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,119,0,76
+1797855571720,52,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-41,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,52,0,0
+1797855571759,50,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-44,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,50,0,0
+1797855571618,200,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-43,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,199,0,0
+1797855571772,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-41,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855571707,140,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-42,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,112,0,0
+1797855571810,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-44,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855571818,47,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-43,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,46,0,0
+1797855571851,38,FE - Email Pelanggan (PPL-15),200,OK,Users 1-44,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,38,0,0
+1797855571847,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-42,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855571865,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-43,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,41,0,0
+1797855571789,146,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-45,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,146,0,78
+1797855571893,50,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-42,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,50,0,0
+1797855571936,53,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-45,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,53,0,0
+1797855571890,107,API - Status Toko Libur (PPL-14),200,OK,Users 1-44,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,107,0,67
+1797855571907,102,API - Status Toko Libur (PPL-14),200,OK,Users 1-43,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,102,0,63
+1797855571989,48,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-45,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,48,0,0
+1797855571939,118,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-46,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,117,0,74
+1797855572038,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-45,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855572057,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-46,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855572096,47,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-46,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,47,0,0
+1797855571998,151,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-44,text,true,,57697,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,120,0,0
+1797855572009,145,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-43,text,true,,57719,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,117,0,0
+1797855572144,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-46,text,true,,26546,152,5,5,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855572078,114,API - Status Toko Libur (PPL-14),200,OK,Users 1-45,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,114,0,68
+1797855572154,56,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-43,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,56,0,0
+1797855572150,61,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-44,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,60,0,0
+1797855572093,125,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-47,text,true,,30709,143,5,5,https://masga-printing-store.vercel.app/pesanan,125,0,77
+1797855572219,52,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-47,text,true,,38575,154,6,6,https://masga-printing-store.vercel.app/officemsga/pesanan,52,0,0
+1797855572211,69,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-43,text,true,,499,263,6,6,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,69,0,0
+1797855572211,69,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-44,text,true,,499,263,6,6,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,69,0,0
+1797855572184,109,API - Status Toko Libur (PPL-14),200,OK,Users 1-46,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,63
+1797855572272,61,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-47,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,61,0,0
+1797855572192,153,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-45,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,125,0,0
+1797855572334,37,FE - Email Pelanggan (PPL-15),200,OK,Users 1-47,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,37,0,0
+1797855572239,142,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-48,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,141,0,76
+1797855572345,57,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-45,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,57,0,0
+1797855572293,122,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-46,text,true,,57697,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,95,0,0
+1797855572381,66,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-48,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,46,0,0
+1797855572402,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-45,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855572416,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-46,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855572372,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-47,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,68
+1797855572447,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-48,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855572463,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-46,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855572389,133,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-49,text,true,,30709,143,3,3,https://masga-printing-store.vercel.app/pesanan,132,0,79
+1797855572488,40,FE - Email Pelanggan (PPL-15),200,OK,Users 1-48,text,true,,26546,152,3,3,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855572522,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-49,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855572478,128,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-47,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,100,0,0
+1797855572561,61,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-49,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,61,0,0
+1797855572529,105,API - Status Toko Libur (PPL-14),200,OK,Users 1-48,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,105,0,63
+1797855572607,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-47,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855572622,50,FE - Email Pelanggan (PPL-15),200,OK,Users 1-49,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,50,0,0
+1797855572540,148,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-50,text,true,,30709,143,5,5,https://masga-printing-store.vercel.app/pesanan,148,0,83
+1797855572654,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-47,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855572689,50,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-50,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,50,0,0
+1797855572635,138,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-48,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,110,0,0
+1797855572673,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-49,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,67
+1797855572739,47,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-50,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,47,0,0
+1797855572689,128,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-51,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,128,0,78
+1797855572773,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-48,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855572786,40,FE - Email Pelanggan (PPL-15),200,OK,Users 1-50,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855572818,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-51,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855572824,52,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-48,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,52,0,0
+1797855572859,51,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-51,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,51,0,0
+1797855572779,137,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-49,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,108,0,0
+1797855572826,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-50,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,68
+1797855572910,43,FE - Email Pelanggan (PPL-15),200,OK,Users 1-51,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,43,0,0
+1797855572838,127,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-52,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,127,0,78
+1797855572916,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-49,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,51,0,0
+1797855572965,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-52,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855572967,52,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-49,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855573006,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-52,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,42,0,0
+1797855572954,103,API - Status Toko Libur (PPL-14),200,OK,Users 1-51,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,103,0,64
+1797855572932,138,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-50,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,108,0,0
+1797855573048,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-52,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855572989,119,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-53,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,119,0,78
+1797855573071,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-50,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,51,0,0
+1797855573108,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-53,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855573123,48,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-50,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,48,0,0
+1797855573057,134,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-51,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,106,0,0
+1797855573088,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-52,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,69
+1797855573149,47,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-53,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,45,0,0
+1797855573196,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-53,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,38,0,0
+1797855573192,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-51,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855573138,123,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-54,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,123,0,82
+1797855573243,46,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-51,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,46,0,0
+1797855573261,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-54,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855573196,134,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-52,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,104,0,0
+1797855573235,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-53,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,67
+1797855573300,44,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-54,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,44,0,0
+1797855573330,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-52,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855573344,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-54,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855573290,112,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-55,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,112,0,72
+1797855573377,50,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-52,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,50,0,0
+1797855573403,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-55,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855573341,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-53,text,true,,57689,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,109,0,0
+1797855573444,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-55,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855573384,110,API - Status Toko Libur (PPL-14),200,OK,Users 1-54,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,110,0,71
+1797855573477,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-53,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855573439,118,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-56,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,118,0,72
+1797855573486,78,FE - Email Pelanggan (PPL-15),200,OK,Users 1-55,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,77,0,0
+1797855573524,54,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-53,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,54,0,0
+1797855573557,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-56,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,43,0,0
+1797855573494,142,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-54,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,108,0,0
+1797855573601,60,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-56,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,60,0,0
+1797855573564,112,API - Status Toko Libur (PPL-14),200,OK,Users 1-55,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,112,0,71
+1797855573636,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-54,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855573662,40,FE - Email Pelanggan (PPL-15),200,OK,Users 1-56,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,38,0,0
+1797855573590,115,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-57,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,115,0,73
+1797855573687,54,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-54,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,54,0,0
+1797855573706,38,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-57,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,37,0,0
+1797855573744,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-57,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,42,0,0
+1797855573702,101,API - Status Toko Libur (PPL-14),200,OK,Users 1-56,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,101,0,63
+1797855573677,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-55,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,107,0,0
+1797855573786,38,FE - Email Pelanggan (PPL-15),200,OK,Users 1-57,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,38,0,0
+1797855573740,113,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-58,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,112,0,75
+1797855573813,52,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-55,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,52,0,0
+1797855573853,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-58,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,44,0,0
+1797855573866,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-55,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855573825,103,API - Status Toko Libur (PPL-14),200,OK,Users 1-57,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,103,0,65
+1797855573897,39,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-58,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855573804,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-56,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,107,0,0
+1797855573936,38,FE - Email Pelanggan (PPL-15),200,OK,Users 1-58,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,38,0,0
+1797855573940,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-56,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855573889,130,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-59,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,130,0,77
+1797855573991,44,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-56,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,44,0,0
+1797855574020,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-59,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,38,0,0
+1797855573928,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-57,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,107,0,0
+1797855573975,112,API - Status Toko Libur (PPL-14),200,OK,Users 1-58,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,112,0,73
+1797855574059,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-59,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855574064,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-57,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855574038,121,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-60,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,120,0,76
+1797855574110,53,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-57,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,53,0,0
+1797855574101,65,FE - Email Pelanggan (PPL-15),200,OK,Users 1-59,text,true,,26546,152,3,3,https://masga-printing-store.vercel.app/officemsga/email,65,0,0
+1797855574159,43,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-60,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,42,0,0
+1797855574088,143,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-58,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,113,0,0
+1797855574202,46,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-60,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,46,0,0
+1797855574167,111,API - Status Toko Libur (PPL-14),200,OK,Users 1-59,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,111,0,70
+1797855574232,53,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-58,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,53,0,0
+1797855574249,43,FE - Email Pelanggan (PPL-15),200,OK,Users 1-60,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,42,0,0
+1797855574189,121,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-61,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,121,0,74
+1797855574286,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-58,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855574310,50,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-61,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,49,0,0
+1797855574292,112,API - Status Toko Libur (PPL-14),200,OK,Users 1-60,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,112,0,70
+1797855574360,44,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-61,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,44,0,0
+1797855574278,138,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-59,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,110,0,0
+1797855574404,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-61,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,41,0,0
+1797855574339,128,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-62,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,128,0,82
+1797855574416,53,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-59,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,53,0,0
+1797855574469,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-59,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855574467,51,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-62,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,51,0,0
+1797855574404,142,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-60,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,114,0,0
+1797855574446,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-61,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,104,0,64
+1797855574518,39,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-62,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855574557,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-62,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855574546,52,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-60,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,52,0,0
+1797855574489,119,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-63,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,119,0,75
+1797855574598,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-60,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855574608,40,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-63,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,40,0,0
+1797855574550,135,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-61,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,107,0,0
+1797855574648,43,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-63,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,43,0,0
+1797855574597,109,API - Status Toko Libur (PPL-14),200,OK,Users 1-62,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,109,0,70
+1797855574686,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-61,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855574691,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-63,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,41,0,0
+1797855574638,139,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-64,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,139,0,76
+1797855574733,51,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-61,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855574777,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-64,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,40,0,0
+1797855574733,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-63,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,104,0,66
+1797855574706,140,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-62,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,110,0,0
+1797855574819,40,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-64,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855574846,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-62,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855574859,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-64,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855574789,116,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-65,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,116,0,76
+1797855574896,46,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-62,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,46,0,0
+1797855574905,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-65,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,44,0,0
+1797855574838,132,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-63,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,104,0,0
+1797855574950,47,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-65,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,47,0,0
+1797855574899,107,API - Status Toko Libur (PPL-14),200,OK,Users 1-64,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,107,0,66
+1797855574971,48,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-63,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,48,0,0
+1797855574998,48,FE - Email Pelanggan (PPL-15),200,OK,Users 1-65,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,48,0,0
+1797855574939,119,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-66,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,119,0,77
+1797855575019,54,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-63,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,53,0,0
+1797855575059,42,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-66,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,42,0,0
+1797855575101,38,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-66,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,38,0,0
+1797855575006,138,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-64,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,109,0,0
+1797855575047,110,API - Status Toko Libur (PPL-14),200,OK,Users 1-65,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,110,0,71
+1797855575140,49,FE - Email Pelanggan (PPL-15),200,OK,Users 1-66,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,49,0,0
+1797855575144,52,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-64,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,52,0,0
+1797855575088,153,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-67,text,true,,30709,143,5,5,https://masga-printing-store.vercel.app/pesanan,153,0,75
+1797855575197,48,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-64,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,48,0,0
+1797855575189,105,API - Status Toko Libur (PPL-14),200,OK,Users 1-66,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,105,0,67
+1797855575158,138,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-65,text,true,,57711,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,109,0,0
+1797855575241,92,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-67,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,92,0,0
+1797855575296,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-65,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855575333,48,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-67,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,48,0,0
+1797855575239,149,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-68,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,149,0,80
+1797855575346,48,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-65,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,48,0,0
+1797855575381,45,FE - Email Pelanggan (PPL-15),200,OK,Users 1-67,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,45,0,0
+1797855575295,133,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-66,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,104,0,0
+1797855575388,42,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-68,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,42,0,0
+1797855575428,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-66,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855575430,59,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-68,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,59,0,0
+1797855575389,126,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-69,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,125,0,75
+1797855575475,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-66,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855575427,103,API - Status Toko Libur (PPL-14),200,OK,Users 1-67,text,true,,681,142,3,3,https://bemasga.linsofc.my.id/api/store/status,103,0,65
+1797855575489,56,FE - Email Pelanggan (PPL-15),200,OK,Users 1-68,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,56,0,0
+1797855575515,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-69,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855575556,43,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-69,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,43,0,0
+1797855575599,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-69,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855575546,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-68,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,104,0,65
+1797855575530,129,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-67,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,101,0,0
+1797855575540,143,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-70,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,143,0,93
+1797855575659,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-67,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855575684,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-70,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855575638,109,API - Status Toko Libur (PPL-14),200,OK,Users 1-69,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,109,0,64
+1797855575708,46,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-67,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,46,0,0
+1797855575723,44,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-70,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,44,0,0
+1797855575651,131,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-68,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,103,0,0
+1797855575767,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-70,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855575689,122,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-71,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,122,0,74
+1797855575782,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-68,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855575811,47,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-71,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,47,0,0
+1797855575832,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-68,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855575748,139,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-69,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,110,0,0
+1797855575807,102,API - Status Toko Libur (PPL-14),200,OK,Users 1-70,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,102,0,63
+1797855575859,50,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-71,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,50,0,0
+1797855575888,45,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-69,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,45,0,0
+1797855575909,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-71,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855575933,54,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-69,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,54,0,0
+1797855575842,168,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-72,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,168,0,72
+1797855575909,141,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-70,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,113,0,0
+1797855576011,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-72,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,44,0,0
+1797855575949,109,API - Status Toko Libur (PPL-14),200,OK,Users 1-71,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,109,0,70
+1797855576051,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-70,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855575990,120,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-73,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,119,0,74
+1797855576098,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-70,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855576110,61,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-73,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,61,0,0
+1797855576058,132,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-71,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,104,0,0
+1797855576171,39,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-73,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855576056,181,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-72,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,181,0,0
+1797855576191,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-71,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855576211,42,FE - Email Pelanggan (PPL-15),200,OK,Users 1-73,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,42,0,0
+1797855576139,116,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-74,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,116,0,75
+1797855576240,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-71,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855576255,43,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-74,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,43,0,0
+1797855576237,91,FE - Email Pelanggan (PPL-15),200,OK,Users 1-72,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,91,0,0
+1797855576299,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-74,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855576253,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-73,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,103,0,65
+1797855576340,42,FE - Email Pelanggan (PPL-15),200,OK,Users 1-74,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,42,0,0
+1797855576290,132,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-75,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,131,0,77
+1797855576329,112,API - Status Toko Libur (PPL-14),200,OK,Users 1-72,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,112,0,71
+1797855576357,127,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-73,text,true,,57719,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,99,0,0
+1797855576422,62,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-75,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,62,0,0
+1797855576383,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-74,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,108,0,63
+1797855576485,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-75,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855576485,56,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-73,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,56,0,0
+1797855576440,126,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-76,text,true,,30709,143,5,5,https://masga-printing-store.vercel.app/pesanan,126,0,78
+1797855576527,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-75,text,true,,26546,152,5,5,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855576441,144,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-72,text,true,,57697,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,115,0,0
+1797855576541,44,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-73,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,44,0,0
+1797855576566,45,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-76,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,45,0,0
+1797855576491,136,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-74,text,true,,57719,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,108,0,0
+1797855576585,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-72,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855576611,40,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-76,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855576569,110,API - Status Toko Libur (PPL-14),200,OK,Users 1-75,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,110,0,66
+1797855576628,55,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-74,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,55,0,0
+1797855576651,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-76,text,true,,26546,152,5,5,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855576634,56,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-72,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,56,0,0
+1797855576588,129,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-77,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,128,0,78
+1797855576683,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-74,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855576717,43,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-77,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,43,0,0
+1797855576760,39,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-77,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,38,0,0
+1797855576690,109,API - Status Toko Libur (PPL-14),200,OK,Users 1-76,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,69
+1797855576679,133,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-75,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,105,0,0
+1797855576799,47,FE - Email Pelanggan (PPL-15),200,OK,Users 1-77,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,47,0,0
+1797855576813,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-75,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855576739,134,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-78,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,132,0,75
+1797855576864,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-75,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,46,0,0
+1797855576873,46,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-78,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,46,0,0
+1797855576799,148,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-76,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,118,0,0
+1797855576847,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-77,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,67
+1797855576919,47,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-78,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,43,0,0
+1797855576948,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-76,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855576967,54,FE - Email Pelanggan (PPL-15),200,OK,Users 1-78,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,54,0,0
+1797855576889,135,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-79,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,135,0,74
+1797855576998,46,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-76,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,46,0,0
+1797855577025,47,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-79,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,47,0,0
+1797855576953,141,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-77,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,106,0,0
+1797855577072,48,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-79,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,48,0,0
+1797855577022,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-78,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,65
+1797855577094,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-77,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855577039,128,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-80,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,128,0,83
+1797855577120,53,FE - Email Pelanggan (PPL-15),200,OK,Users 1-79,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,53,0,0
+1797855577144,55,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-77,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,55,0,0
+1797855577168,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-80,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,38,0,0
+1797855577207,44,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-80,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,43,0,0
+1797855577129,146,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-78,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,117,0,0
+1797855577173,117,API - Status Toko Libur (PPL-14),200,OK,Users 1-79,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,117,0,73
+1797855577251,47,FE - Email Pelanggan (PPL-15),200,OK,Users 1-80,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,47,0,0
+1797855577189,114,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-81,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,114,0,73
+1797855577275,48,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-78,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855577303,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-81,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855577323,51,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-78,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,51,0,0
+1797855577343,48,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-81,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,48,0,0
+1797855577299,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-80,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,68
+1797855577291,141,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-79,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,112,0,0
+1797855577392,48,FE - Email Pelanggan (PPL-15),200,OK,Users 1-81,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,48,0,0
+1797855577433,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-79,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,51,0,0
+1797855577339,148,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-82,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,148,0,76
+1797855577484,56,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-79,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,56,0,0
+1797855577441,105,API - Status Toko Libur (PPL-14),200,OK,Users 1-81,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,105,0,63
+1797855577407,141,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-80,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,112,0,0
+1797855577487,76,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-82,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,74,0,0
+1797855577548,55,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-80,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,55,0,0
+1797855577488,121,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-83,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,121,0,75
+1797855577563,48,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-82,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,48,0,0
+1797855577603,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-80,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855577609,62,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-83,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,62,0,0
+1797855577546,140,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-81,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,112,0,0
+1797855577672,41,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-83,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855577686,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-81,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855577612,131,FE - Email Pelanggan (PPL-15),200,OK,Users 1-82,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,131,0,0
+1797855577713,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-83,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855577638,127,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-84,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,127,0,75
+1797855577734,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-81,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855577766,53,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-84,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,53,0,0
+1797855577754,101,API - Status Toko Libur (PPL-14),200,OK,Users 1-83,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,101,0,61
+1797855577744,111,API - Status Toko Libur (PPL-14),200,OK,Users 1-82,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,111,0,66
+1797855577820,57,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-84,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,57,0,0
+1797855577789,131,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-85,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,131,0,75
+1797855577877,58,FE - Email Pelanggan (PPL-15),200,OK,Users 1-84,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,58,0,0
+1797855577921,39,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-85,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855577960,43,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-85,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,43,0,0
+1797855577856,152,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-83,text,true,,57697,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,125,0,0
+1797855577856,156,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-82,text,true,,57697,245,5,5,https://bemasga.linsofc.my.id/api/admin/orders,127,0,0
+1797855577936,117,API - Status Toko Libur (PPL-14),200,OK,Users 1-84,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,117,0,68
+1797855578003,52,FE - Email Pelanggan (PPL-15),200,OK,Users 1-85,text,true,,26546,152,5,5,https://masga-printing-store.vercel.app/officemsga/email,52,0,0
+1797855577940,118,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-86,text,true,,30709,143,5,5,https://masga-printing-store.vercel.app/pesanan,118,0,74
+1797855578009,57,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-83,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,57,0,0
+1797855578013,59,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-82,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,59,0,0
+1797855578058,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-86,text,true,,38575,154,6,6,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855578066,64,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-83,text,true,,499,263,6,6,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,64,0,0
+1797855578072,68,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-82,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,68,0,0
+1797855578099,58,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-86,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,58,0,0
+1797855578056,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-85,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,104,0,65
+1797855578157,42,FE - Email Pelanggan (PPL-15),200,OK,Users 1-86,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,42,0,0
+1797855578053,150,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-84,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,121,0,0
+1797855578088,123,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-87,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,123,0,75
+1797855578211,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-87,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,43,0,0
+1797855578204,53,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-84,text,true,,484,258,5,5,https://bemasga.linsofc.my.id/api/admin/notifications/stats,53,0,0
+1797855578255,39,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-87,text,true,,26589,162,5,5,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,39,0,0
+1797855578257,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-84,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855578200,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-86,text,true,,681,142,5,5,https://bemasga.linsofc.my.id/api/store/status,106,0,64
+1797855578160,152,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-85,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,121,0,0
+1797855578239,118,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-88,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,118,0,76
+1797855578312,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-85,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855578295,80,FE - Email Pelanggan (PPL-15),200,OK,Users 1-87,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,80,0,0
+1797855578361,44,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-85,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,44,0,0
+1797855578357,61,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-88,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,61,0,0
+1797855578306,135,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-86,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,106,0,0
+1797855578419,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-88,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,42,0,0
+1797855578376,108,API - Status Toko Libur (PPL-14),200,OK,Users 1-87,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,108,0,66
+1797855578441,48,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-86,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,48,0,0
+1797855578461,48,FE - Email Pelanggan (PPL-15),200,OK,Users 1-88,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,48,0,0
+1797855578388,121,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-89,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,121,0,76
+1797855578489,50,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-86,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,50,0,0
+1797855578510,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-89,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855578551,38,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-89,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,38,0,0
+1797855578510,103,API - Status Toko Libur (PPL-14),200,OK,Users 1-88,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,103,0,65
+1797855578484,137,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-87,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,109,0,0
+1797855578589,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-89,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,41,0,0
+1797855578621,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-87,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855578537,151,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-90,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,150,0,74
+1797855578672,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-87,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855578688,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-90,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,44,0,0
+1797855578631,105,API - Status Toko Libur (PPL-14),200,OK,Users 1-89,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,105,0,65
+1797855578613,135,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-88,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,107,0,0
+1797855578732,40,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-90,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855578748,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-88,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,51,0,0
+1797855578689,118,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-91,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,117,0,71
+1797855578773,55,FE - Email Pelanggan (PPL-15),200,OK,Users 1-90,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,55,0,0
+1797855578799,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-88,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855578807,47,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-91,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,39,0,0
+1797855578737,137,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-89,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,109,0,0
+1797855578854,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-91,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,42,0,0
+1797855578875,46,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-89,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855578829,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-90,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,67
+1797855578896,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-91,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,41,0,0
+1797855578839,121,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-92,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,120,0,74
+1797855578922,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-89,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855578960,40,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-92,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,40,0,0
+1797855579000,40,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-92,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,40,0,0
+1797855578937,107,API - Status Toko Libur (PPL-14),200,OK,Users 1-91,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,107,0,67
+1797855578936,134,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-90,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,104,0,0
+1797855579041,47,FE - Email Pelanggan (PPL-15),200,OK,Users 1-92,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,47,0,0
+1797855578989,125,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-93,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,125,0,77
+1797855579070,53,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-90,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,53,0,0
+1797855579115,40,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-93,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,40,0,0
+1797855579123,50,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-90,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,50,0,0
+1797855579044,145,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-91,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,116,0,0
+1797855579088,113,API - Status Toko Libur (PPL-14),200,OK,Users 1-92,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,113,0,72
+1797855579156,64,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-93,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,61,0,0
+1797855579190,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-91,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855579138,114,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-94,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,114,0,76
+1797855579220,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-93,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,38,0,0
+1797855579241,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-91,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855579253,43,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-94,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,40,0,0
+1797855579201,140,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-92,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,110,0,0
+1797855579296,47,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-94,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,47,0,0
+1797855579259,102,API - Status Toko Libur (PPL-14),200,OK,Users 1-93,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,102,0,65
+1797855579343,41,FE - Email Pelanggan (PPL-15),200,OK,Users 1-94,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855579341,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-92,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855579292,126,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-95,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,125,0,76
+1797855579390,54,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-92,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,53,0,0
+1797855579418,51,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-95,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,49,0,0
+1797855579384,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-94,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,104,0,63
+1797855579361,134,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-93,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,106,0,0
+1797855579469,42,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-95,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,41,0,0
+1797855579496,52,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-93,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,52,0,0
+1797855579511,39,FE - Email Pelanggan (PPL-15),200,OK,Users 1-95,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,39,0,0
+1797855579439,114,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-96,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,113,0,71
+1797855579553,40,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-96,text,true,,38575,154,5,5,https://masga-printing-store.vercel.app/officemsga/pesanan,40,0,0
+1797855579548,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-93,text,true,,499,263,5,5,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855579488,138,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-94,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,111,0,0
+1797855579593,38,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-96,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,38,0,0
+1797855579551,101,API - Status Toko Libur (PPL-14),200,OK,Users 1-95,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,101,0,63
+1797855579627,45,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-94,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,45,0,0
+1797855579631,58,FE - Email Pelanggan (PPL-15),200,OK,Users 1-96,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,57,0,0
+1797855579589,127,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-97,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,126,0,77
+1797855579673,48,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-94,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,48,0,0
+1797855579716,57,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-97,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,57,0,0
+1797855579652,134,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-95,text,true,,57719,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,106,0,0
+1797855579689,104,API - Status Toko Libur (PPL-14),200,OK,Users 1-96,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,104,0,65
+1797855579773,48,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-97,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,47,0,0
+1797855579786,51,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-95,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,51,0,0
+1797855579738,113,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-98,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,113,0,74
+1797855579821,42,FE - Email Pelanggan (PPL-15),200,OK,Users 1-97,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,42,0,0
+1797855579837,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-95,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855579851,44,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-98,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,44,0,0
+1797855579793,137,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-96,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,110,0,0
+1797855579895,46,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-98,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,46,0,0
+1797855579930,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-96,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,47,0,0
+1797855579864,115,API - Status Toko Libur (PPL-14),200,OK,Users 1-97,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,115,0,73
+1797855579941,40,FE - Email Pelanggan (PPL-15),200,OK,Users 1-98,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855579977,49,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-96,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,49,0,0
+1797855579889,160,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-99,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,160,0,73
+1797855579981,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-98,text,true,,681,142,4,4,https://bemasga.linsofc.my.id/api/store/status,106,0,67
+1797855580049,55,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-99,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,55,0,0
+1797855579979,145,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-97,text,true,,57697,245,4,4,https://bemasga.linsofc.my.id/api/admin/orders,116,0,0
+1797855580104,46,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-99,text,true,,26589,162,4,4,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,46,0,0
+1797855580038,117,FE - Riwayat Pesanan (PPL-10),200,OK,Users 1-100,text,true,,30709,143,4,4,https://masga-printing-store.vercel.app/pesanan,116,0,80
+1797855580124,55,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-97,text,true,,484,258,4,4,https://bemasga.linsofc.my.id/api/admin/notifications/stats,55,0,0
+1797855580150,40,FE - Email Pelanggan (PPL-15),200,OK,Users 1-99,text,true,,26546,152,4,4,https://masga-printing-store.vercel.app/officemsga/email,40,0,0
+1797855580156,41,FE - Daftar Pesanan Admin (PPL-13),200,OK,Users 1-100,text,true,,38575,154,4,4,https://masga-printing-store.vercel.app/officemsga/pesanan,41,0,0
+1797855580180,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-97,text,true,,499,263,4,4,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855580087,144,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-98,text,true,,57697,245,3,3,https://bemasga.linsofc.my.id/api/admin/orders,113,0,0
+1797855580198,56,FE - Pengaturan Toko & Libur (PPL-14),200,OK,Users 1-100,text,true,,26589,162,3,3,https://masga-printing-store.vercel.app/officemsga/pengaturan-toko,56,0,0
+1797855580231,49,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-98,text,true,,484,258,3,3,https://bemasga.linsofc.my.id/api/admin/notifications/stats,49,0,0
+1797855580191,100,API - Status Toko Libur (PPL-14),200,OK,Users 1-99,text,true,,681,142,3,3,https://bemasga.linsofc.my.id/api/store/status,100,0,62
+1797855580255,48,FE - Email Pelanggan (PPL-15),200,OK,Users 1-100,text,true,,26546,152,3,3,https://masga-printing-store.vercel.app/officemsga/email,46,0,0
+1797855580280,47,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-98,text,true,,499,263,3,3,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,47,0,0
+1797855580304,106,API - Status Toko Libur (PPL-14),200,OK,Users 1-100,text,true,,681,142,2,2,https://bemasga.linsofc.my.id/api/store/status,106,0,66
+1797855580291,130,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-99,text,true,,57697,245,2,2,https://bemasga.linsofc.my.id/api/admin/orders,102,0,0
+1797855580421,50,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-99,text,true,,484,258,2,2,https://bemasga.linsofc.my.id/api/admin/notifications/stats,50,0,0
+1797855580471,45,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-99,text,true,,499,263,2,2,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,45,0,0
+1797855580410,141,API - Admin Daftar Pesanan (PPL-13),200,OK,Users 1-100,text,true,,57697,245,1,1,https://bemasga.linsofc.my.id/api/admin/orders,112,0,0
+1797855580551,47,API - Admin Notifikasi Stats (PPL-15),200,OK,Users 1-100,text,true,,484,258,1,1,https://bemasga.linsofc.my.id/api/admin/notifications/stats,46,0,0
+1797855580598,50,API - Admin Auto Cancel Stats (PPL-16),200,OK,Users 1-100,text,true,,499,263,1,1,https://bemasga.linsofc.my.id/api/admin/orders/auto-cancel-stats,50,0,0

@@ -1,0 +1,211 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1797855379653,385,FE - Keranjang (PPL-07),200,OK,Users 1-3,text,true,,20484,145,5,5,https://masga-printing-store.vercel.app/keranjang,375,0,320
+1797855379470,568,FE - Keranjang (PPL-07),200,OK,Users 1-2,text,true,,20484,145,5,5,https://masga-printing-store.vercel.app/keranjang,558,0,503
+1797855379809,229,FE - Keranjang (PPL-07),200,OK,Users 1-4,text,true,,20484,145,5,5,https://masga-printing-store.vercel.app/keranjang,219,0,164
+1797855379471,568,FE - Keranjang (PPL-07),200,OK,Users 1-1,text,true,,20484,145,5,5,https://masga-printing-store.vercel.app/keranjang,566,0,503
+1797855380042,43,FE - Checkout (PPL-08),200,OK,Users 1-4,text,true,,18037,144,5,5,https://masga-printing-store.vercel.app/checkout,42,0,0
+1797855380042,44,FE - Checkout (PPL-08),200,OK,Users 1-3,text,true,,18037,144,5,5,https://masga-printing-store.vercel.app/checkout,43,0,0
+1797855380042,44,FE - Checkout (PPL-08),200,OK,Users 1-2,text,true,,18037,144,5,5,https://masga-printing-store.vercel.app/checkout,43,0,0
+1797855380042,56,FE - Checkout (PPL-08),200,OK,Users 1-1,text,true,,18037,144,5,5,https://masga-printing-store.vercel.app/checkout,55,0,0
+1797855379971,133,FE - Keranjang (PPL-07),200,OK,Users 1-5,text,true,,20484,145,5,5,https://masga-printing-store.vercel.app/keranjang,132,0,89
+1797855380087,41,FE - Peringatan Stok (PPL-17),200,OK,Users 1-2,text,true,,26645,162,5,5,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,40,0,0
+1797855380087,41,FE - Peringatan Stok (PPL-17),200,OK,Users 1-3,text,true,,26645,162,5,5,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,40,0,0
+1797855380098,40,FE - Peringatan Stok (PPL-17),200,OK,Users 1-1,text,true,,26645,162,6,6,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,39,0,0
+1797855380086,54,FE - Peringatan Stok (PPL-17),200,OK,Users 1-4,text,true,,26645,162,6,6,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,53,0,0
+1797855380105,48,FE - Checkout (PPL-08),200,OK,Users 1-5,text,true,,18037,144,6,6,https://masga-printing-store.vercel.app/checkout,47,0,0
+1797855380128,41,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-2,text,true,,26540,153,6,6,https://masga-printing-store.vercel.app/officemsga/diskon,40,0,0
+1797855380129,42,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-3,text,true,,26540,153,6,6,https://masga-printing-store.vercel.app/officemsga/diskon,41,0,0
+1797855380141,44,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-4,text,true,,26540,153,6,6,https://masga-printing-store.vercel.app/officemsga/diskon,43,0,0
+1797855380139,46,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-1,text,true,,26540,153,6,6,https://masga-printing-store.vercel.app/officemsga/diskon,45,0,0
+1797855380153,68,FE - Peringatan Stok (PPL-17),200,OK,Users 1-5,text,true,,26645,162,6,6,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,67,0,0
+1797855380221,45,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-5,text,true,,26540,153,6,6,https://masga-printing-store.vercel.app/officemsga/diskon,44,0,0
+1797855380135,138,FE - Keranjang (PPL-07),200,OK,Users 1-6,text,true,,20484,145,6,6,https://masga-printing-store.vercel.app/keranjang,136,0,82
+1797855380172,132,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-3,text,true,,673,151,7,7,https://bemasga.linsofc.my.id/api/store/checkout-config,132,0,85
+1797855380186,125,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-4,text,true,,673,151,7,7,https://bemasga.linsofc.my.id/api/store/checkout-config,125,0,74
+1797855380171,141,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-2,text,true,,673,151,7,7,https://bemasga.linsofc.my.id/api/store/checkout-config,140,0,86
+1797855380186,133,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-1,text,true,,673,151,7,7,https://bemasga.linsofc.my.id/api/store/checkout-config,133,0,75
+1797855380273,67,FE - Checkout (PPL-08),200,OK,Users 1-6,text,true,,18037,144,7,7,https://masga-printing-store.vercel.app/checkout,66,0,0
+1797855380340,44,FE - Peringatan Stok (PPL-17),200,OK,Users 1-6,text,true,,26645,162,7,7,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,42,0,0
+1797855380305,117,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-3,text,true,,2624,251,7,7,https://bemasga.linsofc.my.id/api/admin/stock-alerts,117,0,0
+1797855380299,126,FE - Keranjang (PPL-07),200,OK,Users 1-7,text,true,,20484,145,7,7,https://masga-printing-store.vercel.app/keranjang,126,0,81
+1797855380385,45,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-6,text,true,,26540,153,7,7,https://masga-printing-store.vercel.app/officemsga/diskon,44,0,0
+1797855380312,124,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-2,text,true,,2624,251,7,7,https://bemasga.linsofc.my.id/api/admin/stock-alerts,124,0,0
+1797855380312,134,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-4,text,true,,2624,251,7,7,https://bemasga.linsofc.my.id/api/admin/stock-alerts,134,0,0
+1797855380267,181,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-5,text,true,,673,151,7,7,https://bemasga.linsofc.my.id/api/store/checkout-config,181,0,69
+1797855380426,42,FE - Checkout (PPL-08),200,OK,Users 1-7,text,true,,18037,144,8,8,https://masga-printing-store.vercel.app/checkout,41,0,0
+1797855380423,59,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-3,text,true,,1653,253,8,8,https://bemasga.linsofc.my.id/api/admin/discount-rules,59,0,0
+1797855380319,175,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-1,text,true,,2624,251,7,7,https://bemasga.linsofc.my.id/api/admin/stock-alerts,175,0,0
+1797855380468,42,FE - Peringatan Stok (PPL-17),200,OK,Users 1-7,text,true,,26645,162,7,7,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,41,0,0
+1797855380436,79,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-2,text,true,,1653,253,7,7,https://bemasga.linsofc.my.id/api/admin/discount-rules,79,0,0
+1797855380446,69,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-4,text,true,,1653,253,7,7,https://bemasga.linsofc.my.id/api/admin/discount-rules,69,0,0
+1797855380495,51,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-1,text,true,,1653,253,5,5,https://bemasga.linsofc.my.id/api/admin/discount-rules,51,0,0
+1797855380431,124,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-6,text,true,,673,151,4,4,https://bemasga.linsofc.my.id/api/store/checkout-config,124,0,68
+1797855380448,117,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-5,text,true,,2624,251,4,4,https://bemasga.linsofc.my.id/api/admin/stock-alerts,117,0,0
+1797855380510,56,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-7,text,true,,26540,153,4,4,https://masga-printing-store.vercel.app/officemsga/diskon,55,0,0
+1797855380463,142,FE - Keranjang (PPL-07),200,OK,Users 1-8,text,true,,20484,145,4,4,https://masga-printing-store.vercel.app/keranjang,141,0,80
+1797855380566,51,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-5,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,51,0,0
+1797855380556,87,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-6,text,true,,2624,251,4,4,https://bemasga.linsofc.my.id/api/admin/stock-alerts,86,0,0
+1797855380605,45,FE - Checkout (PPL-08),200,OK,Users 1-8,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,44,0,0
+1797855380567,114,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-7,text,true,,673,151,4,4,https://bemasga.linsofc.my.id/api/store/checkout-config,114,0,72
+1797855380643,48,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-6,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,48,0,0
+1797855380650,58,FE - Peringatan Stok (PPL-17),200,OK,Users 1-8,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,58,0,0
+1797855380709,44,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-8,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,43,0,0
+1797855380630,133,FE - Keranjang (PPL-07),200,OK,Users 1-9,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,132,0,83
+1797855380682,84,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-7,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,84,0,0
+1797855380767,47,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-7,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,47,0,0
+1797855380764,50,FE - Checkout (PPL-08),200,OK,Users 1-9,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,50,0,0
+1797855380815,44,FE - Peringatan Stok (PPL-17),200,OK,Users 1-9,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,43,0,0
+1797855380754,113,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-8,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,113,0,72
+1797855380859,45,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-9,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,44,0,0
+1797855380798,132,FE - Keranjang (PPL-07),200,OK,Users 1-10,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,131,0,80
+1797855380867,83,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-8,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,83,0,0
+1797855380931,38,FE - Checkout (PPL-08),200,OK,Users 1-10,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,38,0,0
+1797855380951,46,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-8,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,46,0,0
+1797855380905,107,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-9,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,106,0,67
+1797855380970,43,FE - Peringatan Stok (PPL-17),200,OK,Users 1-10,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,42,0,0
+1797855381014,48,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-10,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,48,0,0
+1797855381013,81,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-9,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,80,0,0
+1797855380969,137,FE - Keranjang (PPL-07),200,OK,Users 1-11,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,136,0,89
+1797855381094,45,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-9,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,45,0,0
+1797855381106,53,FE - Checkout (PPL-08),200,OK,Users 1-11,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,52,0,0
+1797855381063,110,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-10,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,109,0,68
+1797855381159,53,FE - Peringatan Stok (PPL-17),200,OK,Users 1-11,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,52,0,0
+1797855381127,122,FE - Keranjang (PPL-07),200,OK,Users 1-12,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,121,0,75
+1797855381173,83,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-10,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,83,0,0
+1797855381212,62,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-11,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,61,0,0
+1797855381249,39,FE - Checkout (PPL-08),200,OK,Users 1-12,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,39,0,0
+1797855381257,53,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-10,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,53,0,0
+1797855381289,44,FE - Peringatan Stok (PPL-17),200,OK,Users 1-12,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,43,0,0
+1797855381275,104,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-11,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,104,0,65
+1797855381333,48,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-12,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,48,0,0
+1797855381293,123,FE - Keranjang (PPL-07),200,OK,Users 1-13,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,122,0,78
+1797855381416,40,FE - Checkout (PPL-08),200,OK,Users 1-13,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,40,0,0
+1797855381379,85,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-11,text,true,,2624,251,4,4,https://bemasga.linsofc.my.id/api/admin/stock-alerts,85,0,0
+1797855381382,109,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-12,text,true,,673,151,4,4,https://bemasga.linsofc.my.id/api/store/checkout-config,109,0,69
+1797855381464,44,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-11,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,44,0,0
+1797855381457,52,FE - Peringatan Stok (PPL-17),200,OK,Users 1-13,text,true,,26645,162,4,4,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,51,0,0
+1797855381510,46,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-13,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,45,0,0
+1797855381491,83,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-12,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,83,0,0
+1797855381456,123,FE - Keranjang (PPL-07),200,OK,Users 1-14,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,122,0,80
+1797855381579,40,FE - Checkout (PPL-08),200,OK,Users 1-14,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,39,0,0
+1797855381575,48,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-12,text,true,,1653,253,3,3,https://bemasga.linsofc.my.id/api/admin/discount-rules,48,0,0
+1797855381619,39,FE - Peringatan Stok (PPL-17),200,OK,Users 1-14,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,38,0,0
+1797855381557,105,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-13,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,105,0,65
+1797855381659,41,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-14,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,40,0,0
+1797855381663,76,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-13,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,76,0,0
+1797855381646,123,FE - Keranjang (PPL-07),200,OK,Users 1-15,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,122,0,77
+1797855381740,44,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-13,text,true,,1653,253,3,3,https://bemasga.linsofc.my.id/api/admin/discount-rules,44,0,0
+1797855381701,101,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-14,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,101,0,64
+1797855381769,59,FE - Checkout (PPL-08),200,OK,Users 1-15,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,58,0,0
+1797855381802,77,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-14,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,77,0,0
+1797855381828,52,FE - Peringatan Stok (PPL-17),200,OK,Users 1-15,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,51,0,0
+1797855381794,120,FE - Keranjang (PPL-07),200,OK,Users 1-16,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,119,0,78
+1797855381880,43,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-14,text,true,,1653,253,3,3,https://bemasga.linsofc.my.id/api/admin/discount-rules,42,0,0
+1797855381915,38,FE - Checkout (PPL-08),200,OK,Users 1-16,text,true,,18037,144,2,2,https://masga-printing-store.vercel.app/checkout,38,0,0
+1797855381881,90,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-15,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,90,0,0
+1797855381954,44,FE - Peringatan Stok (PPL-17),200,OK,Users 1-16,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,43,0,0
+1797855381998,50,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-16,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,50,0,0
+1797855381972,111,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-15,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,111,0,71
+1797855381961,145,FE - Keranjang (PPL-07),200,OK,Users 1-17,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,144,0,82
+1797855382106,41,FE - Checkout (PPL-08),200,OK,Users 1-17,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,40,0,0
+1797855382049,109,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-16,text,true,,673,151,4,4,https://bemasga.linsofc.my.id/api/store/checkout-config,109,0,68
+1797855382083,81,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-15,text,true,,2624,251,4,4,https://bemasga.linsofc.my.id/api/admin/stock-alerts,81,0,0
+1797855382147,41,FE - Peringatan Stok (PPL-17),200,OK,Users 1-17,text,true,,26645,162,4,4,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,40,0,0
+1797855382164,53,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-15,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,53,0,0
+1797855382122,117,FE - Keranjang (PPL-07),200,OK,Users 1-18,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,117,0,78
+1797855382159,87,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-16,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,87,0,0
+1797855382188,59,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-17,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,58,0,0
+1797855382246,45,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-16,text,true,,1653,253,3,3,https://bemasga.linsofc.my.id/api/admin/discount-rules,45,0,0
+1797855382240,54,FE - Checkout (PPL-08),200,OK,Users 1-18,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,53,0,0
+1797855382294,44,FE - Peringatan Stok (PPL-17),200,OK,Users 1-18,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,43,0,0
+1797855382248,102,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-17,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,102,0,64
+1797855382339,49,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-18,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,48,0,0
+1797855382351,79,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-17,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,79,0,0
+1797855382293,140,FE - Keranjang (PPL-07),200,OK,Users 1-19,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,139,0,80
+1797855382433,41,FE - Checkout (PPL-08),200,OK,Users 1-19,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,40,0,0
+1797855382430,45,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-17,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,45,0,0
+1797855382389,108,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-18,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,108,0,69
+1797855382474,43,FE - Peringatan Stok (PPL-17),200,OK,Users 1-19,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,42,0,0
+1797855382518,45,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-19,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,44,0,0
+1797855382498,80,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-18,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,79,0,0
+1797855382462,122,FE - Keranjang (PPL-07),200,OK,Users 1-20,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,122,0,79
+1797855382578,50,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-18,text,true,,1653,253,3,3,https://bemasga.linsofc.my.id/api/admin/discount-rules,50,0,0
+1797855382585,45,FE - Checkout (PPL-08),200,OK,Users 1-20,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,44,0,0
+1797855382564,110,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-19,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,110,0,70
+1797855382630,50,FE - Peringatan Stok (PPL-17),200,OK,Users 1-20,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,49,0,0
+1797855382680,41,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-20,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,39,0,0
+1797855382675,90,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-19,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,90,0,0
+1797855382644,126,FE - Keranjang (PPL-07),200,OK,Users 1-21,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,125,0,78
+1797855382770,40,FE - Checkout (PPL-08),200,OK,Users 1-21,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,39,0,0
+1797855382766,46,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-19,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,46,0,0
+1797855382722,106,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-20,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,106,0,67
+1797855382810,39,FE - Peringatan Stok (PPL-17),200,OK,Users 1-21,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,38,0,0
+1797855382849,47,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-21,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,46,0,0
+1797855382828,82,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-20,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,82,0,0
+1797855382791,124,FE - Keranjang (PPL-07),200,OK,Users 1-22,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,124,0,81
+1797855382911,44,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-20,text,true,,1653,253,3,3,https://bemasga.linsofc.my.id/api/admin/discount-rules,43,0,0
+1797855382916,40,FE - Checkout (PPL-08),200,OK,Users 1-22,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,39,0,0
+1797855382897,104,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-21,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,104,0,64
+1797855382956,53,FE - Peringatan Stok (PPL-17),200,OK,Users 1-22,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,52,0,0
+1797855383009,43,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-22,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,42,0,0
+1797855382956,119,FE - Keranjang (PPL-07),200,OK,Users 1-23,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,118,0,80
+1797855383001,81,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-21,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,81,0,0
+1797855383075,41,FE - Checkout (PPL-08),200,OK,Users 1-23,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,40,0,0
+1797855383083,48,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-21,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,48,0,0
+1797855383116,44,FE - Peringatan Stok (PPL-17),200,OK,Users 1-23,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,43,0,0
+1797855383053,112,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-22,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,112,0,68
+1797855383160,41,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-23,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,40,0,0
+1797855383165,103,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-22,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,102,0,0
+1797855383202,111,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-23,text,true,,673,151,4,4,https://bemasga.linsofc.my.id/api/store/checkout-config,111,0,67
+1797855383268,51,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-22,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,51,0,0
+1797855383123,206,FE - Keranjang (PPL-07),200,OK,Users 1-24,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,205,0,80
+1797855383329,39,FE - Checkout (PPL-08),200,OK,Users 1-24,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,39,0,0
+1797855383313,81,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-23,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,81,0,0
+1797855383369,40,FE - Peringatan Stok (PPL-17),200,OK,Users 1-24,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,39,0,0
+1797855383289,146,FE - Keranjang (PPL-07),200,OK,Users 1-25,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,146,0,77
+1797855383395,46,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-23,text,true,,1653,253,3,3,https://bemasga.linsofc.my.id/api/admin/discount-rules,46,0,0
+1797855383409,62,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-24,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,61,0,0
+1797855383436,56,FE - Checkout (PPL-08),200,OK,Users 1-25,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,55,0,0
+1797855383492,43,FE - Peringatan Stok (PPL-17),200,OK,Users 1-25,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,42,0,0
+1797855383472,104,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-24,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,104,0,67
+1797855383535,42,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-25,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,41,0,0
+1797855383458,122,FE - Keranjang (PPL-07),200,OK,Users 1-26,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,121,0,78
+1797855383580,51,FE - Checkout (PPL-08),200,OK,Users 1-26,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,51,0,0
+1797855383577,79,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-24,text,true,,2624,251,4,4,https://bemasga.linsofc.my.id/api/admin/stock-alerts,79,0,0
+1797855383631,47,FE - Peringatan Stok (PPL-17),200,OK,Users 1-26,text,true,,26645,162,4,4,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,47,0,0
+1797855383578,107,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-25,text,true,,673,151,4,4,https://bemasga.linsofc.my.id/api/store/checkout-config,107,0,68
+1797855383656,44,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-24,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,44,0,0
+1797855383679,44,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-26,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,43,0,0
+1797855383627,134,FE - Keranjang (PPL-07),200,OK,Users 1-27,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,134,0,82
+1797855383686,78,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-25,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,78,0,0
+1797855383764,45,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-25,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,45,0,0
+1797855383762,51,FE - Checkout (PPL-08),200,OK,Users 1-27,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,50,0,0
+1797855383723,107,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-26,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,107,0,67
+1797855383814,46,FE - Peringatan Stok (PPL-17),200,OK,Users 1-27,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,46,0,0
+1797855383831,79,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-26,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,79,0,0
+1797855383860,50,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-27,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,50,0,0
+1797855383794,124,FE - Keranjang (PPL-07),200,OK,Users 1-28,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,124,0,83
+1797855383910,45,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-26,text,true,,1653,253,3,3,https://bemasga.linsofc.my.id/api/admin/discount-rules,45,0,0
+1797855383919,41,FE - Checkout (PPL-08),200,OK,Users 1-28,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,41,0,0
+1797855383961,50,FE - Peringatan Stok (PPL-17),200,OK,Users 1-28,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,50,0,0
+1797855383911,107,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-27,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,107,0,66
+1797855384011,41,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-28,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,41,0,0
+1797855384018,79,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-27,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,79,0,0
+1797855383959,140,FE - Keranjang (PPL-07),200,OK,Users 1-29,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,138,0,77
+1797855384098,43,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-27,text,true,,1653,253,4,4,https://bemasga.linsofc.my.id/api/admin/discount-rules,43,0,0
+1797855384099,42,FE - Checkout (PPL-08),200,OK,Users 1-29,text,true,,18037,144,4,4,https://masga-printing-store.vercel.app/checkout,42,0,0
+1797855384053,110,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-28,text,true,,673,151,3,3,https://bemasga.linsofc.my.id/api/store/checkout-config,110,0,68
+1797855384142,46,FE - Peringatan Stok (PPL-17),200,OK,Users 1-29,text,true,,26645,162,3,3,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,46,0,0
+1797855384189,44,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-29,text,true,,26540,153,3,3,https://masga-printing-store.vercel.app/officemsga/diskon,44,0,0
+1797855384163,82,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-28,text,true,,2624,251,3,3,https://bemasga.linsofc.my.id/api/admin/stock-alerts,82,0,0
+1797855384126,125,FE - Keranjang (PPL-07),200,OK,Users 1-30,text,true,,20484,145,3,3,https://masga-printing-store.vercel.app/keranjang,124,0,79
+1797855384246,46,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-28,text,true,,1653,253,3,3,https://bemasga.linsofc.my.id/api/admin/discount-rules,46,0,0
+1797855384251,41,FE - Checkout (PPL-08),200,OK,Users 1-30,text,true,,18037,144,3,3,https://masga-printing-store.vercel.app/checkout,41,0,0
+1797855384293,40,FE - Peringatan Stok (PPL-17),200,OK,Users 1-30,text,true,,26645,162,2,2,https://masga-printing-store.vercel.app/officemsga/peringatan-stok,40,0,0
+1797855384234,111,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-29,text,true,,673,151,2,2,https://bemasga.linsofc.my.id/api/store/checkout-config,111,0,71
+1797855384333,40,FE - Diskon Otomatis (PPL-18),200,OK,Users 1-30,text,true,,26540,153,2,2,https://masga-printing-store.vercel.app/officemsga/diskon,40,0,0
+1797855384345,85,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-29,text,true,,2624,251,2,2,https://bemasga.linsofc.my.id/api/admin/stock-alerts,85,0,0
+1797855384374,104,API - Konfigurasi Checkout (PPL-08),200,OK,Users 1-30,text,true,,673,151,2,2,https://bemasga.linsofc.my.id/api/store/checkout-config,104,0,63
+1797855384430,48,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-29,text,true,,1653,253,2,2,https://bemasga.linsofc.my.id/api/admin/discount-rules,48,0,0
+1797855384479,79,API - Admin Peringatan Stok (PPL-17),200,OK,Users 1-30,text,true,,2624,251,1,1,https://bemasga.linsofc.my.id/api/admin/stock-alerts,79,0,0
+1797855384558,45,API - Admin Diskon Otomatis (PPL-18),200,OK,Users 1-30,text,true,,1653,253,1,1,https://bemasga.linsofc.my.id/api/admin/discount-rules,45,0,0
