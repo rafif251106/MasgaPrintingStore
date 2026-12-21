@@ -1,0 +1,241 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1797855166430,3952,FE - Beranda (PPL-04),200,OK,Users 1-1,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,3941,0,3679
+1797855169714,667,FE - Beranda (PPL-04),200,OK,Users 1-22,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,657,0,395
+1797855168211,2171,FE - Beranda (PPL-04),200,OK,Users 1-13,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,2160,0,1898
+1797855168381,2132,FE - Beranda (PPL-04),200,OK,Users 1-14,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,1990,0,1728
+1797855167710,2806,FE - Beranda (PPL-04),200,OK,Users 1-10,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,2803,0,2400
+1797855167210,3308,FE - Beranda (PPL-04),200,OK,Users 1-7,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,3303,0,2900
+1797855169213,1305,FE - Beranda (PPL-04),200,OK,Users 1-19,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,1300,0,896
+1797855167044,3476,FE - Beranda (PPL-04),200,OK,Users 1-6,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,3471,0,3065
+1797855168713,1807,FE - Beranda (PPL-04),200,OK,Users 1-16,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,1801,0,1396
+1797855167877,2643,FE - Beranda (PPL-04),200,OK,Users 1-11,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,2639,0,2232
+1797855168044,2477,FE - Beranda (PPL-04),200,OK,Users 1-12,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,2473,0,2065
+1797855168546,1975,FE - Beranda (PPL-04),200,OK,Users 1-15,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,1972,0,1563
+1797855166430,4113,FE - Beranda (PPL-04),200,OK,Users 1-2,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,4090,0,3679
+1797855169559,985,FE - Beranda (PPL-04),200,OK,Users 1-21,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,983,0,550
+1797855167377,3168,FE - Beranda (PPL-04),200,OK,Users 1-8,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,3166,0,2732
+1797855167544,3001,FE - Beranda (PPL-04),200,OK,Users 1-9,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,2999,0,2565
+1797855166709,3837,FE - Beranda (PPL-04),200,OK,Users 1-4,text,true,,26280,136,26,26,https://masga-printing-store.vercel.app/,3835,0,3400
+1797855169881,671,FE - Beranda (PPL-04),200,OK,Users 1-23,text,true,,26280,136,27,27,https://masga-printing-store.vercel.app/,663,0,424
+1797855169047,1507,FE - Beranda (PPL-04),200,OK,Users 1-18,text,true,,26280,136,27,27,https://masga-printing-store.vercel.app/,1506,0,1062
+1797855166564,3990,FE - Beranda (PPL-04),200,OK,Users 1-3,text,true,,26280,136,27,27,https://masga-printing-store.vercel.app/,3989,0,3545
+1797855168882,1673,FE - Beranda (PPL-04),200,OK,Users 1-17,text,true,,26280,136,27,27,https://masga-printing-store.vercel.app/,1671,0,1227
+1797855166876,3680,FE - Beranda (PPL-04),200,OK,Users 1-5,text,true,,26280,136,27,27,https://masga-printing-store.vercel.app/,3679,0,3233
+1797855169380,1177,FE - Beranda (PPL-04),200,OK,Users 1-20,text,true,,26280,136,27,27,https://masga-printing-store.vercel.app/,1175,0,729
+1797855170387,447,FE - Login Pembeli (PPL-01),200,OK,Users 1-22,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,446,0,0
+1797855170387,447,FE - Login Pembeli (PPL-01),200,OK,Users 1-1,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,446,0,0
+1797855170387,447,FE - Login Pembeli (PPL-01),200,OK,Users 1-13,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,446,0,0
+1797855170518,316,FE - Login Pembeli (PPL-01),200,OK,Users 1-7,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,315,0,0
+1797855170521,315,FE - Login Pembeli (PPL-01),200,OK,Users 1-16,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,312,0,0
+1797855170521,315,FE - Login Pembeli (PPL-01),200,OK,Users 1-12,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,315,0,0
+1797855170521,315,FE - Login Pembeli (PPL-01),200,OK,Users 1-11,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,315,0,0
+1797855170513,323,FE - Login Pembeli (PPL-01),200,OK,Users 1-14,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,323,0,0
+1797855170520,316,FE - Login Pembeli (PPL-01),200,OK,Users 1-6,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,316,0,0
+1797855170519,319,FE - Login Pembeli (PPL-01),200,OK,Users 1-19,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,317,0,0
+1797855170543,295,FE - Login Pembeli (PPL-01),200,OK,Users 1-2,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,295,0,0
+1797855170516,323,FE - Login Pembeli (PPL-01),200,OK,Users 1-10,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,322,0,0
+1797855170521,318,FE - Login Pembeli (PPL-01),200,OK,Users 1-15,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,318,0,0
+1797855170546,294,FE - Login Pembeli (PPL-01),200,OK,Users 1-4,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,293,0,0
+1797855170545,295,FE - Login Pembeli (PPL-01),200,OK,Users 1-21,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,295,0,0
+1797855170553,290,FE - Login Pembeli (PPL-01),200,OK,Users 1-23,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,289,0,0
+1797855170555,288,FE - Login Pembeli (PPL-01),200,OK,Users 1-17,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,287,0,0
+1797855170554,289,FE - Login Pembeli (PPL-01),200,OK,Users 1-18,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,288,0,0
+1797855170545,298,FE - Login Pembeli (PPL-01),200,OK,Users 1-8,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,298,0,0
+1797855170554,290,FE - Login Pembeli (PPL-01),200,OK,Users 1-3,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,289,0,0
+1797855170545,300,FE - Login Pembeli (PPL-01),200,OK,Users 1-9,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,299,0,0
+1797855170558,321,FE - Login Pembeli (PPL-01),200,OK,Users 1-20,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,320,0,0
+1797855170556,323,FE - Login Pembeli (PPL-01),200,OK,Users 1-5,text,true,,12951,141,28,28,https://masga-printing-store.vercel.app/login,322,0,0
+1797855170834,58,FE - Login Admin (PPL-03),200,OK,Users 1-1,text,true,,12287,152,29,29,https://masga-printing-store.vercel.app/officemsga/login,57,0,0
+1797855170049,844,FE - Beranda (PPL-04),200,OK,Users 1-24,text,true,,26280,136,29,29,https://masga-printing-store.vercel.app/,842,0,511
+1797855170837,307,FE - Login Admin (PPL-03),200,OK,Users 1-14,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,306,0,0
+1797855170839,305,FE - Login Admin (PPL-03),200,OK,Users 1-10,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,304,0,0
+1797855170834,310,FE - Login Admin (PPL-03),200,OK,Users 1-13,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,309,0,0
+1797855170834,310,FE - Login Admin (PPL-03),200,OK,Users 1-7,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,309,0,0
+1797855170837,307,FE - Login Admin (PPL-03),200,OK,Users 1-6,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,306,0,0
+1797855170840,304,FE - Login Admin (PPL-03),200,OK,Users 1-15,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,303,0,0
+1797855170836,308,FE - Login Admin (PPL-03),200,OK,Users 1-16,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,308,0,0
+1797855170834,311,FE - Login Admin (PPL-03),200,OK,Users 1-22,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,310,0,0
+1797855170841,305,FE - Login Admin (PPL-03),200,OK,Users 1-21,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,304,0,0
+1797855170840,309,FE - Login Admin (PPL-03),200,OK,Users 1-4,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,305,0,0
+1797855170844,305,FE - Login Admin (PPL-03),200,OK,Users 1-8,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,305,0,0
+1797855170838,311,FE - Login Admin (PPL-03),200,OK,Users 1-19,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,311,0,0
+1797855170844,306,FE - Login Admin (PPL-03),200,OK,Users 1-17,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,305,0,0
+1797855170843,307,FE - Login Admin (PPL-03),200,OK,Users 1-23,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,306,0,0
+1797855170836,314,FE - Login Admin (PPL-03),200,OK,Users 1-12,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,313,0,0
+1797855170216,934,FE - Beranda (PPL-04),200,OK,Users 1-25,text,true,,26280,136,30,30,https://masga-printing-store.vercel.app/,933,0,345
+1797855170839,312,FE - Login Admin (PPL-03),200,OK,Users 1-2,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,311,0,0
+1797855170879,272,FE - Login Admin (PPL-03),200,OK,Users 1-20,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,272,0,0
+1797855170836,316,FE - Login Admin (PPL-03),200,OK,Users 1-11,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,315,0,0
+1797855170844,308,FE - Login Admin (PPL-03),200,OK,Users 1-18,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,307,0,0
+1797855170845,307,FE - Login Admin (PPL-03),200,OK,Users 1-9,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,306,0,0
+1797855170879,273,FE - Login Admin (PPL-03),200,OK,Users 1-5,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,272,0,0
+1797855170383,769,FE - Beranda (PPL-04),200,OK,Users 1-26,text,true,,26280,136,30,30,https://masga-printing-store.vercel.app/,768,0,501
+1797855170845,307,FE - Login Admin (PPL-03),200,OK,Users 1-3,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,306,0,0
+1797855170892,320,FE - Detail Produk (PPL-05),200,OK,Users 1-1,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,318,0,0
+1797855171144,68,FE - Detail Produk (PPL-05),200,OK,Users 1-10,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,66,0,0
+1797855170893,319,FE - Login Pembeli (PPL-01),200,OK,Users 1-24,text,true,,12951,141,30,30,https://masga-printing-store.vercel.app/login,318,0,0
+1797855171144,70,FE - Detail Produk (PPL-05),200,OK,Users 1-14,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,68,0,0
+1797855171144,72,FE - Detail Produk (PPL-05),200,OK,Users 1-15,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,70,0,0
+1797855171146,72,FE - Detail Produk (PPL-05),200,OK,Users 1-21,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,70,0,0
+1797855171144,76,FE - Detail Produk (PPL-05),200,OK,Users 1-13,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,74,0,0
+1797855171144,270,FE - Detail Produk (PPL-05),200,OK,Users 1-7,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,74,0,0
+1797855171145,271,FE - Detail Produk (PPL-05),200,OK,Users 1-22,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,269,0,0
+1797855171144,272,FE - Detail Produk (PPL-05),200,OK,Users 1-16,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,270,0,0
+1797855171150,277,FE - Detail Produk (PPL-05),200,OK,Users 1-4,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,275,0,0
+1797855171150,277,FE - Detail Produk (PPL-05),200,OK,Users 1-12,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,275,0,0
+1797855171150,277,FE - Detail Produk (PPL-05),200,OK,Users 1-23,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,275,0,0
+1797855171151,278,FE - Detail Produk (PPL-05),200,OK,Users 1-20,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,276,0,0
+1797855171152,278,FE - Detail Produk (PPL-05),200,OK,Users 1-5,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,276,0,0
+1797855171150,288,FE - Detail Produk (PPL-05),200,OK,Users 1-19,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,279,0,0
+1797855171152,288,FE - Detail Produk (PPL-05),200,OK,Users 1-11,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,286,0,0
+1797855171150,298,FE - Login Pembeli (PPL-01),200,OK,Users 1-25,text,true,,12951,141,30,30,https://masga-printing-store.vercel.app/login,298,0,0
+1797855171150,299,FE - Detail Produk (PPL-05),200,OK,Users 1-8,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,294,0,0
+1797855171144,310,FE - Detail Produk (PPL-05),200,OK,Users 1-6,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,308,0,0
+1797855171152,302,FE - Detail Produk (PPL-05),200,OK,Users 1-9,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,296,0,0
+1797855171152,317,FE - Detail Produk (PPL-05),200,OK,Users 1-18,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,300,0,0
+1797855171152,318,FE - Detail Produk (PPL-05),200,OK,Users 1-3,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,316,0,0
+1797855170552,923,FE - Beranda (PPL-04),200,OK,Users 1-27,text,true,,26280,136,30,30,https://masga-printing-store.vercel.app/,916,0,605
+1797855171152,324,FE - Login Pembeli (PPL-01),200,OK,Users 1-26,text,true,,12951,141,30,30,https://masga-printing-store.vercel.app/login,323,0,0
+1797855171150,326,FE - Detail Produk (PPL-05),200,OK,Users 1-17,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,324,0,0
+1797855170715,761,FE - Beranda (PPL-04),200,OK,Users 1-28,text,true,,26280,136,30,30,https://masga-printing-store.vercel.app/,760,0,464
+1797855171213,263,FE - Login Admin (PPL-03),200,OK,Users 1-24,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,263,0,0
+1797855171151,326,FE - Detail Produk (PPL-05),200,OK,Users 1-2,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,324,0,0
+1797855171450,293,FE - Login Admin (PPL-03),200,OK,Users 1-25,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,293,0,0
+1797855170883,860,FE - Beranda (PPL-04),200,OK,Users 1-29,text,true,,26280,136,30,30,https://masga-printing-store.vercel.app/,859,0,548
+1797855171478,307,FE - Login Pembeli (PPL-01),200,OK,Users 1-28,text,true,,12951,141,30,30,https://masga-printing-store.vercel.app/login,306,0,0
+1797855171477,499,FE - Login Admin (PPL-03),200,OK,Users 1-26,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,300,0,0
+1797855171051,926,FE - Beranda (PPL-04),200,OK,Users 1-30,text,true,,26280,136,30,30,https://masga-printing-store.vercel.app/,924,0,428
+1797855171478,500,FE - Detail Produk (PPL-05),200,OK,Users 1-24,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,498,0,0
+1797855171477,501,FE - Login Pembeli (PPL-01),200,OK,Users 1-27,text,true,,12951,141,30,30,https://masga-printing-store.vercel.app/login,501,0,0
+1797855171215,1054,API - Kategori Publik (PPL-04),200,OK,Users 1-14,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,1054,0,560
+1797855171786,484,FE - Login Admin (PPL-03),200,OK,Users 1-28,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,484,0,0
+1797855171744,526,FE - Detail Produk (PPL-05),200,OK,Users 1-25,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,523,0,0
+1797855171744,527,FE - Login Pembeli (PPL-01),200,OK,Users 1-29,text,true,,12951,141,30,30,https://masga-printing-store.vercel.app/login,526,0,0
+1797855171220,1050,API - Kategori Publik (PPL-04),200,OK,Users 1-13,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,1050,0,555
+1797855171213,1057,API - Kategori Publik (PPL-04),200,OK,Users 1-1,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,1057,0,571
+1797855171217,1094,API - Kategori Publik (PPL-04),200,OK,Users 1-15,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,1094,0,570
+1797855171977,336,FE - Detail Produk (PPL-05),200,OK,Users 1-26,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,335,0,0
+1797855171418,900,API - Kategori Publik (PPL-04),200,OK,Users 1-22,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,900,0,372
+1797855171213,1104,API - Kategori Publik (PPL-04),200,OK,Users 1-10,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,1104,0,579
+1797855171978,341,FE - Login Pembeli (PPL-01),200,OK,Users 1-30,text,true,,12951,141,30,30,https://masga-printing-store.vercel.app/login,340,0,0
+1797855171416,904,API - Kategori Publik (PPL-04),200,OK,Users 1-7,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,904,0,372
+1797855171219,1362,API - Kategori Publik (PPL-04),200,OK,Users 1-21,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,1362,0,574
+1797855171418,1164,API - Kategori Publik (PPL-04),200,OK,Users 1-16,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,1164,0,376
+1797855171979,604,FE - Login Admin (PPL-03),200,OK,Users 1-27,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,604,0,0
+1797855172271,1984,FE - Login Admin (PPL-03),200,OK,Users 1-29,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,1983,0,0
+1797855171441,2816,API - Kategori Publik (PPL-04),200,OK,Users 1-19,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,2816,0,839
+1797855172270,1988,FE - Detail Produk (PPL-05),200,OK,Users 1-28,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,1986,0,0
+1797855171451,2808,API - Kategori Publik (PPL-04),200,OK,Users 1-8,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,2808,0,829
+1797855171478,2782,API - Kategori Publik (PPL-04),200,OK,Users 1-2,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,2781,0,802
+1797855171456,2856,API - Kategori Publik (PPL-04),200,OK,Users 1-9,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,2856,0,824
+1797855171478,2836,API - Kategori Publik (PPL-04),200,OK,Users 1-17,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,2836,0,803
+1797855171472,2860,API - Kategori Publik (PPL-04),200,OK,Users 1-3,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,2860,0,808
+1797855171456,3147,API - Kategori Publik (PPL-04),200,OK,Users 1-6,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,3147,0,825
+1797855171432,3171,API - Kategori Publik (PPL-04),200,OK,Users 1-5,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,3171,0,849
+1797855171442,3162,API - Kategori Publik (PPL-04),200,OK,Users 1-11,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,3162,0,840
+1797855171431,3173,API - Kategori Publik (PPL-04),200,OK,Users 1-20,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,3173,0,850
+1797855172319,2286,FE - Login Admin (PPL-03),200,OK,Users 1-30,text,true,,12287,152,30,30,https://masga-printing-store.vercel.app/officemsga/login,2285,0,0
+1797855171471,3134,API - Kategori Publik (PPL-04),200,OK,Users 1-18,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,3134,0,814
+1797855171429,3176,API - Kategori Publik (PPL-04),200,OK,Users 1-12,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,3176,0,857
+1797855171429,3177,API - Kategori Publik (PPL-04),200,OK,Users 1-23,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,3177,0,857
+1797855171429,3178,API - Kategori Publik (PPL-04),200,OK,Users 1-4,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,3178,0,854
+1797855172584,2981,FE - Detail Produk (PPL-05),200,OK,Users 1-27,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,2980,0,0
+1797855174255,2716,FE - Detail Produk (PPL-05),200,OK,Users 1-29,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,2714,0,0
+1797855174605,2684,FE - Detail Produk (PPL-05),200,OK,Users 1-30,text,true,,44712,144,30,30,https://masga-printing-store.vercel.app/produk/8,2683,0,0
+1797855172271,5184,API - Katalog Produk (PPL-04),200,OK,Users 1-13,text,true,,23478,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,5184,0,0
+1797855172271,5184,API - Katalog Produk (PPL-04),200,OK,Users 1-1,text,true,,23501,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,5184,0,0
+1797855172270,5351,API - Katalog Produk (PPL-04),200,OK,Users 1-14,text,true,,23501,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,5351,0,0
+1797855171979,5685,API - Kategori Publik (PPL-04),200,OK,Users 1-24,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,5685,0,2360
+1797855174607,4293,API - Katalog Produk (PPL-04),200,OK,Users 1-4,text,true,,23501,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,4293,0,0
+1797855177455,1800,API - Detail Produk (PPL-05),200,OK,Users 1-1,text,true,,16930,140,30,30,https://bemasga.linsofc.my.id/api/products/8,1800,0,0
+1797855177455,1800,API - Detail Produk (PPL-05),200,OK,Users 1-13,text,true,,16930,140,30,30,https://bemasga.linsofc.my.id/api/products/8,1800,0,0
+1797855172583,6673,API - Katalog Produk (PPL-04),200,OK,Users 1-21,text,true,,23478,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6319,0,0
+1797855177621,2045,API - Detail Produk (PPL-05),200,OK,Users 1-14,text,true,,16930,140,30,30,https://bemasga.linsofc.my.id/api/products/8,2045,0,0
+1797855174605,5426,API - Katalog Produk (PPL-04),200,OK,Users 1-20,text,true,,23501,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,4295,0,0
+1797855174603,5428,API - Katalog Produk (PPL-04),200,OK,Users 1-6,text,true,,23478,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,4297,0,0
+1797855174604,5427,API - Katalog Produk (PPL-04),200,OK,Users 1-11,text,true,,23501,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,4296,0,0
+1797855174606,5425,API - Katalog Produk (PPL-04),200,OK,Users 1-12,text,true,,23501,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,4294,0,0
+1797855174604,5427,API - Katalog Produk (PPL-04),200,OK,Users 1-5,text,true,,23501,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,4296,0,0
+1797855174606,5426,API - Katalog Produk (PPL-04),200,OK,Users 1-23,text,true,,23478,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,4294,0,0
+1797855172312,7753,API - Katalog Produk (PPL-04),200,OK,Users 1-15,text,true,,23478,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6944,0,0
+1797855172314,7810,API - Kategori Publik (PPL-04),200,OK,Users 1-26,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,7810,0,6205
+1797855172271,7853,API - Kategori Publik (PPL-04),200,OK,Users 1-25,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,7853,0,6248
+1797855172321,7810,API - Katalog Produk (PPL-04),200,OK,Users 1-7,text,true,,23501,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6233,0,0
+1797855172319,7812,API - Katalog Produk (PPL-04),200,OK,Users 1-10,text,true,,23501,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6235,0,0
+1797855172318,7813,API - Katalog Produk (PPL-04),200,OK,Users 1-22,text,true,,23478,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6236,0,0
+1797855172583,7654,API - Katalog Produk (PPL-04),200,OK,Users 1-16,text,true,,23478,162,30,30,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6317,0,0
+1797855175566,4697,API - Kategori Publik (PPL-04),200,OK,Users 1-27,text,true,,569,140,30,30,https://bemasga.linsofc.my.id/api/categories,4697,0,3339
+1797855178900,1380,API - Detail Produk (PPL-05),200,OK,Users 1-4,text,true,,16930,140,30,30,https://bemasga.linsofc.my.id/api/products/8,1379,0,0
+1797855179256,1094,API - Admin Produk (PPL-06),200,OK,Users 1-1,text,true,,31614,247,30,30,https://bemasga.linsofc.my.id/api/admin/products,1094,0,0
+1797855179256,1119,API - Admin Produk (PPL-06),200,OK,Users 1-13,text,true,,31583,247,29,29,https://bemasga.linsofc.my.id/api/admin/products,1119,0,0
+1797855177664,2838,API - Katalog Produk (PPL-04),200,OK,Users 1-24,text,true,,23478,162,28,28,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,2837,0,0
+1797855179667,868,API - Admin Produk (PPL-06),200,OK,Users 1-14,text,true,,31583,247,28,28,https://bemasga.linsofc.my.id/api/admin/products,868,0,0
+1797855174260,6309,API - Katalog Produk (PPL-04),200,OK,Users 1-2,text,true,,23478,162,27,27,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6020,0,0
+1797855174333,6288,API - Katalog Produk (PPL-04),200,OK,Users 1-3,text,true,,23501,162,27,27,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6007,0,0
+1797855180031,609,API - Detail Produk (PPL-05),200,OK,Users 1-5,text,true,,16930,140,27,27,https://bemasga.linsofc.my.id/api/products/8,609,0,0
+1797855180031,609,API - Detail Produk (PPL-05),200,OK,Users 1-12,text,true,,16945,140,27,27,https://bemasga.linsofc.my.id/api/products/8,609,0,0
+1797855180031,624,API - Detail Produk (PPL-05),200,OK,Users 1-23,text,true,,16945,140,27,27,https://bemasga.linsofc.my.id/api/products/8,623,0,0
+1797855180031,639,API - Detail Produk (PPL-05),200,OK,Users 1-11,text,true,,16945,140,27,27,https://bemasga.linsofc.my.id/api/products/8,639,0,0
+1797855174259,6422,API - Kategori Publik (PPL-04),200,OK,Users 1-28,text,true,,569,140,27,27,https://bemasga.linsofc.my.id/api/categories,6422,0,5800
+1797855180032,680,API - Detail Produk (PPL-05),200,OK,Users 1-6,text,true,,16930,140,27,27,https://bemasga.linsofc.my.id/api/products/8,680,0,0
+1797855180032,695,API - Detail Produk (PPL-05),200,OK,Users 1-20,text,true,,16930,140,27,27,https://bemasga.linsofc.my.id/api/products/8,695,0,0
+1797855174258,6590,API - Katalog Produk (PPL-04),200,OK,Users 1-19,text,true,,23501,162,27,27,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6082,0,0
+1797855174313,6542,API - Katalog Produk (PPL-04),200,OK,Users 1-9,text,true,,23478,162,27,27,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6027,0,0
+1797855174260,6618,API - Katalog Produk (PPL-04),200,OK,Users 1-8,text,true,,23501,162,27,27,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6080,0,0
+1797855174314,6583,API - Katalog Produk (PPL-04),200,OK,Users 1-17,text,true,,23501,162,27,27,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6026,0,0
+1797855180280,626,API - Admin Produk (PPL-06),200,OK,Users 1-4,text,true,,31614,247,27,27,https://bemasga.linsofc.my.id/api/admin/products,626,0,0
+1797855179256,2217,API - Detail Produk (PPL-05),200,OK,Users 1-21,text,true,,16930,140,26,26,https://bemasga.linsofc.my.id/api/products/8,2217,0,0
+1797855174605,7482,API - Katalog Produk (PPL-04),200,OK,Users 1-18,text,true,,23478,162,26,26,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,5895,0,0
+1797855180064,2280,API - Detail Produk (PPL-05),200,OK,Users 1-15,text,true,,16945,140,26,26,https://bemasga.linsofc.my.id/api/products/8,2280,0,0
+1797855180502,1842,API - Detail Produk (PPL-05),200,OK,Users 1-24,text,true,,16930,140,26,26,https://bemasga.linsofc.my.id/api/products/8,1842,0,0
+1797855180713,2297,API - Admin Produk (PPL-06),200,OK,Users 1-6,text,true,,31583,247,26,26,https://bemasga.linsofc.my.id/api/admin/products,2270,0,0
+1797855180641,2656,API - Admin Produk (PPL-06),200,OK,Users 1-5,text,true,,31614,247,25,25,https://bemasga.linsofc.my.id/api/admin/products,2656,0,0
+1797855180641,2696,API - Admin Produk (PPL-06),200,OK,Users 1-12,text,true,,31583,247,24,24,https://bemasga.linsofc.my.id/api/admin/products,2696,0,0
+1797855180655,2691,API - Admin Produk (PPL-06),200,OK,Users 1-23,text,true,,31614,247,23,23,https://bemasga.linsofc.my.id/api/admin/products,2691,0,0
+1797855180124,3228,API - Katalog Produk (PPL-04),200,OK,Users 1-26,text,true,,23501,162,22,22,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,3228,0,0
+1797855180263,3089,API - Katalog Produk (PPL-04),200,OK,Users 1-27,text,true,,23478,162,22,22,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,3089,0,0
+1797855180131,3221,API - Detail Produk (PPL-05),200,OK,Users 1-10,text,true,,16930,140,22,22,https://bemasga.linsofc.my.id/api/products/8,3221,0,0
+1797855180131,3221,API - Detail Produk (PPL-05),200,OK,Users 1-22,text,true,,16945,140,22,22,https://bemasga.linsofc.my.id/api/products/8,3221,0,0
+1797855180124,3229,API - Katalog Produk (PPL-04),200,OK,Users 1-25,text,true,,23478,162,22,22,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,3228,0,0
+1797855180131,3222,API - Detail Produk (PPL-05),200,OK,Users 1-7,text,true,,16945,140,22,22,https://bemasga.linsofc.my.id/api/products/8,3221,0,0
+1797855180236,3241,API - Detail Produk (PPL-05),200,OK,Users 1-16,text,true,,16930,140,22,22,https://bemasga.linsofc.my.id/api/products/8,3241,0,0
+1797855180670,2808,API - Admin Produk (PPL-06),200,OK,Users 1-11,text,true,,31614,247,22,22,https://bemasga.linsofc.my.id/api/admin/products,2807,0,0
+1797855180728,2751,API - Admin Produk (PPL-06),200,OK,Users 1-20,text,true,,31614,247,21,21,https://bemasga.linsofc.my.id/api/admin/products,2750,0,0
+1797855182088,1601,API - Detail Produk (PPL-05),200,OK,Users 1-18,text,true,,16930,140,20,20,https://bemasga.linsofc.my.id/api/products/8,1601,0,0
+1797855182346,1345,API - Admin Produk (PPL-06),200,OK,Users 1-24,text,true,,31583,247,20,20,https://bemasga.linsofc.my.id/api/admin/products,1343,0,0
+1797855180568,3160,API - Detail Produk (PPL-05),200,OK,Users 1-2,text,true,,16930,140,19,19,https://bemasga.linsofc.my.id/api/products/8,3160,0,0
+1797855180621,3510,API - Detail Produk (PPL-05),200,OK,Users 1-3,text,true,,16945,140,19,19,https://bemasga.linsofc.my.id/api/products/8,3510,0,0
+1797855176971,7487,API - Kategori Publik (PPL-04),200,OK,Users 1-29,text,true,,569,140,19,19,https://bemasga.linsofc.my.id/api/categories,7487,0,3645
+1797855183354,1407,API - Detail Produk (PPL-05),200,OK,Users 1-26,text,true,,16945,140,19,19,https://bemasga.linsofc.my.id/api/products/8,1407,0,0
+1797855183354,1409,API - Detail Produk (PPL-05),200,OK,Users 1-25,text,true,,16945,140,19,19,https://bemasga.linsofc.my.id/api/products/8,1409,0,0
+1797855183354,1409,API - Detail Produk (PPL-05),200,OK,Users 1-27,text,true,,16930,140,19,19,https://bemasga.linsofc.my.id/api/products/8,1409,0,0
+1797855180896,3896,API - Detail Produk (PPL-05),200,OK,Users 1-17,text,true,,16945,140,19,19,https://bemasga.linsofc.my.id/api/products/8,3896,0,0
+1797855181474,3330,API - Admin Produk (PPL-06),200,OK,Users 1-21,text,true,,31614,247,19,19,https://bemasga.linsofc.my.id/api/admin/products,3330,0,0
+1797855180847,3956,API - Detail Produk (PPL-05),200,OK,Users 1-19,text,true,,16945,140,19,19,https://bemasga.linsofc.my.id/api/products/8,3956,0,0
+1797855180855,3955,API - Detail Produk (PPL-05),200,OK,Users 1-9,text,true,,16945,140,18,18,https://bemasga.linsofc.my.id/api/products/8,3955,0,0
+1797855180877,3933,API - Detail Produk (PPL-05),200,OK,Users 1-8,text,true,,16945,140,18,18,https://bemasga.linsofc.my.id/api/products/8,3933,0,0
+1797855177289,7532,API - Kategori Publik (PPL-04),200,OK,Users 1-30,text,true,,569,140,18,18,https://bemasga.linsofc.my.id/api/categories,7532,0,3354
+1797855182346,2849,API - Admin Produk (PPL-06),200,OK,Users 1-15,text,true,,31583,247,18,18,https://bemasga.linsofc.my.id/api/admin/products,1343,0,0
+1797855184132,1378,API - Admin Produk (PPL-06),200,OK,Users 1-3,text,true,,31583,247,17,17,https://bemasga.linsofc.my.id/api/admin/products,1378,0,0
+1797855183354,2724,API - Admin Produk (PPL-06),200,OK,Users 1-22,text,true,,31614,247,16,16,https://bemasga.linsofc.my.id/api/admin/products,1407,0,0
+1797855183355,2723,API - Admin Produk (PPL-06),200,OK,Users 1-7,text,true,,31614,247,16,16,https://bemasga.linsofc.my.id/api/admin/products,1408,0,0
+1797855183354,2724,API - Admin Produk (PPL-06),200,OK,Users 1-10,text,true,,31583,247,16,16,https://bemasga.linsofc.my.id/api/admin/products,1407,0,0
+1797855184763,1324,API - Admin Produk (PPL-06),200,OK,Users 1-27,text,true,,31614,247,13,13,https://bemasga.linsofc.my.id/api/admin/products,1324,0,0
+1797855184763,1324,API - Admin Produk (PPL-06),200,OK,Users 1-25,text,true,,31614,247,13,13,https://bemasga.linsofc.my.id/api/admin/products,1324,0,0
+1797855184762,1328,API - Admin Produk (PPL-06),200,OK,Users 1-26,text,true,,31614,247,11,11,https://bemasga.linsofc.my.id/api/admin/products,1325,0,0
+1797855183479,2863,API - Admin Produk (PPL-06),200,OK,Users 1-16,text,true,,31583,247,10,10,https://bemasga.linsofc.my.id/api/admin/products,1561,0,0
+1797855184812,1530,API - Admin Produk (PPL-06),200,OK,Users 1-8,text,true,,31583,247,10,10,https://bemasga.linsofc.my.id/api/admin/products,1530,0,0
+1797855183730,2805,API - Admin Produk (PPL-06),200,OK,Users 1-2,text,true,,31583,247,8,8,https://bemasga.linsofc.my.id/api/admin/products,1466,0,0
+1797855183690,2845,API - Admin Produk (PPL-06),200,OK,Users 1-18,text,true,,31583,247,8,8,https://bemasga.linsofc.my.id/api/admin/products,1506,0,0
+1797855180680,6487,API - Katalog Produk (PPL-04),200,OK,Users 1-28,text,true,,23478,162,6,6,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,6144,0,0
+1797855184460,2708,API - Katalog Produk (PPL-04),200,OK,Users 1-29,text,true,,23478,162,6,6,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,2708,0,0
+1797855184804,2565,API - Admin Produk (PPL-06),200,OK,Users 1-19,text,true,,31614,247,6,6,https://bemasga.linsofc.my.id/api/admin/products,1286,0,0
+1797855184794,2575,API - Admin Produk (PPL-06),200,OK,Users 1-17,text,true,,31614,247,6,6,https://bemasga.linsofc.my.id/api/admin/products,1296,0,0
+1797855184812,2888,API - Admin Produk (PPL-06),200,OK,Users 1-9,text,true,,31614,247,4,4,https://bemasga.linsofc.my.id/api/admin/products,1531,0,0
+1797855187169,1538,API - Detail Produk (PPL-05),200,OK,Users 1-28,text,true,,16945,140,3,3,https://bemasga.linsofc.my.id/api/products/8,1538,0,0
+1797855187169,1538,API - Detail Produk (PPL-05),200,OK,Users 1-29,text,true,,16930,140,3,3,https://bemasga.linsofc.my.id/api/products/8,1538,0,0
+1797855184822,4174,API - Katalog Produk (PPL-04),200,OK,Users 1-30,text,true,,23501,162,3,3,https://bemasga.linsofc.my.id/api/products?per_page=50&sort=latest,4174,0,0
+1797855188707,693,API - Admin Produk (PPL-06),200,OK,Users 1-29,text,true,,31614,247,3,3,https://bemasga.linsofc.my.id/api/admin/products,693,0,0
+1797855188707,727,API - Admin Produk (PPL-06),200,OK,Users 1-28,text,true,,31614,247,2,2,https://bemasga.linsofc.my.id/api/admin/products,693,0,0
+1797855188996,439,API - Detail Produk (PPL-05),200,OK,Users 1-30,text,true,,16930,140,2,2,https://bemasga.linsofc.my.id/api/products/8,439,0,0
+1797855189435,387,API - Admin Produk (PPL-06),200,OK,Users 1-30,text,true,,31583,247,1,1,https://bemasga.linsofc.my.id/api/admin/products,352,0,0
